@@ -64,13 +64,22 @@ PLANS = {
         "with Japanese labels 氏名 / 住所 / 電話番号 / メール, each value only a grey blurred bar (no real data); many more such pages are "
         "stacked behind it on the screen. The small robot peeks from behind the edge of the chair at the lower left, eye wide (robot about 22% "
         "of the image height). A red circle around the member information page. "),
+
+ # C1（2026-11-29 ユーザー「c1で」）：スマホが知らない着信・あやしいメール・SMS の通知で埋まり、あふれ出す。帯は C1 専用（BANDS）
+ "C1": ("Bright clean room, daytime, light desk. A LARGE modern smartphone stands upright in the right-center facing the camera; its screen is "
+        "completely flooded with notification cards, and dozens more notification cards burst OUT of the screen and pour over the desk like a "
+        "wave toward the robot. Each card is a simple rounded white card with one icon and ONE short Japanese word only: a red phone icon with "
+        "「着信」, a yellow envelope icon with 「メール」, a green speech-bubble icon with 「SMS」 (repeat these three kinds, no other text). "
+        "On the phone's app icon corner, a red badge 「99+」. The small robot at the lower left is being pushed back by the wave of cards, "
+        "leaning back, eye wide in alarm (robot about 24% of the image height). A red circle around the 「99+」 badge. "),
 }
+BANDS = {"C1": [("個人情報", "bright yellow"), ("が漏れたら", "white"), ("何が起きる", "bright red"), ("?", "white")]}
 REFS = ["robot_front", "robot_34", "robot_side", "robot_antenna"]
 
 
 def prompt(name):
     extra = TAG + THIEF if name.startswith("A") else THIEF
-    return T.band_block(BAND) + "\n" + STYLE + "\n" + PLANS[name] + extra + "\n\n" + ROBOT
+    return T.band_block(BANDS.get(name, BAND)) + "\n" + STYLE + "\n" + PLANS[name] + extra + "\n\n" + ROBOT
 
 
 if __name__ == "__main__":
