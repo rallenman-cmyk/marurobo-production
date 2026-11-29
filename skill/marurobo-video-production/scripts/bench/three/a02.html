@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<script type="module">
+// 16本目の家の場面（A02）を Three.js で描く試し。形・材質・動き・カメラは Blender から glb で、光は lights.json から作り直す
+import * as THREE from 'three';
+import { GLTFLoader } from './examples/jsm/loaders/GLTFLoader.js';
+import { RectAreaLightUniformsLib } from './examples/jsm/lights/RectAreaLightUniformsLib.js';
+RectAreaLightUniformsLib.init();
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 640, H = +q.get('h') || 360;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = +(q.get('ex') || 1.0); document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); const J = await (await fetch('./a02/lights.json')).json();
+const wc = new THREE.Color(...J.world); sc.background = wc.clone().multiplyScalar(J.world_strength * 4);
+sc.add(new THREE.HemisphereLight(wc, 0x403830, J.world_strength * 6));
+for (const L of J.lights) {
+  const c = new THREE.Color(...L.color); const P = new THREE.Vector3(...L.pos), Dv = new THREE.Vector3(...L.dir);
+  if (L.type === 'SUN') { const s = new THREE.DirectionalLight(c, L.energy * 0.5); s.position.copy(Dv.clone().multiplyScalar(-10)); s.castShadow = true;
+    s.shadow.mapSize.set(2048, 2048); s.shadow.radius = 3; Object.assign(s.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, far: 40 }); s.shadow.bias = -0.0003; sc.add(s); }
+  else if (L.type === 'POINT') { const p = new THREE.PointLight(c, L.energy * 0.08, 0, 2); p.position.copy(P); p.castShadow = true; sc.add(p); }
+  else if (L.type === 'AREA') { const a = new THREE.RectAreaLight(c, L.energy / (L.size * L.size) * 0.12, L.size, L.size); a.position.copy(P); a.lookAt(P.clone().add(Dv)); sc.add(a); }
+}
+const g = await new GLTFLoader().loadAsync('./a02/scene.glb');
+let cam = null; g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (o.isCamera && !cam) cam = o; if (o.isLight) o.visible = false; });
+sc.add(g.scene); cam.aspect = W / H; cam.updateProjectionMatrix();
+const mix = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => mix.clipAction(a).play());
+window.drawFrame = (f) => { mix.setTime(f / 24); r.render(sc, cam); return r.domElement.toDataURL('image/png'); };
+window.ready = true;
+</script></body></html>

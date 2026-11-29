@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./build/three.module.js"}}</script>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<script type="module">
+// 同じ仮のまるロボの場面を Three.js で描く。window.drawFrame(f) で 1 コマ描いて PNG の文字列を返す
+import * as THREE from 'three';
+import { GLTFLoader } from './examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from './examples/jsm/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search); const W = +q.get('w') || 640, H = +q.get('h') || 360;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.1; document.body.appendChild(r.domElement);
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0.68, 0.76, 0.84);
+sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; sc.environmentIntensity = 0.6;
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(18 / 35 * H / W) * 180 / Math.PI, W / H, 0.1, 100);
+cam.position.set(2.6, 1.5, 3.6); cam.lookAt(0, 0.55, -0.3);            // Blender の (x, y, z) → Three の (x, z, -y)
+const sun = new THREE.DirectionalLight(0xffffff, 3.2);
+sun.position.set(0.32 * 5, 0.77 * 5, 0.55 * 5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.radius = 4; sun.shadow.camera.left = sun.shadow.camera.bottom = -3; sun.shadow.camera.right = sun.shadow.camera.top = 3; sun.shadow.bias = -0.0005;
+sc.add(sun); sc.add(new THREE.HemisphereLight(0xb0c4d8, 0x606870, 0.6));
+const g = await new GLTFLoader().loadAsync('./scene.glb');
+g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } if (o.isLight || o.isCamera) o.visible = false; });
+sc.add(g.scene);
+const mix = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => mix.clipAction(a).play());
+window.drawFrame = (f) => { mix.setTime((f - 1) / 24); r.render(sc, cam); return r.domElement.toDataURL('image/png'); };
+window.ready = true;
+</script></body></html>
