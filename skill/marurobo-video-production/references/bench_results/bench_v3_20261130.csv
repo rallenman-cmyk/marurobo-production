@@ -1,0 +1,13 @@
+﻿set,clip,samples,res,noise,find_story,parallel,wall_s,render_per_frame_s,startup_s,result,engine
+s12,A02,12,1920x1080,,False,1,65.5,2.49,5.8,ok,cycles
+s12,B06b,12,1920x1080,,False,1,41.9,1.56,4.4,ok,cycles
+s12,N12,12,1920x1080,,False,1,47.3,1.78,4.5,ok,cycles
+e16,A02,16,1920x1080,,False,1,26.5,0.87,5.6,ok,eevee
+e16,B06b,16,1920x1080,,False,1,21.0,0.70,4.1,ok,eevee
+e16,N12,16,1920x1080,,False,1,18.1,0.57,4.4,ok,eevee
+e32,A02,32,1920x1080,,False,1,27.5,0.91,5.6,ok,eevee
+e32,B06b,32,1920x1080,,False,1,22.6,0.77,4.1,ok,eevee
+e32,N12,32,1920x1080,,False,1,22.8,0.77,4.3,ok,eevee
+e64,A02,64,1920x1080,,False,1,42.0,1.51,5.6,ok,eevee
+e64,B06b,64,1920x1080,,False,1,33.7,1.24,4.1,ok,eevee
+e64,N12,64,1920x1080,,False,1,33.5,1.22,4.2,ok,eevee
