@@ -75,9 +75,10 @@ def ev_list():
     add(s("15-05") + 0.2, e("15-05") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))
     # 4章（S17〜S18）
     add(wp("17-02", "自分のいる") - 0.1, e("17-02") + 0.3, "ring", dict(obj="ownpt", r=46, col=YEL))
-    add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "tag", dict(text="名前のない点", obj="ownpt", dy=-90, size=48, bg=WHITE))   # v4 の確認役：絵が言葉とつながらなかった
+    add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "tag", dict(text="名前のない点", obj="ownpt", dy=-90, size=48, bg=WHITE))
+    add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))   # v4 の確認役 2 回目：札が何も指していなかった → 札の下の点に輪   # v4 の確認役：絵が言葉とつながらなかった
     add(s("18-03") + 0.1, wp("18-03", "たくさん") - 0.2, "ring", dict(obj="ownpt", r=40, col=YEL))
-    add(s("18-04") + 0.2, wp("18-04", "切る", end=True) + 0.8, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
+    add(s("18-04") + 0.2, wp("18-04", "切る", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
     add(s("18-04") + 0.05, wp("18-04", "切る", end=True) + 0.45, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))   # v4 の点検：替わる所で小窓が一瞬消えた → 次の小窓が出きるまで残す
     add(wp("18-04", "切る", end=True) + 0.03, e("18-04") + 0.4, "pip_clip", dict(clip="TEX:set_off", src_t=0, hold=True))
