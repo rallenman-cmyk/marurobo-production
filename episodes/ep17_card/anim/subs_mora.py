@@ -11,6 +11,7 @@ import pauses as PZ
 LEAD = 0.05
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 import subs_pause_align as PA
+PA.load_fix(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice", "pause_fix.json"))   # 回ごとの直し表（19本目の作り。17本目 本番：01-01 の 2 つ目の「、」は 0.04 秒の小さな切れ目に当たっていた。聞いて 2.61 秒と確かめた）
 P_TEXT = {}
 
 

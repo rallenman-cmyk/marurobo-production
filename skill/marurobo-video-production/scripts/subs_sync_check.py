@@ -98,7 +98,20 @@ if hearp:
 #   聞き取り（heard）と読み（yomi）を並べ、頭と終わりで 2 字以上が入る・抜けるものを「頭・終わりがずれる」に数える（っ・のばす音の 1 字はゆるす）。
 import difflib as _dl
 _k2h = lambda s: "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
-_nm = lambda s: re.sub(r"[^ぁ-ゖ]", "", _k2h(s)).translate(str.maketrans("はをへ", "わおえ"))
+_VW = {}
+for _v, _row in zip("あいうえお", ("あかさたなはまやらわがざだばぱぁゃ", "いきしちにひみりぎじぢびぴぃ", "うくすつぬふむゆるぐずづぶぷぅゅっ", "えけせてねへめれげぜでべぺぇ", "おこそとのほもよろをごぞどぼぽぉょ")):
+    for _c in _row: _VW[_c] = _v
+
+
+def _long(s):
+    """のばす音「ー」を、前の字の母音にする（2026-11-29 17本目 本番：読みの「かーど」は「ー」を消して「かど」、聞き取りは「かあど」で、
+    頭に前の言葉「かあ」が入ると 6 枚まちがえて数えた）"""
+    o = ""
+    for c in s: o += _VW.get(o[-1], "") if c == "ー" and o else c
+    return o
+
+
+_nm = lambda s: re.sub(r"[^ぁ-ゖ]", "", _long(_k2h(s))).translate(str.maketrans("はをへ", "わおえ"))
 eb = None
 if hearp:
     eb = []
