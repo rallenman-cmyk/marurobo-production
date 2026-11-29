@@ -6,7 +6,7 @@ const srv = http.createServer((q, s) => { const p = path.join(__dirname, decodeU
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const pg = await b.newPage({ viewport: { width: W, height: H } }); pg.on('console', m => console.log('page:', m.text())); pg.on('pageerror', e => console.log('ERR', e.message)); pg.on('response', x => { if (x.status() >= 400) console.log('404', x.url()); });
-  const t0 = Date.now(); await pg.goto(`http://localhost:8765/${process.env.PAGE||"index.html"}?w=${W}&h=${H}`); await pg.waitForFunction('window.ready === true', null, { timeout: 30000 });
+  const t0 = Date.now(); await pg.goto(`http://localhost:8765/${process.env.PAGE||"index.html"}?w=${W}&h=${H}${process.env.QS||""}`); await pg.waitForFunction('window.ready === true', null, { timeout: 30000 });
   console.log('load_s', (Date.now() - t0) / 1000); fs.mkdirSync(OUT, { recursive: true });
   const t1 = Date.now();
   const FR = (process.env.FRAMES||"").split(",").filter(Boolean).map(Number); const LIST = FR.length ? FR : [...Array(N).keys()].map(i=>i+1); for (const f of LIST) { const d = await pg.evaluate(f => window.drawFrame(f), f); fs.writeFileSync(`${OUT}/f_${String(f).padStart(4, '0')}.png`, Buffer.from(d.split(',')[1], 'base64')); }
