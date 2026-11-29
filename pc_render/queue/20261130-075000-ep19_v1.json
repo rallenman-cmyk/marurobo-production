@@ -1,5 +1,5 @@
 {
- "id": "20261129-221027-ep19_v1",
+ "id": "20261130-075000-ep19_v1",
  "name": "ep19_v1",
  "kit_branch": "pc-kit/20261129-221027-ep19_v1",
  "zip": "marurobo_ep19.zip",
@@ -12,6 +12,6 @@
  "out": "render_ep19_v1",
  "workers": 0,
  "samples": 24,
- "session": "\ud83e\udd1619\u30e1\u30c3\u30bb\u30fc\u30b8\u306e\u65c5",
+ "session": "🤖19メッセージの旅",
  "created": "2026-11-29T22:10:27Z"
 }
