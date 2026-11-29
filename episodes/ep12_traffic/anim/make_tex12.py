@@ -123,6 +123,19 @@ def main():
     d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=(255, 255, 255), width=44 * SS)
     d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=(120, 130, 146), width=30 * SS)
     me(d, W * SS * 0.45, H * SS * 0.50, 1.0, 5); save(im, "nav_grey")
+    # 7）4章 18-04：設定の絵（字なし）。左に場所のピンの印、右に切りかえのスイッチ（入＝緑・切＝灰色）。どこのスマホの設定画面もまねしない
+    for on, nm in ((True, "set_on"), (False, "set_off")):
+        im = Image.new("RGB", (W * SS, H * SS), (238, 241, 245)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle([W * SS * 0.08, H * SS * 0.22, W * SS * 0.92, H * SS * 0.78], radius=40 * SS, fill=(255, 255, 255), outline=(210, 215, 222), width=4 * SS)
+        px, py, r = W * SS * 0.24, H * SS * 0.44, 62 * SS                      # 場所のピン（丸と下へとがる形）
+        pc = TEAL if on else GREY
+        d.polygon([(px - r * 0.80, py + r * 0.45), (px + r * 0.80, py + r * 0.45), (px, py + r * 1.75)], fill=pc)
+        d.ellipse([px - r, py - r, px + r, py + r], fill=pc); d.ellipse([px - r * 0.42, py - r * 0.42, px + r * 0.42, py + r * 0.42], fill=(255, 255, 255))
+        tx0, tx1, ty, tr = W * SS * 0.56, W * SS * 0.80, H * SS * 0.50, 64 * SS   # スイッチ
+        d.rounded_rectangle([tx0, ty - tr, tx1, ty + tr], radius=tr, fill=GREEN if on else (190, 196, 204))
+        kx = tx1 - tr if on else tx0 + tr
+        d.ellipse([kx - tr * 0.82, ty - tr * 0.82, kx + tr * 0.82, ty + tr * 0.82], fill=(255, 255, 255))
+        save(im, nm)
     print("ok", sorted(os.listdir(OUT)))
 
 
