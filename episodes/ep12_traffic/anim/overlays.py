@@ -77,10 +77,10 @@ def ev_list():
     add(wp("17-02", "自分のいる") - 0.1, e("17-02") + 0.3, "ring", dict(obj="ownpt", r=46, col=YEL))
     add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "tag", dict(text="名前のない点", obj="ownpt", dy=-90, size=48, bg=WHITE))   # v4 の確認役：絵が言葉とつながらなかった
     add(s("18-03") + 0.1, wp("18-03", "たくさん") - 0.2, "ring", dict(obj="ownpt", r=40, col=YEL))
-    add(s("18-04") + 0.2, wp("18-04", "切る") + 0.6, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
+    add(s("18-04") + 0.2, wp("18-04", "切る", end=True) + 0.8, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
-    add(s("18-04") + 0.05, wp("18-04", "切る") + 0.35, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))   # v4 の点検：替わる所で小窓が一瞬消えた → 次の小窓が出きるまで残す
-    add(wp("18-04", "切る") - 0.05, e("18-04") + 0.4, "pip_clip", dict(clip="TEX:set_off", src_t=0, hold=True))
+    add(s("18-04") + 0.05, wp("18-04", "切る", end=True) + 0.45, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))   # v4 の点検：替わる所で小窓が一瞬消えた → 次の小窓が出きるまで残す
+    add(wp("18-04", "切る", end=True) + 0.03, e("18-04") + 0.4, "pip_clip", dict(clip="TEX:set_off", src_t=0, hold=True))
     # 物について動く札（吹き出し・札・輪）は、カメラの替わり目（重なるつなぎ 0.35 秒）が終わってから出す（17本目 v1 のコメント）
     import json as _js
     _CL = _js.load(open(os.path.join(HERE, "clips.json"), encoding="utf-8"))
@@ -116,7 +116,7 @@ def sfx_list():
     L.append((wp("12-04", "自分が") - 0.1, "pi", 0.3))
     L.append((wp("13-04", "10秒") - 0.1, "pop", 0.3)); L.append((wp("13-05", "まだ半分") - 0.1, "pop", 0.3))
     L.append((s("14-04") + 0.05, "swish", 0.25))
-    L.append((wp("17-02", "自分のいる") - 0.1, "pi", 0.3)); L.append((wp("18-04", "切る") - 0.05, "click", 0.35)); L.append((wp("18-05", "ほっと") - 0.05, "beep_happy", 0.3))
+    L.append((wp("17-02", "自分のいる") - 0.1, "pi", 0.3)); L.append((wp("18-04", "切る", end=True) + 0.03, "click", 0.35))   # v4 の点検：「切る」の言葉の上で鳴らすと、通しの聞き取りで 2 回とも「できる」と聞こえた → 言い終わりのあとで; L.append((wp("18-05", "ほっと") - 0.05, "beep_happy", 0.3))
     L.append((wp("13-02", "すいすい") - 0.05, "swish", 0.2)); L.append((wp("13-02", "すいすい") + 0.55, "swish", 0.2))   # v3 の点検：表の「すっ（点が通る）」が鳴っていなかった
     L.append((wp("15-01", "まるロボの車") - 0.1, "pi", 0.3)); L.append((wp("15-02", "あの点") - 0.1, "pi", 0.3))
     ev_list()
