@@ -382,7 +382,7 @@ def b_jam(par):
     # v4 の確認役：18-02「誰の物か分からない形」と、青緑のままの自分の点が合わなかった → 18-02 から、自分の点も白い「ただの点」に（18-04「切る」で消える）
     key(op, "scale", s("19-01") - 0.3, (0.001,) * 3, "CONSTANT"); key(op, "scale", s("19-01") - 0.29, (22.0,) * 3, "CONSTANT")   # 5章からは、また青緑（5章の表で決める）
     opw = sphere(glow_mat("pt", "#FFFFFF", 5.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr)
-    t44 = wp("18-04", "切る", end=True) + 0.03
+    t44 = wp("18-04", "オフに", end=True) + 0.03
     key(opw, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(opw, "scale", t41 + R41 + 0.01, (0.001,) * 3, "CONSTANT"); key(opw, "scale", t41 + R41 + 0.02, (22.0,) * 3)
     key(opw, "scale", t44, (22.0,) * 3); key(opw, "scale", t44 + 1.2, (0.001,) * 3)   # v4 の確認役：切ったあとも点が残り、上がり続けるように見えた → 「切る」で消える
     mk_ = empty(p41a); mk_.parent = cr
