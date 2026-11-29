@@ -1,0 +1,87 @@
+{
+ "created_at": "2026-11-29T16:08:57Z",
+ "created_by": "ai",
+ "from_version": "MARU-MESSAGE-v4",
+ "to_version": "MARU-MESSAGE-v5",
+ "project_id": "MARU-MESSAGE",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w5bkv3f3z57y9",
+   "comment_rev": 1,
+   "explain": "きらきらの道と、まるロボがそこへ行きたがって引きもどされる所を、台本ごと外しました（12-07・12-08 の 2 文）。分かれ道はほかと同じ色の道にし、包みは「この包みは、こっちの道」の言い終わりで、光った道を次の機械へ進みます。あとの文は約 12 秒早まりました。",
+   "new_t": 512.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 512.8,
+   "original_t_end": null,
+   "original_text": "このキラキラの線とそこに行きたい件とか丸々カットして",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w1bocawj9wl9k",
+   "comment_rev": 1,
+   "explain": "「地図には」から、13-07 と同じ形の小窓を出しました。まん中の機械（黄色のわく）と、となり 3 台への線だけが描いてあり、その先の友だちの町は、うすい点線と赤い「？」（描いてない）です。13-05 の地図 3 枚と、機械の上の 3D の地図も同じ形（黄色のわく）にそろえました。",
+   "new_t": 553.5,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 565.3,
+   "original_t_end": null,
+   "original_text": "隣の道の表現わかりにくい",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w1yjtr6inmcqn",
+   "comment_rev": 1,
+   "explain": "ひとつ前のコメントと一緒に直しました。13-03 で、13-07 の矢印の絵と同じ地図（矢印はまだなし）を出し、13-07 では同じ地図に矢印が出ます。",
+   "new_t": 575.7,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 588.3,
+   "original_t_end": null,
+   "original_text": "この矢印みたいなのをさっきの修正指示のとこに出せばいいと思う",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w4ljii8uhn493",
+   "comment_rev": 1,
+   "explain": "帯グラフの右に、旅の道すじの小さな絵（スマホ・電波・アンテナ・光の線・機械の前の行列・中を調べる虫めがね）を足しました。帯を 1 本足すたびに、その帯と同じ色で、旅のその所だけが光ります（光の線＝青緑、電波＝オレンジ、待つ＝青、調べる＝紫）。",
+   "new_t": 652.4,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 664.8,
+   "original_t_end": null,
+   "original_text": "左の表グラフに合わせて、シーンだとどこの部分かを右側で表現して",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w3ei3trzwrbpi",
+   "comment_rev": 1,
+   "explain": "曲の大きさを、動画全体で 3 dB 下げました（章の間の大きさはそろえたままです）。文と文の間の音で測ると、4章は −43 dB → −45 dB です。",
+   "new_t": 653.1,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 665.5,
+   "original_t_end": null,
+   "original_text": "bgmもう少し音量下げて",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1w3wvtltig1q5b",
+   "comment_rev": 1,
+   "explain": "電車がずっと走り続けていたのをやめました。「走っている時間は短く」で、電車が 1.2 秒で駅まで走って止まります。「乗りかえで待つ時間が長い」では、電車は止まったまま、人が降りてホームの列に並び、時計の針がぐるぐる回ります。",
+   "new_t": 669.9,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v5",
+   "original_t": 682.3,
+   "original_t_end": null,
+   "original_text": "ずっと電車動いてるから、乗り換えの話の時は乗り換えの動きにして",
+   "reason": ""
+  }
+ ]
+}
