@@ -920,15 +920,15 @@ def chartscene_sprite(t, p):
 
 
 # ---------------------------------------------------------------- 5章（S15〜S17）
-AX_IN, AX_OUT, SHX0, SHX1 = 0.0, 60.0, 32.0, 34.5        # scenes19.py の b_app と同じ
+AX_IN, AX_OUT, SH_FX = 0.0, 60.0, 31.0                     # scenes19.py の b_app と同じ
 
 
 def app_x(t):
-    """包みの x（5章）。scenes19.py の app_x_keys と同じ道すじ（右上の地図の赤い点に使う）"""
-    CELL = (SHX0 + SHX1) / 2
-    K = [(e("14-16") + 0.75, -46.0), (e("15-01") - 0.3, AX_IN + 2.0), (s("15-02") + 1.2, 10.0), (s("15-05") + 0.4, 10.0), (e("15-05") - 0.3, CELL),
-         (s("15-08") + 0.4, CELL), (s("16-01") + 0.2, AX_OUT + 4.0), (s("16-03") - 0.06, AX_OUT + 4.0), (s("16-03") - 0.05, CELL),
-         (s("16-04") + 0.4, CELL), (s("16-05") + 0.8, AX_OUT + 2.0), (e("17-07") + 3.0, AX_OUT + 36.0)]
+    """包みの x（5章）。scenes19.py の app_keys と同じ道すじ（右上の地図の赤い点に使う。箱の中へ入る y の動きは地図に出さない）"""
+    K = [(e("14-16") + 0.75, -46.0), (e("15-01") - 0.3, AX_IN + 2.0), (s("15-02") + 1.2, 10.0), (s("15-05") + 0.3, 10.0),
+         (wp("15-05", "相手あての箱") - 0.3, SH_FX), (s("15-08") + 1.3, SH_FX),
+         (s("16-01") + 0.2, AX_OUT + 4.0), (s("16-03") - 0.06, AX_OUT + 4.0), (s("16-03") - 0.05, SH_FX),
+         (s("16-04") + 1.3, SH_FX), (s("16-05") + 0.8, AX_OUT + 2.0), (e("17-07") + 3.0, AX_OUT + 36.0)]
     if t <= K[0][0]: return K[0][1]
     for (ta, xa), (tb, xb) in zip(K, K[1:]):
         if t <= tb: u = (t - ta) / max(1e-6, tb - ta); u = u * u * (3 - 2 * u); return xa + (xb - xa) * u
@@ -945,7 +945,7 @@ def _appmap(d, x):
         d.line((X(wx), y, X(wx) + 70, y - 150), fill=(40, 140, 130), width=20)
         d.rectangle((X(wx) - 40, y + 46, X(wx) + 40, y + 126), fill=(170, 180, 198), outline=(230, 236, 246), width=6)
     d.rectangle((X(AX_IN), y - 190, X(AX_OUT), y + 190), fill=(150, 160, 178), outline=(230, 236, 246), width=8)   # アプリの会社の建物
-    d.rectangle((X(SHX0) - 10, y - 120, X(SHX1) + 10, y + 120), outline=(255, 143, 176), width=10)              # 中の棚
+    d.rectangle((X(26.0), y - 150, X(36.0), y - 40), outline=(255, 143, 176), width=10)                          # 中の棚（道の横）
     d.line((X(AX_IN), y, X(AX_OUT), y), fill=(63, 217, 200), width=18)
     px_ = X(x); d.ellipse((px_ - 30, y - 30, px_ + 30, y + 30), fill=RED, outline=WHITE, width=8)
 
