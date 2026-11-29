@@ -815,6 +815,363 @@ def b_field(par):
     ev(tr_ + 0.1, "float", 0.25, "fcar"); ev(tr_ + 2.3, "pop", 0.25, "")
 
 
+# ======================================================================== A3：6章の抜け道（3〜5章の渋滞と同じ所。左へ細いわき道）・D 空の地図（網）
+#   3〜5章の b_jam は描き直さない（1〜5章は PC で本番を描いている。乱数の並びが変わると、点の上がる時刻や車の色が変わる）→ 6章だけの舞台
+RT6 = 4.0                    # わき道へ曲がる半径
+D_T6 = 2.0                   # 曲がるのにかかる秒
+V6 = 6.0                     # わき道を走る速さ（m/秒）
+SIDE_W = 2 * LANE            # わき道のはば（片側 1 車線）
+GAP6 = 5.8                   # わき道の列の車の間
+
+
+def _t6():
+    """6章の時刻（曲がり始め・曲がり終わり・前がゆっくりになる・止まる）"""
+    t_go = wp("22-03", "そちらへ") - 0.4
+    return dict(go=t_go, ge=t_go + D_T6, fast=t_go + D_T6 + 2.0, b=wp("23-03", "まるロボ") - 1.5, stop=wp("23-03", "赤") + 0.4)
+
+
+def side_geo():
+    T = _t6(); y_go = Y_OWN3 + q_off(T["go"])
+    return dict(T=T, y_go=y_go, y_s=y_go + RT6 + SIDE_W / 4, x0=-LANE_Y - RT6)
+
+
+def _d_own6(t):
+    """曲がり終わってから進んだ道のり（m）。3.1 m/秒 → 2 秒で 6 m/秒 → T["b"] から止まる時刻まで、まっすぐ遅くなって 0"""
+    T = _t6(); v1 = (math.pi / 2 * RT6) / D_T6
+    if t <= T["ge"]: return 0.0
+    a = min(t, T["fast"]) - T["ge"]; d = v1 * a + (V6 - v1) * a * a / (2 * (T["fast"] - T["ge"]))
+    if t <= T["fast"]: return d
+    d += V6 * (min(t, T["b"]) - T["fast"])
+    if t <= T["b"]: return d
+    L_ = T["stop"] - T["b"]; u = min(t, T["stop"]) - T["b"]
+    return d + V6 * (u - u * u / (2 * L_))
+
+
+def side_state(t):
+    """おじさんの車の (x, y, 向き度)：列の中 → 左へ曲がる → わき道を −x へ"""
+    G = side_geo(); T = G["T"]
+    if t <= T["go"]:
+        return (-LANE_Y, Y_OWN3 + q_off(t), 90.0)
+    if t <= T["ge"]:
+        u = (t - T["go"]) / D_T6; u = u * u * (3 - 2 * u); a = 90.0 * u
+        return (G["x0"] + RT6 * math.cos(R(a)), G["y_go"] + RT6 * math.sin(R(a)), 90.0 + a)
+    return (G["x0"] - _d_own6(t), G["y_go"] + RT6, 180.0)
+
+
+def side_point(t, lp):
+    x, y, h = side_state(t); c_, s_ = math.cos(R(h)), math.sin(R(h))
+    return (x + lp[0] * c_ - lp[1] * s_, y + lp[0] * s_ + lp[1] * c_, lp[2] if len(lp) > 2 else 0.0)
+
+
+def x_stop6():
+    G = side_geo(); return G["x0"] - _d_own6(G["T"]["stop"] + 1.0)
+
+
+def seg_lines(p0, p1, n, states_fn, name, w=3.0, z=SKY_H, th=0.3):
+    """空の地図の線を n 本の短い線に分け、それぞれの色の替わり方を states_fn(i, u) で決める（u＝p0 からの割合 0〜1）"""
+    out = []
+    for i in range(n):
+        a_, b_ = i / n, (i + 1) / n
+        q0 = (p0[0] + (p1[0] - p0[0]) * a_, p0[1] + (p1[1] - p0[1]) * a_); q1 = (p0[0] + (p1[0] - p0[0]) * b_, p0[1] + (p1[1] - p0[1]) * b_)
+        out += sky_line(q0, q1, w, states_fn(i, (a_ + b_) / 2), "%s%d" % (name, i), z=z, th=th)
+    return out
+
+
+def flow_dots(path, t0, d, n=5, col=RED_C, r=1.3, name="fd"):
+    """赤い光の粒が道に沿って流れる（あふれる）：path＝[(x, y), …]、t0 から d 秒で先まで。n 個を 0.25 秒ずつずらす"""
+    m_ = glow_mat(name, col, 6.0)
+    L = [0.0]
+    for a, b in zip(path, path[1:]): L.append(L[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
+    def at(u):
+        s_ = u * L[-1]
+        for i in range(len(path) - 1):
+            if s_ <= L[i + 1] or i == len(path) - 2:
+                k_ = (s_ - L[i]) / max(1e-6, L[i + 1] - L[i]); a, b = path[i], path[i + 1]
+                return (a[0] + (b[0] - a[0]) * k_, a[1] + (b[1] - a[1]) * k_, SKY_H + 1.2)
+    for j in range(n):
+        o_ = sphere(m_, at(0.0), r, seg=12); ts = t0 + 0.25 * j
+        hide_key(o_, -100.0, True); hide_key(o_, ts, False); hide_key(o_, ts + d + 0.2, True)
+        for k in range(7):
+            key(o_, "location", ts + d * k / 6, at(k / 6), "LINEAR")
+
+
+def b_side(par):
+    """6章：抜け道を見つけ、左のわき道へ曲がる → 大きな道の赤がわき道へあふれ、抜け道も赤 → 網・3 つを合わせる"""
+    G = side_geo(); T = G["T"]; Y_S = G["y_s"]; XS6 = x_stop6()
+    T_BEG = s("22-01") - 3.0; T_END = e("25-02") + 3.0
+    sky_evening()
+    road_strip((-340.0, 80.0), 420.0, "x", gaps=[(+1, -ROAD_W / 2, ROAD_W / 2)])
+    road_strip((ROAD_W / 2, 200.0), 200.0, "y", gaps=[(-1, Y_S - SIDE_W / 2, Y_S + SIDE_W / 2)])   # 曲がった先の道：左（−x）の歩道を、わき道の入り口で切る
+    road_strip((-260.0, -ROAD_W / 2), 260.0 - ROAD_W / 2, "x", w=SIDE_W, center=(0.0, Y_S), lanes=False, name="side")
+    cube(_m("lane_yellow", "#E9C040", rough=0.6), ((-260.0 - ROAD_W / 2) / 2, Y_S, 0.002), (260.0 - ROAD_W / 2, 0.15, 0.01))
+    cube(_m("ground_a", "#ADA69A", rough=0.9), (-130.0, 60.0, -0.06), (500.0, 400.0, 0.1))
+    cube(_m("ground_a", "#ADA69A", rough=0.9), (-200.0, Y_S, -0.059), (160.0, 60.0, 0.1))
+    for sg in (-1, 1):
+        cube(_m("corner_a", "#B4ADA1", rough=0.85), (sg * (ROAD_W / 2 + SIDEWALK / 2 + 0.15), ROAD_W / 2 + SIDEWALK / 2 + 0.15, 0.0735), (SIDEWALK + 0.3, SIDEWALK + 0.3, 0.147))
+        cube(_m("corner_a", "#B4ADA1", rough=0.85), (-(ROAD_W / 2 + SIDEWALK / 2 + 0.15), Y_S + sg * (SIDE_W / 2 + SIDEWALK / 2 + 0.15), 0.0735), (SIDEWALK + 0.3, SIDEWALK + 0.3, 0.147))
+    yo = ROAD_W / 2 + SIDEWALK + 0.3; gw = SIDE_W / 2 + SIDEWALK + 1.0
+    city_side(-340.0, -ROAD_W / 2 - SIDEWALK - 4.0, yo, +1, seed=1)
+    city_side(-340.0, 80.0, yo, -1, seed=2)
+    city_side(ROAD_W / 2 + SIDEWALK + 4.0, 80.0, yo, +1, seed=3)
+    city_side(ROAD_W / 2 + SIDEWALK + 4.0, 200.0, yo, -1, seed=4, axis="y", gaps=[(Y_S - gw, Y_S + gw)])
+    city_side(ROAD_W / 2 + SIDEWALK + 4.0, 200.0, yo, +1, seed=5, axis="y")
+    so = SIDE_W / 2 + SIDEWALK + 0.3
+    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, +1, seed=61, off=Y_S)
+    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, -1, seed=62, off=Y_S)
+    rnd = random.Random(606)
+    # ---------------------------------------------------------------- 曲がった先の道の列（3〜5章と同じ並び。おじさんの車のすぐ前の 1 台はいない）
+    Q = []
+    for k in range(-8, 13):
+        if k not in (0, 1) and not (-4 <= k <= -1): Q.append((-LANE_Y, Y_OWN3 + 5.6 * k, +1, CAR_COLS[(k + 9) % len(CAR_COLS)]))
+        Q.append((-LANE * 0.5, Y_OWN3 + 2.5 + 5.9 * k, +1, CAR_COLS[(k + 13) % len(CAR_COLS)]))
+    for k in range(18):
+        Q.append((LANE * 0.5, 78.0 + 5.8 * k, -1, CAR_COLS[(k + 2) % len(CAR_COLS)]))
+        Q.append((LANE_Y, 80.5 + 6.1 * k, -1, CAR_COLS[(k + 6) % len(CAR_COLS)]))
+    for (lx, y0, dr, col) in Q:
+        c_ = car_fast((lx, y0, 0.0), 90.0 if dr > 0 else -90.0, col, brake=(dr > 0), name="q6")
+        t = T_BEG
+        while t <= T_END:
+            key(c_, "location", t, (lx, y0 + dr * q_off(t) * (1.0 if dr > 0 else 0.8), 0.0), "LINEAR"); t += 0.5
+        sky_point(c_, T_BEG - 10.0, PT_LAT * lx * (1 if dr > 0 else -1))
+    # ---------------------------------------------------------------- おじさんの車
+    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar"); STAGE["car"] = cr; track("owncar", cr, 1.0); track("car", cr, 1.0)
+    t = T_BEG
+    while t <= T_END:
+        x, y, h = side_state(t); key(cr, "location", t, (x, y, 0.0), "LINEAR"); key(cr, "rotation_euler", t, (0, 0, R(h)), "LINEAR"); t += 1.0 / 8
+    bpy.ops.object.light_add(type='AREA', location=(0.1, 0.1, 1.45)); il = bpy.context.object; il.data.energy = 18.0; il.data.size = 0.9
+    bpy.ops.object.light_add(type='AREA', location=(-0.95, 0.0, 1.35), rotation=(0, R(-80), 0)); il2 = bpy.context.object; il2.data.energy = 45.0; il2.data.size = 1.0
+    il2.data.color = (1.0, 0.92, 0.82); il2.parent = cr; il.data.color = (1.0, 0.93, 0.85); il.parent = cr
+    bpy.ops.object.light_add(type='AREA', location=(PHONE_L[0] - 0.03, 0.0, PHONE_L[2] + 0.02), rotation=(0, R(90), 0)); sl = bpy.context.object
+    sl.data.energy = 6.0; sl.data.size = 0.16; sl.data.color = (0.80, 0.95, 1.0); sl.parent = cr
+    p_, head = ojisan(cr)
+    t = T_BEG; k_ = 0
+    while t < T_END:
+        key(head, "rotation_euler", t, (R(-3 if k_ % 2 else 3), 0, R(2 if k_ % 2 else -2))); t += 0.6; k_ += 1
+    ph, scr = phone_on_holder(cr, [(0.0, os.path.join(TEX, "ph_map_q.png")), (s("22-02") - 0.3, os.path.join(TEX, "ph_side.png"))]); track("phone", ph, 0.0)
+    track("ph_side", screen_pt(scr, 0.33, 0.259, "ph_side"), 0.0)
+    op = sphere(glow_mat("pt_own", TEAL_C, 6.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr); op.scale = (22.0, 22.0, 22.0); track("ownpt", op, 0.0)
+    ev(T["go"] + 0.1, "turn", 0.3, "car"); ev(T["stop"] - 0.8, "brake", 0.3, "car")
+    # ---------------------------------------------------------------- わき道の前の車（先に走っていて、23-02 からゆっくり → 止まる）と、後ろから入ってくる車
+    def ahead_x(j, t):
+        ta_, ts_ = T["b"] - 6.0, T["stop"] + 0.3 * j
+        rem = (V6 * (ta_ - t) + V6 * (ts_ - ta_) / 2) if t <= ta_ else (V6 * (ts_ - t) ** 2 / (2 * (ts_ - ta_)) if t < ts_ else 0.0)
+        return XS6 - GAP6 * j - rem
+    for j in range(1, 13):
+        c_ = car_fast((0, 0, 0), 180.0, CAR_COLS[(j * 5) % len(CAR_COLS)], brake=True, name="sd")
+        t = T_BEG; shown = False
+        while t <= T_END:
+            x_ = ahead_x(j, t); key(c_, "location", t, (x_, Y_S - SIDE_W / 4, 0.0), "LINEAR"); t += 0.25
+        hide_key(c_, -100.0, True); t_in = T_BEG
+        while ahead_x(j, t_in) < -255.0 and t_in < T_END: t_in += 0.25
+        hide_key(c_, t_in, False)
+        sky_point(c_, T_BEG - 10.0, -PT_LAT * SIDE_W / 4)
+    for m in range(1, 5):   # 後ろの車：列の中 → おじさんの車と同じ道を τ 秒おくれて（止まるのは 5.8 m ずつ後ろ）
+        tau = 2.6 * m; col = CAR_COLS[(m * 3 + 1) % len(CAR_COLS)]
+        c_ = car_fast((0, 0, 0), 90.0, col, brake=True, name="bk")
+        t = T_BEG
+        while t <= T_END:
+            tt = t - tau
+            if tt <= T["go"]:
+                yq = Y_OWN3 + q_off(t) - 5.6 * m
+                t_f = T["go"] + tau - 2.2      # 列から前へ詰めはじめる
+                if t >= t_f:
+                    u = min(1.0, (t - t_f) / 2.2); u = u * u * (3 - 2 * u); yq = yq + (G["y_go"] - yq) * u
+                x_, y_, h_ = -LANE_Y, yq, 90.0
+            else:
+                d_ = min(_d_own6(tt), _d_own6(T["stop"] + 1.0) - GAP6 * m) if tt > T["ge"] else 0.0
+                if tt <= T["ge"]: x_, y_, h_ = side_state(tt)
+                else: x_, y_, h_ = G["x0"] - max(0.0, d_), G["y_go"] + RT6, 180.0
+            key(c_, "location", t, (x_, y_, 0.0), "LINEAR"); key(c_, "rotation_euler", t, (0, 0, R(h_)), "LINEAR"); t += 0.125
+        sky_point(c_, T_BEG - 10.0, 0.0)
+    # ---------------------------------------------------------------- まるロボ：助手席（窓から戻っている）。22-01 スマホを見つける → 22-03 得意げ → 曲がる → 23-04 窓のふちでがっくり
+    lp = (PASS[0] + 0.02, PASS[1], BOOST)
+    t_win = T["stop"] + 0.3
+    def win6(t):
+        u = min(1.0, max(0.0, (t - t_win) / 1.0)); return 0.46 * (u * u * (3 - 2 * u))
+    def cpt6(t):
+        ex = win6(t); return side_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
+    p0 = cpt6(T_BEG)
+    M = MaruR(p0, face=MFACE(90.0 - 20.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cpt6(t), p0)))
+    M.peer(s("22-01") + 0.3, 1.6)
+    M.surprise(wp("22-01", "見つけ") - 0.2); ev(wp("22-01", "見つけ"), "beep_question", 0.35, "maru")
+    M.at(wp("22-03", "得意げ") - 0.3, face=MFACE(90.0 - 75.0))          # 運転席の方へ
+    M.hops(wp("22-03", "得意げ") + 0.2, n=2, height=0.05); M.glow(wp("22-03", "得意げ"), 1.6, d=0.3); M.glow(wp("22-03", "得意げ") + 1.6, 0.9, d=0.5)
+    ev(wp("22-03", "得意げ") + 0.1, "beep_happy", 0.3, "maru")
+    M.at(T["go"] - 0.4, face=MFACE(90.0)); M.at(T["ge"] + 0.2, face=MFACE(180.0))    # 曲がる間は前（車の向き）を向く
+    M.at(t_win, face=MFACE(270.0))                                                   # 止まったら左の窓の外へ
+    M.sigh(wp("23-04", "がっくり") - 0.3); M.droop(wp("23-04", "がっくり") - 0.1, e("23-04") + 1.0)
+    # ---------------------------------------------------------------- 空の地図（3〜5章と同じ板・ふち・線）
+    plate = plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (-45.0, 70.0, SKY_H - 0.05), (310.0, 290.0))
+    for (cx_, cy_, sx_, sy_) in ((-45.0, -75.0, 311.5, 1.5), (-45.0, 215.0, 311.5, 1.5), (-200.0, 70.0, 1.5, 291.5), (110.0, 70.0, 1.5, 291.5)):
+        cube(glow_mat("plate_rim", "#9FDCFF", 2.0), (cx_, cy_, SKY_H), (sx_, sy_, 0.4))
+    t0 = T_BEG - 1.0
+    t_sp = wp("23-02", "つながった") - 0.3                     # 23-02 じわじわ広がる
+    t_y3, t_r3 = wp("23-03", "黄色") - 0.15, wp("23-03", "赤") - 0.15
+    t43 = s("24-03") + 0.4; t44 = s("24-04") + 0.4
+    # 大通り（横 y=0）：右・左はすいている。24-03 で x −120〜−60 がつまり、交わる細い道へあふれる。24-04 で x=60 の細い道のつまりが大通りへ
+    sky_line((-200.0, 0.0), (-120.0, 0.0), 6.0, [(t0, GREEN_C)], "av6a")
+    sky_line((-120.0, 0.0), (-60.0, 0.0), 6.0, [(t0, GREEN_C), (t43, RED_C)], "av6b")
+    sky_line((-60.0, 0.0), (-7.0, 0.0), 6.0, [(t0, YELLOW_C)], "av6c")
+    sky_line((-7.0, 0.0), (35.0, 0.0), 6.0, [(t0, GREEN_C)], "av6d")
+    seg_lines((35.0, 0.0), (110.0, 0.0), 8, lambda i, u: [(t0, GREEN_C), (t44 + 1.6 + 0.25 * abs(60.0 - (35.0 + 75.0 * u)) / 9.4, RED_C)] if abs(35.0 + 75.0 * u - 60.0) < 30 else [(t0, GREEN_C)], "av6e", w=6.0)
+    sky_line((0.0, 3.0), (0.0, 200.0), 6.0, [(t0, RED_C)], "jam6")                       # 曲がった先の道（赤）
+    # わき道（細い）：交差点から外へ 10 m ずつ、黄 → 赤（23-02）
+    sides = [((-3.0, 60.0), (-60.0, 60.0)), ((3.0, 60.0), (60.0, 60.0)), ((-3.0, 120.0), (-60.0, 120.0)), ((3.0, 120.0), (60.0, 120.0)), ((3.0, Y_S), (60.0, Y_S))]
+    for k, (a_, b_) in enumerate(sides):
+        seg_lines(a_, b_, 6, lambda i, u, k=k: [(t0, GREEN_C), (t_sp + 0.15 * k + 0.55 * i, YELLOW_C), (t_sp + 0.15 * k + 0.55 * i + 1.1, RED_C)], "sd6_%d" % k)
+    for k, (a_, b_) in enumerate(((( -60.0, 60.0), (-200.0, 60.0)), ((60.0, 60.0), (110.0, 60.0)), ((-60.0, 120.0), (-200.0, 120.0)), ((60.0, 120.0), (110.0, 120.0)), ((60.0, Y_S), (110.0, Y_S)))):
+        sky_line(a_, b_, 3.0, [(t0, GREEN_C)], "sdo6_%d" % k)
+    # おじさんの抜け道（y=Y_S、−x）：自分の点より後ろ（交差点の側）は 23-02 で、前は 23-03「黄色」「赤」で、点の前から先へ
+    xo3 = side_state(t_y3)[0]
+    def by_state(i, u):
+        x_ = -3.0 + (-197.0) * u
+        if x_ > xo3: return [(t0, GREEN_C), (t_sp + 0.55 * i, YELLOW_C), (t_sp + 0.55 * i + 1.1, RED_C)]
+        dd = (xo3 - x_) / 197.0
+        return [(t0, GREEN_C), (t_y3 + 0.5 * dd, YELLOW_C), (t_r3 + 0.5 * dd, RED_C)]
+    seg_lines((-3.0, Y_S), (-200.0, Y_S), 20, by_state, "by6", w=4.0)
+    sky_line((-180.0, -60.0), (-180.0, 200.0), 3.0, [(t0, GREEN_C)], "gx6_180", th=0.25)
+    sky_line((-200.0, -60.0), (110.0, -60.0), 3.0, [(t0, GREEN_C)], "gy6m", th=0.25)
+    # 24-03：大通り（−120〜−60）のつまりが、交わる細い道（x=−120・−60）へあふれる。24-04：細い道（x=60）のつまりが大通りへ
+    for gx in (-120.0, -60.0):
+        seg_lines((gx, 2.0), (gx, 58.0), 5, lambda i, u: [(t0, GREEN_C), (t43 + 1.4 + 0.45 * i, RED_C)], "ov6u%d" % gx, th=0.25)
+        seg_lines((gx, -2.0), (gx, -58.0), 5, lambda i, u: [(t0, GREEN_C), (t43 + 1.4 + 0.45 * i, RED_C)], "ov6d%d" % gx, th=0.25)
+        sky_line((gx, 62.0), (gx, 200.0), 3.0, [(t0, GREEN_C)], "ov6r%d" % gx, th=0.25); sky_line((gx, -62.0), (gx, -60.0), 3.0, [(t0, GREEN_C)], "ov6s%d" % gx, th=0.25)
+        flow_dots([(gx, 0.0), (gx, 50.0)], t43 + 1.0, 2.2, name="fd6"); flow_dots([(gx, 0.0), (gx, -50.0)], t43 + 1.0, 2.2, name="fd6")
+    sky_line((60.0, 3.0), (60.0, 58.0), 3.0, [(t0, GREEN_C), (t44, RED_C)], "ov6x", th=0.25)
+    sky_line((60.0, 62.0), (60.0, 200.0), 3.0, [(t0, GREEN_C)], "ov6y", th=0.25); sky_line((60.0, -3.0), (60.0, -60.0), 3.0, [(t0, GREEN_C)], "ov6z", th=0.25)
+    flow_dots([(60.0, 55.0), (60.0, 0.0), (35.0, 0.0)], t44 + 0.8, 2.4, name="fd6"); flow_dots([(60.0, 55.0), (60.0, 0.0), (100.0, 0.0)], t44 + 0.8, 2.4, name="fd6")
+    ev(t_sp, "low_wind", 0.2, ""); ev(t_y3, "pop", 0.25, ""); ev(t_r3, "pop", 0.3, ""); ev(t43 + 1.0, "swish", 0.25, ""); ev(t44 + 0.8, "swish", 0.25, "")
+    # ---------------------------------------------------------------- 網：交差点の白い光の点（24-02 で近い順に）・24-05 いっせいに明るく・24-06 抜け道と交わる道
+    nm_ = glow_mat("node", "#FFFFFF", 6.0)
+    XS_ = (-180.0, -120.0, -60.0, 0.0, 60.0); YS_ = (-60.0, 0.0, 60.0, 120.0)
+    nodes = [(x_, y_) for x_ in XS_ for y_ in YS_] + [(0.0, Y_S), (-60.0, Y_S), (-120.0, Y_S), (-180.0, Y_S)]
+    t_n = wp("24-02", "交差点") - 0.1; t_5 = wp("24-05", "つながった") - 0.2
+    cxn, cyn = -45.0, 70.0
+    for (x_, y_) in nodes:
+        o_ = sphere(nm_, (x_, y_, SKY_H + 0.8), 2.4, seg=12); dl = math.hypot(x_ - cxn, y_ - cyn) / 160.0 * 1.6
+        key(o_, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(o_, "scale", t_n + dl, (0.001,) * 3); key(o_, "scale", t_n + dl + 0.3, (1.0,) * 3)
+        key(o_, "scale", t_5, (1.0,) * 3); key(o_, "scale", t_5 + 0.35, (1.6,) * 3); key(o_, "scale", t_5 + 0.9, (1.15,) * 3)
+    for k in range(4): ev(t_n + 0.4 * k, "pop_s", 0.15, "")
+    ev(t_5, "ping", 0.25, "")
+    # 24-05：網の線がいっせいに白く光る（細い光の線を重ねる）
+    wl = glow_mat("netglow", "#E8F6FF", 3.0)
+    for x_ in XS_:
+        o_ = cube(wl, (x_, 70.0, SKY_H + 0.45), (0.9, 270.0, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True)
+    for y_ in YS_ + (Y_S,):
+        o_ = cube(wl, (-45.0, y_, SKY_H + 0.45), (310.0, 0.9, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True)
+    # 24-06：抜け道（青緑）→「となりの道」（大通りの先の y=120）→「交わる道」（x=−60・−120）が順に光る
+    hl = glow_mat("hl6", TEAL_C, 5.0); t_6a, t_6b = wp("24-06", "となり") - 0.1, wp("24-06", "交わる") - 0.1
+    for (c_, sz_, ta_) in (((-100.0, Y_S), (200.0, 1.6), s("24-06") + 0.1), ((-100.0, 120.0), (200.0, 1.6), t_6a), ((-60.0, 140.0), (1.6, 160.0), t_6b), ((-120.0, 140.0), (1.6, 160.0), t_6b + 0.2)):
+        o_ = cube(hl, (c_[0], c_[1], SKY_H + 0.7), (sz_[0], sz_[1], 0.3)); hide_key(o_, -100.0, True); hide_key(o_, ta_, False); hide_key(o_, e("24-06") + 0.4, True)
+    ev(t_6a, "pop", 0.25, ""); ev(t_6b, "pop", 0.25, "")
+    # 25-02：これからの色の線：自分の点の前から先へ、色の線がのびて描かれていく（赤 → 黄 → 緑）
+    t_d = wp("25-02", "これから") - 0.1; xo = XS6
+    for i in range(14):
+        x_ = xo - 4.0 - 9.0 * i; col = RED_C if i < 5 else (YELLOW_C if i < 9 else GREEN_C)
+        o_ = cube(glow_mat("draw6_%s" % col, col, 6.0), (x_, Y_S + 6.0, SKY_H + 1.0), (8.0, 1.6, 0.4)); hide_key(o_, -100.0, True); hide_key(o_, t_d + 0.12 * i, False)
+    ev(t_d, "swish", 0.25, "")
+    # 町の網の点（動く白い点）と、地図の下の町
+    pm = glow_mat("pt", "#FFFFFF", 5.0); rr = random.Random(66)
+    for gx in (-180.0, -120.0, -60.0, 60.0):
+        for j in range(4):
+            v_ = rr.choice([8.0, 3.0, 0.8]); y_a = -60.0 + rr.uniform(0, 260.0); dr = rr.choice([-1, 1])
+            o_ = sphere(pm, (gx, y_a, SKY_H), 0.9, seg=10)
+            key(o_, "location", T_BEG, (gx, y_a, SKY_H), "LINEAR"); key(o_, "location", T_END, (gx, max(-60.0, min(200.0, y_a + dr * v_ * (T_END - T_BEG))), SKY_H), "LINEAR")
+    for gy in (-60.0, 0.0, 60.0, 120.0):
+        for j in range(4):
+            v_ = rr.choice([8.0, 3.0, 0.8]); x_a = -200.0 + rr.uniform(0, 310.0); dr = rr.choice([-1, 1])
+            o_ = sphere(pm, (x_a, gy, SKY_H), 0.9, seg=10)
+            key(o_, "location", T_BEG, (x_a, gy, SKY_H), "LINEAR"); key(o_, "location", T_END, (max(-200.0, min(110.0, x_a + dr * v_ * (T_END - T_BEG))), gy, SKY_H), "LINEAR")
+    rb = random.Random(11); bmats = [mat("blk%d" % i, c_, rough=0.9) for i, c_ in enumerate(("#C9B79C", "#B8A58A", "#D6C7AE", "#A99A84"))]
+    for gx0 in (-200.0, -180.0, -120.0, -60.0, 0.0, 60.0):
+        for gy0 in (-75.0, -60.0, 0.0, 60.0, 120.0, 180.0):
+            for k_ in range(4):
+                bx_ = gx0 + rb.uniform(10.0, 50.0); by_ = gy0 + rb.uniform(10.0, 50.0)
+                if not (-200.0 < bx_ < 110.0 and -75.0 < by_ < 215.0): continue
+                if abs(by_) < 45.0 or (abs(bx_) < 28.0 and by_ > 0.0) or abs(by_ - Y_S) < 22.0: continue
+                w_, d_, h_ = rb.uniform(10.0, 20.0), rb.uniform(10.0, 20.0), rb.uniform(4.0, 11.0)
+                cube(rb.choice(bmats), (bx_, by_, h_ / 2), (w_, d_, h_))
+    # 札の印（overlays.py）
+    track("side_in", empty((-30.0, Y_S, SKY_H)), 0.0); track("side_ahead", empty((XS6 - 30.0, Y_S, SKY_H)), 0.0)
+    track("net_mid", empty((-45.0, 90.0, SKY_H)), 0.0); track("av_jam", empty((-90.0, 0.0, SKY_H)), 0.0); track("gx60", empty((60.0, 30.0, SKY_H)), 0.0)
+    track("hl_side", empty((-100.0, Y_S, SKY_H)), 0.0); track("hl_next", empty((-100.0, 120.0, SKY_H)), 0.0); track("hl_cross", empty((-60.0, 140.0, SKY_H)), 0.0)
+    track("side_q", empty((XS6, Y_S, 1.5)), 0.0)
+    STAGE["own_pt"] = lambda t: (side_state(t)[0], side_state(t)[1], SKY_H)
+
+
+# ======================================================================== P：公園（25-03・25-04）。夕方の 2 車線の道 → 左の公園の入り口へ入って止まる
+P_TURN_X = 20.0; P_STOP_Y = 22.0
+
+
+def park_state(t):
+    """おじさんの車（公園）：+x へ 8 m/秒 → x=P_TURN_X で左へ曲がる → 公園の中で止まる"""
+    T0 = wp("25-03", "公園") - 1.6; RT_ = 3.2; DT_ = 1.1; DS_ = 2.0
+    if t <= T0:
+        v1 = (math.pi / 2 * RT_) / DT_; tau = T0 - t; tb = 1.5
+        d_ = v1 * tau + (V_CAR - v1) / (2 * tb) * tau * tau if tau <= tb else v1 * tb + (V_CAR - v1) * tb / 2 + V_CAR * (tau - tb)
+        return (P_TURN_X - RT_ - d_, LANE_Y, 0.0)
+    if t <= T0 + DT_:
+        u = (t - T0) / DT_; a = -90.0 + 90.0 * u
+        return (P_TURN_X - RT_ + RT_ * math.cos(R(a)), LANE_Y + RT_ + RT_ * math.sin(R(a)), a + 90.0)
+    u = min(1.0, (t - T0 - DT_) / DS_); u = 1 - (1 - u) ** 2
+    y0_ = LANE_Y + RT_
+    return (P_TURN_X, y0_ + (P_STOP_Y - y0_) * u, 90.0)
+
+
+def b_park(par):
+    """25-03・25-04：公園に着く"""
+    sky_evening()
+    T_BEG = s("25-03") - 3.0; T_END = e("25-04") + 3.0
+    road_strip((-200.0, 120.0), 320.0, "x", gaps=[(+1, P_TURN_X - 3.6, P_TURN_X + 3.6)])
+    cube(_m("ground_a", "#ADA69A", rough=0.9), (-40.0, 20.0, -0.06), (400.0, 200.0, 0.1))
+    yo = ROAD_W / 2 + SIDEWALK + 0.3
+    city_side(-200.0, 120.0, yo, -1, seed=71)
+    city_side(-200.0, P_TURN_X - 22.0, yo, +1, seed=72); city_side(P_TURN_X + 22.0, 120.0, yo, +1, seed=73)
+    # 公園：芝生・入り口の道と小さな駐車場・低い生け垣・木・街灯
+    grass = noise_mat("park_grass", "#6FA35A", "#5E9150", 3.0, 0.95); hedge = noise_mat("hedge", "#3F7A3E", "#356B34", 4.0, 0.9)
+    asph = noise_mat("park_asph", "#55585C", "#4A4D51", 9.0, 0.85)
+    cube(grass, (P_TURN_X, yo + 24.0, 0.0), (44.0, 48.0, 0.08))
+    cube(asph, (P_TURN_X, yo + 3.0, 0.045), (7.2, 6.4, 0.05)); cube(asph, (P_TURN_X, P_STOP_Y + 0.5, 0.045), (16.0, 12.0, 0.05))
+    for k in range(4):
+        cube(_m("lane_white", "#E8E8E4", rough=0.6), (P_TURN_X - 6.0 + 4.0 * k, P_STOP_Y + 0.5, 0.075), (0.12, 5.0, 0.01))
+    for sg in (-1, 1):
+        cube(hedge, (P_TURN_X + sg * 13.0, yo + 0.6, 0.45), (18.0, 1.0, 0.9))
+        cube(_m("post", "#D8D2C6", rough=0.7), (P_TURN_X + sg * 3.9, yo + 0.6, 0.6), (0.5, 0.5, 1.2))
+    rt = random.Random(9); trunk = _m("trunk", "#5A4632", rough=0.9); leaf = noise_mat("leaf", "#4E8A47", "#3E7339", 3.0, 0.9)
+    for k in range(16):
+        x_ = P_TURN_X + rt.uniform(-20.0, 20.0); y_ = yo + rt.uniform(10.0, 46.0)
+        if abs(x_ - P_TURN_X) < 10.0 and y_ < P_STOP_Y + 9.0: continue
+        h_ = rt.uniform(3.0, 4.5); cyl(trunk, (x_, y_, h_ / 2), 0.16, h_, verts=10); sphere(leaf, (x_, y_, h_ + 1.0), rt.uniform(1.6, 2.4), scale=(1, 1, 0.85), seg=14)
+    traffic([(-LANE * 0.5, -1), (-LANE * 1.5, -1)], T_BEG, T_END, -200.0, 120.0, 9.0, 3.4, seed=74)
+    traffic([(LANE * 0.5, +1)], T_BEG, T_END, -200.0, 120.0, 9.5, 4.2, seed=75)
+    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar"); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
+    t = T_BEG
+    while t <= T_END:
+        x, y, h = park_state(t); key(cr, "location", t, (x, y, 0.0), "LINEAR"); key(cr, "rotation_euler", t, (0, 0, R(h)), "LINEAR"); t += 1.0 / 8
+    bpy.ops.object.light_add(type='AREA', location=(0.1, 0.1, 1.45)); il = bpy.context.object; il.data.energy = 18.0; il.data.size = 0.9
+    bpy.ops.object.light_add(type='AREA', location=(-0.95, 0.0, 1.35), rotation=(0, R(-80), 0)); il2 = bpy.context.object; il2.data.energy = 45.0; il2.data.size = 1.0
+    il2.data.color = (1.0, 0.92, 0.82); il2.parent = cr; il.data.color = (1.0, 0.93, 0.85); il.parent = cr
+    p_, head = ojisan(cr)
+    ph, scr = phone_on_holder(cr, [(0.0, os.path.join(TEX, "ph_map_eta.png"))]); track("phone", ph, 0.0)
+    T0 = wp("25-03", "公園") - 1.6
+    ev(T0 + 0.1, "turn", 0.25, "car"); ev(T0 + 1.1 + 1.4, "brake", 0.25, "car")
+    lp = (PASS[0] + 0.02, PASS[1], BOOST)
+    def park_point(t, lp_):
+        x, y, h = park_state(t); c_, s_ = math.cos(R(h)), math.sin(R(h))
+        return (x + lp_[0] * c_ - lp_[1] * s_, y + lp_[0] * s_ + lp_[1] * c_, lp_[2])
+    t_win = s("25-04") - 1.2
+    def win_p(t):
+        u = min(1.0, max(0.0, (t - t_win) / 1.0)); return 0.46 * (u * u * (3 - 2 * u))
+    def cptp(t):
+        ex = win_p(t); return park_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
+    p0 = cptp(T_BEG)
+    M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptp(t), p0)))
+    M.at(T0 + 1.4, face=MFACE(90.0)); M.at(t_win, face=MFACE(180.0))
+    M.nod(wp("25-04", "うんうん") - 0.1, n=2); ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
+
+
 # ======================================================================== カット
 CUTS = [
     # 冒頭（A）
@@ -919,6 +1276,29 @@ CUTS = [
     ("D56", b_jam, s("21-03"), C((-40.0, 40.0, 52.0), (0.0, 125.0, 22.0), 24), "J"),
     ("D57", b_jam, s("21-04"), C((-15.25, 110.3, 46.0), (-2.0, 165.3, 18.0), 22), "J"),   # v5 の確認役：層が道より広い赤い面に見えた → 自分の点の後ろの斜め上から（層が下りる・点線が先へのびる）
     ("A53", b_jam, s("21-05"), CC((0.5, 0.0, 1.15), (0.95, 0.0, 1.02), 44), "J"),
+    # 6章（A3 抜け道・D 空の地図の網・P 公園）。舞台は b_side・b_park（3〜5章の b_jam は変えない）
+    ("E60", b_side, s("22-01"), CC((-0.55, 0.05, 1.3), (0.75, 0.25, 1.0), 28), "S"),
+    ("E61", b_side, s("22-02"), CC((0.5, 0.0, 1.15), (0.95, 0.0, 1.02), 44), "S"),
+    ("E62", b_side, s("22-03"), CC((2.7, 0.05, 1.28), (0.0, 0.0, 1.08), 26), "S"),
+    ("E63", b_side, wp("22-03", "おじさん") - 0.2, C((6.0, side_geo()["y_go"] - 20.0, 14.0), (-14.0, side_geo()["y_s"], 0.0), 24), "S"),
+    ("D60", b_side, s("23-01"), C((25.0, side_geo()["y_s"] - 55.0, SKY_H + 40.0), (-35.0, side_geo()["y_s"] + 5.0, SKY_H), 26), "S"),
+    ("D60b", b_side, s("23-02"), C((40.0, side_geo()["y_s"] - 80.0, SKY_H + 55.0), (-30.0, side_geo()["y_s"] - 20.0, SKY_H), 26), "S"),
+    ("D61", b_side, s("23-03"), C((side_state(s("23-03"))[0] + 30.0, side_geo()["y_s"] - 16.0, SKY_H + 18.0), (side_state(s("23-03"))[0] - 25.0, side_geo()["y_s"], SKY_H), 24), "S"),
+    ("E64", b_side, s("23-04"), C((x_stop6() + 4.0, side_geo()["y_s"] - 20.0, 10.0), (x_stop6() - 6.0, side_geo()["y_s"], 0.5), 24), "S"),
+    ("E65", b_side, wp("23-04", "まるロボ") - 0.2, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 26), "S"),
+    ("D62", b_side, s("24-01"), C((-45.0, -210.0, 250.0), (-45.0, 75.0, SKY_H), 24), "S"),
+    ("D62b", b_side, s("24-02"), C((-45.0, -170.0, 210.0), (-45.0, 75.0, SKY_H), 24), "S"),
+    ("D63", b_side, s("24-03"), C((-90.0, -95.0, 75.0), (-90.0, 10.0, SKY_H), 24), "S"),
+    ("D64", b_side, s("24-04"), C((95.0, -75.0, 70.0), (55.0, 30.0, SKY_H), 24), "S"),
+    ("D65", b_side, s("24-05"), C((-45.0, -210.0, 250.0), (-45.0, 75.0, SKY_H), 24), "S"),
+    ("D66", b_side, s("24-06"), C((-20.0, side_geo()["y_s"] - 95.0, 85.0), (-90.0, side_geo()["y_s"] - 10.0, SKY_H), 24), "S"),
+    ("D67", b_side, s("24-07"), C((-45.0, -190.0, 230.0), (-45.0, 75.0, SKY_H), 24), "S"),
+    ("D67b", b_side, s("24-08"), C((-60.0, -170.0, 200.0), (-50.0, 80.0, SKY_H), 24), "S"),
+    ("D68", b_side, s("25-01"), C((x_stop6() + 40.0, side_geo()["y_s"] - 55.0, SKY_H + 45.0), (x_stop6() - 30.0, side_geo()["y_s"] + 10.0, SKY_H), 24), "S"),
+    ("D68b", b_side, s("25-02"), C((x_stop6() + 30.0, side_geo()["y_s"] - 40.0, SKY_H + 30.0), (x_stop6() - 40.0, side_geo()["y_s"] + 5.0, SKY_H), 24), "S"),
+    ("P60", b_park, s("25-03"), C((P_TURN_X + 14.0, -14.0, 9.0), (P_TURN_X - 4.0, 10.0, 0.5), 26), "P"),
+    ("P60b", b_park, wp("25-03", "画面の時刻") - 0.3, C((P_TURN_X + 9.0, P_STOP_Y - 9.0, 4.5), (P_TURN_X, P_STOP_Y, 0.9), 28), "P"),
+    ("P61", b_park, s("25-04"), CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 26), "P"),
     ("C10d", b_field, s("10-08"), C((-0.2, 3.7, 0.4), (-1.0, 4.6, 0.24), 32), "C"),   # （v1 の確認役 3 回目）画面の 1/6 で小さかった → 寄る
     # 8 秒をこえる同じ絵を、文の切れ目で替える（下書きの最初の点検。決まり：同じ絵を 8 秒以上続けない）
     ("A02a", b_drive, s("02-02"), CC((0.62, -0.22, 1.16), (0.95, 0.02, 1.02), 38), "A"),
@@ -932,7 +1312,7 @@ CUTS = [
     ("T09b", b_town, s("09-03"), C((180.0, -120.0, 200.0), (20.0, 120.0, 10.0), 26), "T"),
     ("T10b", b_town, s("10-05"), C((560.0, -300.0, 330.0), (258.0, 18.0, 0.0), 22), "T"),   # v1 点検：橋の輪が字幕の帯に重なった → 少し引いて下へ向ける（橋 y=466・トンネル y=173）
 ]
-END_T = e("21-05") + 2.0
+END_T = e("25-04") + 2.0
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

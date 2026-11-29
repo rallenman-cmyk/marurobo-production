@@ -99,6 +99,21 @@ def ev_list():
     add(wp("21-05", "着く時刻") - 0.1, e("21-05") + 0.4, "tag", dict(text="着く時刻 17:40", obj="ph_eta", dy=0, size=48, bg=WHITE))
     add(wp("21-05", "97") - 0.1, e("21-05") + 0.4, "tag", dict(text="97%以上の移動で正確", pos=(640, 150), size=60, bg=YEL))
     add(wp("21-05", "2020") - 0.1, e("21-05") + 0.4, "tag", dict(text="2020年の発表", pos=(330, 230), size=46, bg=WHITE))   # v5 の点検：着く時刻の札と重なった → 左へ
+    # 6章（S22〜S25）
+    add(wp("22-01", "見つけ") - 0.1, e("22-01") + 0.5, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("22-02", "緑") - 0.1, e("22-02") + 0.3, "ring", dict(obj="ph_side", r=50, col=YEL))
+    add(wp("22-02", "抜け道") - 0.1, e("22-02") + 0.3, "tag", dict(text="抜け道", obj="ph_side", dy=-95, size=52, bg=GREEN, fg=WHITE))
+    add(s("23-01") + 0.1, e("23-01") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))
+    add(wp("24-02", "網") - 0.1, e("24-02") + 0.3, "tag", dict(text="道の網", obj="net_mid", dy=-110, size=56, bg=WHITE))
+    add(wp("24-03", "となり") - 0.1, e("24-03") + 0.3, "tag", dict(text="となりの道へ", obj="av_jam", dy=-150, size=52, bg=WHITE))
+    add(wp("24-04", "細い") - 0.1, e("24-04") + 0.3, "tag", dict(text="わき道 → 大きな道", obj="gx60", dy=-150, size=52, bg=WHITE))
+    add(wp("24-05", "つながった") - 0.1, e("24-05") + 0.3, "tag", dict(text="つながった網として見る", pos=(640, 110), size=56, bg=WHITE))
+    add(wp("24-06", "となり") - 0.1, e("24-06") + 0.3, "tag", dict(text="となりの道", obj="hl_next", dy=-90, size=50, bg=WHITE))
+    add(wp("24-06", "交わる") - 0.1, e("24-06") + 0.3, "tag", dict(text="交わる道", obj="hl_cross", dy=-90, size=50, bg=WHITE))
+    add(wp("24-07", "2020") - 0.1, e("24-08") + 0.4, "card50", dict())
+    add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
+    add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-130, size=52, bg=WHITE))
+    add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", pos=(640, 110), size=52, bg=YEL))
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "オフに", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
@@ -144,6 +159,13 @@ def sfx_list():
     L.append((wp("20-04", "夕方") - 0.1, "pop", 0.3)); L.append((wp("20-06", "この先") + 0.4, "pop", 0.25)); L.append((wp("21-01", "これまで") - 0.1, "pop", 0.25))
     for i_ in range(3): L.append((s("21-03") + 0.05 + 0.5 + 1.1 * i_, "pop_s", 0.22))
     L.append((wp("21-04", "両方") - 0.1, "pop", 0.3)); L.append((wp("21-05", "97") - 0.1, "pop", 0.3))
+    L.append((wp("22-02", "緑") - 0.1, "pi", 0.3)); L.append((wp("22-02", "抜け道") - 0.1, "pop", 0.3)); L.append((s("23-01") + 0.1, "pi", 0.25))
+    L.append((wp("24-02", "網") - 0.1, "pop", 0.3)); L.append((wp("24-03", "となり") - 0.1, "pop", 0.25)); L.append((wp("24-04", "細い") - 0.1, "pop", 0.25))
+    L.append((wp("24-05", "つながった") - 0.1, "pop", 0.3)); L.append((wp("24-07", "2020") - 0.1, "pop", 0.3)); L.append((wp("24-07", "新しい") - 0.1, "pop_s", 0.22))
+    L.append((wp("24-08", "東京") - 0.1, "pop_s", 0.22)); L.append((wp("24-08", "最大") - 0.1, "chime", 0.25))
+    for w_ in ("今の点", "これまで", "道のつながり"): L.append((wp("25-01", w_) - 0.1, "pop", 0.28))
+    L.append((wp("25-02", "これから") - 0.1, "swish", 0.25))
+    L.append((wp("25-03", "着いた") - 0.1, "pop", 0.3)); L.append((wp("25-03", "画面の時刻") - 0.1, "pop", 0.3))
     L.append((wp("13-02", "すいすい") - 0.05, "swish", 0.2)); L.append((wp("13-02", "すいすい") + 0.55, "swish", 0.2))   # v3 の点検：表の「すっ（点が通る）」が鳴っていなかった
     L.append((wp("15-01", "まるロボの車") - 0.1, "pi", 0.3)); L.append((wp("15-02", "あの点") - 0.1, "pi", 0.3))
     ev_list()
@@ -262,6 +284,44 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 if u_ > 0:
                     xa_ = tx_(st_); dd_.rounded_rectangle([xa_, y_ - 20, xa_ + (x1_ - xa_) * u_, y_ + 20], radius=20, fill=(226, 58, 48, 255))
             _paste(base, im_, 640, 290, k, a)
+        elif kind == "card50":                                # 12本目 24-07・24-08：2020年の発表のカード（字は 2D）。横の棒がのびて「最大50%」
+            W_, H_ = 900, 400; im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+            dd_.rounded_rectangle([0, 0, W_ - 1, H_ - 1], radius=28, fill=(255, 255, 255, 245))
+            D.ctext(dd_, (W_ / 2, 52), "2020年の発表", D.font(44), NAVY)
+            if t >= wp("24-07", "新しい") - 0.1: D.ctext(dd_, (W_ / 2, 118), "新しい計算（道のつながり）", D.font(44), (47, 160, 150))
+            if t >= wp("24-08", "東京") - 0.1:
+                D.ctext(dd_, (W_ / 2, 190), "東京などの町で　着く時刻の当たり方", D.font(42), NAVY)
+                u_ = min(1.0, max(0.0, (t - (wp("24-08", "最大") - 0.6)) / 0.8)); u_ = 1 - (1 - u_) ** 2
+                dd_.rounded_rectangle([90, 250, 810, 300], radius=25, fill=(226, 230, 236, 255))
+                if u_ > 0: dd_.rounded_rectangle([90, 250, 90 + 720 * u_, 300], radius=25, fill=(242, 194, 48, 255))
+                if t >= wp("24-08", "最大") - 0.1: D.ctext(dd_, (W_ / 2, 350), "最大50% 良く", D.font(56), (226, 58, 48))
+            _paste(base, im_, 640, 285, k, a)
+        elif kind == "three":                                 # 12本目 25-01・25-02：3 つを合わせる（点・これまでの流れ・道のつながり）。字と絵は 2D
+            items = (("今の点", "今の点"), ("これまでの流れ", "これまで"), ("道のつながり", "道のつながり"))
+            t_m = wp("25-02", "この3つ") - 0.1; t_r = wp("25-02", "これから") - 0.1
+            um_ = min(1.0, max(0.0, (t - t_m) / 0.7)); um_ = um_ * um_ * (3 - 2 * um_)
+            for i_, (txt_, w_) in enumerate(items):
+                ta_ = wp("25-01", w_) - 0.1
+                if t < ta_: continue
+                im_ = Image.new("RGBA", (360, 230), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+                dd_.rounded_rectangle([0, 0, 359, 229], radius=26, fill=(255, 255, 255, 245))
+                cxi, cyi = 180, 80
+                if i_ == 0:
+                    for (ox, oy) in ((-60, -18), (-20, 22), (30, -26), (64, 16)): dd_.ellipse([cxi + ox - 12, cyi + oy - 12, cxi + ox + 12, cyi + oy + 12], fill=(154, 164, 178, 255))
+                    dd_.ellipse([cxi - 18, cyi - 18 + 4, cxi + 18, cyi + 18 + 4], fill=(47, 217, 200, 255))
+                elif i_ == 1:
+                    for j_ in range(3): dd_.rounded_rectangle([cxi - 90 + 14 * j_, cyi - 34 + 22 * j_, cxi + 60 + 14 * j_, cyi - 18 + 22 * j_], radius=8, fill=(159, 220, 255, 255), outline=(226, 58, 48, 255), width=4)
+                else:
+                    P_ = [(-80, -30), (0, -30), (80, -30), (-80, 30), (0, 30), (80, 30)]
+                    for (a1, b1) in ((0, 1), (1, 2), (3, 4), (4, 5), (0, 3), (1, 4), (2, 5)): dd_.line([cxi + P_[a1][0], cyi + P_[a1][1], cxi + P_[b1][0], cyi + P_[b1][1]], fill=(52, 178, 102, 255), width=8)
+                    for (ox, oy) in P_: dd_.ellipse([cxi + ox - 12, cyi + oy - 12, cxi + ox + 12, cyi + oy + 12], fill=(255, 255, 255, 255), outline=NAVY, width=4)
+                D.ctext(dd_, (180, 180), txt_, D.font(40), NAVY)
+                x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.35
+                k_, a_ = _pop(t, ta_, t1)
+                _paste(base, im_, x_, 220, k_ * (1.0 - 0.15 * um_), a_)
+            if t >= t_r:
+                k_, a_ = _pop(t, t_r, t1); spr, off = tag_sprite("→ これからの赤い線", 56, YEL, None)
+                _paste(base, spr, 640 + off[0] + spr.width / 2, 400 + off[1] + spr.height / 2, k_, a_)
         elif kind == "puff":                                  # 12本目 v4：ほっと息をつく小さな雲（字なし）。物の横から、ゆっくり上へ流れて消える
             q = where(p["obj"], t)
             if q is None: continue

@@ -70,8 +70,8 @@ def jam_icon(d, x, y, s=1.0):
         bx = x - r * 0.55 + k_ * r * 0.4; d.rounded_rectangle([bx, y - r * 0.12, bx + r * 0.32, y + r * 0.22], radius=int(4 * SS * s), fill=RED)
 
 
-def town_colors(d, c, k, near=True):
-    """町の道に色（緑・黄・赤）。near＝寄り（大通りの先が赤）"""
+def town_colors(d, c, k, near=True, skip=None):
+    """町の道に色（緑・黄・赤）。near＝寄り（大通りの先が赤）。skip＝(x0, y0, x1, y1)：その四角に入る細い道の色は描かない（乱数の並びは同じ）"""
     cx, cy = c
     rnd = random.Random(11)
     color_line(d, [(0, cy), (cx - 200 * k, cy)], GREEN, max(int(16 * k), MW))
@@ -86,8 +86,9 @@ def town_colors(d, c, k, near=True):
             if rnd.random() < (0.18 if near else 0.07):
                 x = cx + gx * 120 * k; y = cy + gy * 120 * k; col = rnd.choice([GREEN, GREEN, YELLOW, RED])
                 n_ = 1 if near else 3
-                if rnd.random() < 0.5: color_line(d, [(x, y), (x + 120 * k * n_, y)], col, max(sw, int(7 * k)))
-                else: color_line(d, [(x, y), (x, y + 120 * k * n_)], col, max(sw, int(7 * k)))
+                hz_ = rnd.random() < 0.5; x2_, y2_ = (x + 120 * k * n_, y) if hz_ else (x, y + 120 * k * n_)
+                if skip and max(x, x2_) >= skip[0] and min(x, x2_) <= skip[2] and max(y, y2_) >= skip[1] and min(y, y2_) <= skip[3]: continue
+                color_line(d, [(x, y), (x2_, y2_)], col, max(sw, int(7 * k)))
 
 
 FAR = (0.80, 0.22)   # 引いた地図で「遠くの町の細い道」を必ず描く所（横の割合・縦の割合）。3D の輪はここに付ける（scenes.py の ph_far）
@@ -140,6 +141,15 @@ def main():
         kx = tx1 - tr if on else tx0 + tr
         d.ellipse([kx - tr * 0.82, ty - tr * 0.82, kx + tr * 0.82, ty + tr * 0.82], fill=(255, 255, 255))
         save(im, nm)
+    # 8）6章 22-02：抜け道。赤い道（曲がった先）の左へ出る細い緑の道（左へ出て、上へ回る）。少し引いた地図（1.3 倍）
+    #   輪と「抜け道」の札は 2D（scenes.py の ph_side に付ける。割合は SIDE_PT）
+    im, d, c, k = base(1.3); cx, cy = c; yj = cy - 240 * k; xl = cx - 240 * k
+    town_colors(d, c, k, skip=(xl - 130 * k, -10, cx - 10 * k, yj + 130 * k))      # 自分の点検：抜け道のまわりの細い色の線とまぎれた → まわりは白い道のまま
+    for (pa, pb) in (((cx, yj), (xl, yj)), ((xl, yj), (xl, 0))):
+        d.line([pa, pb], fill=ROAD, width=int(24 * k)); color_line(d, [pa, pb], GREEN, max(int(14 * k), MW))
+    color_line(d, [(cx, cy - 20 * k), (cx, 0)], RED, max(int(15 * k), MW))      # 赤い道を上からもう一度（抜け道の白いふちが重ならないように）
+    me(d, cx, cy - 70 * k, 0.9, 90); save(im, "ph_side")
+    print("SIDE_PT", round((cx + xl) / 2 / (W * SS), 3), round(yj / (H * SS), 3))
     print("ok", sorted(os.listdir(OUT)))
 
 

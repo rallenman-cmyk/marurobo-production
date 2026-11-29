@@ -66,34 +66,40 @@ def road_strip(c, length, axis="x", w=ROAD_W, center=(0.0, 0.0), lanes=True, nam
                 cube(white, P(u + 1.5, sg * LANE, 0.002), S(3.0, 0.12, 0.01)); u += 8.0
 
 
-def city_side(x0, x1, y_off, sgn, seed=1, axis="x", night=False):
-    """道のわきの町：街路樹・街灯・低い建物（窓の列）。y_off＝道の中心から歩道の外のはしまで"""
+def city_side(x0, x1, y_off, sgn, seed=1, axis="x", night=False, gaps=(), off=0.0):
+    """道のわきの町：街路樹・街灯・低い建物（窓の列）。y_off＝道の中心から歩道の外のはしまで
+    gaps：物を置かない所 [(始め, 終わり)]（交わる道の入り口。乱数の並びは同じなので、ほかの所は前と同じ）。off＝道の中心の横のずれ（6章のわき道）"""
     rnd = random.Random(seed)
+    def _gap(a, b): return any(a < g1 and b > g0 for (g0, g1) in gaps)
     trunk = _m("trunk", "#5A4632", rough=0.9); leaf = noise_mat("leaf", "#4E8A47", "#3E7339", 3.0, 0.9)
     pole = _m("pole", "#5B6068", rough=0.4, metal=0.6); lampg = glow_mat("lampg", "#FFE2A8", 1.5 if not night else 6.0)
     cols = ["#D9CFC0", "#C9B8A2", "#B8C4CF", "#E3D9CC", "#C2B2A0", "#A9B7C2", "#D6C2A8"]
     winm = _m("bwin", "#5C6C7C", rough=0.15, metal=0.2)
-    def P(u, v, z): return (u, v, z) if axis == "x" else (v, u, z)
+    def P(u, v, z): return (u, v + off, z) if axis == "x" else (v + off, u, z)
     def S(lu, lv, h): return (lu, lv, h) if axis == "x" else (lv, lu, h)
     u = x0
     while u < x1:
         v = sgn * (y_off - 0.8)
-        cyl(trunk, P(u, v, 1.0), 0.12, 2.0, verts=10)
-        sphere(leaf, P(u, v, 2.6), 1.1, scale=(1, 1, 0.85), seg=12)
+        if not _gap(u - 1.2, u + 1.2):
+            cyl(trunk, P(u, v, 1.0), 0.12, 2.0, verts=10)
+            sphere(leaf, P(u, v, 2.6), 1.1, scale=(1, 1, 0.85), seg=12)
         u += rnd.uniform(9.0, 13.0)
     u = x0 + 5.0
     while u < x1:
         v = sgn * (y_off - 0.4)
-        cyl(pole, P(u, v, 3.5), 0.07, 7.0, verts=10)
-        cube(pole, P(u, v - sgn * 0.8, 7.0), S(0.15, 1.7, 0.1)); sphere(lampg, P(u, v - sgn * 1.5, 6.9), 0.2, seg=12)
+        if not _gap(u - 0.3, u + 0.3):
+            cyl(pole, P(u, v, 3.5), 0.07, 7.0, verts=10)
+            cube(pole, P(u, v - sgn * 0.8, 7.0), S(0.15, 1.7, 0.1)); sphere(lampg, P(u, v - sgn * 1.5, 6.9), 0.2, seg=12)
         u += 26.0
     u = x0
     while u < x1:
         wb = rnd.uniform(9.0, 16.0); d_ = rnd.uniform(9.0, 14.0); h = rnd.choice([6.5, 9.5, 12.5, 15.5, 7.5])
         v = sgn * (y_off + 1.5 + d_ / 2)
-        b_ = cube(_m("bld%d" % rnd.randint(0, 6), rnd.choice(cols), rough=0.85), P(u + wb / 2, v, h / 2), S(wb - 0.6, d_, h))
-        for fz in range(1, int(h // 3)):       # 窓の列（道の側の面）
-            cube(winm, P(u + wb / 2, sgn * (y_off + 1.47), fz * 3.0 + 0.2), S(wb - 2.0, 0.06, 1.2))
+        nm_, col_ = "bld%d" % rnd.randint(0, 6), rnd.choice(cols)
+        if not _gap(u, u + wb):
+            b_ = cube(_m(nm_, col_, rough=0.85), P(u + wb / 2, v, h / 2), S(wb - 0.6, d_, h))
+            for fz in range(1, int(h // 3)):       # 窓の列（道の側の面）
+                cube(winm, P(u + wb / 2, sgn * (y_off + 1.47), fz * 3.0 + 0.2), S(wb - 2.0, 0.06, 1.2))
         u += wb
     return
 
