@@ -200,12 +200,18 @@ def _hold(nm, tn):
 HOLD = {ORDER[i]: _hold(ORDER[i], CL[ORDER[i + 1]][2]) for i in range(len(ORDER) - 1)}
 
 
+SHORT = set()
+
+
 def frame(nm, t):
     """クリップ nm の時刻 t の絵（間引いたコマのうち、t より前でいちばん近いもの）"""
     if nm not in FR or not FR[nm]: return None
     t0 = CL[nm][0]; k = int(round((t - t0) * FPS))
     ks = [x for x in FR[nm] if x <= k]
     kk = max(ks) if ks else min(FR[nm])
+    # 19本目 v3 の点検：描画が途中で止まったカット（60 枚のうち 27 枚）を、最後のコマで止めて組み立て、「足りない」と出なかった
+    #   → 使うコマが、いまの時刻より 0.5 秒以上前なら、絵が足りないと数える
+    if k - kk > 0.5 * FPS: SHORT.add(nm)
     key = (nm, kk)
     if key not in _img:
         if len(_img) > 40: _img.clear()
@@ -417,7 +423,8 @@ chk.append("鳴らした効果音（時刻・種類・大きさ）：" + "、".j
 chk.append("映っていないので鳴らさなかった効果音：" + ("、".join("%.1f %s" % x for x in sorted(DROP)) or "なし"))
 chk.append("25 字・2 行をこえる字幕：" + ("、".join(over) or "なし"))
 chk.append("終わりを早めに止めた場面（置き直しの手前）：" + ("、".join("%s %.2f 秒前" % (k_, CL[ORDER[ORDER.index(k_) + 1]][2] - v_) for k_, v_ in HOLD.items() if CL[ORDER[ORDER.index(k_) + 1]][2] - v_ > 0.11) or "なし"))
-chk.append("絵の足りないクリップ：" + ("、".join(sorted(missing)) or "なし"))
+chk.append("絵の足りないクリップ：" + ("、".join(sorted(missing | SHORT)) or "なし"))
+if SHORT: print("\n".join(chk)); raise SystemExit("描画が途中までのカットがある（0.5 秒以上コマがない）：" + "、".join(sorted(SHORT)))
 chk.append("声のすき間へずらした効果音：" + ("、".join("%.2f %s → %+.2f 秒" % m for m in moves) or "なし"))
 chk.append("声と重なるので半分の大きさにした効果音（札が言葉の瞬間に出る音）：" + ("、".join("%.2f %s" % m for m in overl) or "なし"))
 small = [p.get("text") for t0_, t1_, kind, p in OV.EVENTS if kind == "tag" and p.get("size", 48) < 44]

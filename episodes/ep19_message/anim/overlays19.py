@@ -103,7 +103,7 @@ def ev_list():
     add(wp("10-08", "20万km") - 0.1, e("10-09") + 0.4, "tag", dict(text="1 秒に 約 20 万 km", pos=(640, 470), size=56, bg=YEL))
     add(s("10-09") - 0.05, e("10-09") + 0.5, "pip", dict(f="earth", t0=wp("10-09", "地球") + 0.2, t1=e("10-09") - 0.1))
     add(wp("10-10", "空気の中の光") - 0.1, e("10-10") + 0.4, "tag", dict(text="空気の中の光の 約 3 分の 2", pos=(640, 470), size=48))
-    add(s("10-11") + 0.3, s("10-11") + 1.9, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("10-11") + 0.3, s("10-11") + 1.9, "bubble", dict(pos=(330, 260), icon="!"))   # v3 の点検：寄りのカットで頭の上が画面の外になり、左上のすみに出た → 頭の右上に置く
     add(wp("11-02", "携帯の会社") - 0.1, e("11-02") + 0.4, "tag", dict(text="携帯の会社の建物", pos=(640, 92), size=52))
     add(s("11-03") + 0.6, s("11-03") + 2.2, "bubble", dict(obj="maru_top", icon="!"))
     add(s("11-04") - 0.05, e("11-06") + 0.5, "pip", dict(f="summary", t1=s("11-05") - 0.05, t2=s("11-06") - 0.05))
@@ -386,6 +386,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "pip":
             _paste(base, PIPS[p["f"]](t, p), 30 + 278, 25 + 159, k, a)
         elif kind == "minimap":
+            if any(a_ <= t < b_ for a_, b_, k_, _ in EVENTS if k_ == "clockbig"): continue   # v3 の点検（390px）：大きな時計が地図の上に 10px 重なった → 大きな時計の間はかくす
             _paste(base, minimap_sprite(t), 1100, 202, 1.0, 1.0)   # 時計（y 15〜101）の下
     return base
 
