@@ -527,12 +527,206 @@ def b_sky(cl):
     #   flip は床の高さを 0 としていた → maru17 に floor を足して、台の上の面（ANT_H＋0.3）で使う。めりこみは flip の中で 1 コマずつ測って持ち上げる
     M.flip(t_k + 0.05, 0.75, floor=ANT_H + 0.3); ev(t_k + 0.5, "boing", 0.35, "maru_c"); ev(t_k + 0.8, "land", 0.3, "maru_c")
     M.flip_back(t_k + 1.35, 0.6); ev(t_k + 1.95, "land", 0.25, "maru_c")   # v2 の点検：t_k＋1.9 では起き上がるのが次のカットへの替わり目で見えなかった → 倒れ終わり（t_k＋1.33）のすぐあと
-    M.at(t_k + 3.0, look=-20)                                             # 向き直らずに、下（柱の根元）を見る（90 度向き直ると 2.4 秒おくれた）
+    M.at(t_k + 2.2, look=-20)                                             # 向き直らずに、下（柱の根元）を見る（90 度向き直ると 2.4 秒おくれた）
+    # 2章へ：包みの上へ跳び乗る（D は乗った形で始まる）。jump は向き直りで 5 秒・hopto も 2〜3 秒おくれた → 置き場所の親を 1 秒の弧で運ぶ（carry）
+    J0, J1 = e("08-10") - 1.2, e("08-10") - 0.2
+    JD = Vector((PAD[0], PAD[1], PAD[2] + TOPZ)) - Vector((PAD[0] - 1.9, PAD[1] - 0.45, ANT_H + 0.3))
+    def hop_(t):
+        u = max(0.0, min(1.0, (t - J0) / (J1 - J0))); us = u * u * (3 - 2 * u)
+        return (JD.x * us, JD.y * us, JD.z * us + 1.0 * math.sin(math.pi * u))
+    M.carry(J0, J1, hop_); ev(J0, "jump", 0.25, "maru_c"); ev(J1, "land", 0.2, "maru_c")   # 2章へ：包みの上へ跳び乗る（D は乗った形で始まる。jump は向き直りで 5 秒おくれた → 向きを変えない hopto）
     M.confused(e("08-10") - 1.0)
     return M
 
 
 # ======================================================================== クリップ（カメラ）
+
+# ======================================================================== D：アンテナの柱の中 → 地面の下 → ガラスの線の寄り（2章 S09・10-01）
+SH_R = 3.4                       # 柱の中の丸いかべの半径（試しの絵：2.2 ではカメラが包みに近すぎ、まるロボが写らなかった）
+D_FLOOR = -15.0                  # 地面の下の部屋の床
+CLOSE = (200.0, 0.0, 0.0)        # ガラスの線の寄り（別の所に作る。09-05 で切り替える）
+PIPE_C = (3.5, -13.0)            # 管の束のまん中（x, z）。管は y 方向に走り、切り口は y=-1
+
+
+def _hollow(m, loc, r, depth, rot=(0, 0, 0), verts=48):
+    """ふたのない筒。面の向きを内側へ（中のカメラを camcheck が「物の中」と数えないように）"""
+    o = add(bpy.ops.mesh.primitive_cylinder_add, m, loc, rot, (1, 1, 1), radius=r, depth=depth, vertices=verts, end_fill_type='NOTHING')
+    bpy.context.view_layer.objects.active = o; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.mesh.flip_normals(); bpy.ops.object.mode_set(mode='OBJECT')
+    return o
+
+
+def b_down(cl):
+    """09-01〜10-01：柱の中を下りる → 根元から土の中へ → 管の束 → 1 本へ寄る → ガラスの線の寄り（髪の毛と並べる）→ 光になって線の中へ"""
+    world("#0B1622", 1.0)
+    # 柱の中：丸いかべ・はしご・線の束・明かり
+    _hollow(mat("shaft", "#8A939D", rough=0.6, metal=0.3), (0, 0, 16.0), SH_R, 32.0)
+    rm_ = mat("ladder", "#B8BEC6", rough=0.4, metal=0.7)
+    for yy in (-0.32, 0.32): cyl(rm_, (-SH_R + 0.15, yy, 16.0), 0.04, 32.0, verts=10)
+    for k in range(64): cyl(rm_, (-SH_R + 0.15, 0, 0.25 + k * 0.5), 0.03, 0.64, rot=(R(90), 0, 0), verts=8)
+    for k, yy in enumerate((-0.5, -0.2, 0.15)): cyl(mat("cable%d" % k, ("#202328", "#2A3A4A", "#3A2A2A")[k], rough=0.6), (SH_R - 0.2, yy, 16.0), 0.1, 32.0, verts=12)
+    lamp = glow_mat("shaft_lamp", "#FFE7B0", 8.0)
+    for k in range(7):
+        cube(lamp, (0.0, -SH_R + 0.06, 2.0 + k * 4.5), (0.6, 0.06, 0.2)); cube(lamp, (0.0, SH_R - 0.06, 4.2 + k * 4.5), (0.6, 0.06, 0.2))
+    _hollow(mat("shaft_ring", "#C9CED6", rough=0.3, metal=0.8), (0, 0, 0.0), SH_R - 0.03, 0.3)     # 柱の根元の印（09-02 で通る）。かべにそった帯（はじめは中までつまった円板で、包みが通りぬけた。hitcheck で見つけた）
+    _hollow(mat("soil_shaft", "#7A5838", rough=0.95), (0, 0, -4.0), SH_R, 8.0)
+    # 地面の下の部屋：土のかべ・管の束（7 本。切り口が手前）
+    soil = mat("soil", "#8A6440", rough=0.95)
+    cube(soil, (0, 0, D_FLOOR - 0.25), (28, 20, 0.5)); cube(soil, (0, 8.25, D_FLOOR + 3.5), (28, 0.5, 7.5))
+    cube(soil, (-12.25, 0, D_FLOOR + 3.5), (0.5, 20, 7.5)); cube(soil, (12.25, 0, D_FLOOR + 3.5), (0.5, 20, 7.5))
+    bpy.ops.object.light_add(type='AREA', location=(0, -4, D_FLOOR + 8)); al_ = bpy.context.object; al_.data.energy = 1800; al_.data.size = 10; al_.data.color = (1.0, 0.92, 0.8)
+    bpy.ops.object.light_add(type='POINT', location=(0, 0, 12)); pl_ = bpy.context.object; pl_.data.energy = 900; pl_.data.shadow_soft_size = 1.0
+    pipe = mat("pipe", "#1C1F24", rough=0.5); cap_m = mat("pipe_cap", "#3A3F47", rough=0.7); fib = glow_mat("fiber_end", "#9FF2FF", 4.0)
+    cs = [(0, 0)] + [(1.15 * math.cos(R(60 * k)), 1.15 * math.sin(R(60 * k))) for k in range(6)]
+    for (dx, dz) in cs:
+        px, pz = PIPE_C[0] + dx, PIPE_C[1] + dz
+        cyl(pipe, (px, 3.5, pz), 0.55, 9.0, rot=(R(90), 0, 0), verts=32)
+        cyl(cap_m, (px, -1.0, pz), 0.5, 0.02, rot=(R(90), 0, 0), verts=32)
+        for (fx, fz) in [(0, 0)] + [(0.22 * math.cos(R(60 * j + 30)), 0.22 * math.sin(R(60 * j + 30))) for j in range(6)]:
+            cyl(fib, (px + fx, -1.03, pz + fz), 0.055, 0.04, rot=(R(90), 0, 0), verts=12)
+    track("pipes", empty((PIPE_C[0], -1.0, PIPE_C[1])), 0.0)
+    # ガラスの線の寄り（CLOSE）：暗い床・ガラスの線（まん中が光る）・髪の毛 1 本
+    X0, Y0 = CLOSE[0], CLOSE[1]
+    cube(mat("close_floor", "#1C2E44", rough=0.8), (X0 + 10, 0, -0.1), (60, 30, 0.2))
+    gl = cyl(mat("glass_fiber", "#9FE6F0", rough=0.08, emit=0.25, alpha=0.45), (X0 + 15, Y0, 1.0), 0.75, 50.0, rot=(0, R(90), 0), verts=48)
+    gl.active_material.blend_method = "BLEND" if hasattr(gl.active_material, "blend_method") else None
+    core_m = glow_mat("fiber_core", "#CFFBFF", 0.8)
+    cyl(core_m, (X0 + 15, Y0, 1.0), 0.26, 50.02, rot=(0, R(90), 0), verts=24)
+    track("fiber", empty((X0 + 2.0, Y0, 1.0)), 0.0)
+    emit_key(core_m, s("09-05"), 0.8); emit_key(core_m, wp("09-08", "光の線") - 0.1, 0.8); emit_key(core_m, wp("09-08", "光の線") + 0.4, 3.0)
+    emit_key(core_m, s("09-13") - 0.1, 3.0); emit_key(core_m, s("09-13") + 0.5, 6.0)
+    hair = cyl(mat("hair", "#6B4A30", rough=0.35, coat=0.4), (X0 + 55, Y0 + 1.85, 1.0), 0.62, 50.0, rot=(0, R(90), 0), verts=32)
+    th = wp("09-06", "髪の毛") - 0.1
+    key(hair, "location", -100.0, (X0 + 55, Y0 + 1.85, 1.0), "CONSTANT"); key(hair, "location", th, (X0 + 55, Y0 + 1.85, 1.0)); key(hair, "location", th + 1.3, (X0 + 15, Y0 + 1.85, 1.0))
+    ev(th, "swish", 0.25, "fiber"); track("hair", empty((X0 + 2.0, Y0 + 1.85, 1.0)), 0.0)
+    bpy.ops.object.light_add(type='AREA', location=(X0 + 2, -5, 6)); a2_ = bpy.context.object; a2_.data.energy = 1500; a2_.data.size = 8
+    # 包み（まるロボが乗る）の道すじ
+    pk, lid, tags = packet((0, 0, 30.0)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    PC = (X0, Y0 - 2.3, 0.0); END_ = (X0 - 11.5, Y0, 0.5)
+    a1 = wp("09-01", "すとん") - 0.15; b1 = e("09-01") + 0.1; c1 = e("09-02") + 0.4; tp = s("09-05") - 0.05
+    f0 = s("10-01") + 0.3; f1 = s("10-01") + 1.7
+    def pos(t):
+        if t <= a1: return Vector((0, 0, 30.0))
+        if t <= b1: u = (t - a1) / (b1 - a1); return Vector((0, 0, 30.0 - 28.0 * u * u))
+        if t <= c1: u = (t - b1) / (c1 - b1); u = u * (2 - u); return Vector((0, 0, 2.0 + (D_FLOOR - 2.0) * u))
+        if t < tp: return Vector((0, 0, D_FLOOR))
+        if t <= f0: return Vector(PC)
+        u = min(1.0, (t - f0) / (f1 - f0)); us = u * u * (3 - 2 * u)
+        p = Vector(PC).lerp(Vector(END_), us); p.z += 2.0 * math.sin(math.pi * us); return p
+    n_ = int((f1 + 0.5 - (s("09-01") - 1.0)) * FPS)
+    for k in range(n_ + 1):
+        tt = s("09-01") - 1.0 + k / FPS; key(pk, "location", tt, tuple(pos(tt)), "LINEAR")
+    ev(a1 + 0.1, "zoom", 0.3, "packet"); ev(c1 - 0.2, "land", 0.25, "packet")
+    pm_ = bpy.data.materials.get("pk_body")
+    if pm_: emit_key(pm_, f0 - 0.1, 0.0); emit_key(pm_, f0 + 0.5, 3.0)                # 10-01：包みが光になる
+    ev(f0 + 0.2, "swish", 0.3, "packet")
+    # まるロボ（包みの上に乗ったまま）
+    M = MaruR((0, 0, 30.0 + TOPZ + 0.025), face=-60.0, s=BS)
+    lt_ = bpy.data.lights.new("pk_light", "POINT"); lt_.energy = 350; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.2, -1.6, 2.6)                     # 試しの絵：柱の中で、まるロボが暗くて見えなかった → 包みと一緒に動く明かり; track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    M.lean(s("09-01") - 0.5, s("09-01") - 0.2, 8.0, hold=1.0)
+    def off(t): q = pos(t); return (q.x, q.y, q.z - 30.0)
+    M.carry(s("09-01") - 0.9, f1 + 0.4, off)
+    M.blink(a1)
+    M.look_around(s("09-03") + 0.6)
+    M.at(s("09-07") + 0.3, look=-8); M.at(s("09-07") + 1.3, look=6); M.at(e("09-07"), look=0)
+    M.confused(s("09-09") + 0.4)
+    M.nod(s("09-14") + 1.2)
+    return M
+
+
+# ======================================================================== E：ガラスの線の中（10-01〜10-11）→ F：携帯の会社の建物（11-01〜11-07）
+TB_R = 2.6                       # 管（ガラスの線の中）の半径
+E_T0 = None                      # 下で決める（声の時刻から）
+BX0, BX1 = 150.0, 212.0          # 建物の x の範囲
+
+
+def b_glass(cl):
+    world("#06121E", 1.0)
+    _hollow(mat("tube_glass", "#7FD9E8", rough=0.1, emit=0.25, alpha=0.3), (110.0, 0, 0), TB_R, 220.0, rot=(0, R(90), 0), verts=64)
+    for m_ in bpy.data.materials:
+        if m_.name.startswith("tube_glass"):
+            try: m_.blend_method = "BLEND"
+            except Exception: pass
+    ringm = glow_mat("tube_ring", "#9FE6FF", 1.2)
+    for k in range(50):
+        bpy.ops.mesh.primitive_torus_add(major_radius=TB_R - 0.03, minor_radius=0.025, location=(k * 3.0, 0, 0), rotation=(0, R(90), 0)); bpy.context.object.data.materials.append(ringm)
+    # 建物（窓のない灰色の箱。管が前のかべを通る）・中の機械の棚
+    gm = mat("bldg_wall", "#9AA3AD", rough=0.8)
+    H0, H1 = -7.0, 12.0; hole = 2.9
+    cube(gm, (BX0, -(14 + hole) / 2, (H0 + H1) / 2), (0.6, 14 - hole, H1 - H0)); cube(gm, (BX0, (14 + hole) / 2, (H0 + H1) / 2), (0.6, 14 - hole, H1 - H0))
+    cube(gm, (BX0, 0, (hole + H1) / 2), (0.6, 2 * hole, H1 - hole)); cube(gm, (BX0, 0, (H0 - hole) / 2), (0.6, 2 * hole, -hole - H0))
+    cube(gm, ((BX0 + BX1) / 2, -14, (H0 + H1) / 2), (BX1 - BX0, 0.6, H1 - H0)); cube(gm, ((BX0 + BX1) / 2, 14, (H0 + H1) / 2), (BX1 - BX0, 0.6, H1 - H0))
+    cube(gm, ((BX0 + BX1) / 2, 0, H1), (BX1 - BX0, 28.6, 0.6)); cube(mat("bldg_floor", "#5C636C", rough=0.7), ((BX0 + BX1) / 2, 0, H0), (BX1 - BX0, 28.6, 0.4))
+    cube(gm, (BX1, 0, (H0 + H1) / 2), (0.6, 28.6, H1 - H0))
+    rk = mat("rack", "#262B32", rough=0.6, metal=0.3); leds = [glow_mat("led%d" % k, c, 4.0) for k, c in enumerate(("#4CFF9A", "#5AB8FF", "#FFD24A"))]
+    rnd = random.Random(19)
+    for sd in (-1, 1):
+        for k in range(14):
+            x = BX0 + 3.0 + k * 4.2
+            cube(rk, (x, sd * 4.8, (H0 + 4.0) / 2), (3.8, 1.2, 4.0 - H0))
+            for j in range(4):
+                cube(rnd.choice(leds), (x - 1.4 + rnd.random() * 2.8, sd * 4.18, H0 + 1.5 + rnd.random() * 8.5), (0.16, 0.04, 0.1))
+    for k in range(4):
+        bpy.ops.object.light_add(type='AREA', location=(BX0 + 8 + k * 14, 0, H1 - 1.0)); l_ = bpy.context.object; l_.data.energy = 2500; l_.data.size = 6; l_.data.color = (0.85, 0.95, 1.0)
+    bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-30))); sn = bpy.context.object; sn.data.energy = 3.5
+    cube(mat("e_ground", "#4A5560", rough=0.9), (BX0 - 20, 0, -7.2), (140, 120, 0.4))              # 試しの絵：建物の外が真っ黒だった → 地面と日の光
+    # 包み（光になっている）の道すじ：ジグザグ（右・左のかべではね返る）→ 止まる → 建物へ → 棚の間を通りぬける
+    pk, lid, tags = packet((0, 0, -0.5)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    pm_ = bpy.data.materials.get("pk_body"); emit_key(pm_, -100.0, 3.0) if pm_ else None
+    t0 = s("10-01") + 1.6; ts = s("10-04") + 0.05; V = 6.0; A = TB_R - 0.5 - 0.45; PER = 1.8
+    xs = 2.0 + V * (ts - 0.3 - t0)
+    t3 = s("11-01") + 0.2; t4 = s("11-02") - 0.3; t5 = s("11-03") - 0.1; t6 = e("11-03"); XB = BX0 + 2.0; XE = BX1 - 8.0
+    tri = lambda u: 4 * abs(u - math.floor(u + 0.5)) - 1.0           # −1〜1 の三角波
+    def pos(t):
+        if t <= t0: return Vector((2.0, 0, -0.5))
+        if t <= ts - 0.3: return Vector((2.0 + V * (t - t0), -A * tri((t - t0) / PER + 0.25), -0.5))
+        if t <= ts + 0.3:
+            u = (t - ts + 0.3) / 0.6; y0 = -A * tri((ts - 0.3 - t0) / PER + 0.25)
+            return Vector((xs + V * 0.3 * u * (2 - u), y0 * (1 - u * u * (3 - 2 * u)), -0.5))
+        xs2 = xs + V * 0.3
+        if t <= t3: return Vector((xs2, 0, -0.5))
+        if t <= t4: u = (t - t3) / (t4 - t3); u = u * u * (3 - 2 * u); return Vector((xs2 + (XB - xs2) * u, 0.6 * math.sin((t - t3) * 2 * math.pi / 1.2), -0.5))
+        if t <= t5: u = (t - t4) / (t5 - t4); return Vector((XB + 8.0 * u, 0, -0.5))
+        if t <= t6: u = (t - t5) / (t6 - t5); u = u * (2 - u); return Vector((XB + 8.0 + (XE - XB - 8.0) * u, 0, -0.5))
+        return Vector((XE, 0, -0.5))
+    n_ = int((e("11-07") + 2.0 - (t0 - 0.5)) * FPS)
+    for k in range(n_ + 1):
+        tt = t0 - 0.5 + k / FPS; key(pk, "location", tt, tuple(pos(tt)), "LINEAR")
+    # はね返りの点（右・左のかべ）・通った光の筋・かべの光
+    trm = glow_mat("trail", "#FFF3C0", 5.0); flm = glow_mat("flash", "#FFFFFF", 8.0)
+    tb = []; k = 0
+    while True:
+        tk = t0 + PER * (0.25 + 0.5 * k)
+        if tk > ts - 0.35: break
+        tb.append(tk); k += 1
+    pts = [(t0, pos(t0))] + [(tk, pos(tk)) for tk in tb]
+    for (ta, pa), (tb_, pb) in zip(pts, pts[1:]):
+        c_ = (pa + pb) / 2 + Vector((0, 0, 0.5)); dv = pb - pa
+        sg = cyl(trm, tuple(c_), 0.05, dv.length, verts=8); sg.rotation_euler = Vector((0, 0, 1)).rotation_difference(dv.normalized()).to_euler()
+        hide_key(sg, -100.0, True); hide_key(sg, tb_, False)
+    for j, tk in enumerate(tb):
+        p_ = pos(tk); sd = 1 if p_.y > 0 else -1
+        fl = sphere(flm, (p_.x, sd * (TB_R - 0.05), 0.0), 0.3, seg=16)
+        hide_key(fl, -100.0, True); hide_key(fl, tk - 0.02, False); hide_key(fl, tk + 0.25, True)
+        if tk < e("10-02"): ev(tk, "pi", 0.12, "packet")
+    ev(t3, "zoom", 0.3, "packet"); ev(t5, "swish", 0.3, "packet")
+    track("bldg", empty((BX0, 0, 4.0)), 0.0)
+    # まるロボ（+x を向いて乗る）
+    M = MaruR((2.0, 0, -0.5 + TOPZ + 0.025), face=0.0, s=BS)
+    lt_ = bpy.data.lights.new("pk_light2", "POINT"); lt_.energy = 400; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light2", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.6, -1.0, 2.2)                     # 試しの絵：管の中で、まるロボが暗い灰色だった; track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    def off(t): q = pos(t); return (q.x - 2.0, q.y, q.z + 0.5)
+    M.carry(t0 - 0.5, e("11-07") + 2.0, off)
+    M.lean(t0 + 0.2, t0 + 0.6, 10.0, hold=2.5)
+    M.wobble(s("10-03") + 0.1, e("10-03") + 0.2, deg=14, period=PER)
+    M.confused(s("10-04") + 0.3)
+    M.at(s("10-07") + 0.3, look=10); M.at(e("10-08"), look=0)
+    M.surprise(s("10-11") + 0.3)
+    M.surprise(s("11-03") + 0.6)
+    M.at(s("11-04") + 0.3, look=-6); M.at(e("11-06"), look=0)
+    return M
+
 CUTS = [
     # 冒頭（A まるロボの部屋）。スマホは (0.6, 0.6)。まるロボは画面の上で窓（+x）を向く。顔を写すカメラは +x の側。ベッド（x 1.25〜・y −0.35 まで）の上にカメラを置かない
     ("A01", b_room, s("01-01") - 0.5, C((-0.8, -1.4, 1.4), (0.8, 0.6, 0.2), 24, (-0.7, -1.3, 1.35)), "A"),
@@ -600,8 +794,29 @@ CUTS = [
     ("C08e", None, s("08-07"), C((ANT[0] - 60.0, ANT[1] - 120.0, 120.0), (ANT[0] * 0.5, ANT[1] * 0.5, 0.0), 26), "C"),
     ("C08f", None, s("08-09") - 0.3, C((PAD[0] - 5.5, PAD[1] - 5.0, ANT_H + 2.4), (PAD[0] - 1.3, PAD[1] - 0.4, ANT_H + 0.8), 30), "C"),
     ("C08g", None, s("08-10"), C((PAD[0] - 5.5, PAD[1] + 2.0, ANT_H + 2.2), (ANT[0], ANT[1], ANT_H + 0.3), 30), "C"),
+    # 2章（D 柱の中 → 地面の下 → ガラスの線の寄り）
+    ("D09", None, s("09-01"), None, "D"),
+    ("D09c", None, s("09-03"), C((-5.5, -10.0, D_FLOOR + 4.5), (2.0, 0.0, D_FLOOR + 1.6), 22), "D"),
+    ("D09d", None, s("09-04"), CA(s("09-04") + 0.2, e("09-04") + 0.3, (-0.5, -8.5, PIPE_C[1] + 0.6), (PIPE_C[0], -1.0, PIPE_C[1]), 26, (PIPE_C[0], -2.4, PIPE_C[1] + 0.05), (PIPE_C[0], -1.0, PIPE_C[1]), 40), "D"),
+    ("D09e", None, s("09-05"), C((CLOSE[0] - 6.0, -7.0, 2.6), (CLOSE[0] + 1.0, -0.6, 0.8), 28), "D"),   # まるロボは -x・-y を向く → 顔の側から
+    ("D09f", None, s("09-06"), C((CLOSE[0] - 5.5, -6.0, 5.2), (CLOSE[0] + 1.5, 0.3, 0.9), 24), "D"),
+    ("D09g", None, s("09-07"), C((CLOSE[0] - 2.0, -3.0, 7.0), (CLOSE[0] + 3.0, 1.0, 0.9), 30), "D"),
+    ("D09h", None, s("09-08"), C((CLOSE[0] - 4.5, -5.0, 2.4), (CLOSE[0] + 1.0, -0.2, 1.0), 28), "D"),
+    ("D09i", None, s("09-09"), C((CLOSE[0] - 3.4, -6.4, 2.0), (CLOSE[0] + 0.6, -2.0, 1.1), 30), "D"),
+    ("D09j", None, s("09-13"), C((CLOSE[0] - 5.0, -4.0, 4.0), (CLOSE[0] + 4.0, 0.0, 0.8), 24), "D"),
+    ("D09k", None, s("09-14"), C((CLOSE[0] - 3.4, -6.4, 2.0), (CLOSE[0] + 0.6, -2.0, 1.1), 30), "D"),
+    ("D10", None, s("10-01"), C((CLOSE[0] + 4.0, -6.5, 3.0), (CLOSE[0] - 7.0, -0.8, 0.8), 26), "D"),
+    # 3章（E ガラスの線の中 → F 携帯の会社の建物）
+    ("E10", None, s("10-01") + 1.6, None, "E"),
+    ("E10b", None, s("10-03"), None, "E"),
+    ("E10c", None, s("10-04"), None, "E"),
+    ("E10d", None, s("10-07"), None, "E"),
+    ("F11", None, s("11-01"), C((112.0, -34.0, 12.0), (160.0, 0.0, 0.0), 28), "E"),
+    ("F11b", None, s("11-02"), C((BX0 + 2.0, -3.4, 4.8), (BX0 + 28.0, 0.0, -0.8), 22), "E"),
+    ("F11c", None, s("11-03"), None, "E"),
+    ("F11d", None, s("11-04"), C((BX1 - 14.0, -3.4, 3.4), (BX1 - 8.0, 0.0, 0.4), 26), "E"),
 ]
-STAGE = {"A": b_room, "B": b_inside, "C": b_sky}
+STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass}
 
 
 def _follow_pk(dx, dy, dz, lens=30, tx=0.0, ty=0.0, tz=0.3):
@@ -639,8 +854,30 @@ def _cam_brace(t0):
     return _follow_pk(2.1, -3.4, 1.45, 30, tz=1.5)(t0)   # 通しの点検（v1c）：顔が画面の上で切れた → 少し引いて上へ
 
 
-CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
-END_T = e("08-10") + 1.5
+
+def _follow_x(dx, dz, lens=22, ahead=4.0, look_dz=-0.2):
+    """包みの x だけを追うカメラ（y・z は動かない。管の中で、包みが右・左へはね返るのが見える）"""
+    def mk(t0):
+        hold = empty((0, 0, 0)); con = hold.constraints.new('COPY_LOCATION'); con.target = PKO[0]; con.use_y = False; con.use_z = False
+        bpy.ops.object.camera_add(location=(dx, 0.0, dz)); c = bpy.context.object; c.data.lens = lens; c.parent = hold
+        tg = empty((ahead, 0.0, look_dz)); tg.parent = hold
+        tt = c.constraints.new('TRACK_TO'); tt.target = tg; tt.track_axis = 'TRACK_NEGATIVE_Z'; tt.up_axis = 'UP_Y'
+        bpy.context.scene.camera = c; c.data.dof.use_dof = False
+        return c
+    return mk
+
+
+def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
+    """包みが止まっている所（10-04〜10-11）を、決まった場所から写す"""
+    def mk(t0):
+        p = PKO[0].matrix_world.translation if False else None
+        bpy.context.scene.frame_set(f(s("10-05")))
+        q = PKO[0].matrix_world.translation.copy()
+        return cam((q.x + dx, q.y + dy, q.z + dz), (q.x + tdx, q.y + tdy, q.z + tdz), lens)
+    return mk
+
+CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
+END_T = e("11-07") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):
@@ -668,5 +905,6 @@ if __name__ == "__main__" or True:
             bpy.context.scene.camera = cobj
             if par == "B" and CLIPNAME == "B04": white_in(cobj, t0 + 0.1, 0.7)
             if par == "C" and CLIPNAME == "C08": white_in(cobj, t0 + 0.05, 0.7)
+            if par == "E" and CLIPNAME == "E10": white_in(cobj, t0 + 0.05, 0.7)
         FRS = tuple(int(x) for x in _opt("--frames", 2, ())) or None
         render_clip(CLIPNAME, t0, t1, OUTDIR, SAMPLES, RES, 1 if FRS else STEP, fr=FRS, stills=STILLS or None)

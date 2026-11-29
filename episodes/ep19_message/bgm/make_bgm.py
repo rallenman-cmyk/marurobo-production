@@ -3,6 +3,8 @@
 #   H（朝の部屋）：S01〜S03 友だちにスタンプを送る・一瞬で届く・時計が出る。ほのぼの、少し不思議
 #   J（スマホの中）：S04〜S07 基板の町で、言葉が数字の粒になり、包みに入る。小さな冒険・好奇心、少しきらきら
 #   F（空の旅）：S08 電波に乗って空へ → すぐ着く。わくわく、軽やか
+#   U（地面の下へ）：S09 柱の中を下りて、土の中の管の束・ガラスの線。ふしぎ、すっきり
+#   G（光の線の中・建物）：S10〜S11 光になって管の中をはね返りながら走る → 機械の棚の間を通りぬける。速い、きらきら
 import os, sys, json, base64, time, urllib.request
 
 COMMON = ("Instrumental background music for a cute, gentle science explainer video for all ages, starring a small round robot. "
@@ -16,6 +18,12 @@ PROMPTS = {
                   "curious, sparkly and friendly, a sense of small wonder, never scary.",
     "F": COMMON + "Flying over a town on a sunny day, riding a gentle radio wave: airy strings pad, light flute-like synth, soft whooshing texture, "
                   "bouncy pizzicato, light drums, major key, about 108 BPM, excited, light and adventurous, cartoon-like.",
+    "U": COMMON + "Going down inside a tall antenna pole and underground to a bundle of thin glass cables: calm and mysterious but friendly; "
+                  "soft mallets, deep warm pad, gentle plucked bass, light ticking percussion, a few soft glassy chimes, major-ish, about 90 BPM, "
+                  "curious exploration, cool and clean, never dark or scary.",
+    "G": COMMON + "Zooming inside a glowing glass fiber as a beam of light, bouncing off the walls, then gliding past rows of blinking machines in a big building; "
+                  "bright synth arpeggios, shimmering pad, light pulsing electronic beat, soft bass, major key, about 112 BPM, "
+                  "fast, sparkling and amazed, cartoon-like and friendly.",
 }
 
 

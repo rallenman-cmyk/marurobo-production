@@ -24,7 +24,9 @@ def clock_keys():
     K = [(0.0, 0.0), (s("03-07") + 0.3, 0.0), (e("03-07") + 0.6, 0.001),
          (wp("04-02", "ネジ") + 0.4, 0.001), (wp("04-02", "ネジ") + 2.6, 0.004),
          (s("05-02") + 0.1, 0.004), (s("05-02") + 2.4, 0.008),
-         (s("08-01") + 0.2, 0.008), (s("08-02") + 0.3, 0.010), (wp("08-06", "着いて") - 0.1, 0.030)]
+         (s("08-01") + 0.2, 0.008), (s("08-02") + 0.3, 0.010), (wp("08-06", "着いて") - 0.1, 0.030),
+         # 2章・3章：下りる・地面の下（0.030→0.033）→ 説明は止める → 光の線の中（→0.040）→ 止める → 建物を通りぬける（→0.045。11-07）
+         (s("09-01") + 0.3, 0.030), (e("09-04"), 0.033), (s("10-01") + 0.3, 0.033), (e("10-03"), 0.040), (s("11-01") + 0.2, 0.040), (e("11-03"), 0.045)]
     return K
 
 
@@ -85,6 +87,27 @@ def ev_list():
     add(s("08-07") - 0.05, e("08-07") + 0.4, "map", {})
     add(s("08-08") - 0.05, e("08-08") + 0.3, "clockbig", {})
     add(s("08-10") + 0.9, s("08-10") + 2.5, "bubble", dict(obj="maru_top", icon="?"))
+    # 2章（S09）
+    add(s("09-02") - 0.05, 1e9, "minimap", {})
+    add(wp("09-08", "光ファイバー") - 0.1, e("09-08") + 0.4, "tag", dict(text="光ファイバー", pos=(640, 92), size=56, bg=YEL))
+    add(s("09-09") + 0.4, s("09-09") + 2.0, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("09-10") - 0.05, e("09-10") + 0.4, "pip", dict(f="wifi", t_far=wp("09-10", "遠い部屋") - 0.1))
+    add(s("09-11") - 0.05, e("09-12") + 0.4, "pip", dict(f="fade", t0=s("09-11"), t_pk=s("09-12") + 0.1, t_x=wp("09-12", "得意") - 0.2))
+    add(s("09-13") - 0.05, e("09-13") + 0.4, "pip", dict(f="fiber", t0=s("09-13")))
+    add(s("09-14") - 0.05, e("09-14") + 0.4, "pip", dict(f="phonewave", t0=s("09-14")))
+    add(s("09-15") - 0.05, e("09-15") + 0.5, "pip", dict(f="route", t_w=wp("09-15", "最初の少し") - 0.1, t_f=wp("09-15", "ほとんど") - 0.1))
+    # 3章（S10〜S11）
+    add(s("10-03") + 0.2, e("10-03") + 0.3, "bubble", dict(obj="maru_top", icon="dizzy"))
+    add(s("10-04") + 0.3, s("10-04") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("10-05") - 0.05, e("10-06") + 0.4, "pip", dict(f="tir", t0=s("10-05") + 0.3, t_bend=s("10-06") + 0.1))
+    add(wp("10-08", "20万km") - 0.1, e("10-09") + 0.4, "tag", dict(text="1 秒に 約 20 万 km", pos=(640, 470), size=56, bg=YEL))
+    add(s("10-09") - 0.05, e("10-09") + 0.5, "pip", dict(f="earth", t0=wp("10-09", "地球") + 0.2, t1=e("10-09") - 0.1))
+    add(wp("10-10", "空気の中の光") - 0.1, e("10-10") + 0.4, "tag", dict(text="空気の中の光の 約 3 分の 2", pos=(640, 470), size=48))
+    add(s("10-11") + 0.3, s("10-11") + 1.9, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("11-02", "携帯の会社") - 0.1, e("11-02") + 0.4, "tag", dict(text="携帯の会社の建物", pos=(640, 92), size=52))
+    add(s("11-03") + 0.6, s("11-03") + 2.2, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("11-04") - 0.05, e("11-06") + 0.5, "pip", dict(f="summary", t1=s("11-05") - 0.05, t2=s("11-06") - 0.05))
+    add(s("11-07") - 0.05, e("11-07") + 0.4, "clockbig", {})
     return E
 
 
@@ -100,6 +123,10 @@ def sfx_list():
     L.append((wp("06-05", "大きな建物") - 0.3, "pop", 0.25))
     L.append((wp("07-02", "480文字") - 0.2, "pop", 0.3)); L.append((s("07-03"), "paper", 0.3))
     L.append((s("08-07"), "swish", 0.25)); L.append((s("08-08"), "pi", 0.3))
+    L.append((wp("09-08", "光ファイバー") - 0.1, "pi", 0.3)); L.append((wp("09-12", "得意") - 0.2, "x_mark", 0.25))
+    L.append((wp("10-08", "20万km") - 0.1, "pi", 0.3))
+    for k in range(5): L.append((wp("10-09", "地球") + 0.2 + (e("10-09") - 0.3 - wp("10-09", "地球")) * (k + 1) / 5, "pi", 0.18))
+    L.append((s("11-05") - 0.05, "pop", 0.25)); L.append((s("11-06") - 0.05, "pop", 0.25)); L.append((s("11-07"), "pi", 0.3))
     return L
 
 
@@ -130,6 +157,10 @@ def bubble_sprite(kind):
         def dr(d, cx, cy, ss, img):
             f = D.font(80 * ss)
             if kind in ("?", "!"): D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+            elif kind == "dizzy":                          # 目が回る：うずまき 2 つ
+                for ox in (-24, 24):
+                    pts = [(cx + ox * ss + math.cos(u * 0.35) * u * 0.9 * ss, cy + math.sin(u * 0.35) * u * 0.9 * ss) for u in range(0, 22)]
+                    d.line(pts, fill=NAVY, width=5 * ss)
             elif kind == "heart":
                 r_ = 26 * ss
                 d.ellipse((cx - r_, cy - r_ * 0.8, cx, cy + r_ * 0.2), fill=RED); d.ellipse((cx, cy - r_ * 0.8, cx + r_, cy + r_ * 0.2), fill=RED)
@@ -322,6 +353,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
             if cx + spr.width / 2 > 930 and cy - spr.height / 2 < 108 and t >= s("03-04") - 0.05:   # 右上の時計に重ねない（通しの点検：08-10 の「？」が時計に重なった）
                 cy = 108 + spr.height / 2 + 4
+            if cx + spr.width / 2 > 940 and cy - spr.height / 2 < 296 and t >= s("09-02") - 0.05:   # 2章から：時計の下の「いまここ」の地図（y 113〜291）にも重ねない → 左へよける
+                cx = min(cx, 940 - spr.width / 2)
             _paste(base, spr, cx, cy, k, a)
         elif kind == "title":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
@@ -350,4 +383,222 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, genkou_sprite(), 30 + 278, 25 + 159, k, a)
         elif kind == "map":
             _paste(base, map_sprite(), 30 + 278, 25 + 159, k, a)
+        elif kind == "pip":
+            _paste(base, PIPS[p["f"]](t, p), 30 + 278, 25 + 159, k, a)
+        elif kind == "minimap":
+            _paste(base, minimap_sprite(t), 1100, 202, 1.0, 1.0)   # 時計（y 15〜101）の下
     return base
+
+
+
+# ---------------------------------------------------------------- 2章・3章の小窓（字なし。544×306 に描いて、白いわくに入れる）
+SKYB = (214, 232, 248); SOIL = (176, 132, 92); GRASS = (120, 186, 110); ORW = (255, 150, 40)
+
+
+def _cv(bg=(236, 244, 250)):
+    im = Image.new("RGB", (544 * 2, 306 * 2), bg); return im, ImageDraw.Draw(im)
+
+
+def _done(im):
+    return _frame(im.resize((544, 306), Image.LANCZOS))
+
+
+def _phone(d, x, y, h=70, bars=None):
+    w_ = h * 0.55
+    d.rounded_rectangle((x - w_ / 2, y - h / 2, x + w_ / 2, y + h / 2), radius=h * 0.12, fill=NAVY)
+    d.rounded_rectangle((x - w_ / 2 + 5, y - h / 2 + 8, x + w_ / 2 - 5, y + h / 2 - 8), radius=4, fill=(170, 210, 240))
+    if bars is not None:                                   # 電波の印（4 本のうち bars 本が濃い）
+        u_ = h / 90.0                                       # 電波の印の大きさは、スマホの大きさに合わせる
+        for k in range(4):
+            bh = (12 + k * 12) * u_; bx = x + w_ / 2 + 10 * u_ + k * 17 * u_
+            d.rectangle((bx, y - h / 2 + 52 * u_ - bh, bx + 12 * u_, y - h / 2 + 52 * u_), fill=NAVY if k < bars else (200, 206, 214))
+
+
+def _antenna(d, x, yb, h=120):
+    d.line((x, yb, x, yb - h), fill=(120, 128, 140), width=10)
+    for k in (-1, 1): d.line((x, yb - h * 0.8, x + k * 22, yb - h), fill=(120, 128, 140), width=8)
+    d.rectangle((x - 14, yb - h - 10, x + 14, yb - h + 12), fill=(230, 234, 238), outline=(120, 128, 140), width=4)
+
+
+def _house_icon(d, x, yb, s_=1.0):
+    d.polygon([(x - 50 * s_, yb - 60 * s_), (x, yb - 100 * s_), (x + 50 * s_, yb - 60 * s_)], fill=(196, 84, 70))
+    d.rectangle((x - 40 * s_, yb - 60 * s_, x + 40 * s_, yb), fill=(242, 217, 181))
+
+
+def _bldg_icon(d, x, yb, w_=110, h=120):
+    d.rectangle((x - w_ / 2, yb - h, x + w_ / 2, yb), fill=(150, 160, 178), outline=(100, 108, 120), width=4)
+    for i in range(3):
+        for j in range(3): d.rectangle((x - w_ / 2 + 14 + i * 32, yb - h + 16 + j * 34, x - w_ / 2 + 34 + i * 32, yb - h + 36 + j * 34), fill=(90, 98, 110))
+
+
+def _waves(d, x, y, rs, col=(90, 180, 230), a0=-50, a1=50, alpha=None, w=6):
+    for k, r in enumerate(rs):
+        c = col if alpha is None else tuple(int(255 - (255 - c_) * alpha[k]) for c_ in col)
+        d.arc((x - r, y - r, x + r, y + r), a0, a1, fill=c, width=w)
+
+
+def pip_wifi(t, p):
+    """09-10：家の断面。左の部屋に Wi-Fi の箱、右はしの部屋にスマホ。「遠い部屋」で電波の印が 3 本 → 1 本"""
+    im, d = _cv((236, 244, 250))
+    d.polygon([(60, 230), (544, 70), (1028, 230)], fill=(196, 84, 70)); d.rectangle((90, 230, 998, 560), fill=(250, 238, 214), outline=(150, 100, 70), width=6)
+    for x in (390, 700): d.line((x, 230, x, 560), fill=(150, 100, 70), width=8)
+    d.rounded_rectangle((180, 440, 300, 500), radius=10, fill=(245, 245, 245), outline=NAVY, width=5)        # Wi-Fi の箱
+    for k in (-1, 1): d.line((200 + 80 * (k > 0), 440, 200 + 80 * (k > 0) + 10 * k, 395), fill=NAVY, width=6)
+    _waves(d, 240, 430, (70, 140, 210, 300, 400, 520, 640, 760), alpha=[0.6, 0.5, 0.42, 0.34, 0.27, 0.2, 0.14, 0.08], a0=-70, a1=10)
+    _phone(d, 500, 420, 170, bars=4)                                   # となりの部屋（4 本）
+    _phone(d, 760, 420, 170, bars=(1 if t >= p["t_far"] else 3))      # 遠い部屋（「遠い部屋」で 3 本 → 1 本）
+    return _done(im)
+
+
+def pip_fade(t, p):
+    """09-11〜09-12：アンテナから輪が広がり、遠いほどうすい。09-12 でたくさんの包みと、遠くに赤い ×"""
+    im, d = _cv(SKYB)
+    d.rectangle((0, 520, 1088, 612), fill=GRASS)
+    _antenna(d, 140, 520, 200)
+    ph = ((t - p["t0"]) * 220) % 220
+    rs = [ph + 220 * k for k in range(5)]
+    _waves(d, 140, 330, rs, col=(40, 140, 220), alpha=[max(0.0, 1.0 - r / 950) for r in rs], a0=-40, a1=40, w=9)
+    if t >= p["t_pk"]:
+        n = min(12, int((t - p["t_pk"]) / 0.12) + 1)
+        for k in range(n):
+            bx, by = 210 + (k % 4) * 46, 470 - (k // 4) * 46
+            d.rounded_rectangle((bx, by, bx + 40, by + 40), radius=5, fill=(47, 201, 184), outline=(28, 150, 138), width=3)
+    if t >= p["t_x"]:
+        cx, cy = 930, 330
+        d.line((cx - 50, cy - 50, cx + 50, cy + 50), fill=RED, width=18); d.line((cx - 50, cy + 50, cx + 50, cy - 50), fill=RED, width=18)
+    return _done(im)
+
+
+def pip_fiber(t, p):
+    """09-13：1 本の光の線の中を、白い包みがびっしり右へ流れる"""
+    im, d = _cv((20, 40, 64))
+    y = 306
+    d.rounded_rectangle((20, y - 70, 1068, y + 70), radius=70, fill=(70, 170, 190))
+    d.rounded_rectangle((20, y - 40, 1068, y + 40), radius=40, fill=(200, 250, 255))
+    off = ((t - p["t0"]) * 260) % 60
+    for k in range(-1, 19):
+        x = 30 + k * 60 + off
+        if 30 < x < 1040: d.rounded_rectangle((x, y - 22, x + 40, y + 22), radius=6, fill=WHITE, outline=(47, 201, 184), width=4)
+    return _done(im)
+
+
+def pip_phonewave(t, p):
+    """09-14：スマホから電波の輪（「電波でつながっている」と思いがち）"""
+    im, d = _cv((236, 244, 250))
+    _phone(d, 380, 330, 220)
+    ph = ((t - p["t0"]) * 120) % 90
+    _waves(d, 460, 300, [80 + ph + 90 * k for k in range(4)], col=(40, 140, 220), a0=-45, a1=45, w=12, alpha=[1.0, 0.8, 0.55, 0.3])
+    return _done(im)
+
+
+def _route(d, hl_w=0.0, hl_f=0.0, dot=None, small=False):
+    """道のりの断面：スマホ →（電波）→ アンテナ →（地面の下の光の線）→ 携帯の会社の建物。座標は 1088×612"""
+    gy = 300
+    d.rectangle((0, 0, 1088, gy), fill=SKYB); d.rectangle((0, gy, 1088, 612), fill=SOIL); d.rectangle((0, gy - 12, 1088, gy), fill=GRASS)
+    _phone(d, 90, gy - 70, 100)
+    _antenna(d, 300, gy, 190)
+    _bldg_icon(d, 950, gy, 190, 200)
+    # 電波（スマホ → アンテナ）：短いオレンジの点線
+    cw = ORW if hl_w > 0 else (240, 190, 140)
+    for k in range(5): d.line((140 + k * 30, gy - 110 - k * 14, 158 + k * 30, gy - 117 - k * 14), fill=cw, width=12 + int(8 * hl_w))
+    # 光の線（アンテナの根元 → 地面の下 → 建物の下）
+    cf = (47, 201, 184) if hl_f > 0 else (120, 170, 165)
+    wf = 14 + int(10 * hl_f)
+    d.line((300, gy, 300, 470), fill=cf, width=wf); d.line((300, 470, 950, 470), fill=cf, width=wf); d.line((950, 470, 950, gy), fill=cf, width=wf)
+    if dot is not None:
+        x, y = dot; d.ellipse((x - 22, y - 22, x + 22, y + 22), fill=RED, outline=WHITE, width=6)
+
+
+def pip_route(t, p):
+    """09-15：電波は最初の少し（オレンジが光る）、ほとんどは地面の下の光の線（青緑が光る）。赤い点＝いまここ"""
+    im, d = _cv()
+    _route(d, hl_w=1.0 if t >= p["t_w"] else 0.0, hl_f=1.0 if t >= p["t_f"] else 0.0, dot=(300, 470))
+    return _done(im)
+
+
+def _route_dot(v):
+    """時計の値 → 「いまここ」の赤い点の場所（アンテナ 0.030 → 根元 → 地面の下 0.033 → 建物 0.045）"""
+    gy = 300
+    if v <= 0.030: return (300, gy - 190)
+    if v <= 0.033:
+        u = (v - 0.030) / 0.003; return (300, gy - 190 + (470 - gy + 190) * u)
+    u = min(1.0, (v - 0.033) / 0.012); return (300 + 650 * u, 470)
+
+
+def minimap_sprite(t):
+    """右上の時計の下の、小さな「いまここ」の地図（09-02 から出したまま）"""
+    v = round(clock_val(t), 3)
+    key = ("mini", v)
+    if key not in _cache:
+        im = Image.new("RGB", (1088, 612)); d = ImageDraw.Draw(im)
+        _route(d, dot=_route_dot(v))
+        sm = im.resize((300, 169), Image.LANCZOS)
+        fr = Image.new("RGBA", (308, 177), (255, 255, 255, 255)); fr.paste(sm, (4, 4)); _cache[key] = fr
+    return _cache[key]
+
+
+def pip_tir(t, p):
+    """10-05〜10-06：横から見た管。中の光の線が、かべの手前でかならずはね返る（ゆっくり 2 回）→ 管が曲がっても、はね返りながらついていく"""
+    im, d = _cv((236, 244, 250))
+    A = 0.0 if t < p["t_bend"] else min(1.0, (t - p["t_bend"]) / 1.2) * 110
+    R = 70
+    xs = list(range(40, 1060, 6))
+    c = lambda x: 306 + A * math.sin((x - 40) / 1020 * math.pi * 1.6)
+    up = [(x, c(x) - R) for x in xs]; dn = [(x, c(x) + R) for x in xs]
+    d.polygon(up + dn[::-1], fill=(200, 236, 244))
+    d.line(up, fill=(70, 150, 170), width=10); d.line(dn, fill=(70, 150, 170), width=10)
+    # 光：はね返り点を、かべの手前（R−10）で交互に
+    pts = []; x = 40; side = 1
+    while x <= 1060:
+        pts.append((x, c(x) + side * (R - 12))); x += 170; side = -side
+    prog = max(0.0, (t - p["t0"]) / 2.6)                     # 2.6 秒で右はしまで（はね返り 2 回が目で追える速さ）
+    if t >= p["t_bend"]: prog = 1.0 + 0.0
+    L_ = prog * (len(pts) - 1)
+    for i in range(len(pts) - 1):
+        if i >= L_: break
+        f = min(1.0, L_ - i); (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+        d.line((x0, y0, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f), fill=(255, 190, 30), width=10)
+        if f >= 1.0 and i + 1 < len(pts) - 1: d.ellipse((x1 - 14, y1 - 14, x1 + 14, y1 + 14), outline=(255, 120, 30), width=5)
+    return _done(im)
+
+
+def pip_earth(t, p):
+    """10-09：地球のまわりを、光の線が 1 周ずつ 5 周（数えるのが分かる速さ）"""
+    im, d = _cv((16, 26, 48))
+    cx, cy, r = 544, 306, 200
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(60, 120, 210))
+    for (ox, oy, rr) in ((-60, -40, 70), (70, 50, 60), (-20, 90, 40)): d.ellipse((cx + ox - rr, cy + oy - rr * 0.7, cx + ox + rr, cy + oy + rr * 0.7), fill=(90, 170, 100))
+    u = max(0.0, min(5.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"]) * 5.0))
+    n = int(u); fpart = u - n
+    for k in range(n): d.ellipse((cx - r - 18 - k * 10, cy - r - 18 - k * 10, cx + r + 18 + k * 10, cy + r + 18 + k * 10), outline=(255, 210, 90), width=4)
+    if n < 5:
+        rr = r + 18 + n * 10
+        d.arc((cx - rr, cy - rr, cx + rr, cy + rr), -90, -90 + 360 * fpart, fill=(255, 230, 120), width=10)
+    fr = _done(im)
+    cnt = min(5, n + (1 if fpart > 0.02 else 0))
+    if cnt:
+        spr, off = tag_sprite("%d 周" % cnt, 56, YEL); fr.alpha_composite(spr, (int(fr.width - spr.width - 14), 14))
+    return fr
+
+
+def pip_summary(t, p):
+    """11-04〜11-06：スマホ →（電波）→ アンテナ →（光の線）→ 携帯の会社の建物。言葉に合わせて 1 つずつ光る（出したまま）"""
+    im, d = _cv((236, 244, 250))
+    y = 300
+    _phone(d, 120, y - 10, 200)
+    _antenna(d, 520, y + 110, 260)
+    _bldg_icon(d, 930, y + 110, 240, 280)
+    a1 = t >= p["t1"]; a2 = t >= p["t2"]
+    cw = ORW if a1 else (220, 220, 220); cf = (47, 201, 184) if a2 else (220, 220, 220)
+    for k in range(5): d.line((210 + k * 50, y - 60, 240 + k * 50, y - 60), fill=cw, width=16)
+    d.polygon([(450, y - 80), (480, y - 60), (450, y - 40)], fill=cw)
+    d.line((580, y - 60, 790, y - 60), fill=cf, width=20); d.polygon([(790, y - 84), (826, y - 60), (790, y - 36)], fill=cf)
+    fr = _done(im)
+    if a1:
+        spr, off = tag_sprite("電波", 44, (255, 230, 200)); fr.alpha_composite(spr, (int(165 - spr.width / 2), 208))
+    if a2:
+        spr, off = tag_sprite("光の線", 44, (200, 244, 238)); fr.alpha_composite(spr, (int(400 - spr.width / 2), 208))
+    return fr
+
+
+PIPS = dict(wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary)
