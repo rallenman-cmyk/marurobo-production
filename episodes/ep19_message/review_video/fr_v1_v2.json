@@ -1,0 +1,100 @@
+{
+ "created_at": "2026-11-29T05:43:11Z",
+ "created_by": "ai",
+ "from_version": "MARU-MESSAGE-v1",
+ "to_version": "MARU-MESSAGE-v2",
+ "project_id": "MARU-MESSAGE",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx1cnqzzzpu4j901",
+   "comment_rev": 1,
+   "explain": "字幕を替える時刻を決める道具が、文の中の長い間（0.8 秒）を使わずに飛ばし、「友だちに」の途中の短い間で替えていました。長い間を飛ばしにくくして、「友だちに、」と言い終わった間で替わるようにしました。ずれを数える点検も足し、同じ種類の所を全体で探して一緒に直しました（この範囲では 03-04 と合わせて 2 か所）。",
+   "new_t": 5.9,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 5.9,
+   "original_t_end": null,
+   "original_text": "テロップの切り替わりがはやい",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx0om88r4pgnczb6",
+   "comment_rev": 1,
+   "explain": "「例えば」を外し、「かかる時間は、0.2秒ほどです。」にして、声を作り直しました。目安であることは 03-05 の「時計の数字は、0.2秒で届く場合の目安です」で言っています。",
+   "new_t": 37.6,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 37.6,
+   "original_t_end": null,
+   "original_text": "例えばはいらない、、かかる時間は0.2秒ほどにして",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx0oqdy1qe8i3ifs",
+   "comment_rev": 1,
+   "explain": "「右上の時計を見てください。」のあとの長い間を飛ばして、「いまは、」のあとで替えていました（0.8 秒遅い）。1 つ目と同じ道具の直しで、「見てください。」と言い終わった間で替わるようにしました。",
+   "new_t": 85.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 85.8,
+   "original_t_end": null,
+   "original_text": "テロップの切り替わりが遅い",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1cp7qm35vgg3va",
+   "comment_rev": 1,
+   "explain": "スタンプの板が 36 個のかけらにばらばらに割れて少し飛び散り、かけらが 1 つずつ列の場所へ飛んで、光る粒になるようにしました（かけら 1 つが粒 1 つ）。",
+   "new_t": 114.0,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 114,
+   "original_t_end": null,
+   "original_text": "スタンプがバラバラになって光の列になるようにして",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1cql99yu361wzm",
+   "comment_rev": 1,
+   "explain": "箱の上の面に暗い口を足し、ふたが開いているのが分かるよう上から見下ろすカメラにしました。粒が開いた口の上に集まってから、口へ落ちて入ります。箱が出るのを「小さな箱に」、粒が入るのを「すっと入りました」の言葉に合わせました。",
+   "new_t": 186.1,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 186.1,
+   "original_t_end": null,
+   "original_text": "箱の蓋開けたところから光が入るようにして",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1cs6gvwn27m2fm",
+   "comment_rev": 1,
+   "explain": "3 枚の札に絵を貼りました。あて先＝赤い印の立つ大きな建物、送り主＝まるロボの家、番号＝1 列に並んだ包みのうち、まん中に黄色の輪と矢印（「この 1 つ」）。3D の中に字は書かない決まりなので、字・数字は使っていません。",
+   "new_t": 255.1,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 255.1,
+   "original_t_end": null,
+   "original_text": "札それぞれにもイメージできるもの書いて、今の真っ白な状態じゃなくてね",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx1ctt65a9fdvobe",
+   "comment_rev": 1,
+   "explain": "後ろへひっくり返って（足が上）、起き上がる動きにしました。前の版で屋上でひっくり返ると体が消えたわけ（いちばん低い所の測りが、屋上の高さで毎回 21 m 持ち上げていた）を直しました。倒れる先に包みがないよう、台を 6 m に広げて包みの横へ降ります。",
+   "new_t": 329.9,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v2",
+   "original_t": 329.9,
+   "original_t_end": null,
+   "original_text": "ころんはひっくりかえるうごきにして",
+   "reason": ""
+  }
+ ]
+}
