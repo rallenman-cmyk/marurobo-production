@@ -28,7 +28,7 @@ def clock_keys():
          # 2章・3章：下りる・地面の下（0.030→0.033）→ 説明は止める → 光の線の中（→0.040）→ 止める → 建物を通りぬける（→0.045。11-07）
          (s("09-01") + 0.3, 0.030), (e("09-04"), 0.033), (s("10-01") + 0.3, 0.033), (e("10-03"), 0.040), (s("11-01") + 0.2, 0.040), (e("11-03"), 0.045),
          # 4章：分かれ道（→0.055）→ ルーターの説明は止める → のぞきながら進む（→0.062）→ 止める → 渡していく（→0.068）→ 行列で待つ（→0.080）→ 止める
-         (s("12-01") + 0.2, 0.045), (e("12-08"), 0.055), (s("13-01"), 0.055), (e("13-05"), 0.062), (s("13-09"), 0.062), (e("13-09"), 0.068),
+         (s("12-01") + 0.2, 0.045), (e("12-06"), 0.055), (s("13-01"), 0.055), (e("13-05"), 0.062), (s("13-09"), 0.062), (e("13-09"), 0.068),
          (s("14-01"), 0.068), (e("14-05"), 0.080)]
     return K
 
@@ -118,6 +118,7 @@ def ev_list():
     add(s("12-10") - 0.05, e("12-10") + 0.4, "pip", dict(f="wifibox", t0=s("12-10")))
     add(wp("13-03", "あれ") - 0.1, wp("13-03", "地図には") - 0.18, "bubble", dict(obj="maru_top", icon="?"))   # v4 の点検：地図の寄り（まるロボが映らない）に入ると、すみに出た → 寄りの前で消す
     add(wp("13-04", "やっぱり") + 0.1, wp("13-04", "やっぱり") + 1.7, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("13-03", "地図には") - 0.1, e("13-03") + 0.4, "pip", dict(f="nearonly", t0=wp("13-03", "地図には")))   # v4 のコメント「隣の道の表現わかりにくい」「13-07 の矢印みたいなのをここに」
     add(s("13-05") - 0.05, e("13-05") + 0.4, "pip", dict(f="maps3", t0=s("13-05")))
     add(s("13-06") + 0.3, s("13-06") + 1.9, "bubble", dict(pos=(800, 300), icon="!"))   # v4 の点検：寄りで頭の上に場所がなく、頭に重なった → 頭の右
     add(s("13-07") - 0.05, e("13-07") + 0.4, "pip", dict(f="nextarrow", t_a=wp("13-07", "となりのあの機械") - 0.1))
@@ -127,6 +128,8 @@ def ev_list():
     add(wp("14-08", "0.0025秒") - 0.1, e("14-10") + 0.4, "tag", dict(text="光の線だけなら 約 0.0025 秒", pos=(640, 420), size=48))
     add(wp("14-09", "0.2秒") - 0.1, e("14-10") + 0.4, "tag", dict(text="メッセージの旅：0.2 秒ほど", pos=(640, 496), size=48, bg=YEL))
     add(s("14-11") + 0.3, s("14-11") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("14-12") - 0.05, e("14-14") + 0.5, "chartscene", dict(t_l=wp("14-13", "光の線") - 0.1, t_w=wp("14-14", "電波") - 0.1,
+                                                      t_q=wp("14-14", "機械の前で待つ") - 0.1, t_c=wp("14-14", "機械の中で調べる") - 0.1))   # v4 のコメント「表に合わせて、シーンだとどこかを右側で」
     add(s("14-12") - 0.05, e("14-14") + 0.5, "chart", dict(t_l=wp("14-13", "光の線") - 0.1, t_w=wp("14-14", "電波") - 0.1,
                                                       t_q=wp("14-14", "機械の前で待つ") - 0.1, t_c=wp("14-14", "機械の中で調べる") - 0.1))
     add(s("14-15") - 0.05, e("14-15") + 0.4, "pip", dict(f="train", t0=s("14-15"), t_run=wp("14-15", "走っている") - 0.1, t_wait=wp("14-15", "乗りかえ") - 0.1))
@@ -153,7 +156,8 @@ def sfx_list():
     # 4章
     L.append((s("12-03") - 0.25, "slide", 0.2))                       # 包みが機械の前で止まる（すっ）
     L.append((s("12-05"), "pop", 0.25)); L.append((wp("12-09", "ルーター") - 0.1, "pi", 0.3)); L.append((s("12-10"), "pop", 0.25))
-    L.append((s("13-05"), "pop", 0.25)); L.append((wp("13-07", "となりのあの機械") - 0.1, "swish", 0.2))   # v4 の点検：「ぴっ」は声をよけて 0.38 秒前へずれ、矢印より先に鳴った → ずらさない「すっ」に; L.append((s("13-08"), "pop", 0.25))
+    L.append((wp("13-03", "地図には") - 0.1, "pop", 0.25)); L.append((s("13-05"), "pop", 0.25)); L.append((wp("13-07", "となりのあの機械") - 0.1, "swish", 0.2))   # v4 の点検：「ぴっ」は声をよけて 0.38 秒前へずれ、矢印より先に鳴った → ずらさない「すっ」に
+    L.append((s("13-08"), "pop", 0.25))
     L.append((s("14-07"), "pop", 0.25)); L.append((wp("14-08", "走っても") - 0.1, "zoom", 0.25)); L.append((wp("14-08", "0.0025秒") - 0.1, "pi", 0.3))
     L.append((wp("14-09", "0.2秒") - 0.1, "pop", 0.3)); L.append((s("14-12"), "pop", 0.25))
     for k_ in ("14-13:光の線", "14-14:電波", "14-14:機械の前で待つ", "14-14:機械の中で調べる"):
@@ -417,6 +421,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, map_sprite(), 30 + 278, 25 + 159, k, a)
         elif kind == "pip":
             _paste(base, PIPS[p["f"]](t, p), 30 + 278, 25 + 159, k, a)
+        elif kind == "chartscene":   # 帯グラフの右：いま足した帯が、旅のどこの時間かを、道すじの絵で光らせる（時計・地図（y 291 まで）の下）
+            _paste(base, chartscene_sprite(t, p), 1080, 418, k, a)
         elif kind == "chart":      # 14-12〜14-14：帯グラフ（字が多いので小窓より大きく。左上。時計・地図（x 935 より右）に重ねない）
             _paste(base, chart_sprite(t, p), 30 + 430, 25 + 225, k, a)
         elif kind == "minimap":
@@ -648,7 +654,7 @@ RX = [12, 40, 64, 88, 108, 130]; QN = 6       # scenes19.py の b_route と同�
 def net_x(t):
     """包み（まるロボ）の x。scenes19.py の b_route の K と同じ道すじ（右上の地図の赤い点に使う）"""
     STOP = [RX[0] - 3.0] + [x - 1.5 for x in RX[1:4]]; QX0 = RX[5] - 1.6 - 1.6 * QN; TQ = [s("14-03") + 0.3 + 2.4 * k for k in range(QN)]
-    K = [(s("12-01") - 1.0, -6.0), (s("12-03"), STOP[0]), (wp("12-08", "迷わず") - 0.1, STOP[0]), (s("13-01") - 0.4, STOP[1]),
+    K = [(s("12-01") - 1.0, -6.0), (s("12-03"), STOP[0]), (e("12-06") - 0.3, STOP[0]), (s("13-01") - 0.4, STOP[1]),
          (s("13-04") + 0.2, STOP[1]), (wp("13-04", "もう一度") - 0.4, STOP[2]), (s("13-05") - 0.1, STOP[2]), (s("13-05") + 1.0, STOP[3]),
          (s("13-09") + 0.3, STOP[3]), (e("13-09") + 0.4, QX0 - 6.0), (s("14-01") + 1.6, QX0)]
     for k in range(QN): K += [(TQ[k], QX0 + 1.6 * k), (TQ[k] + 0.6, QX0 + 1.6 * (k + 1))]
@@ -711,11 +717,11 @@ def pip_wifibox(t, p):
 
 
 def pip_maps3(t, p):
-    """13-05：機械の上の地図 3 枚を並べる（どれも、まん中の機械の印と、となりへの短い線だけ。3D の地図と同じ絵）"""
-    im, d = _cv((26, 42, 64))
+    """13-05：次の機械・その次の機械の地図も、13-03 と同じ形（となりまでの線だけ）。3 枚を並べる"""
+    im, d = _cv((236, 244, 250))
     for k in range(3):
-        mp = _img_path(os.path.join(TEX19, "router_map%d.png" % k)).resize((320, 320), Image.LANCZOS)
-        im.paste(mp, (34 + k * 352, 146))
+        d.rounded_rectangle((20 + k * 356, 140, 352 + k * 356, 470), radius=18, fill=WHITE, outline=(190, 198, 210), width=4)
+        _near_map(d, 30 + k * 356, 140, 0.30, town=False)
     return _done(im)
 
 
@@ -724,14 +730,37 @@ def _img_path(fp):
     return _cache[fp]
 
 
-def pip_nextarrow(t, p):
-    """13-07：まん中の機械と、となりの機械 3 台。その先は白い（知らない）。「となりのあの機械」で、1 台へだけ黄色の矢印"""
+def _near_map(d, ox=0.0, oy=0.0, sc=1.0, town=True):
+    """機械が知っている地図（13-03・13-05・13-07 で同じ絵）：まん中の機械（黄色のわく＝この機械）と、となりの機械 3 台への線だけ。
+    その先の友だちの町は、うすい点線と「？」（描いてない）。座標は 1088×612 の中、ox/oy/sc で小さく並べられる"""
+    P_ = lambda x, y: (ox + x * sc, oy + y * sc)
+    c = P_(500, 330); nb = [P_(200, 150), P_(220, 510), P_(800, 330)]
+    for q in nb: d.line((c[0], c[1], q[0], q[1]), fill=(150, 160, 178), width=max(4, int(12 * sc)))
+    if town:
+        tw = P_(990, 190)
+        for j in range(5):                                             # となりの先は、うすい点線で消えていく
+            x_ = nb[2][0] + (tw[0] - nb[2][0]) * (0.25 + j * 0.13); y_ = nb[2][1] + (tw[1] - nb[2][1]) * (0.25 + j * 0.13)
+            d.ellipse((x_ - 7, y_ - 7, x_ + 7, y_ + 7), fill=(205, 212, 222))
+        _house_icon(d, tw[0], tw[1] + 90 * sc, 1.5 * sc)                 # v5 の試し：家と「？」が小さく、友だちの町と分からない → 大きく
+        d.text((tw[0] + 2, tw[1] - 100 * sc), "？", font=D.font(int(130 * sc)), fill=RED, anchor="mm")
+    for q in nb: _router_icon(d, q[0], q[1], 0.8 * sc)
+    _router_icon(d, c[0], c[1], 1.1 * sc)
+    d.rounded_rectangle((c[0] - 92 * sc, c[1] - 60 * sc, c[0] + 92 * sc, c[1] + 60 * sc), radius=16 * sc, outline=YEL, width=max(4, int(12 * sc)))
+    return c, nb
+
+
+def pip_nearonly(t, p):
+    """13-03：機械の地図に描いてあるのは、となりの機械までの道だけ。友だちの町への道は描いてない（「？」）"""
     im, d = _cv((236, 244, 250))
-    c = (544, 330); nb = [(220, 160), (240, 500), (860, 300)]
-    for q in nb: d.line((c[0], c[1], q[0], q[1]), fill=(150, 160, 178), width=12)
-    for q in nb: _router_icon(d, q[0], q[1], 0.8)
-    _router_icon(d, c[0], c[1], 1.1)
-    if t >= p["t_a"]: _arrow(d, (c[0] + 90, c[1] - 6), (nb[2][0] - 80, nb[2][1] + 4), YEL, 22, 60)
+    _near_map(d)
+    return _done(im)
+
+
+def pip_nextarrow(t, p):
+    """13-07：13-03 と同じ地図。「となりのあの機械」で、1 台へだけ黄色の矢印"""
+    im, d = _cv((236, 244, 250))
+    c, nb = _near_map(d)
+    if t >= p["t_a"]: _arrow(d, (c[0] + 100, c[1] - 30), (nb[2][0] - 80, nb[2][1] - 30), ORANGE, 22, 60)
     return _done(im)
 
 
@@ -778,22 +807,30 @@ def pip_japan(t, p):
 
 
 def pip_train(t, p):
-    """14-15：左＝速い電車が短い線路をすっと走る。右＝乗りかえの駅のホームで待つ人たち（字なし）。言葉に合わせて、話している方を明るく"""
+    """14-15：電車のたとえ。「走っている時間は短く」＝電車が短い線路をすっと走って駅に止まる（すぐ着く）。
+    「乗りかえで待つ時間が長い」＝電車は止まったまま、人が降りてホームの列に並び、時計の針がぐるぐる回る（v4 のコメント「ずっと電車動いてる。乗り換えの話の時は乗り換えの動きに」）"""
     im, d = _cv((236, 244, 250))
-    run = p["t_run"] <= t < p["t_wait"]; wait = t >= p["t_wait"]
-    d.rectangle((40, 360, 500, 380), fill=(120, 110, 100))
-    u = ((t - p["t0"]) * 0.9) % 1.0; tx = 40 + 300 * u
-    d.rounded_rectangle((tx, 250, tx + 180, 350), radius=40, fill=WHITE, outline=BLUE, width=8)
-    for k in range(3): d.rectangle((tx + 30 + k * 45, 270, tx + 60 + k * 45, 300), fill=(170, 210, 240))
-    d.rectangle((tx, 316, tx + 180, 326), fill=BLUE)
-    d.rectangle((600, 420, 1060, 470), fill=(170, 176, 186)); d.line((560, 470, 1088, 470), fill=(120, 110, 100), width=10)
-    for k, c in enumerate(((230, 120, 90), (90, 150, 230), (240, 190, 60), (120, 190, 120))):
-        x = 660 + k * 110; d.ellipse((x - 24, 240, x + 24, 288), fill=(250, 214, 180)); d.rounded_rectangle((x - 32, 288, x + 32, 390), radius=16, fill=c); d.rectangle((x - 26, 390, x + 26, 420), fill=NAVY)
-    d.ellipse((820, 70, 940, 190), fill=WHITE, outline=NAVY, width=8); d.line((880, 130, 880, 88), fill=NAVY, width=8); d.line((880, 130, 912, 146), fill=NAVY, width=8)
-    if run or wait:
-        dim = Image.new("RGBA", im.size, (236, 244, 250, 0)); dd = ImageDraw.Draw(dim)
-        dd.rectangle((544, 0, 1088, 612) if run else (0, 0, 544, 612), fill=(236, 244, 250, 150))
-        im = Image.alpha_composite(im.convert("RGBA"), dim).convert("RGB")
+    d.line((0, 470, 1088, 470), fill=(120, 110, 100), width=12)
+    d.rectangle((600, 410, 1060, 464), fill=(170, 176, 186)); d.rectangle((620, 230, 1040, 248), fill=(150, 156, 166))
+    for x in (640, 1020): d.rectangle((x - 6, 248, x + 6, 410), fill=(150, 156, 166))
+    u = 0.0 if t < p["t_run"] else min(1.0, (t - p["t_run"]) / 1.2); u = 1 - (1 - u) ** 3     # 1.2 秒で駅まで走って止まる
+    tx = 20 + (390 - 20) * u
+    d.rounded_rectangle((tx, 360, tx + 200, 458), radius=40, fill=WHITE, outline=BLUE, width=8)
+    for k in range(3): d.rectangle((tx + 30 + k * 50, 380, tx + 64 + k * 50, 412), fill=(170, 210, 240))
+    d.rectangle((tx, 426, tx + 200, 436), fill=BLUE)
+    if p["t_run"] <= t < p["t_run"] + 1.2:                             # 走っている間だけ、うしろに速さの線
+        for k in range(3): d.line((tx - 120, 380 + k * 24, tx - 20, 380 + k * 24), fill=(150, 190, 230), width=8)
+    cols = ((230, 120, 90), (90, 150, 230), (240, 190, 60))
+    for k, c in enumerate(cols):                                         # 乗りかえ：電車から降りて、ホームの列へ歩いて並ぶ
+        v = 0.0 if t < p["t_wait"] else min(1.0, (t - p["t_wait"] - k * 0.25) / 1.0)
+        if v <= 0.0: continue
+        x0, x1 = 560, 720 + k * 110; x = x0 + (x1 - x0) * v; yb = 410
+        d.ellipse((x - 22, yb - 170, x + 22, yb - 126), fill=(250, 214, 180)); d.rounded_rectangle((x - 30, yb - 126, x + 30, yb - 30), radius=14, fill=c); d.rectangle((x - 24, yb - 30, x + 24, yb), fill=NAVY)
+    if t >= p["t_wait"]:                                                 # 時計：針がぐるぐる回る（待つ時間が長い）
+        ang = (t - p["t_wait"]) * 360 / 1.6
+        d.ellipse((780, 40, 920, 180), fill=WHITE, outline=NAVY, width=8)
+        d.line((850, 110, 850 + 52 * math.sin(math.radians(ang)), 110 - 52 * math.cos(math.radians(ang))), fill=RED, width=8)
+        d.line((850, 110, 850 + 30 * math.sin(math.radians(ang / 12)), 110 - 30 * math.cos(math.radians(ang / 12))), fill=NAVY, width=10)
     return _done(im)
 
 
@@ -819,5 +856,37 @@ def chart_sprite(t, p):
     return _cache[key]
 
 
-PIPS = dict(wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
+PIPS = dict(nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
             sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)
+
+
+def chartscene_sprite(t, p):
+    """14-12〜14-14：帯グラフの右の小さな道すじの絵（スマホ →電波→ アンテナ →光の線→ 機械（前に包みの行列・中を調べる虫めがね））。
+    いま足した帯と同じ色で、旅のその所だけを光らせる（ほかはうすい灰色）。字は入れない（44 より小さくなるため。色で左の帯とつなぐ）"""
+    keys = [("l", p["t_l"]), ("w", p["t_w"]), ("q", p["t_q"]), ("c", p["t_c"])]
+    on = None
+    for nm, tt in keys:
+        if t >= tt: on = nm
+    key = ("chartscene", on)
+    if key not in _cache:
+        W_, H_ = 360, 230; ss = 3
+        im = Image.new("RGB", (W_ * ss, H_ * ss), WHITE); d = ImageDraw.Draw(im)
+        g = (205, 210, 218)
+        col = lambda nm, c: c if on == nm else g
+        y = 150 * ss
+        _phone(d, 34 * ss, y - 10 * ss, 70 * ss)
+        cw = col("w", ORANGE)
+        for k in range(3): d.arc((40 * ss - (18 + 16 * k) * ss, y - 40 * ss - (18 + 16 * k) * ss, 40 * ss + (18 + 16 * k) * ss, y - 40 * ss + (18 + 16 * k) * ss), -50, 10, fill=cw, width=7 * ss)
+        _antenna(d, 120 * ss, y + 40 * ss, 110 * ss)
+        cl = col("l", (47, 201, 184))
+        d.line((120 * ss, y + 40 * ss, 250 * ss, y + 40 * ss), fill=cl, width=12 * ss)
+        cq = col("q", (90, 130, 220))
+        for k in range(3): d.rounded_rectangle(((206 - k * 26) * ss, y + 4 * ss, (226 - k * 26) * ss, y + 24 * ss), radius=3 * ss, fill=cq)
+        cc = col("c", (150, 110, 200))
+        d.rounded_rectangle((240 * ss, y - 14 * ss, 340 * ss, y + 40 * ss), radius=8 * ss, fill=(150, 160, 178) if on != "c" else (200, 180, 230), outline=(90, 98, 110), width=3 * ss)
+        d.ellipse((296 * ss, y - 66 * ss, 336 * ss, y - 26 * ss), outline=cc, width=7 * ss); d.line((300 * ss, y - 30 * ss, 282 * ss, y - 10 * ss), fill=cc, width=8 * ss)
+        im = im.resize((W_, H_), Image.LANCZOS)
+        fr = Image.new("RGBA", (W_ + 12, H_ + 12), (255, 255, 255, 255)); fr.paste(im, (6, 6)); ImageDraw.Draw(fr).rectangle((0, 0, W_ + 11, H_ + 11), outline=(200, 206, 214), width=2)
+        _cache[key] = fr
+    return _cache[key]
+

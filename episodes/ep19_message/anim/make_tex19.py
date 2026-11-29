@@ -177,6 +177,7 @@ def router_maps():
                 d.ellipse((xa - 5 * SS, ya - 5 * SS, xa + 5 * SS, ya + 5 * SS), fill=(205, 210, 216))
         d.rounded_rectangle((c - 44 * SS, c - 44 * SS, c + 44 * SS, c + 44 * SS), radius=10 * SS, fill=(80, 88, 100))
         d.ellipse((c - 14 * SS, c - 14 * SS, c + 14 * SS, c + 14 * SS), fill=(80, 230, 140))
+        d.rounded_rectangle((c - 62 * SS, c - 62 * SS, c + 62 * SS, c + 62 * SS), radius=14 * SS, outline=(255, 201, 40), width=12 * SS)   # v4 のコメント「隣の道の表現わかりにくい」→ 2D の小窓（_near_map）と同じ黄色のわく＝この機械
         im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "router_map%d.png" % k))
 
 

@@ -744,24 +744,17 @@ def b_route(cl):
     bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-25))); sn = bpy.context.object; sn.data.energy = 2.2
     for k in range(8):
         bpy.ops.object.light_add(type='AREA', location=(k * 20.0, -3, 9)); l_ = bpy.context.object; l_.data.energy = 1400; l_.data.size = 8
-    road = glow_mat("road", "#3FD9C8", 1.6); road_hi = glow_mat("road_hi", "#7FFFF0", 1.6); spark = glow_mat("spark", "#FFE58A", 6.0)
+    road = glow_mat("road", "#3FD9C8", 1.6); road_hi = glow_mat("road_hi", "#7FFFF0", 1.6)
     def seg(m, a, b, r=0.16):
         a = Vector(a); b = Vector(b); dv = b - a
         o = cyl(m, tuple((a + b) / 2), r, dv.length, verts=12); o.rotation_euler = Vector((0, 0, 1)).rotation_difference(dv.normalized()).to_euler(); return o
     seg(road, (-60, 0, 0.16), (RX[0], 0, 0.16))
     seg(road_hi, (RX[0], 0, 0.16), (200, 0, 0.16))                    # まっすぐ（光る道）
-    seg(glow_mat("road_gold", "#FFD86A", 2.2), (RX[0], 0, 0.16), (RX[0] + 30, 22, 0.16))   # 左へななめ（きらきら）。v4 の点検：ほかの道と同じ色で、きらきらに見えなかった → 金色
+    seg(road, (RX[0], 0, 0.16), (RX[0] + 30, 22, 0.16))               # 左へななめ（v4 のコメント「キラキラの線とそこに行きたい件、丸々カット」→ ほかと同じ道）
     seg(road, (RX[0], 0, 0.16), (RX[0] + 30, -26, 0.16))              # 右へななめ
     for x_ in RX[1:]:                                                   # ほかの分かれ道（短い枝）
         seg(road, (x_, 0, 0.16), (x_ + 14, 12, 0.16)); seg(road, (x_, 0, 0.16), (x_ + 12, -14, 0.16))
-    tm_ = s("12-06"); emit_key(road_hi, -100.0, 1.6); emit_key(road_hi, tm_ - 0.05, 1.6); emit_key(road_hi, tm_ + 0.35, 5.0); emit_key(road_hi, e("12-08") + 1.0, 5.0); emit_key(road_hi, e("12-08") + 2.0, 2.4)
-    rnd = random.Random(7)
-    for k in range(18):                                                 # きらきらの道の上を流れる粒
-        u0 = rnd.random(); sp_ = sphere(spark, (0, 0, 0.45), 0.22, seg=10)   # v4 の点検：0.09 では見えなかった
-        for j in range(0, 46):
-            tt = s("12-01") - 2 + j * 1.0; u = (u0 + j * 0.06) % 1.0
-            key(sp_, "location", tt, (RX[0] + 30 * u, 22 * u, 0.45), "LINEAR")
-    track("spark_road", empty((RX[0] + 12, 9, 0.5)), 0.0)
+    tm_ = s("12-06"); emit_key(road_hi, -100.0, 1.6); emit_key(road_hi, tm_ - 0.05, 1.6); emit_key(road_hi, tm_ + 0.35, 5.0); emit_key(road_hi, s("13-01") - 1.0, 5.0); emit_key(road_hi, s("13-01"), 2.4)
     # 機械（灰色の箱・前のランプ・上の地図）
     lamps = []
     for k, x_ in enumerate(RX):
@@ -777,7 +770,7 @@ def b_route(cl):
     STOP = [RX[0] - 3.0, RX[1] - 1.5, RX[2] - 1.5, RX[3] - 1.5]          # v4 の点検：2〜4 台目は 3 m 手前では遠く、上の地図をのぞいて見えなかった → 1.5 m 手前
     QX0 = RX[5] - 1.6 - 1.6 * QN                                       # 行列のいちばんうしろ（まるロボの包みが止まる所）
     STEP = 1.6; TQ = [s("14-03") + 0.3 + 2.4 * k for k in range(QN)]  # 先頭を送り出す時刻
-    K = [(s("12-01") - 1.0, -6.0), (s("12-03"), STOP[0]), (wp("12-08", "迷わず") - 0.1, STOP[0]), (s("13-01") - 0.4, STOP[1]),
+    K = [(s("12-01") - 1.0, -6.0), (s("12-03"), STOP[0]), (e("12-06") - 0.3, STOP[0]), (s("13-01") - 0.4, STOP[1]),
          (s("13-04") + 0.2, STOP[1]), (wp("13-04", "もう一度") - 0.4, STOP[2]), (s("13-05") - 0.1, STOP[2]), (s("13-05") + 1.0, STOP[3]),
          (s("13-09") + 0.3, STOP[3]), (e("13-09") + 0.4, QX0 - 6.0), (s("14-01") + 1.6, QX0)]
     for k in range(QN): K += [(TQ[k], QX0 + STEP * k), (TQ[k] + 0.6, QX0 + STEP * (k + 1))]
@@ -825,9 +818,7 @@ def b_route(cl):
     M.carry(s("12-01") - 1.4, e("14-16") + 2.0, lambda t: (px(t) + 6.0, 0.0, 0.0))
     M.confused(s("12-03") + 0.2)
     M.at(s("12-04"), look=-12); M.at(e("12-04"), look=0)
-    # きらきらの道（+x+y の方）を向いて、前へ乗り出す。face は 0 で −y（カメラの方）、＋で左回り（v4 の点検：前は −55 などで向きが逆だった）
-    M.at(s("12-07") + 0.1, face=110.0); M.lean(s("12-07") + 0.8, s("12-07") + 1.3, 18.0, hold=max(0.3, wp("12-08", "迷わず") - s("12-07") - 1.6))
-    M.at(wp("12-08", "迷わず") + 0.2, face=0.0); M.surprise(wp("12-08", "ぐいっと") - 0.1)
+    # （v4 のコメントで 12-07・12-08「きらきらの道が気になる → 引きもどされる」を台本ごと外した。face は 0 で −y（カメラの方）、＋で左回り）
     # のぞく：機械の方（前の右。face +29）を向いて前へ乗り出す。13-04〜13-05 は向いたまま進む（向き直りが 0.95 秒おくれたため。計画 MARU_LATE）
     M.at(s("13-01") + 0.1, face=29.0); M.lean(s("13-01") + 0.7, s("13-01") + 1.2, 22.0, hold=e("13-03") - s("13-01") - 1.6)
     # 13-03 の終わりで正面に戻さず、13-05 まで機械の方を向いたまま（戻して向き直すと 0.59 秒おくれたため）
@@ -937,8 +928,6 @@ CUTS = [
     ("G12b", None, s("12-02"), C((3.0, -9.5, 3.4), (11.0, -1.4, 0.9), 26), "F"),
     ("G12c", None, s("12-04"), C((6.4, -6.2, 2.4), (9.6, -1.2, 0.9), 30), "F"),
     ("G12e", None, s("12-06"), C((2.0, -14.0, 9.0), (18.0, 1.0, 0.0), 24), "F"),
-    ("G12f", None, s("12-07"), C((15.5, 5.0, 2.4), (10.0, 0.8, 1.0), 26), "F"),
-    ("G12g", None, wp("12-08", "迷わず") - 0.2, None, "F"),
     ("G12h", None, s("12-09"), C((31.0, -10.0, 3.4), (39.0, -1.5, 0.8), 26), "F"),
     ("G13", None, s("13-01"), C((34.8, -7.2, 3.8), (38.4, -2.2, 1.3), 28), "F"),
     ("G13b", None, wp("13-03", "地図には") - 0.15, C((39.4, -4.6, 5.2), (40.0, -2.7, 1.4), 32), "F"),   # 地図の寄りは「あれ？」のあと（v4 の点検：寄りの間に「？」が出て、まるロボが映らなかった）
@@ -1013,7 +1002,7 @@ def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
         return cam((q.x + dx, q.y + dy, q.z + dz), (q.x + tdx, q.y + tdy, q.z + tdz), lens)
     return mk
 
-CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G12g": _follow_pk(-4.0, -6.0, 3.0, 26, tz=1.0), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
+CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
 END_T = e("14-16") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
