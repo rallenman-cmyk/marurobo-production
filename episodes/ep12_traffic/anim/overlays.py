@@ -81,8 +81,8 @@ def ev_list():
     # 5章（S19〜S21）
     add(wp("19-01", "なぞ") - 0.0, e("19-01") + 0.5, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("19-02", "着く時刻") - 0.1, e("19-02") + 0.4, "tag", dict(text="着く時刻 17:40", obj="ph_eta", dy=0, size=48, bg=WHITE))
-    add(wp("19-03", "今") - 0.1, e("19-03") + 0.4, "tag", dict(text="今：すいている", obj="now_av", dy=-80, size=48, bg=GREEN, fg=WHITE))
-    add(wp("19-03", "30分後") - 0.1, e("19-03") + 0.4, "tag", dict(text="30分後は？", obj="now_av", dy=-170, size=52, bg=WHITE))
+    add(wp("19-03", "今") - 0.1, e("19-03") + 0.4, "tag", dict(text="今：すいている", obj="now_av", dx=90, dy=-80, size=48, bg=GREEN, fg=WHITE))
+    add(wp("19-03", "30分後") - 0.1, e("19-03") + 0.4, "tag", dict(text="30分後は？", obj="now_av", dx=90, dy=-170, size=52, bg=WHITE))
     add(wp("19-04", "どうして") + 0.1, e("19-04") + 0.5, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("20-02", "先週") - 0.1, e("20-02") + 0.3, "tag", dict(text="先週（同じ曜日・同じ時間）", obj="ghost1", dx=-360, dy=0, size=44, bg=WHITE))
     add(wp("20-03", "その前") - 0.1, e("20-03") + 0.3, "tag", dict(text="2週前", obj="ghost2", dx=-260, dy=0, size=46, bg=WHITE))
