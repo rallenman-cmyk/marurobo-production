@@ -1,13 +1,13 @@
-﻿まるロボ：PC で描く速さを比べる（1時間ほど。やることは2つだけ）
+﻿まるロボ：PC で描く速さを比べる（1時間半ほど。やることは2つだけ）
 
 ⓪ ほかの回の描画が動いていても大丈夫です（終わるのを自動で待ってから測ります）。
    ただし、測っている間は PC でほかの重い作業（ゲーム・動画の書き出しなど）をしないでください。時間が正しく測れません。
-① この marurobo_bench.zip を右クリック →「すべて展開」→ 展開先を  C:\marurobo  にする。
-   C:\marurobo\marurobo_bench ができれば OK です。
+① この marurobo_bench_v2.zip を右クリック →「すべて展開」→ 展開先を  C:\marurobo  にする。
+   C:\marurobo\marurobo_bench_v2 ができれば OK です。
 ② PowerShell を開いて、下の1行をコピーして貼り、Enter を押す。あとは放っておくだけ。
 
-$f = Get-ChildItem C:\marurobo -Recurse -Filter run_bench.ps1 | Select-Object -First 1; if ($f) { powershell -ExecutionPolicy Bypass -File $f.FullName } else { "marurobo_bench.zip を C:\marurobo に展開し直してください" }
+$f = Get-ChildItem C:\marurobo -Recurse -Filter run_bench_v2.ps1 | Select-Object -First 1; if ($f) { powershell -ExecutionPolicy Bypass -File $f.FullName } else { "marurobo_bench_v2.zip を C:\marurobo に展開し直してください" }
 
-・16本目の 3 カット（家・昼のお城・夜のお城）を 1 秒ずつ、設定を変えて 24 回描きます。動画には使いません。
-・終わると Google ドライブの marurobo_render\bench_v1 に自動で入ります。終わったらチャットで教えてください。
-・うまくいかないときは、C:\marurobo\render_log_bench.txt をチャットに貼ってください。
+・16本目の 3 カット（家・昼のお城・夜のお城）を 1 秒ずつ、設定を変えて 30 回（EEVEE も含む）描きます。動画には使いません。
+・終わると Google ドライブの marurobo_render\bench_v2 に自動で入ります。終わったらチャットで教えてください。
+・うまくいかないときは、C:\marurobo\render_log_bench_v2.txt をチャットに貼ってください。

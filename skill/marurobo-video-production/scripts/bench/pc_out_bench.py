@@ -30,3 +30,10 @@ import os as _os
 if _os.environ.get("MARU_NOISE"):
     sc.cycles.adaptive_threshold = float(_os.environ["MARU_NOISE"])
 print("BENCH samples=%d threshold=%.3f persist=%s" % (sc.cycles.samples, sc.cycles.adaptive_threshold, sc.render.use_persistent_data))
+# 速さの比べ（bench）だけで使う：MARU_ENGINE=eevee なら、同じ場面を EEVEE（速い描き方）で描く。細かさは --samples のまま
+if _os.environ.get("MARU_ENGINE") == "eevee":
+    sc.render.engine = "BLENDER_EEVEE_NEXT"
+    sc.eevee.taa_render_samples = sc.cycles.samples
+    sc.eevee.use_shadows = True
+    sc.eevee.use_raytracing = _os.environ.get("MARU_EEVEE_RT") == "1"
+    print("BENCH engine=EEVEE samples=%d" % sc.eevee.taa_render_samples)

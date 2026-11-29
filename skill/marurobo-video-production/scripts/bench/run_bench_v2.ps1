@@ -1,7 +1,7 @@
 ﻿# まるロボ：PC で描く速さを比べる（16本目の 3 カットを、いまの設定と軽い設定で 1 秒ずつ描く）
-#   使い方：はじめに.txt の 1 行を PowerShell に貼って Enter。1 時間ほどで終わる
-#   結果：C:\marurobo\marurobo_render\bench_v1（Google ドライブにもコピー）。表は bench_result.csv
-#   比べること：①描く細かさ（24・16・12）②ざらつきの許す幅 ③画面の大きさ ④1 本ごとの起動と場面を組む時間 ⑤同時に何本描くと速いか
+#   使い方：はじめに.txt の 1 行を PowerShell に貼って Enter。1 時間半ほどで終わる
+#   結果：C:\marurobo\marurobo_render\bench_v2（Google ドライブにもコピー）。表は bench_result.csv
+#   比べること：①描く細かさ（24・16・12）②ざらつきの許す幅 ③画面の大きさ ④1 本ごとの起動と場面を組む時間 ⑤同時に何本描くと速いか ⑥EEVEE（速い描き方）
 param([string]$Blender = "")
 $ErrorActionPreference = "Continue"
 $kit = Split-Path -Parent $PSScriptRoot
@@ -10,9 +10,9 @@ $env:MARU_REQUIRE_REAL = "1"
 $env:TEX16 = Join-Path $anim "tex16"
 $root = "C:\marurobo"
 if (-not (Test-Path $root)) { $root = Split-Path -Parent $kit }
-$out = Join-Path $root "render_bench_v1"
-$dst = Join-Path $root "marurobo_render\bench_v1"
-$log = Join-Path $root "render_log_bench.txt"
+$out = Join-Path $root "render_bench_v2"
+$dst = Join-Path $root "marurobo_render\bench_v2"
+$log = Join-Path $root "render_log_bench_v2.txt"
 $csv = Join-Path $out "bench_result.csv"
 New-Item -ItemType Directory -Force -Path $out, $dst | Out-Null
 
@@ -51,16 +51,17 @@ while ($true) {
 function Q([string]$s) { if ($s -match '\s') { return '"' + $s + '"' }; return $s }
 
 # 1 回分を描かせる（窓は出さない）。$findStory が真なら、story.blend を Blender に探させる
-function Start-One([string]$clip, [string]$tag, [int]$samples, [int]$w, [int]$h, [string]$noise, [bool]$findStory) {
+function Start-One([string]$clip, [string]$tag, [int]$samples, [int]$w, [int]$h, [string]$noise, [bool]$findStory, [string]$engine = "") {
   $od = Join-Path $out $tag
   New-Item -ItemType Directory -Force -Path $od | Out-Null
   if ($findStory) { Remove-Item Env:\MARU_BLEND -ErrorAction SilentlyContinue } else { $env:MARU_BLEND = $story.FullName }
   if ($noise) { $env:MARU_NOISE = $noise } else { Remove-Item Env:\MARU_NOISE -ErrorAction SilentlyContinue }
+  if ($engine) { $env:MARU_ENGINE = $engine } else { Remove-Item Env:\MARU_ENGINE -ErrorAction SilentlyContinue }
   $al = @("-b", "--factory-startup", "--python-exit-code", "1", "--python", (Q (Join-Path $anim "scenes.py")), "--", $clip, (Q $od),
           "--samples", "$samples", "--res", "$w", "$h", "--frames", "24", "47", "--gpu", "--video", "--fast")
   $bl = Join-Path $od ("{0}_blender.txt" -f $clip)
   $p = Start-Process -FilePath $blender -ArgumentList $al -RedirectStandardOutput $bl -RedirectStandardError (Join-Path $od ("{0}_err.txt" -f $clip)) -WindowStyle Hidden -PassThru
-  return @{ p = $p; clip = $clip; tag = $tag; bl = $bl; t0 = (Get-Date); samples = $samples; res = "${w}x${h}"; noise = $noise; find = $findStory; par = 1 }
+  return @{ p = $p; clip = $clip; tag = $tag; bl = $bl; t0 = (Get-Date); samples = $samples; res = "${w}x${h}"; noise = $noise; find = $findStory; par = 1; engine = $(if ($engine) { $engine } else { "cycles" }) }
 }
 
 # Blender の記録から、24 コマを描いた時間の合計（秒）とグラフィックボードの名前を読む
@@ -80,7 +81,7 @@ function Finish($r, [int]$par) {
   $mp4 = Join-Path (Join-Path $out $r.tag) ("{0}_0024-0047.mp4" -f $r.clip)
   $ok = (Test-Path $mp4) -and ($L.n -ge 24)
   $per = 0.0; if ($L.n -gt 0) { $per = $L.sum / $L.n }
-  $row = '{0},{1},{2},{3},{4},{5},{6},{7:F1},{8:F2},{9:F1},{10}' -f $r.tag, $r.clip, $r.samples, $r.res, $r.noise, $r.find, $par, $wall, $per, ($wall - $L.sum), $(if ($ok) { "ok" } else { "NG" })
+  $row = '{0},{1},{2},{3},{4},{5},{6},{7:F1},{8:F2},{9:F1},{10},{11}' -f $r.tag, $r.clip, $r.samples, $r.res, $r.noise, $r.find, $par, $wall, $per, ($wall - $L.sum), $(if ($ok) { "ok" } else { "NG" }), $r.engine
   Add-Content -Path $csv -Value $row -Encoding UTF8
   if ($ok) { Copy-Item $mp4 (Join-Path $dst ("{0}_{1}.mp4" -f $r.tag, $r.clip)) -Force }
   Copy-Item $r.bl (Join-Path $dst ("{0}_{1}_blender.txt" -f $r.tag, $r.clip)) -Force -ErrorAction SilentlyContinue
@@ -90,17 +91,19 @@ function Finish($r, [int]$par) {
 $clips = @("A02", "B06b", "N12")
 # 組：名前・細かさ・幅・高さ・ざらつきの幅・story.blend を探させるか
 $sets = @(
-  @("s24find", 24, 1920, 1080, "", $true),
-  @("s24", 24, 1920, 1080, "", $false),
-  @("s16", 16, 1920, 1080, "", $false),
-  @("s12", 12, 1920, 1080, "", $false),
-  @("s24n05", 24, 1920, 1080, "0.05", $false),
-  @("s24r1600", 24, 1600, 900, "", $false)
+  @("s24find", 24, 1920, 1080, "", $true, ""),
+  @("s24", 24, 1920, 1080, "", $false, ""),
+  @("s16", 16, 1920, 1080, "", $false, ""),
+  @("s12", 12, 1920, 1080, "", $false, ""),
+  @("s24n05", 24, 1920, 1080, "0.05", $false, ""),
+  @("s24r1600", 24, 1600, 900, "", $false, ""),
+  @("e16", 16, 1920, 1080, "", $false, "eevee"),
+  @("e32", 32, 1920, 1080, "", $false, "eevee")
 )
-Set-Content -Path $csv -Value "set,clip,samples,res,noise,find_story,parallel,wall_s,render_per_frame_s,startup_s,result" -Encoding UTF8
-Note ("はじめます：3 カット × {0} 組を 1 本ずつ、そのあと同時に 2 本・3 本。Blender：{1}" -f $sets.Count, $blender)
+Set-Content -Path $csv -Value "set,clip,samples,res,noise,find_story,parallel,wall_s,render_per_frame_s,startup_s,result,engine" -Encoding UTF8
+Note ("はじめます（v2）：3 カット × {0} 組を 1 本ずつ、そのあと同時に 2 本・3 本。Blender：{1}" -f $sets.Count, $blender)
 $tAll = Get-Date
-foreach ($s in $sets) { foreach ($c in $clips) { Finish (Start-One $c $s[0] $s[1] $s[2] $s[3] $s[4] $s[5]) 1 } }
+foreach ($s in $sets) { foreach ($c in $clips) { Finish (Start-One $c $s[0] $s[1] $s[2] $s[3] $s[4] $s[5] $s[6]) 1 } }
 # 同時に描く本数：同じ 3 カットを、同時に 2 本・3 本で描いて、かかった時間を比べる
 foreach ($par in 2, 3) {
   $t0 = Get-Date
@@ -111,6 +114,6 @@ foreach ($par in 2, 3) {
 Copy-Item $csv $dst -Force
 Copy-Item $log $dst -Force -ErrorAction SilentlyContinue
 $g = @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { $_.Root }) + @($env:USERPROFILE) | ForEach-Object { foreach ($nm in "マイドライブ", "My Drive") { Join-Path $_ $nm } } | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($g) { $gd = Join-Path $g "marurobo_render"; New-Item -ItemType Directory -Force -Path $gd | Out-Null; Copy-Item $dst $gd -Recurse -Force; Note ("Google ドライブ（{0}\bench_v1）にコピーしました" -f $gd) }
+if ($g) { $gd = Join-Path $g "marurobo_render"; New-Item -ItemType Directory -Force -Path $gd | Out-Null; Copy-Item $dst $gd -Recurse -Force; Note ("Google ドライブ（{0}\bench_v2）にコピーしました" -f $gd) }
 [void][Maru.Power]::SetThreadExecutionState([uint32]2147483648)
 Note ("ぜんぶ終わりました（{0:F0} 分）。チャットで知らせてください" -f ((Get-Date) - $tAll).TotalMinutes)
