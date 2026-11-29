@@ -200,7 +200,7 @@ class MaruR:
                 t0_ = t
                 up_ = lambda u, t0_=t0_: mm.env(u, t0_, 0.45, 0.0, 0.35)
                 dn_ = lambda u, t0_=t0_: mm.env(u, t0_ + 0.45, 0.9, 0.7, 0.9)
-                p.layer(t0_, t0_ + 3.2, lambda u, up_=up_, dn_=dn_: {"lift": 0.05 * up_(u) - 0.22 * dn_(u), "pitch": -5.0 * up_(u) + 14.0 * dn_(u),
+                p.layer(t0_, t0_ + 3.2, lambda u, up_=up_, dn_=dn_: {"lift": 0.06 * up_(u) - 0.28 * dn_(u), "pitch": -6.0 * up_(u) + 16.0 * dn_(u),
                                                                        "ant": 22.0 * dn_(u), "gaze_pitch": -14.0 * dn_(u), "iris": -0.25 * dn_(u), "light": 0.35 * dn_(u)})   # 試しの絵：沈み 4 cm では目が 10 画素しか動かなかった → 9 cm
                 p.no_blink.append((t0_ - 0.3, t0_ + 3.3))
             elif kind == "lookup":                         # 12本目 v3 の点検：lean は t0〜t1 の全部をかけて傾くので、長い区間では動いて見えなかった → 0.6 秒でそらして止め、目も上へ
