@@ -62,7 +62,11 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 10)):
             for p in pts:
                 lp = inv @ p
                 if thin:
-                    if all(blo[i] + 0.003 < lp[i] < bhi[i] - 0.003 for i in range(3)): hit += 1
+                    # 19本目 v3 の点検：うすい輪（電波の輪・管の中の輪）は、箱の中に輪の穴も入るので、穴を通る物を「入った」と数えていた
+                    #   → 箱の中で、しかも形の面から板の厚さより近い点だけを数える（うすい板なら、中の点は必ず面の近く）
+                    if all(blo[i] + 0.003 < lp[i] < bhi[i] - 0.003 for i in range(3)):
+                        ok2, loc2, _n2, _ = s.closest_point_on_mesh(lp)
+                        if ok2 and (s.matrix_world.to_3x3() @ (loc2 - lp)).length <= max(0.03, min(s.dimensions)): hit += 1
                     continue
                 ok_, loc_, nor_, _ = s.closest_point_on_mesh(lp)
                 if not ok_: continue

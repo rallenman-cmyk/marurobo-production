@@ -623,7 +623,8 @@ def b_down(cl):
     # まるロボ（包みの上に乗ったまま）
     M = MaruR((0, 0, 30.0 + TOPZ + 0.025), face=-60.0, s=BS)
     lt_ = bpy.data.lights.new("pk_light", "POINT"); lt_.energy = 350; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light", lt_); bpy.context.scene.collection.objects.link(lo_)
-    lo_.parent = pk; lo_.location = (1.2, -1.6, 2.6)                     # 試しの絵：柱の中で、まるロボが暗くて見えなかった → 包みと一緒に動く明かり; track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    lo_.parent = pk; lo_.location = (1.2, -1.6, 2.6)                     # 試しの絵：柱の中で、まるロボが暗くて見えなかった → 包みと一緒に動く明かり
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)   # v3 の点検：明かりを足したとき、この行が覚え書きの後ろに入って動かず、吹き出しが出なかった
     M.lean(s("09-01") - 0.5, s("09-01") - 0.2, 8.0, hold=1.0)
     def off(t): q = pos(t); return (q.x, q.y, q.z - 30.0)
     M.carry(s("09-01") - 0.9, f1 + 0.4, off)
@@ -642,14 +643,15 @@ BX0, BX1 = 150.0, 212.0          # 建物の x の範囲
 
 
 def b_glass(cl):
+    ZE = -1.0                        # 包みの下の面の高さ（管のじくは 0。まるロボのアンテナの先まで管の中に入る高さ）
     world("#06121E", 1.0)
-    _hollow(mat("tube_glass", "#7FD9E8", rough=0.1, emit=0.25, alpha=0.3), (110.0, 0, 0), TB_R, 220.0, rot=(0, R(90), 0), verts=64)
+    _hollow(mat("tube_glass", "#7FD9E8", rough=0.1, emit=0.25, alpha=0.3), (BX0 / 2, 0, 0), TB_R, BX0, rot=(0, R(90), 0), verts=64)   # 建物の前のかべまで（v3 の点検：建物の中までのびて、中の絵が青くかすんだ）
     for m_ in bpy.data.materials:
         if m_.name.startswith("tube_glass"):
             try: m_.blend_method = "BLEND"
             except Exception: pass
     ringm = glow_mat("tube_ring", "#9FE6FF", 1.2)
-    for k in range(50):
+    for k in range(int(BX0 / 3.0)):
         bpy.ops.mesh.primitive_torus_add(major_radius=TB_R - 0.03, minor_radius=0.025, location=(k * 3.0, 0, 0), rotation=(0, R(90), 0)); bpy.context.object.data.materials.append(ringm)
     # 建物（窓のない灰色の箱。管が前のかべを通る）・中の機械の棚
     gm = mat("bldg_wall", "#9AA3AD", rough=0.8)
@@ -672,24 +674,24 @@ def b_glass(cl):
     bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-30))); sn = bpy.context.object; sn.data.energy = 3.5
     cube(mat("e_ground", "#4A5560", rough=0.9), (BX0 - 20, 0, -7.2), (140, 120, 0.4))              # 試しの絵：建物の外が真っ黒だった → 地面と日の光
     # 包み（光になっている）の道すじ：ジグザグ（右・左のかべではね返る）→ 止まる → 建物へ → 棚の間を通りぬける
-    pk, lid, tags = packet((0, 0, -0.5)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    pk, lid, tags = packet((0, 0, ZE)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
     pm_ = bpy.data.materials.get("pk_body"); emit_key(pm_, -100.0, 3.0) if pm_ else None
-    t0 = s("10-01") + 1.6; ts = s("10-04") + 0.05; V = 6.0; A = TB_R - 0.5 - 0.45; PER = 1.8
+    t0 = s("10-01") + 1.6; ts = s("10-04") + 0.05; V = 6.0; A = 1.15; PER = 1.8   # v3 の点検：アンテナの先が管のかべから 0.25 m 出た → 道を管のまん中へ下げ（ZE）、ジグザグの幅を 1.15 m に
     xs = 2.0 + V * (ts - 0.3 - t0)
     t3 = s("11-01") + 0.2; t4 = s("11-02") - 0.3; t5 = s("11-03") - 0.1; t6 = e("11-03"); XB = BX0 + 2.0; XE = BX1 - 8.0
     tri = lambda u: 4 * abs(u - math.floor(u + 0.5)) - 1.0           # −1〜1 の三角波
     def pos(t):
-        if t <= t0: return Vector((2.0, 0, -0.5))
-        if t <= ts - 0.3: return Vector((2.0 + V * (t - t0), -A * tri((t - t0) / PER + 0.25), -0.5))
+        if t <= t0: return Vector((2.0, 0, ZE))
+        if t <= ts - 0.3: return Vector((2.0 + V * (t - t0), -A * tri((t - t0) / PER + 0.25), ZE))
         if t <= ts + 0.3:
             u = (t - ts + 0.3) / 0.6; y0 = -A * tri((ts - 0.3 - t0) / PER + 0.25)
-            return Vector((xs + V * 0.3 * u * (2 - u), y0 * (1 - u * u * (3 - 2 * u)), -0.5))
+            return Vector((xs + V * 0.3 * u * (2 - u), y0 * (1 - u * u * (3 - 2 * u)), ZE))
         xs2 = xs + V * 0.3
-        if t <= t3: return Vector((xs2, 0, -0.5))
-        if t <= t4: u = (t - t3) / (t4 - t3); u = u * u * (3 - 2 * u); return Vector((xs2 + (XB - xs2) * u, 0.6 * math.sin((t - t3) * 2 * math.pi / 1.2), -0.5))
-        if t <= t5: u = (t - t4) / (t5 - t4); return Vector((XB + 8.0 * u, 0, -0.5))
-        if t <= t6: u = (t - t5) / (t6 - t5); u = u * (2 - u); return Vector((XB + 8.0 + (XE - XB - 8.0) * u, 0, -0.5))
-        return Vector((XE, 0, -0.5))
+        if t <= t3: return Vector((xs2, 0, ZE))
+        if t <= t4: u = (t - t3) / (t4 - t3); u = u * u * (3 - 2 * u); return Vector((xs2 + (XB - xs2) * u, 0.6 * math.sin((t - t3) * 2 * math.pi / 1.2), ZE))
+        if t <= t5: u = (t - t4) / (t5 - t4); return Vector((XB + 8.0 * u, 0, ZE))
+        if t <= t6: u = (t - t5) / (t6 - t5); u = u * (2 - u); return Vector((XB + 8.0 + (XE - XB - 8.0) * u, 0, ZE))
+        return Vector((XE, 0, ZE))
     n_ = int((e("11-07") + 2.0 - (t0 - 0.5)) * FPS)
     for k in range(n_ + 1):
         tt = t0 - 0.5 + k / FPS; key(pk, "location", tt, tuple(pos(tt)), "LINEAR")
@@ -713,10 +715,11 @@ def b_glass(cl):
     ev(t3, "zoom", 0.3, "packet"); ev(t5, "swish", 0.3, "packet")
     track("bldg", empty((BX0, 0, 4.0)), 0.0)
     # まるロボ（+x を向いて乗る）
-    M = MaruR((2.0, 0, -0.5 + TOPZ + 0.025), face=0.0, s=BS)
+    M = MaruR((2.0, 0, ZE + TOPZ + 0.025), face=0.0, s=BS)
     lt_ = bpy.data.lights.new("pk_light2", "POINT"); lt_.energy = 400; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light2", lt_); bpy.context.scene.collection.objects.link(lo_)
-    lo_.parent = pk; lo_.location = (1.6, -1.0, 2.2)                     # 試しの絵：管の中で、まるロボが暗い灰色だった; track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
-    def off(t): q = pos(t); return (q.x - 2.0, q.y, q.z + 0.5)
+    lo_.parent = pk; lo_.location = (1.6, -1.0, 2.2)                     # 試しの絵：管の中で、まるロボが暗い灰色だった
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)   # v3 の点検：明かりを足したとき、この行が覚え書きの後ろに入って動かず、吹き出しが出なかった
+    def off(t): q = pos(t); return (q.x - 2.0, q.y, q.z - ZE)
     M.carry(t0 - 0.5, e("11-07") + 2.0, off)
     M.lean(t0 + 0.2, t0 + 0.6, 10.0, hold=2.5)
     M.wobble(s("10-03") + 0.1, e("10-03") + 0.2, deg=14, period=PER)

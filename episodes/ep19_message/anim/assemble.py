@@ -172,7 +172,12 @@ LOG, FR = {}, {}
 for nm in list(ORDER) + sorted(PIP_ONLY):
     d = os.path.join(RD, nm)
     lg = os.path.join(d, nm + "_log.json")
-    if os.path.exists(lg): LOG[nm] = json.load(open(lg))
+    if os.path.exists(lg):
+        LOG[nm] = json.load(open(lg))
+        # 19本目 v3 の点検：clips.json（カットの範囲の表）が古いまま組み立て、足したカットが入らず・声を作り直したカットが 0.2 秒ずれていた
+        #   → 描いた記録の始まり・終わりが表とちがえば止める（カットや声の時刻を変えたら、--list で表を作り直し、ちがうカットを描き直す）
+        if abs(LOG[nm]["t0"] - CL[nm][0]) > 0.02 or LOG[nm]["t1"] < CL[nm][1] - 0.02:
+            raise SystemExit("カットの表と描いた記録がちがう：%s 記録 %.2f〜%.2f 表 %.2f〜%.2f（表を --list で作り直したか・描き直したかを見る）" % (nm, LOG[nm]["t0"], LOG[nm]["t1"], CL[nm][0], CL[nm][1]))
     fs = sorted(glob.glob(os.path.join(d, nm + "_[0-9]*.png")))
     FR[nm] = {int(os.path.basename(f)[len(nm) + 1:-4]): f for f in fs}
 _img = {}
