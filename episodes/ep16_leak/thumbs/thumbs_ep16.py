@@ -43,12 +43,34 @@ PLANS = {
         "torn there). A tiny drawing of a box with a teal name tag rides on the path. The small 3D robot stands ON the map near the castle, "
         "looking along the path toward the dark edge (robot about 24% of the image height). A red circle around the spot where the path "
         "vanishes into the dark edge. "),
+
+ # 2026-11-29 ユーザー「名札は動画見ないと分かんない」→ だれでも分かる物で。「124で」＝B1・B2・B4
+ # B1 おわびのメール：スマホに流出のお知らせ、そこから個人情報の紙が闇へ吸い出される
+ "B1": ("Bright clean room, daytime. A LARGE modern smartphone stands upright in the right-center, facing the camera; its screen shows a plain "
+        "email app with one opened email whose subject line reads exactly 「お客様情報流出のお知らせ」 in bold black Japanese text, the email body "
+        "below is only grey placeholder lines. From the phone screen, several white paper forms are being sucked out and fly away toward the "
+        "upper right into a swirling dark void; each form has small printed Japanese labels 氏名 / 住所 / 電話番号 with grey blurred lines as the "
+        "values (no real data). The small robot stands on the desk at the lower left, frozen in shock, eye wide (robot about 24% of the image "
+        "height). A red circle around the email subject line. "),
+ # B2 身分証が闇へ：ノートパソコンの画面から、免許証のような身分証が黒い手で引き出される。まるロボが追う
+ "B2": ("Bright clean desk, daytime. An open laptop in the center-right; out of its screen, a black shadow hand pulls a LARGE generic ID card "
+        "(like a driver's licence: a blue-green card with a grey person silhouette photo, the label 氏名 and 住所 in small Japanese text, all "
+        "other fields are blurred grey lines, no real data, no flag or emblem) away toward a dark swirling hole at the upper right. The small "
+        "robot leaps from the desk on the left toward the card, eye wide (robot about 24% of the image height), just out of reach. A red circle "
+        "around the ID card. "),
+ # B4 ハッカーの手の中：フードの影が、顔写真つきの会員情報の画面を見る。まるロボが後ろからのぞく
+ "B4": ("A dim but clearly lit room with cool blue screen light. A hooded shadow hacker figure (no face visible, seen from behind and the side) "
+        "sits at a desk with a large monitor. The monitor shows a clean 'member information' page: a grey person silhouette photo, and rows "
+        "with Japanese labels 氏名 / 住所 / 電話番号 / メール, each value only a grey blurred bar (no real data); many more such pages are "
+        "stacked behind it on the screen. The small robot peeks from behind the edge of the chair at the lower left, eye wide (robot about 22% "
+        "of the image height). A red circle around the member information page. "),
 }
 REFS = ["robot_front", "robot_34", "robot_side", "robot_antenna"]
 
 
 def prompt(name):
-    return T.band_block(BAND) + "\n" + STYLE + "\n" + PLANS[name] + TAG + THIEF + "\n\n" + ROBOT
+    extra = TAG + THIEF if name.startswith("A") else THIEF
+    return T.band_block(BAND) + "\n" + STYLE + "\n" + PLANS[name] + extra + "\n\n" + ROBOT
 
 
 if __name__ == "__main__":
