@@ -81,23 +81,23 @@ def ev_list():
     # 5章（S19〜S21）
     add(wp("19-01", "なぞ") - 0.0, e("19-01") + 0.5, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("19-02", "着く時刻") - 0.1, e("19-02") + 0.4, "tag", dict(text="着く時刻 17:40", obj="ph_eta", dy=0, size=48, bg=WHITE))
-    add(wp("19-03", "今") - 0.1, e("19-03") + 0.4, "tag", dict(text="今：すいている", obj="av_mid", dy=-80, size=48, bg=GREEN, fg=WHITE))
-    add(wp("19-03", "30分後") - 0.1, e("19-03") + 0.4, "tag", dict(text="30分後は？", obj="av_mid", dy=-170, size=52, bg=WHITE))
+    add(wp("19-03", "今") - 0.1, e("19-03") + 0.4, "tag", dict(text="今：すいている", obj="now_av", dy=-80, size=48, bg=GREEN, fg=WHITE))
+    add(wp("19-03", "30分後") - 0.1, e("19-03") + 0.4, "tag", dict(text="30分後は？", obj="now_av", dy=-170, size=52, bg=WHITE))
     add(wp("19-04", "どうして") + 0.1, e("19-04") + 0.5, "bubble", dict(obj="maru_top", icon="?"))
-    add(wp("20-02", "先週") - 0.1, e("20-02") + 0.3, "tag", dict(text="先週（同じ曜日・同じ時間）", obj="ghost1", dx=230, dy=-40, size=46, bg=WHITE))
-    add(wp("20-03", "その前") - 0.1, e("20-03") + 0.3, "tag", dict(text="2週前", obj="ghost2", dx=120, dy=-60, size=46, bg=WHITE))
-    add(wp("20-03", "そのまた") - 0.1, e("20-03") + 0.3, "tag", dict(text="3週前", obj="ghost3", dx=120, dy=-110, size=46, bg=WHITE))
+    add(wp("20-02", "先週") - 0.1, e("20-02") + 0.3, "tag", dict(text="先週（同じ曜日・同じ時間）", obj="ghost1", dx=-360, dy=0, size=44, bg=WHITE))
+    add(wp("20-03", "その前") - 0.1, e("20-03") + 0.3, "tag", dict(text="2週前", obj="ghost2", dx=-260, dy=0, size=46, bg=WHITE))
+    add(wp("20-03", "そのまた") - 0.1, e("20-03") + 0.3, "tag", dict(text="3週前", obj="ghost3", dx=-260, dy=0, size=46, bg=WHITE))
     add(wp("20-04", "夕方") - 0.1, e("20-04") + 0.3, "tag", dict(text="夕方5時ごろ", obj="jam_ahead", dy=-110, size=52, bg=YEL))
     add(wp("20-04", "毎週") - 0.2, e("20-04") + 0.3, "ring", dict(obj="jam_ahead", r=60, col=YEL))
     add(s("20-05") + 0.1, wp("20-05", "合わせ") - 0.2, "tag", dict(text="これまで", obj="ghost3", dx=120, dy=-80, size=48, bg=WHITE))
-    add(wp("20-05", "今の") - 0.1, wp("20-05", "合わせ") - 0.2, "tag", dict(text="今", obj="av_mid", dy=-40, size=52, bg=WHITE))
+    add(wp("20-05", "今の") - 0.1, wp("20-05", "合わせ") - 0.2, "tag", dict(text="今", obj="now_pt", dy=-40, size=52, bg=WHITE))
     add(wp("20-06", "この先") + 0.4, e("20-06") + 0.3, "tag", dict(text="この先を予測", obj="pred_end", dy=-90, size=48, bg=WHITE))
     add(wp("21-01", "これまで") - 0.1, e("21-01") + 0.3, "tag", dict(text="これまで だけ？", obj="ghost3", dx=150, dy=-80, size=48, bg=WHITE))
     add(s("21-03") + 0.42, e("21-03") + 0.4, "jamtimes", dict())   # v5 の点検：カメラの替わり目（0.35 秒）の間に、前の場面（まるロボ）の上へ小さな図が出ていた → 替わり終わってから
     add(wp("21-04", "両方") - 0.1, e("21-04") + 0.3, "tag", dict(text="今 ＋ これまで → 予測", pos=(640, 110), size=52, bg=WHITE))
     add(wp("21-05", "着く時刻") - 0.1, e("21-05") + 0.4, "tag", dict(text="着く時刻 17:40", obj="ph_eta", dy=0, size=48, bg=WHITE))
     add(wp("21-05", "97") - 0.1, e("21-05") + 0.4, "tag", dict(text="97%以上の移動で正確", pos=(640, 110), size=60, bg=YEL))
-    add(wp("21-05", "2020") - 0.1, e("21-05") + 0.4, "tag", dict(text="2020年の発表", pos=(640, 210), size=46, bg=WHITE))
+    add(wp("21-05", "2020") - 0.1, e("21-05") + 0.4, "tag", dict(text="2020年の発表", pos=(330, 230), size=46, bg=WHITE))   # v5 の点検：着く時刻の札と重なった → 左へ
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "オフに", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))

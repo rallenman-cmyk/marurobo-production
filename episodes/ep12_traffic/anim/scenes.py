@@ -460,7 +460,7 @@ def b_jam(par):
         key(g_, "location", t_mg, (0.0, 0.0, 0.0)); key(g_, "location", t_mg + 1.2, (0.0, 0.0, -dz_ + 0.15))
         key(g_, "location", t_up2, (0.0, 0.0, -dz_ + 0.15)); key(g_, "location", t_up2 + 0.9, (0.0, 0.0, 0.0))
         key(g_, "location", t_mg2, (0.0, 0.0, 0.0)); key(g_, "location", t_mg2 + 1.2, (0.0, 0.0, -dz_ + 0.15))
-        track("ghost%d" % (k_ + 1), empty((-185.0, 0.0, SKY_H + dz_)), 0.0)
+        track("ghost%d" % (k_ + 1), empty((0.0, 120.0, SKY_H + dz_)), 0.0)   # v5 の点検：大通りのはし（-185）はカメラの外で、層の札が出なかった → この先の道の上（層が重なって見える所。projpts.py で D51・D53・D55 の画面の中を確かめた）
         ev(t0_ + 0.05, "float" if k_ == 0 else "pop", 0.25, "")
     # 重なった瞬間の白い光（20-05・21-04）
     for t_f in (t_mg + 1.2, t_mg2 + 1.2):
@@ -520,6 +520,7 @@ def b_jam(par):
         pp_ = cube(wm, (bx, by, SKY_H + 4.0), (1.4, 1.4, 8.0)); hide_key(pp_, -100.0, True); hide_key(pp_, t0_, False); hide_key(pp_, t1_, True)
     track("br_a", empty((-100.0, 0.0, SKY_H)), 0.0); track("br_b", empty((0.0, 120.0, SKY_H)), 0.0)
     track("av_mid", empty((-100.0, 0.0, SKY_H)), 0.0); track("jam_mid", empty((0.0, 95.0, SKY_H)), 0.0)
+    track("now_av", empty((15.0, 0.0, SKY_H)), 0.0); track("now_pt", empty((0.0, 60.0, SKY_H)), 0.0)   # v5 の点検：19-03・20-05 の札の印（av_mid は D50・D53 の画面の外だった）
     ev(t4, "pop", 0.25, ""); ev(t5, "pop", 0.25, "")
     fm = glow_mat("frame", "#BFE6FF", 4.0); fm2 = glow_mat("frame2", "#BFE6FF", 9.0)   # v3 の確認役 2 回目：クリーム色の枠と光が「黄色＝少しゆっくり」とまざった → うすい水色
     t6 = wp("13-06", "同じ") - 0.1; t7 = s("13-07") + 0.2
