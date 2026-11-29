@@ -36,4 +36,26 @@ if _os.environ.get("MARU_ENGINE") == "eevee":
     sc.eevee.taa_render_samples = sc.cycles.samples
     sc.eevee.use_shadows = True
     sc.eevee.use_raytracing = _os.environ.get("MARU_EEVEE_RT") == "1"
-    print("BENCH engine=EEVEE samples=%d" % sc.eevee.taa_render_samples)
+    if _os.environ.get("MARU_EEVEE_GI") == "1":
+        # 光の跳ね返り（画面の中で近くの物から回る光）を入れる。Cycles の明るさに近づけるため
+        sc.eevee.use_raytracing = True
+        sc.eevee.use_fast_gi = True
+        sc.eevee.fast_gi_method = "GLOBAL_ILLUMINATION"
+        sc.eevee.fast_gi_distance = float(_os.environ.get("MARU_GI_DIST", "0"))
+        sc.eevee.ray_tracing_options.resolution_scale = "2"
+        sc.eevee.ray_tracing_options.trace_max_roughness = 0.5
+    if _os.environ.get("MARU_EEVEE_PROBE") == "1":
+        # 部屋の中に回る光を、描く前に計算しておく（光の箱＝irradiance volume を、見えている物の範囲に置いて焼く）
+        import mathutils as _mu, time as _tm
+        _ms = [o for o in sc.objects if o.type == "MESH" and not o.hide_render and max(o.dimensions) < 60]
+        _pts = [o.matrix_world @ _mu.Vector(c) for o in _ms for c in o.bound_box]
+        _lo = _mu.Vector([min(p[i] for p in _pts) for i in range(3)]); _hi = _mu.Vector([max(p[i] for p in _pts) for i in range(3)])
+        _bpy.ops.object.lightprobe_add(type="VOLUME", location=(_lo + _hi) / 2)
+        _pv = _bpy.context.object; _pv.scale = (_hi - _lo) / 2
+        _pv.data.resolution_x, _pv.data.resolution_y, _pv.data.resolution_z = [int(x) for x in _os.environ.get("MARU_PROBE_RES", "12,12,6").split(",")]; _pv.data.bake_samples = int(_os.environ.get("MARU_PROBE_SAMPLES", "256"))
+        sc.eevee.gi_diffuse_bounces = int(_os.environ.get("MARU_PROBE_BOUNCES", "2"))
+        _t0 = _tm.time(); _bpy.ops.object.lightprobe_cache_bake(subset="ALL")
+        print("BENCH probe_bake_s=%.1f size=%s" % (_tm.time() - _t0, tuple(round(x, 1) for x in (_hi - _lo))))
+    if _os.environ.get("MARU_EXPOSURE"):
+        sc.view_settings.exposure = float(_os.environ["MARU_EXPOSURE"])
+    print("BENCH engine=EEVEE samples=%d rt=%s gi=%s exposure=%.2f" % (sc.eevee.taa_render_samples, sc.eevee.use_raytracing, sc.eevee.use_fast_gi, sc.view_settings.exposure))
