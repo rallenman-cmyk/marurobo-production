@@ -78,6 +78,7 @@ def ev_list():
     add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "tag", dict(text="名前のない点", obj="ownpt", dy=-90, size=48, bg=WHITE))
     add(wp("18-02", "誰の物") - 0.1, e("18-02") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))   # v4 の確認役 2 回目：札が何も指していなかった → 札の下の点に輪   # v4 の確認役：絵が言葉とつながらなかった
     add(s("18-03") + 0.1, wp("18-03", "たくさん") - 0.2, "ring", dict(obj="ownpt", r=40, col=YEL))
+    add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "切る", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
     add(s("18-04") + 0.05, wp("18-04", "切る", end=True) + 0.45, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))   # v4 の点検：替わる所で小窓が一瞬消えた → 次の小窓が出きるまで残す
@@ -117,7 +118,7 @@ def sfx_list():
     L.append((wp("12-04", "自分が") - 0.1, "pi", 0.3))
     L.append((wp("13-04", "10秒") - 0.1, "pop", 0.3)); L.append((wp("13-05", "まだ半分") - 0.1, "pop", 0.3))
     L.append((s("14-04") + 0.05, "swish", 0.25))
-    L.append((wp("17-02", "自分のいる") - 0.1, "pi", 0.3)); L.append((wp("18-04", "切る", end=True) + 0.03, "click", 0.35))   # v4 の点検：「切る」の言葉の上で鳴らすと、通しの聞き取りで 2 回とも「できる」と聞こえた → 言い終わりのあとで; L.append((wp("18-05", "ほっと") - 0.05, "beep_happy", 0.3))
+    L.append((wp("17-02", "自分のいる") - 0.1, "pi", 0.3)); L.append((wp("18-04", "切る", end=True) + 0.03, "click", 0.35)); L.append((wp("18-05", "ほっと") - 0.05, "beep_happy", 0.3))   # v4 の点検：カチッは「切る」の言葉の上で鳴らすと、通しの聞き取りで 2 回とも「できる」と聞こえた → 言い終わりのあとで
     L.append((wp("13-02", "すいすい") - 0.05, "swish", 0.2)); L.append((wp("13-02", "すいすい") + 0.55, "swish", 0.2))   # v3 の点検：表の「すっ（点が通る）」が鳴っていなかった
     L.append((wp("15-01", "まるロボの車") - 0.1, "pi", 0.3)); L.append((wp("15-02", "あの点") - 0.1, "pi", 0.3))
     ev_list()
@@ -220,6 +221,17 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             spr, off = bubble_sprite(p["icon"])
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
             _paste(base, spr, cx, cy, k, a)
+        elif kind == "puff":                                  # 12本目 v4：ほっと息をつく小さな雲（字なし）。物の横から、ゆっくり上へ流れて消える
+            q = where(p["obj"], t)
+            if q is None: continue
+            u_ = (t - t0) / max(0.01, t1 - t0)
+            cx_, cy_ = q[0] + p.get("dx", 90) + 40 * u_, q[1] + p.get("dy", -20) - 70 * u_
+            im_ = Image.new("RGBA", (240, 160), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+            for (ox_, oy_, r_) in ((70, 95, 38), (115, 75, 46), (165, 98, 36), (120, 110, 34)):
+                dd_.ellipse([ox_ - r_ - 4, oy_ - r_ - 4, ox_ + r_ + 4, oy_ + r_ + 4], fill=(190, 205, 222, 255))
+            for (ox_, oy_, r_) in ((70, 95, 38), (115, 75, 46), (165, 98, 36), (120, 110, 34)):
+                dd_.ellipse([ox_ - r_, oy_ - r_, ox_ + r_, oy_ + r_], fill=(255, 255, 255, 255))
+            _paste(base, im_, cx_, cy_, k * (0.7 + 0.4 * u_), a * (1.0 if u_ < 0.6 else max(0.0, (1 - u_) / 0.4)))
         elif kind == "title":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(120 * a))))
             _paste(base, title_sprite(), 640, 290, k, a)
