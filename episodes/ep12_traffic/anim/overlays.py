@@ -93,7 +93,7 @@ def ev_list():
     add(wp("20-05", "今の") - 0.1, wp("20-05", "合わせ") - 0.2, "tag", dict(text="今", obj="av_mid", dy=-40, size=52, bg=WHITE))
     add(wp("20-06", "この先") + 0.4, e("20-06") + 0.3, "tag", dict(text="この先を予測", obj="pred_end", dy=-90, size=48, bg=WHITE))
     add(wp("21-01", "これまで") - 0.1, e("21-01") + 0.3, "tag", dict(text="これまで だけ？", obj="ghost3", dx=150, dy=-80, size=48, bg=WHITE))
-    add(s("21-03") + 0.05, e("21-03") + 0.4, "jamtimes", dict())
+    add(s("21-03") + 0.42, e("21-03") + 0.4, "jamtimes", dict())   # v5 の点検：カメラの替わり目（0.35 秒）の間に、前の場面（まるロボ）の上へ小さな図が出ていた → 替わり終わってから
     add(wp("21-04", "両方") - 0.1, e("21-04") + 0.3, "tag", dict(text="今 ＋ これまで → 予測", pos=(640, 110), size=52, bg=WHITE))
     add(wp("21-05", "着く時刻") - 0.1, e("21-05") + 0.4, "tag", dict(text="着く時刻 17:40", obj="ph_eta", dy=0, size=48, bg=WHITE))
     add(wp("21-05", "97") - 0.1, e("21-05") + 0.4, "tag", dict(text="97%以上の移動で正確", pos=(640, 110), size=60, bg=YEL))

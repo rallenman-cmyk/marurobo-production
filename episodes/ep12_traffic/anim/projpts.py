@@ -1,0 +1,16 @@
+# 12本目 v5 の点検：世界の点（x,y,z）が、そのカットの画面のどこに映るかを出す（札を付ける印の置き場所を決めるため。左下 0,0〜右上 1,1）
+#   blender -b --factory-startup --python projpts.py -- <カット> <秒> "x,y,z;x,y,z;..."
+import bpy, sys, os
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+HERE = os.path.dirname(os.path.abspath(__file__))
+_a = sys.argv[sys.argv.index("--") + 1:]
+name, tt, pts = _a[0], float(_a[1]), [[float(v) for v in p.split(",")] for p in _a[2].split(";")]
+sys.argv = sys.argv[:sys.argv.index("--") + 1] + [name, "/tmp/projpts_" + name, "--track"]
+g = {"__name__": "__main__", "__file__": os.path.join(HERE, "scenes.py")}
+exec(open(os.path.join(HERE, "scenes.py"), encoding="utf-8").read(), g)
+sc = bpy.context.scene; t0 = g["CLIPS"][name][1]
+sc.frame_set(max(sc.frame_start, round((tt - t0) * sc.render.fps)))
+for p in pts:
+    q = world_to_camera_view(sc, sc.camera, Vector(p))
+    print("PROJ %s → 画面 %.2f %.2f 距離 %.1f" % (p, q.x, q.y, q.z))
