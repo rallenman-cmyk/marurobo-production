@@ -5,6 +5,7 @@
 #   F（空の旅）：S08 電波に乗って空へ → すぐ着く。わくわく、軽やか
 #   U（地面の下へ）：S09 柱の中を下りて、土の中の管の束・ガラスの線。ふしぎ、すっきり
 #   G（光の線の中・建物）：S10〜S11 光になって管の中をはね返りながら走る → 機械の棚の間を通りぬける。速い、きらきら
+#   A（アプリの会社の建物）：S15〜S17 窓のない大きな建物で、包みが友だちあての箱に入り、札を付けかえて送り出される・中は見えない。落ち着いた、ていねい、少し秘密めいた（こわくない）
 #   R（分かれ道の機械）：S12〜S14 光の道の分かれ道で、箱の機械が札を読んで道を選ぶ・となりへ渡していく・行列で待つ。考える、とことこ、少しじれったい
 import os, sys, json, base64, time, urllib.request
 
@@ -28,6 +29,9 @@ PROMPTS = {
     "R": COMMON + "A little robot rides a parcel along glowing roads at night, stopping at junctions where friendly box machines read its address tag and point the way, "
                   "passing it along like a bucket relay, then waiting in a queue; playful staccato marimba and pizzicato, soft synth plucks, gentle ticking clock-like percussion, "
                   "warm bass, major key, about 98 BPM, thinking and step-by-step, slightly impatient but cheerful, never tense or scary.",
+    "A": COMMON + "Inside a big windowless building full of tall blinking server racks, a little robot's parcel is sorted into a friend's mailbox, gets a new address tag "
+                  "and is sent on; calm and careful, a little mysterious but friendly and safe; soft warm pads, gentle music-box and celesta notes, light clicking percussion, "
+                  "soft round bass, major key, about 90 BPM, tidy and reassuring, never dark or scary.",
 }
 
 
