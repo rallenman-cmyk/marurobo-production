@@ -20,6 +20,7 @@ import numpy as np
 STRONG = "。？！?!…"
 PUNCT = re.compile(r"……|…|[、。？！?!]")
 THR, HOP, MIN_SIL = -40.0, 0.01, 0.03
+SKIP_W, SKIP_T, DIST_W = 0.8, 0.15, 1.0
 try:
     import pykakasi
     _K = pykakasi.kakasi()
@@ -101,16 +102,19 @@ def align(text, start, wav, speed=1.0, miss=0.50):
     Pv = [voiced[min(len(voiced) - 1, int(round(s * speed / HOP)))] for s, e in S]
     n, m = len(mk), len(S); INF = 1e9
     dp = [[INF] * (m + 1) for _ in range(n + 1)]; bk = [[None] * (m + 1) for _ in range(n + 1)]
-    for j in range(m + 1): dp[0][j] = 0.0
+    for j in range(m + 1): dp[0][j] = 0.0 if j == 0 else dp[0][j - 1] + SKIP_W * max(0.0, min(S[j - 1][1] - S[j - 1][0], 0.8) - SKIP_T); bk[0][j] = None
     for i in range(1, n + 1):
         sym = mk[i - 1][1]
         for j in range(0, m + 1):
             c = dp[i - 1][j] + miss
             if c < dp[i][j]: dp[i][j], bk[i][j] = c, ("miss", j)
             if j >= 1:
-                if dp[i][j - 1] < dp[i][j]: dp[i][j], bk[i][j] = dp[i][j - 1], ("skip", j - 1)
                 s, e = S[j - 1]; L = e - s
-                c = dp[i - 1][j - 1] + abs(Pv[j - 1] - T[i - 1]) - 0.5 * min(L, 0.6) \
+                # 2026-11-29（19本目 v1「テロップの切り替わりがはやい／遅い」）：長い間（0.84 秒）を句読点に使わずに飛ばし、
+                #   となりの短い間（0.03〜0.44 秒）に当てていた。文の中の長い間は、ほぼ句読点の間なので、使わずに飛ばすと高くつける
+                sk = dp[i][j - 1] + SKIP_W * max(0.0, min(L, 0.8) - SKIP_T)
+                if sk < dp[i][j]: dp[i][j], bk[i][j] = sk, ("skip", j - 1)
+                c = dp[i - 1][j - 1] + DIST_W * abs(Pv[j - 1] - T[i - 1]) - 0.5 * min(L, 0.6) \
                     - (0.2 if any(ch in "。？！?!" for ch in sym) and L >= 0.2 else 0.0) - (0.6 if "…" in sym and L >= 0.4 else 0.0)
                 if c < dp[i][j]: dp[i][j], bk[i][j] = c, ("use", j - 1)
     res = [None] * n; i, j = n, m
@@ -129,7 +133,28 @@ def align(text, start, wav, speed=1.0, miss=0.50):
         if cand:
             d_, best = min(cand, key=lambda x: x[0])
             if d_ <= 0.8: res[q] = best; used.add(id(best))
-    return [(mk[q][0], (start + res[q][1]) if res[q] else None, (res[q][1] - res[q][0]) if res[q] else 0.0) for q in range(n)]
+    return _apply_fix(text, start, [(mk[q][0], (start + res[q][1]) if res[q] else None, (res[q][1] - res[q][0]) if res[q] else 0.0) for q in range(n)])
+
+
+# 2026-11-29（19本目 v1）：声の長さだけでは決められない文（「ぎゅっ……と」の「っ」のための間 0.52 秒が、読点の間 0.17 秒より長い）は、
+#   回ごとの直し表（voice/pause_fix.json：{"文の字": {"句読点の番号（0 から）": 間の終わりの秒（文の声の頭から）}}）で決める。
+#   直し表は、字幕を書き起こして切れ目を確かめた物だけを書く。load_fix(path) で読む（字幕・句の時刻・関所の測りの道具が読む）
+FIX = {}
+
+
+def load_fix(path):
+    import json, os
+    if path and os.path.exists(path): FIX.update(json.load(open(path, encoding="utf-8")))
+
+
+def _apply_fix(text, start, res):
+    f = FIX.get(text)
+    if not f: return res
+    res = list(res)
+    for k, v in f.items():
+        k = int(k)
+        if 0 <= k < len(res): res[k] = (res[k][0], start + v, res[k][2])
+    return res
 
 
 def _nz(u):

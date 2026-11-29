@@ -4,6 +4,7 @@
 import os, sys, json
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 import subs_pause_align as PA
+PA.load_fix(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pause_fix.json"))   # 19本目 v1：回ごとの直し表
 W = os.environ["MARU_WORK"]; D = W + "/stage/voice/achernar"
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(HERE, "placement.json"), encoding="utf-8"))

@@ -56,6 +56,7 @@ def cands(wav, speed=1.0):
 
 
 P = json.load(open(plp, encoding="utf-8"))
+PA.load_fix(os.path.join(os.path.dirname(os.path.abspath(plp)), "pause_fix.json"))   # 回ごとの直し表（subs_pause_align の FIX）
 C = {}
 L = subs(ass); bad = []
 for a, b, t in L:
@@ -92,11 +93,35 @@ hb = None
 if hearp:
     H = json.load(open(hearp, encoding="utf-8"))
     hb = [h for h in H if h.get("score") is not None and h["score"] < 0.8 and not h.get("confirmed")]   # 2026-11-28（16本目 本番。ユーザーの選択「合わない字幕だけ聞き直す」「測りを直してよい」）：選ばせて 3 回中 2 回以上で台本の読みを選んだ字幕（sub_hear の confirmed）は合格
+# ③（2026-11-29、19本目 v1 のユーザー「テロップの切り替わりがはやい」「遅い」）：似ている度 0.8 だけでは、字幕の頭・終わりに
+#   となりの字幕の言葉が 2〜5 字入る・抜けるずれ（0.8 秒）が 0.86〜0.9 で通っていた。句読点と声の間の当てはめちがい（読点で間を取らない声）。
+#   聞き取り（heard）と読み（yomi）を並べ、頭と終わりで 2 字以上が入る・抜けるものを「頭・終わりがずれる」に数える（っ・のばす音の 1 字はゆるす）。
+import difflib as _dl
+_k2h = lambda s: "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
+_nm = lambda s: re.sub(r"[^ぁ-ゖ]", "", _k2h(s)).translate(str.maketrans("はをへ", "わおえ"))
+eb = None
+if hearp:
+    eb = []
+    for h in H:
+        if h.get("confirmed") or not h.get("yomi") or not h.get("heard"): continue
+        y, g = _nm(h["yomi"]), _nm(h["heard"])
+        bl = [m for m in _dl.SequenceMatcher(None, y, g, autojunk=False).get_matching_blocks() if m.size >= 2]
+        if not bl: continue
+        a0, b0 = bl[0].a, bl[0].b; a1, b1 = bl[-1].a + bl[-1].size, bl[-1].b + bl[-1].size
+        why = []
+        if a0 > 1: why.append("頭の「%s」が聞こえない（字幕が早い）" % y[:a0])
+        if b0 > 1: why.append("頭に前の言葉「%s」が入る（字幕が早い）" % g[:b0])
+        if len(y) - a1 > 1: why.append("終わりの「%s」が聞こえない（次の字幕が早い）" % y[a1:])
+        if len(g) - b1 > 1: why.append("終わりに次の言葉「%s」が入る（字幕が遅い）" % g[b1:])
+        if why: eb.append(dict(at=h["at"], text=h["text"], why="・".join(why)))
 sha = hashlib.sha256(open(ass, "rb").read()).hexdigest()
 res = dict(ass_sha256=sha, subs=len(L), outside=len(bad), bad=bad, heard=(len(H) if hearp else None), heard_bad=(len(hb) if hb is not None else None),
-           heard_bad_list=[dict(at=h["at"], text=h["text"], score=round(h["score"], 2)) for h in (hb or [])])
+           heard_bad_list=[dict(at=h["at"], text=h["text"], score=round(h["score"], 2)) for h in (hb or [])],
+           heard_edge_bad=(len(eb) if eb is not None else None), heard_edge_bad_list=eb or [])
 json.dump(res, open(ass + ".sync.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("字幕 %d 枚。声の途中で切り替わる：%d 枚" % (len(L), len(bad)) + ("。聞き取りで読みと合わない：%d 枚（%d 枚を聞いた）" % (len(hb), len(H)) if hearp else "。聞き取り：なし"))
 for x in bad: print("  %7.2f  %s  %s" % (x["at"], x["why"], x["text"]))
 for h in (hb or []): print("  %7.2f  聞き取りが読みと合わない（%.2f）  %s" % (h["at"], h["score"], h["text"]))
+if eb is not None: print("頭・終わりがずれる字幕：%d 枚" % len(eb))
+for x in (eb or []): print("  %7.2f  %s  %s" % (x["at"], x["why"], x["text"]))
 print("→", ass + ".sync.json")

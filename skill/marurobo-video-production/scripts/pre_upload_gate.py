@@ -72,6 +72,8 @@ def main():
         if sy.get("outside", 1): miss.append("声の途中で切り替わる字幕が %d 枚ある" % sy.get("outside"))
         if sy.get("heard_bad") is None: miss.append("字幕 1 枚ずつの声の聞き取りをしていない（sub_hear.py などの結果を subs_sync_check.py に渡す）")
         elif sy["heard_bad"]: miss.append("聞き取りで読みと合わない字幕が %d 枚ある" % sy["heard_bad"])
+        if sy.get("heard_bad") is not None and sy.get("heard_edge_bad") is None: miss.append("字幕の頭・終わりのずれを数えていない（新しい subs_sync_check.py で測り直す。2026-11-29 19本目 v1）")
+        elif sy.get("heard_edge_bad"): miss.append("頭・終わりにとなりの字幕の言葉が入る・抜ける字幕が %d 枚ある（切り替わりが早い・遅い）" % sy["heard_edge_bad"])
         else: print("字幕と声：声の途中で切り替わる 0 枚・聞き取りで読みと合わない 0 枚（%d 枚を聞いた）" % sy.get("heard", 0))
     for x in miss: print("  " + x)
     if bad or miss:

@@ -115,6 +115,52 @@ def pcb():
     im.save(os.path.join(OUT, "pcb.png"))
 
 
+def tag_imgs():
+    """包みの札 3 枚（v1 のコメント「札それぞれにもイメージできるもの書いて、今の真っ白な状態じゃなくてね」）。字・数字は書かない（SKILL：3D に字を書かない）
+       あて先＝赤い印の立つ大きな建物（06-05 で向かう先）・送り主＝まるロボの家（赤い屋根）・番号＝並んだ包みの中の「この 1 つ」"""
+    W_, H_ = 440 * SS, 560 * SS
+    def base():
+        im = Image.new("RGB", (W_, H_), (250, 250, 247)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((14 * SS, 14 * SS, W_ - 14 * SS, H_ - 14 * SS), radius=30 * SS, outline=(200, 206, 214), width=6 * SS)
+        return im, d
+    # あて先
+    im, d = base(); cx = W_ / 2
+    x0, x1, y0, y1 = cx - 110 * SS, cx + 110 * SS, 210 * SS, 500 * SS
+    d.polygon([(x0 - 20 * SS, y0), (cx, y0 - 60 * SS), (x1 + 20 * SS, y0)], fill=(70, 120, 200))
+    d.rectangle((x0, y0, x1, y1), fill=(150, 160, 178))
+    for i in range(3):
+        for j in range(4): d.rectangle((x0 + 28 * SS + i * 62 * SS, y0 + 26 * SS + j * 58 * SS, x0 + 62 * SS + i * 62 * SS, y0 + 60 * SS + j * 58 * SS), fill=(255, 238, 170))
+    # 赤い印（地図のピン）
+    px, py = cx, 95 * SS
+    d.ellipse((px - 52 * SS, py - 52 * SS, px + 52 * SS, py + 52 * SS), fill=(226, 64, 60))
+    d.polygon([(px - 40 * SS, py + 32 * SS), (px + 40 * SS, py + 32 * SS), (px, py + 110 * SS)], fill=(226, 64, 60))
+    d.ellipse((px - 20 * SS, py - 20 * SS, px + 20 * SS, py + 20 * SS), fill=WHITE)
+    im.resize((440, 560), Image.LANCZOS).save(os.path.join(OUT, "tag_dest.png"))
+    # 送り主：まるロボの家（赤い屋根・窓にまるロボの顔）
+    im, d = base()
+    x0, x1, y0, y1 = cx - 140 * SS, cx + 140 * SS, 250 * SS, 500 * SS
+    d.polygon([(x0 - 40 * SS, y0 + 6 * SS), (cx, 80 * SS), (x1 + 40 * SS, y0 + 6 * SS)], fill=(196, 84, 70))
+    d.rectangle((x0, y0, x1, y1), fill=(242, 217, 181))
+    d.rectangle((cx + 30 * SS, y0 + 80 * SS, cx + 100 * SS, y1), fill=(150, 100, 70))
+    d.rectangle((x0 + 30 * SS, y0 + 50 * SS, x0 + 140 * SS, y0 + 150 * SS), fill=(255, 242, 208), outline=(150, 100, 70), width=6 * SS)
+    maru_face(d, x0 + 85 * SS, y0 + 108 * SS, 34 * SS)
+    im.resize((440, 560), Image.LANCZOS).save(os.path.join(OUT, "tag_from.png"))
+    # 番号：1 列に並んだ包み 3 つのうち、1 つだけ黄色の輪と矢印（「何番目の包みか」）
+    im, d = base()
+    bw = 110 * SS
+    bw = 112 * SS
+    pos = [(cx - 1.5 * bw - 18 * SS, 300 * SS), (cx - 0.5 * bw, 300 * SS), (cx + 0.5 * bw + 18 * SS, 300 * SS)]   # 1 列に 3 つ。まん中が「この包み」
+    for k, (bx, by) in enumerate(pos):
+        d.rounded_rectangle((bx, by, bx + bw, by + bw), radius=10 * SS, fill=(47, 201, 184), outline=(28, 150, 138), width=5 * SS)
+        for q in range(3): d.rectangle((bx + 14 * SS + q * 30 * SS, by + 52 * SS, bx + 34 * SS + q * 30 * SS, by + 80 * SS), fill=WHITE)
+    bx, by = pos[1]
+    d.rounded_rectangle((bx - 14 * SS, by - 14 * SS, bx + bw + 14 * SS, by + bw + 14 * SS), radius=18 * SS, outline=(245, 190, 40), width=12 * SS)
+    d.polygon([(bx + bw / 2 - 50 * SS, 190 * SS), (bx + bw / 2 + 50 * SS, 190 * SS), (bx + bw / 2, 262 * SS)], fill=(245, 190, 40))
+    d.rectangle((bx + bw / 2 - 18 * SS, 110 * SS, bx + bw / 2 + 18 * SS, 194 * SS), fill=(245, 190, 40))
+    im.resize((440, 560), Image.LANCZOS).save(os.path.join(OUT, "tag_num.png"))
+
+
+tag_imgs()
 stamp_img(); photo_img()
 for nm, kd in (("ph_home", "home"), ("ph_stamp", "stamp"), ("ph_photo", "photo"), ("ph_sent", "sent"), ("ph_read", "read")):
     screen(nm, kd)

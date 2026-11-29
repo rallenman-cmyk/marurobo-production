@@ -296,10 +296,21 @@ def packet(loc):
     cube(pm, (0, 0, PK_S / 2), (PK_S, PK_S, PK_S * 0.92), bevel=0.03, parent=e_)
     lid_h = empty((0, PK_S / 2, PK_S * 0.92)); lid_h.parent = e_
     cube(mat("pk_lid", "#26B3A3", rough=0.35), (0, -PK_S / 2, 0.03), (PK_S + 0.03, PK_S + 0.03, 0.06), bevel=0.02, parent=lid_h)
+    # v2（05-02「開けたところから光が入る」）：箱の上の面に、暗い口（ふたを開けたときだけ見える。閉じるとふたの下にかくれる）
+    cube(mat("pk_hole", "#0B3B37", rough=0.9), (0, 0, PK_S * 0.96 + 0.002), (PK_S * 0.84, PK_S * 0.84, 0.004), parent=e_)   # 箱の上の面は 0.96（まん中 0.5＋高さの半分 0.46）
     tags = []
     for k in range(3):
-        tm = glow_mat("tag%d" % k, "#FFFFFF", 0.0)
-        tg = cube(tm, ((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.006, PK_S * 0.5), (0.22 * PK_S, 0.012, 0.28 * PK_S), bevel=0.01, parent=e_)
+        tg = cube(mat("tagw%d" % k, "#F4F4F0", rough=0.6), ((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.006, PK_S * 0.5), (0.22 * PK_S, 0.012, 0.28 * PK_S), bevel=0.01, parent=e_)
+        # v1 のコメント（06-09）「札それぞれにもイメージできるもの書いて、今の真っ白な状態じゃなくてね」：
+        #   札の表に絵（あて先＝赤い印の建物・送り主＝まるロボの家・番号＝並んだ包みの「この 1 つ」。字・数字は書かない）を貼る。
+        #   光らせるキー（emit_key の 0→4→1.2）は、絵の明るさの 0.25 倍を光らせるので、4 で絵がちょうど明るく光る（白く飛ばない）
+        tm = bpy.data.materials.new("tag%d" % k); tm.use_nodes = True; nt = tm.node_tree; bs = nt.nodes["Principled BSDF"]
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(TEX19, ("tag_dest.png", "tag_from.png", "tag_num.png")[k]))
+        mx = nt.nodes.new("ShaderNodeMixRGB"); mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx.inputs[2].default_value = (0.25, 0.25, 0.25, 1)
+        nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"]); nt.links.new(tx.outputs["Color"], mx.inputs[1]); nt.links.new(mx.outputs[0], bs.inputs["Emission Color"])
+        bs.inputs["Emission Strength"].default_value = 0.0; bs.inputs["Roughness"].default_value = 0.6
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.0135, PK_S * 0.5), rotation=(R(90), 0, 0))
+        pi_ = bpy.context.object; pi_.scale = (0.2 * PK_S, 0.255 * PK_S, 1); pi_.data.materials.append(tm); pi_.parent = e_
         tags.append((tg, tm))
     return e_, lid_h, tags
 
@@ -322,35 +333,60 @@ def b_inside(cl):
     # 金色の太い線（基板の道）を少し浮かせて、ゆっくり光を流す
     # 宙のスタンプの板 → 光る粒の列（04-02）
     pl, pb = tex_plane("stamp", os.path.join(TEX19, "stamp_screw.png"), PLATE, 1.3)
-    t_un0 = wp("04-02", "ネジ") + 0.4; t_un1 = t_un0 + 2.2
+    t_un0 = wp("04-02", "ネジ") + 0.4; t_un1 = t_un0 + 2.4
     sc0 = pl.scale.copy()
-    key(pl, "scale", t_un0, tuple(sc0)); key(pl, "scale", t_un1, (0.001, sc0[1], 1.0))
-    key(pl, "location", t_un0, PLATE); key(pl, "location", t_un1, (PLATE[0] + 0.65, PLATE[1], PLATE[2]))
+    # v1 のコメント（04-02）「スタンプがバラバラになって光の列になるようにして」：
+    #   v1 は板が横から細くなって消え、粒が左から順に出ていた（割れて見えない）。
+    #   → 板を 6×6＝36 個のかけら（絵のその所を貼った小さな板）に割り、少し飛び散ってから、1 つずつ列の場所へ飛んで、光る粒になる（かけら 1 つ＝粒 1 つ）
+    key(pl, "scale", t_un0 - 0.05, tuple(sc0), "CONSTANT"); key(pl, "scale", t_un0, (0.001, 0.001, 0.001), "CONSTANT")   # 0.01 秒差のキーは同じコマに重なって消えた（板がはじめから見えなかった）→ 1 コマ以上あける
     ev(t_un0, "shimmer", 0.3, "plate"); track("plate", pl, 0.0)
-    N = 36; L0 = -2.6; L1 = 2.6
+    N = 36; L0 = -2.6; L1 = 2.6; G = 6; cs = 1.3 / G
     dots = []
     hi = glow_mat("dot_hi", "#BFF8FF", 6.0); lo = glow_mat("dot_lo", "#2A6F78", 1.2)
+    rnd_ = random.Random(19)
     for k in range(N):
         x = L0 + (L1 - L0) * k / (N - 1)
         d_ = sphere(hi if random.random() < 0.5 else lo, (x, DOTS_Y, DOTS_Z), 0.055, seg=12)
-        t_ = t_un0 + (t_un1 - t_un0) * (k / (N - 1)) * 0.95
-        pop_in(d_, t_, 1.0, 0.2)
+        t_ = t_un0 + 0.6 + (t_un1 - t_un0 - 0.6) * k / (N - 1)            # かけらが着いた時刻に粒が光る
+        pop_in(d_, t_, 1.0, 0.15)
         dots.append(d_)
+        # かけら k：上の行から、左から順に（列の左はしから並ぶ）
+        r_, c_ = k // G, k % G; i_, j_ = c_, G - 1 - r_
+        p0 = Vector((PLATE[0] - 0.65 + (i_ + 0.5) * cs, PLATE[1], PLATE[2] - 0.65 + (j_ + 0.5) * cs))
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=tuple(p0), rotation=(R(90), 0, 0)); tl = bpy.context.object
+        tl.scale = (cs * 0.96, cs * 0.96, 1); tl.data.materials.append(pl.active_material)
+        uvl = tl.data.uv_layers.active.data
+        for lp in uvl: lp.uv = ((i_ + lp.uv[0]) / G, (j_ + lp.uv[1]) / G)
+        sc1 = (cs * 0.96, cs * 0.96, 1.0)
+        key(tl, "scale", -100.0, (0.001, 0.001, 0.001), "CONSTANT"); key(tl, "scale", t_un0 - 0.05, (0.001, 0.001, 0.001), "CONSTANT"); key(tl, "scale", t_un0, sc1)
+        # 飛び散る（0.35 秒）：まん中から外へ・少し回る
+        dv = p0 - Vector(PLATE); dv.y = 0.0
+        pb_ = p0 + dv * 0.35 + Vector((rnd_.uniform(-0.08, 0.08), rnd_.uniform(-0.25, 0.05), rnd_.uniform(-0.08, 0.08)))
+        key(tl, "location", t_un0, tuple(p0)); key(tl, "location", t_un0 + 0.35, tuple(pb_))
+        key(tl, "rotation_euler", t_un0, (R(90), 0, 0)); key(tl, "rotation_euler", t_un0 + 0.35, (R(90) + rnd_.uniform(-0.5, 0.5), rnd_.uniform(-0.6, 0.6), 0))
+        # 列の場所へ飛ぶ（0.5 秒）→ 着いたら小さくなって粒に替わる
+        ta = max(t_un0 + 0.4, t_ - 0.5)
+        key(tl, "location", ta, tuple(pb_)); key(tl, "location", t_, (x, DOTS_Y, DOTS_Z))
+        key(tl, "rotation_euler", ta, (R(90) + rnd_.uniform(-0.5, 0.5), rnd_.uniform(-0.6, 0.6), 0)); key(tl, "rotation_euler", t_, (R(90), 0, 0))
+        key(tl, "scale", ta, sc1); key(tl, "scale", t_ - 0.05, (cs * 0.5, cs * 0.5, 1.0)); key(tl, "scale", t_ + 0.08, (0.001, 0.001, 0.001), "CONSTANT")
     track("dots", dots[N // 2], 0.0); track("dots_l", dots[0], 0.0); track("dots_r", dots[-1], 0.0)
     # 包み（05-02）：下からせり上がり → 粒が中へ流れこむ → ふたが閉まる
     ZH = -2.3                                                          # 床の下にかくしておく（試しの絵：開いたふたが床から突き出ていた）
     pk, lid, tags = packet((PK[0], PK[1], ZH)); PKO.append(pk)
     track("packet", pk, PK_S * 0.5); track("tags", tags[1][0], 0.0)
     for k_, (tg, tm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
-    t_up = s("05-02") + 0.1
+    t_up = wp("05-02", "小さな箱") - 0.45                               # v2：「小さな箱に」で箱が出る（v1 は文の頭で、言葉より 3 秒早かった）
     key(pk, "location", -100.0, (PK[0], PK[1], ZH), "CONSTANT"); key(pk, "location", t_up - 0.6, (PK[0], PK[1], ZH)); key(pk, "location", t_up + 0.7, PK)
     key(lid, "rotation_euler", -100.0, (R(-110), 0, 0), "CONSTANT"); key(lid, "rotation_euler", t_up + 0.7, (R(-110), 0, 0))
-    t_in0 = t_up + 0.8; t_in1 = t_in0 + 1.2
+    t_in0 = wp("05-02", "すっと") + 0.1; t_in1 = t_in0 + 1.0            # v2：「すっと入りました」で口から入る
     for k, d_ in enumerate(dots):
         p0 = d_.location.copy(); tk = t_in0 + (t_in1 - t_in0) * (abs(k - N / 2) / (N / 2))
+        # v1 のコメント（05-02）「箱の蓋開けたところから光が入るようにして」：v1 は列の場所からまっすぐ中へ動き、箱のかべを通りぬけていた
+        #   → 開いた口の上（ふたより 0.4 m 上）へ集まってから、口から下へ落ちて入る
         # 包みの中では、下の方に短い列で並ぶ（07-04「すっぽり入りました」：箱の半分にも足りないのが、透かしたときに見えるように。通しの点検：1 か所に固まって見えなかった）
-        key(d_, "location", tk - 0.35, tuple(p0)); key(d_, "location", tk, (PK[0] - 0.3 + 0.6 * k / (N - 1), PK[1] - 0.15, 0.2))
-        key(d_, "scale", tk - 0.05, (1, 1, 1)); key(d_, "scale", tk, (0.55, 0.55, 0.55))
+        up_ = (PK[0] - 0.2 + 0.4 * k / (N - 1), PK[1] - 0.05, PK_S * 0.92 + 0.4)
+        key(d_, "location", tk - 0.6, tuple(p0)); key(d_, "location", tk - 0.22, up_); key(d_, "location", tk, (PK[0] - 0.3 + 0.6 * k / (N - 1), PK[1] - 0.15, 0.2))
+        key(d_, "scale", tk - 0.6, (1, 1, 1)); key(d_, "scale", tk - 0.22, (0.8, 0.8, 0.8)); key(d_, "scale", tk, (0.55, 0.55, 0.55))
     ev(t_in0, "shimmer", 0.25, "packet")
     t_lid = t_in1 + 0.15
     key(lid, "rotation_euler", t_lid, (R(-110), 0, 0)); key(lid, "rotation_euler", t_lid + 0.35, (0, 0, 0))
@@ -439,7 +475,7 @@ def b_sky(cl):
         a = R(120 * k + 30)
         pn = cube(mat("ant_panel", "#EEF1F4", rough=0.5), (ANT[0] + 0.9 * math.cos(a), ANT[1] + 0.9 * math.sin(a), ANT_H + 10.0), (0.35, 1.0, 3.0))
         pn.rotation_euler = (0, 0, a)
-    cube(mat("ant_pad", "#8C939C", rough=0.6, metal=0.5), (PAD[0], PAD[1], ANT_H + 0.15), (4.0, 4.0, 0.3))
+    cube(mat("ant_pad", "#8C939C", rough=0.6, metal=0.5), (PAD[0], PAD[1], ANT_H + 0.15), (6.0, 6.0, 0.3))   # v2：ひっくり返って寝ころぶ長さ（約 2 m）が、包みの横の 4 m の台に収まらなかった → 6 m
     track("antenna", empty((ANT[0], ANT[1], ANT_H + 8.0)), 0.0); track("pad", empty(PAD), 0.0)
     # 包み（まるロボが乗っている）と電波の輪
     pk, lid, tags = packet(HOME_W); PKO.append(pk)
@@ -469,7 +505,8 @@ def b_sky(cl):
         tk = t0 + k * 0.45
         bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=tuple(pos(tk)))
         rg = bpy.context.object; rg.data.materials.append(rm); rg.rotation_euler = (R(90), 0, math.atan2(P1.y - P0.y, P1.x - P0.x) + R(90))
-        hide_key(rg, tk - 0.01, True); hide_key(rg, tk, False); key(rg, "scale", tk, (0.6, 0.6, 0.6)); key(rg, "scale", tk + 0.9, (2.0, 2.0, 2.0)); hide_key(rg, tk + 0.9, True)   # 通しの点検：3 倍ではカメラの前を大きな白い弧が横切った → 2 倍
+        hide_key(rg, -100.0, True); hide_key(rg, tk, False);   # v2 の点検：tk−0.01 の「かくす」は tk と同じコマに重なって消え、輪が場面のはじめから道すじに並んで見えていた
+        key(rg, "scale", tk, (0.6, 0.6, 0.6)); key(rg, "scale", tk + 0.9, (2.0, 2.0, 2.0)); hide_key(rg, tk + 0.9, True)   # 通しの点検：3 倍ではカメラの前を大きな白い弧が横切った → 2 倍
     ev(t0, "float", 0.4, "packet")
     # まるロボ：包みの上に乗ったまま運ばれる → 着いたら、ころんと転がって台に落ちる → 起きて、柱の下を見る
     M = MaruR((HOME_W[0], HOME_W[1], HOME_W[2] + TOPZ + 0.025),          # 点検（hitcheck）：08-05 の驚くしゃがみで体の下がふたに 2 cm 入った → 2.5 cm 上げる（遠くからの絵なので浮きは見えない）
@@ -481,13 +518,15 @@ def b_sky(cl):
     M.at(s("08-03") + 0.2, look=6); M.at(s("08-04"), look=0)
     M.surprise(wp("08-05", "あれ") + 0.1)
     t_k = wp("08-09", "ころん") - 0.35
-    M.jump(s("08-09") + 0.7, (PAD[0] - 1.3, PAD[1] - 0.4, ANT_H + 0.3))      # 包みから跳び降りて、少し立ちつくす（拍子ぬけ）
+    M.jump(s("08-09") + 0.7, (PAD[0] - 1.9, PAD[1] - 0.45, ANT_H + 0.3))   # v2：ひっくり返ると体が包みに入った（hitcheck maru packet 23 コマ）。倒れる向きは +y → 包みの x の横へ降りて、倒れる先に物がないように      # 包みから跳び降りて、少し立ちつくす（拍子ぬけ）
     # 「ころん」：横へ転がって寝ころぶ（部品一覧の roll_over。約 1.3 秒）→ 起き上がる（約 1.4 秒）。
     #   ひっくり返る（flip）は、床の高さを 0 として作られていて、屋上（30 m）では体が画面の外へ出た（試しの絵で見つけた）
     # 通しの点検（v1b・高さを測る道具）：roll_over は 0.35 秒で 80° 倒れて 16° 行き過ぎるので、アンテナの先が 0.2 秒、台に 30 cm 入った
     #   → ここは「傾く」（tilt）で 0.45 秒かけて 72° まで倒す（行き過ぎない）。音は前と同じ
-    M.tilt(t_k + 0.05, 72.0, d=0.45); ev(t_k + 0.35, "roll", 0.4, "maru_c")
-    M.act(t_k + 1.5, "get_up")
+    # v1 のコメント（08-09）「ころんはひっくりかえるうごきにして」：後ろへひっくり返り（足が斜め上）、起き上がる。
+    #   flip は床の高さを 0 としていた → maru17 に floor を足して、台の上の面（ANT_H＋0.3）で使う。めりこみは flip の中で 1 コマずつ測って持ち上げる
+    M.flip(t_k + 0.05, 0.75, floor=ANT_H + 0.3); ev(t_k + 0.5, "boing", 0.35, "maru_c"); ev(t_k + 0.8, "land", 0.3, "maru_c")
+    M.flip_back(t_k + 1.9, 0.6); ev(t_k + 2.5, "land", 0.25, "maru_c")
     M.at(t_k + 3.0, look=-20)                                             # 向き直らずに、下（柱の根元）を見る（90 度向き直ると 2.4 秒おくれた）
     M.confused(e("08-10") - 1.0)
     return M
@@ -530,7 +569,7 @@ CUTS = [
     ("B04f2", None, s("04-11"), C((0.0, -2.8, 2.6), (0.0, 1.6, 1.0), 26), "B"),
     ("B04g", None, s("04-12"), C((-1.3, 0.6, 1.0), (0.0, -0.6, 0.7), 30), "B"),
     ("B05", None, s("05-01"), C((2.6, -1.6, 1.3), (0.0, 1.2, 1.0), 26), "B"),
-    ("B05a", None, s("05-02"), C((-1.6, -0.6, 1.3), (0.0, 1.6, 0.8), 28), "B"),
+    ("B05a", None, s("05-02"), C((-1.9, -0.9, 2.5), (0.0, 1.55, 0.75), 28), "B"),   # v2：開いた口に粒が入るのが見えるよう、上から見下ろす
     ("B05b", None, s("05-03"), C((-1.2, -0.9, 1.2), (0.6, 1.0, 0.55), 28), "B"),   # 試しの絵：横からでは、まるロボの体が画面をふさいだ → 左前から
     ("B05c", None, s("05-05"), C((2.8, -2.8, 2.6), (0.5, 1.5, 0.4), 26), "B"),
     ("B05d", None, s("05-06"), C((-0.35, -0.6, 0.7), (0.0, 1.1, 0.5), 30), "B"),

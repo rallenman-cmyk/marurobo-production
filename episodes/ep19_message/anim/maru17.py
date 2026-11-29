@@ -122,11 +122,11 @@ class MaruR:
     def peer(self, t, dur=1.6): self.cmds.append((t, "peer", dict(dur=dur)))
     def look_around(self, t): self.cmds.append((t, "look_around", {}))
 
-    def flip(self, t0, dur=0.75, rest=105.0):
+    def flip(self, t0, dur=0.75, rest=105.0, floor=0.0):
         """ひっくり返る（後ろへ。足が斜め上。5本目 v7 ユーザー「コロンってときはひっくり返る感じに」）。
         体の作りでは逆さにできないので、焼いたあとに置き場所の親のさらに親（ひっくり返し用の Empty）を回す。
         真っ逆さまにしない（アンテナが床に刺さる）：rest 度で止める。その間、予定の動き（歩く）は入れない"""
-        self.flips.append(("down", t0, dur, rest))
+        self.flips.append(("down", t0, dur, rest)); self.flip_floor = floor   # 19本目 v1：屋上（床の高さ 30.3 m）でも使えるよう、床の高さを渡す（前は 0 と決めていて、体が地面へ落ちて消えた）
 
     def flip_back(self, t0, dur=0.6):
         """ひっくり返った所から、逆にたどって起き上がる"""
@@ -296,12 +296,13 @@ class MaruR:
         fr = self.torso.matrix_world.to_3x3() @ Vector((0, 1, 0)); fr.z = 0; fr.normalize()
         fv = -fr                                                   # 後ろへ倒れる
         ax = Vector((0, 0, 1)).cross(fv).normalized()
-        c = C0.z; r = max(0.33 * self.s, 0.05)
+        F0 = getattr(self, "flip_floor", 0.0)
+        c = C0.z - F0; r = max(0.33 * self.s, 0.05)
         fl = empty((C0.x, C0.y, C0.z)); fl.name = "maru flip"; fl.rotation_mode = "QUATERNION"
         par.parent = fl; par.matrix_parent_inverse = mathutils.Matrix.Translation(-C0)
         roll = 0.15 * self.s / 0.4 * 0.4
         def put(t, th, k):
-            zc = r + (c - r) * max(0.0, math.cos(math.radians(th)))
+            zc = F0 + r + (c - r) * max(0.0, math.cos(math.radians(th)))
             fl.location = (C0.x + fv.x * roll * k, C0.y + fv.y * roll * k, zc); fl.keyframe_insert("location", frame=f(t))
             fl.rotation_quaternion = mathutils.Quaternion(ax, math.radians(th)); fl.keyframe_insert("rotation_quaternion", frame=f(t))
         R_ = rest
@@ -315,7 +316,7 @@ class MaruR:
         #   → 1 コマずつ印を打ち、まるロボの形（見えている物）の頂点のいちばん低い所が床（0）より下なら、その分だけ持ち上げて打ち直す
         meshes = [o for o in [self.h.parent] + list(self.h.parent.children_recursive) if o.type == "MESH"]
         def lowest():
-            dg = bpy.context.evaluated_depsgraph_get(); z = 9.0
+            dg = bpy.context.evaluated_depsgraph_get(); z = 1e9   # 19本目 v1：9.0 から始めていて、9 m より高い床（屋上）では毎コマ「9 m まで沈んだ」と見て 21 m 持ち上げていた（v1 で体が消えたわけ）
             for o in meshes:
                 if o.hide_render: continue
                 oe = o.evaluated_get(dg); me = oe.to_mesh(); mw = oe.matrix_world
@@ -329,8 +330,8 @@ class MaruR:
             for i in range(nf + 1):
                 u = T_ * i / nf; th, k = lerp(q, u); tt = ts + ds * u
                 put(tt, th, k); sc.frame_set(f(tt)); lo = lowest()
-                if lo < 0.0:
-                    fl.location.z -= lo; fl.keyframe_insert("location", frame=f(tt))
+                if lo < F0:
+                    fl.location.z += F0 - lo; fl.keyframe_insert("location", frame=f(tt))
                 if ts == t0: hold.append(fl.location.z)
         if up:                                                     # 倒れている間（起き上がる前まで）は、止まった形の高さのまま
             put(up[0][1] - 0.001, R_, 1.0); fl.location.z = hold[-1]; fl.keyframe_insert("location", frame=f(up[0][1] - 0.001))
