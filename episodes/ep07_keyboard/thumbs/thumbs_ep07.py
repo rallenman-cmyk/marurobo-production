@@ -47,7 +47,8 @@ def prompt(name):
 
 
 def finish(src, dst, target=170):
-    """帯の下の絵の明るさを決まりの幅（165〜180。thumbnail_rules.md）に寄せて、1280×720 の jpg にする。帯（上の黒い所）と字は変えない"""
+    """帯の下の絵の明るさを決まりの幅（165〜180。thumbnail_rules.md）に寄せて、1280×720 の jpg にする。帯（上の黒い所）と字は変えない
+    夜・暗い場面の絵には使わない（2026-11-29 16本目：明るさを 165 まで上げると霧がかかったように白っぽくなり、夜の雰囲気が消えた。明暗の差も 37〜48 に落ちた）"""
     import numpy as np
     from PIL import Image
     im = Image.open(src).convert("RGB").resize((1280, 720), Image.LANCZOS)

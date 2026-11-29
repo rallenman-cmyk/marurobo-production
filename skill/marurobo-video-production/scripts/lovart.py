@@ -90,7 +90,9 @@ def wait(tid, timeout=900):
         if s in ("done", "abort"):
             time.sleep(5)
             status = call("GET", "/chat/status", params={"thread_id": tid})["status"]
-            if status in ("done", "abort"):
+            # 確認（confirm）の直後は、status が前の「done」のまま、結果（/chat/result）の側は「running」のことがある。
+            # そのまま受け取ると絵が 0 枚になる（2026-11-29 16本目のサムネで 4 件。あとで待って受け取れた）。結果の側も終わるまで待つ
+            if status in ("done", "abort") and call("GET", "/chat/result", params={"thread_id": tid}).get("status") != "running":
                 break
         time.sleep(3)
     return status
