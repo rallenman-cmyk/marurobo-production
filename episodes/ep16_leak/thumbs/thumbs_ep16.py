@@ -72,8 +72,31 @@ PLANS = {
         "「着信」, a yellow envelope icon with 「メール」, a green speech-bubble icon with 「SMS」 (repeat these three kinds, no other text). "
         "On the phone's app icon corner, a red badge 「99+」. The small robot at the lower left is being pushed back by the wave of cards, "
         "leaning back, eye wide in alarm (robot about 24% of the image height). A red circle around the 「99+」 badge. "),
+
+ # C1 の字のまま絵と見せ方を変える（2026-11-29 ユーザー「文字はそれで絵や見せ方変えた何個か作って」）。字は少なく大きく
+ # C1b 前→後：昼に買い物で名前と住所を入力 → 夜、知らない番号の着信と、あやしい封筒の山
+ "C1b": ("Split image, two equal panels with a thin white gap. LEFT panel (bright daytime): the small robot happily sits at a laptop doing "
+         "online shopping; the laptop screen shows a simple form with two fields labelled 「名前」 and 「住所」 (values are grey bars). MIDDLE: a "
+         "big bold red arrow from left to right. RIGHT panel (evening, still clearly lit): the same room, a smartphone on the desk ringing "
+         "(vibration lines) with a big incoming call screen showing only 「非通知」, and a pile of suspicious plain envelopes; the robot "
+         "leans back alarmed; a big red question mark on a white round badge floats above. No other text. "),
+ # C1c 家に押し寄せる：郵便受けからあやしい封筒があふれ、窓の中で電話が鳴り、玄関の前に影。まるロボはカーテンのすき間から
+ "C1c": ("Daytime, a cute small house seen from the front yard. The mailbox by the gate is overflowing with plain envelopes spilling onto the "
+         "ground; through the window a landline phone is ringing (vibration lines); a featureless black shadow figure stands at the front "
+         "door holding a clipboard. The small robot peeks out nervously from behind the curtain in the window (robot about 20% of the image "
+         "height). A red circle around the overflowing mailbox. No text anywhere. "),
+ # C1d 着信のアップ：大きなスマホに「非通知」の着信、その後ろに不在着信の通知が何件も。まるロボが震える
+ "C1d": ("Close-up on a desk, daytime. A LARGE smartphone in the right-center facing the camera shows a full-screen incoming call with the "
+         "big text 「非通知」 and red/green answer buttons; behind and around the phone, several translucent notification cards stack up, each "
+         "showing a red phone icon and the word 「不在着信」. The small robot stands in front of the phone at the lower left, trembling (small "
+         "shake lines), eye wide (robot about 26% of the image height). A red circle around 「非通知」. "),
+ # C1e 鍵束：影が、買い物・銀行・動画の絵の鍵がついた鍵束で、ドアを次々に試す。まるロボがぎょっとする
+ "C1e": ("A bright street of colorful front doors in a row, each door has a simple icon sign (a shopping cart, a bank building, a play button, "
+         "a music note). A featureless black shadow figure holds up a huge key ring with many keys and is trying the keys in the doors one "
+         "after another; two doors are already swinging open. The small robot stands in the foreground at the lower left, shocked, eye wide "
+         "(robot about 24% of the image height). A red circle around the open doors. No text. "),
 }
-BANDS = {"C1": [("個人情報", "bright yellow"), ("が漏れたら", "white"), ("何が起きる", "bright red"), ("?", "white")]}
+BANDS = {k: [("個人情報", "bright yellow"), ("が漏れたら", "white"), ("何が起きる", "bright red"), ("?", "white")] for k in ("C1", "C1b", "C1c", "C1d", "C1e")}
 REFS = ["robot_front", "robot_34", "robot_side", "robot_antenna"]
 
 
