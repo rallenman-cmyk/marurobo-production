@@ -371,16 +371,29 @@ def b_jam(par):
     key(op2, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(op2, "scale", t41 - 0.01, (0.001,) * 3, "CONSTANT")
     key(op2, "scale", t41, (2.0,) * 3); key(op2, "scale", t41 + 0.4, (9.0,) * 3); key(op2, "scale", t41 + R41, (22.0,) * 3)
     key(op2, "location", t41, p41a, "LINEAR"); key(op2, "location", t41 + R41, p41b, "LINEAR")
-    key(op2, "scale", e("18-01") + 0.8, (22.0,) * 3); key(op2, "scale", e("18-01") + 1.6, (0.001,) * 3)   # 空で自分の点に重なって消える（同じ車の点）
+    key(op2, "scale", t41 + R41 + 0.01, (22.0,) * 3); key(op2, "scale", t41 + R41 + 0.03, (0.001,) * 3)   # 空に着いたら、自分の点（op）と入れかわる
+    # v4 の確認役：上がる点の上に前からの自分の点があり、点が 2 つに見え、印がその間で消えた → 18-01 の間は前の点を消し、新しい点が着いたら入れかわる
+    key(op, "scale", s("18-01") - 0.16, (22.0,) * 3); key(op, "scale", s("18-01") - 0.15, (0.001,) * 3)
+    key(op, "scale", t41 + R41, (0.001,) * 3); key(op, "scale", t41 + R41 + 0.02, (22.0,) * 3)
+    # v4 の確認役：18-02「誰の物か分からない形」と、青緑のままの自分の点が合わなかった → 18-02 から、自分の点も白い「ただの点」に（18-04「切る」で消える）
+    key(op, "scale", s("18-02") - 0.16, (22.0,) * 3); key(op, "scale", s("18-02") - 0.15, (0.001,) * 3)
+    key(op, "scale", s("19-01") - 0.3, (0.001,) * 3); key(op, "scale", s("19-01") - 0.29, (22.0,) * 3)   # 5章からは、また青緑（5章の表で決める）
+    opw = sphere(glow_mat("pt", "#FFFFFF", 5.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr)
+    t44 = wp("18-04", "切る") - 0.05
+    key(opw, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(opw, "scale", s("18-02") - 0.16, (0.001,) * 3); key(opw, "scale", s("18-02") - 0.15, (22.0,) * 3)
+    key(opw, "scale", t44, (22.0,) * 3); key(opw, "scale", t44 + 0.7, (0.001,) * 3)   # v4 の確認役：切ったあとも点が残り、上がり続けるように見えた → 「切る」で消える
     mk_ = empty(p41a); mk_.parent = cr
     mm_ = glow_mat("owner_mark", "#F28C38", 1.3)
-    sphere(mm_, (0.0, 0.0, 1.45), 0.6, seg=16, parent=mk_); sphere(mm_, (0.0, 0.0, 0.0), 0.85, seg=16, scale=(1.0, 1.0, 0.95), parent=mk_)   # 試しの絵：20 m 先では小さな点にしか見えなかった → 2.3 倍
+    # v4 の確認役：玉 2 つでは雪だるまに見え、人の形と分からなかった → 人の印の形（丸い頭と、低い肩の半円）
+    sphere(mm_, (0.0, 0.0, 1.35), 0.58, seg=16, parent=mk_); sphere(mm_, (0.0, 0.0, 0.0), 1.0, seg=20, scale=(1.0, 1.0, 0.55), parent=mk_)
     off_ = (0.0, 0.0, 2.3)
     key(mk_, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(mk_, "scale", t41 - 0.01, (0.001,) * 3, "CONSTANT"); key(mk_, "scale", t41 + 0.4, (1.0,) * 3)
     for u_ in (0.0, (t41d - t41) / R41):
         q_ = lerp41(u_); key(mk_, "location", t41 + u_ * R41, (q_[0] + off_[0], q_[1] + off_[1], q_[2] + off_[2] * min(1.0, 0.3 + u_ * 3)), "LINEAR")
     key(mk_, "scale", t41d, (1.0,) * 3)
-    qd_ = lerp41((t41d - t41) / R41); key(mk_, "location", t41d + 0.9, (qd_[0] + 2.2, qd_[1] + 0.8, qd_[2] + 2.0), "LINEAR"); key(mk_, "scale", t41d + 0.9, (0.001,) * 3)
+    # v4 の確認役：外れても点のそばで縮んで消え、「外れて離れる」に見えなかった → 横（画面の右）へゆっくり流れてから小さくなる
+    qd_ = lerp41((t41d - t41) / R41); key(mk_, "location", t41d + 1.5, (qd_[0] + 0.6, qd_[1] - 3.6, qd_[2] - 0.6), "LINEAR")
+    key(mk_, "scale", t41d + 0.8, (0.85,) * 3); key(mk_, "scale", t41d + 1.5, (0.001,) * 3)
     track("pt41", op2, 0.0); track("mark41", mk_, 0.3)
     ev(t41 + 0.1, "float", 0.25, "owncar"); ev(t41d, "pop_s", 0.22, "mark41")
     ev(ta_ + 0.1, "float", 0.3, "phone"); ev(tb_ + 0.3, "float", 0.25, "owncar")
@@ -405,7 +418,8 @@ def b_jam(par):
     M.hops(wp("15-03", "ぴょんぴょん") - 0.1, n=3, height=0.45)   # v3 の点検：0.05 では跳んだのが分かりにくかった。v3 の確認役：0.07 でも見えない → 屋根のはしの外へ出たので 0.12
     M.at(e("15-04") - 0.5, look=28)
     M.lookup(wp("17-03", "じっと") - 0.3, e("17-03") + 0.3, deg=-6.0, gaze=32.0)   # 4章 17-03：自分の点をじっと見上げる
-    M.nod(wp("18-05", "ほっと") - 0.1, n=1); M.glow(wp("18-05", "ほっと") - 0.1, 1.25, d=0.5); M.glow(e("18-05") + 0.3, 0.9, d=0.6)   # 18-05：ほっとして、小さくうなずく
+    M.lookup(wp("18-05", "ほっと") - 0.2, e("18-05") + 0.4, deg=-9.0, gaze=10.0)   # 18-05：ほっとして、体を少しうしろへゆるめる（v4 の確認役：うなずきは見えず、まばたきが驚いた顔に見えた → まばたきを止める）
+    M.glow(wp("18-05", "ほっと") - 0.1, 1.25, d=0.5); M.glow(e("18-05") + 0.3, 0.9, d=0.6)
     # ---------------------------------------------------------------- 空の地図（板・線・町の網）
     plate = plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (-45.0, 70.0, SKY_H - 0.05), (310.0, 290.0))
     # v3 の確認役：下から見上げると、板が夕方の空の色とまざって茶色の天井に見え、「地図」に見えなかった → 板を少し自分で光らせ（紺）、ふちに水色の光る線
@@ -471,7 +485,7 @@ def b_jam(par):
             f_ = cube(m_, (cx_, cy_, SKY_H + 0.5), (sx_, sy_, 0.6)); hide_key(f_, -100.0, True); hide_key(f_, t0_, False); hide_key(f_, t1_, True)
     # v3 の点検：枠の光を強めただけでは「枠の中が光る」が見えなかった → 枠の中を、うすい黄色で光らせる
     fill_ = plane(glow_mat("frame_fill", "#BFE6FF", 0.45), (0.0, 95.0, SKY_H + 0.3), (16.0, 166.0)); hide_key(fill_, -100.0, True); hide_key(fill_, t7, False); hide_key(fill_, s("14-01") + 0.15, True)
-    fill2_ = plane(glow_mat("frame_fill", "#BFE6FF", 0.45), (0.0, 95.0, SKY_H + 0.3), (16.0, 166.0)); hide_key(fill2_, -100.0, True); hide_key(fill2_, t18 + 0.3, False); hide_key(fill2_, s("18-04") + 0.15, True)
+    fill2_ = plane(mat("frame_fill2", "#BFE6FF", rough=1.0, emit=0.5, alpha=0.32), (0.0, 95.0, SKY_H + 0.3), (16.0, 166.0)); hide_key(fill2_, -100.0, True); hide_key(fill2_, t18 + 0.3, False); hide_key(fill2_, s("18-04") + 0.15, True)   # v4 の確認役：白くぬりつぶして赤と点の並びが見えなかった → すける光
     ev(t18, "swish", 0.25, "")
     ev(t6, "swish", 0.25, ""); ev(t7, "ping", 0.25, "")
     STAGE["own_pt"] = own_pt3
