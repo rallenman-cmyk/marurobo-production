@@ -122,18 +122,20 @@ def pick_middle(x, texts, sr=24000):
     return y[max(0, on[0] - 960): on[-1] + 960] if len(on) else None
 
 
+# 19本目 v5：文を外した（12-07・12-08）あとは、番号と並びの位置がずれる。番号から位置を引く（前は no - 1 で、となりの文を作り直してしまった）
+IDX = {e_["no"]: k_ for k_, e_ in enumerate(L)}
 PRE = {}
 if os.environ.get("BATCH"):   # 先に全部の文の声をまとめて作っておく
     jobs, keys = [], []
     for no in NOS:
-        i = no - 1
-        ctx = [FIX.get(str(k + 1), L[k]["tts"]) for k in (i - 1, i, i + 1) if 0 <= k < len(L)]
+        i = IDX[no]
+        ctx = [FIX.get(str(L[k]["no"]), L[k]["tts"]) for k in (i - 1, i, i + 1) if 0 <= k < len(L)]
         for k in range(N): jobs.append(ctx); keys.append(no)
     for no, x in zip(keys, tts_batch(jobs)): PRE.setdefault(no, []).append(x)
 norm = lambda s: re.sub(r'[、。？！「」…　 ・,.!?\s]', '', s)
 for no in NOS:
-    i = no - 1; e = L[i]
-    ctx = [FIX.get(str(k + 1), L[k]["tts"]) for k in (i - 1, i, i + 1) if 0 <= k < len(L)]
+    i = IDX[no]; e = L[i]
+    ctx = [FIX.get(str(L[k]["no"]), L[k]["tts"]) for k in (i - 1, i, i + 1) if 0 <= k < len(L)]
     mid = 1 if i > 0 else 0
     cands = []
     stop = False
