@@ -1,6 +1,6 @@
 ---
 name: marurobo-video-production
-description: まるロボ解説チャンネル（デジタル機器のしくみを 3D アニメで解説する長尺動画。主人公は白い球に青緑の一つ目レンズのロボ「まるロボ」）の動画を作る・直すときの決まりと道具一式。台本・声（Gemini TTS の Achernar）・3D（Blender。本番はユーザーの PC で描く）・図・字幕・間の取り方・効果音（足音・液体など）・章の組み立て・通し・点検・確認ページ・サムネ・チャンネル素材まで。ユーザーから「1:45 〜して」のような時刻つきの直しが来たとき、新しい回の台本・絵コンテ・章を作るとき、章を組み直すとき、まるロボを動かす・音を付けるとき、サムネやバナーを作るときは必ず使う。これまでの直し（字幕の切り替わりが早い・長い間・記号を途中で変える・言葉と絵がずれる・効果音と声が重なる など）を最初から守り、同じ間違いを繰り返さないためのもの。地球のウラ側（geo-video-editing）や他のチャンネルには使わない。
+description: まるロボ解説チャンネル（デジタル機器のしくみを 3D アニメで解説する長尺動画。主人公は白い球に青緑の一つ目レンズのロボ「まるロボ」）の動画を作る・直すときの決まりと道具一式。台本・声（VOICEVOX の夜語トバリ。2026-11-29 までは Gemini TTS の Achernar）・3D（Blender。本番はユーザーの PC で描く）・図・字幕・間の取り方・効果音（足音・液体など）・章の組み立て・通し・点検・確認ページ・サムネ・チャンネル素材まで。ユーザーから「1:45 〜して」のような時刻つきの直しが来たとき、新しい回の台本・絵コンテ・章を作るとき、章を組み直すとき、まるロボを動かす・音を付けるとき、サムネやバナーを作るときは必ず使う。これまでの直し（字幕の切り替わりが早い・長い間・記号を途中で変える・言葉と絵がずれる・効果音と声が重なる など）を最初から守り、同じ間違いを繰り返さないためのもの。地球のウラ側（geo-video-editing）や他のチャンネルには使わない。
 ---
 
 # まるロボ解説チャンネル：動画づくりの決まりと道具
@@ -20,7 +20,7 @@ description: まるロボ解説チャンネル（デジタル機器のしくみ�
 1. 作業フォルダを決めて `export MARU_WORK=<スクラッチパッド>/maru`。道具はこの下の `stage/…`（台本・声・フォント・章）を見る。
 2. `mkdir -p $MARU_WORK && cp -r <このスキル>/scripts $MARU_WORK/tools`。章の組み立ての見本は `assets/templates/ep01/`（中のパスは EP01 のセッションのもの。`$MARU_WORK` に読み替える）。PC 用の描画キットは `assets/pc_kit/`（このリポジトリでは `episodes/ep01_earphone/stage/marurobo_tools/`）（v11 の写し）。
 3. 字のフォント（Noto Sans CJK JP の japanese.ttc）を `$MARU_WORK/stage/av/fonts/` に置く。無ければ置き場所は `references/assets_and_links.md`。
-4. 声を作るときは環境の秘密の設定に `GEMINI_API_KEY` が要る（値は表に出さない。無ければユーザーに設定を頼む）。
+4. 声を作るときは、先に `scripts/voicevox_up.sh` で VOICEVOX のエンジンを動かす（container が消えると無くなるので、セッションごとに。無料・鍵はいらない）。
 5. 新しい回は、台本を書く前に `references/ep02_lessons.md` の点検表を読む。台本・絵コンテ／3D・組み立て・見せる前の段ごとに、その段の項目に全部印を付けてから次へ進む（QR回は直しが 154 件、うち 8 件は直したあとに戻された。2026-11-15）。
 
 ## 1. 守ること（進め方）
@@ -198,7 +198,7 @@ QR回は動画の直しが 154 件、うち 8 件は直したあとに戻され�
 - BGM はくり返しの継ぎ目でぶつっと切れない（拍の頭でくり返す。EP01 は曲の 40.04 秒からの 3.08 秒＝8 拍）。章をまたいでも拍の位置をそろえる。長さを差し込むときは 3.08 秒の倍数にするか、差し込みの終わりで 30ms かけて合わせ直す。
 - 効果音は物の動きに合わせる：液体を注ぐ＝泡の音の集まり（`liquid.py`）、**まるロボが歩く所はどの章でも足音**（3D と同じ予定 `marumotion` の一歩ずつ。`step`・`step_turn`・`takeoff`・`land`）、扉・押し出し・着く音（`overlay2d.thump/clank/motor`）。 QR回からは `robot_events.py`（キット）で全部の予定から一歩ずつの時刻を `robot_events.json` に書き出し、組み立てがその描画が映っている所だけ小さく（0.05）鳴らす。
 - 効果音は声と重なると、声の下げ（ダッキング）で小さく聞こえる。大事な音（パンチの「ドン」）は声と重ねない。同じ効果音は同じ大きさにそろえる。全体の大きさをそろえる処理（山を合わせる）で上げた分が消えるので、上げるのは最後に足す。
-- 声：Gemini 3.8 Flash TTS・声 Achernar・指示は `assets/voice/style_gentle.txt`（やさしく、おしとやかに）。5 文ずつまとめて作り、文ごとに切る（`make_narration.py` → `split_narration.py`）。読み間違いは `tts_text.json` で読みを書き換える。
+- 声：**VOICEVOX の夜語トバリ（ノーマル、スタイル番号 118）**で 1 文ずつ作る（`voicevox_up.sh` → `voicevox_maru.py`。できた声は `stage/voice/tobari/`）。読み間違いは `stage/voice/tobari/tts_text.json` で読み（かな）を書き換える。概要欄に必ず「VOICEVOX:夜語トバリ」と書く（VOICEVOX とトバリの規約）。トバリの規約では、個人の収益化された動画は「非商用」で、申し込みはいらない。法人で使うときは、トバリの運営（合同会社レース・ノアエ）に問い合わせが要る。（2026-11-29 ユーザー決定。Gemini の支払いをなくすため。新しい回から。前に Gemini の Achernar で作った回は、3D を声の時刻で描いてあるので変えない。前のやり方：Gemini 3.8 Flash TTS・Achernar・`style_gentle.txt`・`make_narration.py`／`tts_batch_maru.py`）
 
 ## 7. 通し・点検
 - `concat_full.sh 出力.mp4 章1.mp4 …`（音はコマ数×2000 サンプルでそろえる・-14 LUFS・-1.5 dBFS で抑える）→ `final_qa.sh 出力.mp4 章1.mp4 …`（つなぎ目の表・黒・2.5 秒以上の無音・大きさ）→ つなぎ目の表を必ず目で見る（次の章の声が前の章に入っていないか）。
@@ -265,11 +265,12 @@ QR回は動画の直しが 154 件、うち 8 件は直したあとに戻され�
 | `cutfix.py`・`blurscan.py` | カットのつなぎ目のブレを見つけて、隣のコマに替える |
 | `overlay2d.py` | 3D の上の札・印・音符・「？」、カメラの記録から画面の位置、効果音（thump/clank/motor）、字幕の頭 |
 | `marumotion.py` | まるロボの動きの予定（歩く・回る・跳ぶ・うなずく…）。3D と同じ予定から足音の時刻も出る |
-| `make_narration.py`・`split_narration.py`・`gemini_tts2.py` | 声を作る（Gemini TTS） |
+| `make_narration.py`・`split_narration.py`・`gemini_tts2.py` | （前の回の声）Gemini TTS で声を作る |
 | `subs_check.py`・`subs_sample.py`・`still_sheet.py`・`still_grid.py` | 字幕の一覧・コマの一覧で目で確かめる |
 | `concat_full.sh`・`final_qa.sh` | 通しをつなぐ・点検 |
 | `drive_watch.py` | PC の描画（ドライブ `marurobo_render`）を見張って受け取る（裏で動かす。§11） |
-| `tts_batch_maru.py` | 声をまとめて頼む方式（半額）で 1 文ずつ作る（§11） |
+| `voicevox_up.sh`・`voicevox_maru.py` | 声を作る（VOICEVOX 夜語トバリ。無料。2026-11-29 から） |
+| `tts_batch_maru.py` | （前の回の声）Gemini のまとめて頼む方式で 1 文ずつ作る |
 | `lovart.py` | サムネの絵を Lovart で描く（`gen 出力 頼む文.txt --ref URL`）。記録は logs/lovart_usage.jsonl。Gemini では描かない |
 | `gemini_log.py` | Gemini を使った量の記録と集計（`python3 gemini_log.py sum`） |
 | `spike_find.py` | 1 コマだけ別の絵が映る所（場面の切り替わりのずれ）を章の mp4 から探す |
@@ -281,7 +282,7 @@ QR回は動画の直しが 154 件、うち 8 件は直したあとに戻され�
 
 **Gemini**
 1. 絵：**サムネなどの絵に Gemini は絶対に使わない**（2026-11-25 ユーザー「サムネはジェミニ絶対使わないようにして」）。絵は Lovart（`lovart.py`）で描く。案は少なめに頼み、使ったクレジットを報告する。
-2. 声：新しい回は `tts_batch_maru.py`（まとめて頼む方式。料金はふつうの半分）で 1 文ずつ作る。読み違えた文は、その文だけ `--only=` で頼み直す（5 文まとめて作り直さない）。`make_narration.py`・`gemini_tts*.py` は急ぎの 1〜2 文だけ。
+2. 声：**新しい回は Gemini を使わず VOICEVOX（`voicevox_maru.py`、無料）で作る**（2026-11-29）。前の回の声を直すときだけ Gemini：`tts_batch_maru.py`（まとめて頼む方式。料金はふつうの半分）で 1 文ずつ作る。読み違えた文は、その文だけ `--only=` で頼み直す（5 文まとめて作り直さない）。`make_narration.py`・`gemini_tts*.py` は急ぎの 1〜2 文だけ。
 3. 聞き取りの確かめ：`transcribe.py` は gemini-3.5-flash-lite で（型番を書かなければこれになる）。
 4. 記録：Gemini の道具はどれも、使うたびに `logs/gemini_usage.jsonl` に書く（`gemini_log.py`）。作業の区切りで、この記録をリポジトリに入れて push する。報告に「Gemini を何に何回使ったか」（`python3 gemini_log.py sum`）を書く。
 5. 失敗（402・絵が返らない）のとき、黙って頼み直さない。報告する。
