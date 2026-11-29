@@ -371,13 +371,14 @@ def b_jam(par):
     key(op2, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(op2, "scale", t41 - 0.01, (0.001,) * 3, "CONSTANT")
     key(op2, "scale", t41, (2.0,) * 3); key(op2, "scale", t41 + 0.4, (9.0,) * 3); key(op2, "scale", t41 + R41, (22.0,) * 3)
     key(op2, "location", t41, p41a, "LINEAR"); key(op2, "location", t41 + R41, p41b, "LINEAR")
-    key(op2, "scale", t41 + R41 + 0.01, (22.0,) * 3); key(op2, "scale", t41 + R41 + 0.03, (0.001,) * 3)   # 空に着いたら、自分の点（op）と入れかわる
+    key(op2, "scale", t41 + R41 + 0.01, (22.0,) * 3, "CONSTANT"); key(op2, "scale", t41 + R41 + 0.03, (0.001,) * 3, "CONSTANT")   # 空に着いたら、自分の点（op）と入れかわる
     # v4 の確認役：上がる点の上に前からの自分の点があり、点が 2 つに見え、印がその間で消えた → 18-01 の間は前の点を消し、新しい点が着いたら入れかわる
-    key(op, "scale", s("18-01") - 0.16, (22.0,) * 3); key(op, "scale", s("18-01") - 0.15, (0.001,) * 3)
-    key(op, "scale", t41 + R41, (0.001,) * 3); key(op, "scale", t41 + R41 + 0.02, (22.0,) * 3)
+    # v4 の点検：消す・出す印をなめらかに打つと、長い間に少しずつ大きくなり、消したはずの点が見えてきた → すぐ切りかえる（CONSTANT）
+    key(op, "scale", s("18-01") - 0.16, (22.0,) * 3, "CONSTANT"); key(op, "scale", s("18-01") - 0.15, (0.001,) * 3, "CONSTANT")
+    key(op, "scale", t41 + R41, (0.001,) * 3, "CONSTANT"); key(op, "scale", t41 + R41 + 0.02, (22.0,) * 3, "CONSTANT")
     # v4 の確認役：18-02「誰の物か分からない形」と、青緑のままの自分の点が合わなかった → 18-02 から、自分の点も白い「ただの点」に（18-04「切る」で消える）
-    key(op, "scale", s("18-02") - 0.16, (22.0,) * 3); key(op, "scale", s("18-02") - 0.15, (0.001,) * 3)
-    key(op, "scale", s("19-01") - 0.3, (0.001,) * 3); key(op, "scale", s("19-01") - 0.29, (22.0,) * 3)   # 5章からは、また青緑（5章の表で決める）
+    key(op, "scale", s("18-02") - 0.16, (22.0,) * 3, "CONSTANT"); key(op, "scale", s("18-02") - 0.15, (0.001,) * 3, "CONSTANT")
+    key(op, "scale", s("19-01") - 0.3, (0.001,) * 3, "CONSTANT"); key(op, "scale", s("19-01") - 0.29, (22.0,) * 3, "CONSTANT")   # 5章からは、また青緑（5章の表で決める）
     opw = sphere(glow_mat("pt", "#FFFFFF", 5.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr)
     t44 = wp("18-04", "切る") - 0.05
     key(opw, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(opw, "scale", s("18-02") - 0.16, (0.001,) * 3); key(opw, "scale", s("18-02") - 0.15, (22.0,) * 3)

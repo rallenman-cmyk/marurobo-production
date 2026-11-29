@@ -79,7 +79,7 @@ def ev_list():
     add(s("18-03") + 0.1, wp("18-03", "たくさん") - 0.2, "ring", dict(obj="ownpt", r=40, col=YEL))
     add(s("18-04") + 0.2, wp("18-04", "切る") + 0.6, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
-    add(s("18-04") + 0.05, wp("18-04", "切る") - 0.05, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))
+    add(s("18-04") + 0.05, wp("18-04", "切る") + 0.35, "pip_clip", dict(clip="TEX:set_on", src_t=0, hold=True))   # v4 の点検：替わる所で小窓が一瞬消えた → 次の小窓が出きるまで残す
     add(wp("18-04", "切る") - 0.05, e("18-04") + 0.4, "pip_clip", dict(clip="TEX:set_off", src_t=0, hold=True))
     # 物について動く札（吹き出し・札・輪）は、カメラの替わり目（重なるつなぎ 0.35 秒）が終わってから出す（17本目 v1 のコメント）
     import json as _js
