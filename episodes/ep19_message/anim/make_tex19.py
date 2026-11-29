@@ -181,7 +181,30 @@ def router_maps():
         im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "router_map%d.png" % k))
 
 
+
+def app_imgs():
+    """5章：付けかえたあとの札（友だちのスマホ＝スマホの画面にハート）と、引き出しのかべの印（いろいろな人。字なし）"""
+    W_, H_ = 440 * SS, 560 * SS
+    im = Image.new("RGB", (W_, H_), (250, 250, 247)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((14 * SS, 14 * SS, W_ - 14 * SS, H_ - 14 * SS), radius=30 * SS, outline=(200, 206, 214), width=6 * SS)
+    cx = W_ / 2
+    d.rounded_rectangle((cx - 110 * SS, 70 * SS, cx + 110 * SS, 500 * SS), radius=34 * SS, fill=NAVY)
+    d.rounded_rectangle((cx - 90 * SS, 110 * SS, cx + 90 * SS, 450 * SS), radius=12 * SS, fill=(255, 226, 232))
+    hx, hy, r = cx, 260 * SS, 36 * SS                                    # ハート（友だちの印）
+    d.ellipse((hx - 2 * r, hy - r, hx, hy + r), fill=(230, 70, 110)); d.ellipse((hx, hy - r, hx + 2 * r, hy + r), fill=(230, 70, 110))
+    d.polygon([(hx - 2 * r + 4 * SS, hy + 14 * SS), (hx + 2 * r - 4 * SS, hy + 14 * SS), (hx, hy + 2.3 * r)], fill=(230, 70, 110))
+    im.resize((440, 560), Image.LANCZOS).save(os.path.join(OUT, "tag_friend.png"))
+    cols = [(90, 150, 230), (240, 190, 60), (120, 190, 120), (190, 120, 200), (230, 120, 90), (80, 190, 200)]
+    for k, c in enumerate(cols):                                          # 引き出しの前の印：いろいろな人（顔の丸と体）
+        im = Image.new("RGB", (256 * SS, 256 * SS), (236, 240, 246)); d = ImageDraw.Draw(im)
+        d.ellipse((96 * SS, 40 * SS, 160 * SS, 104 * SS), fill=c); d.rounded_rectangle((70 * SS, 116 * SS, 186 * SS, 220 * SS), radius=40 * SS, fill=c)
+        im.resize((256, 256), Image.LANCZOS).save(os.path.join(OUT, "drawer_%d.png" % k))
+    im = Image.open(os.path.join(OUT, "tag_friend.png")).convert("RGB").resize((200, 254), Image.LANCZOS)
+    bg = Image.new("RGB", (256, 256), (255, 236, 240)); bg.paste(im, (28, 1)); bg.save(os.path.join(OUT, "drawer_friend.png"))
+
+
 router_maps()
+app_imgs()
 tag_imgs()
 stamp_img(); photo_img()
 for nm, kd in (("ph_home", "home"), ("ph_stamp", "stamp"), ("ph_photo", "photo"), ("ph_sent", "sent"), ("ph_read", "read")):

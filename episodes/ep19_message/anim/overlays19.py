@@ -29,7 +29,9 @@ def clock_keys():
          (s("09-01") + 0.3, 0.030), (e("09-04"), 0.033), (s("10-01") + 0.3, 0.033), (e("10-03"), 0.040), (s("11-01") + 0.2, 0.040), (e("11-03"), 0.045),
          # 4章：分かれ道（→0.055）→ ルーターの説明は止める → のぞきながら進む（→0.062）→ 止める → 渡していく（→0.068）→ 行列で待つ（→0.080）→ 止める
          (s("12-01") + 0.2, 0.045), (e("12-06"), 0.055), (s("13-01"), 0.055), (e("13-05"), 0.062), (s("13-09"), 0.062), (e("13-09"), 0.068),
-         (s("14-01"), 0.068), (e("14-05"), 0.080)]
+         (s("14-01"), 0.068), (e("14-05"), 0.080),
+         # 5章：乗りついで建物まで（→0.090）→ 説明は止める → 札を付けかえて送り出す（→0.095）→ 16・17 は止める（たとえ・のぞく）
+         (s("15-01") + 0.2, 0.080), (e("15-01"), 0.090), (s("15-07"), 0.090), (e("15-08"), 0.095)]
     return K
 
 
@@ -134,6 +136,18 @@ def ev_list():
                                                       t_q=wp("14-14", "機械の前で待つ") - 0.1, t_c=wp("14-14", "機械の中で調べる") - 0.1))
     add(s("14-15") - 0.05, e("14-15") + 0.4, "pip", dict(f="train", t0=s("14-15"), t_run=wp("14-15", "走っている") - 0.1, t_wait=wp("14-15", "乗りかえ") - 0.1))
     add(s("14-16") + 1.0, s("14-16") + 2.6, "bubble", dict(obj="maru_top", icon="!"))
+    # 5章（S15〜S17）
+    add(wp("15-02", "アプリの会社") - 0.1, e("15-02") + 0.4, "tag", dict(text="メッセージのアプリの会社", pos=(640, 92), size=52, bg=YEL))
+    add(s("15-03") - 0.05, e("15-03") + 0.4, "pip", dict(f="tagdest", t_hl=wp("15-03", "この建物") - 0.1))
+    add(s("15-04") + 0.3, s("15-04") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("15-06") - 0.05, e("15-06") + 0.4, "pip", dict(f="approute", t0=s("15-06"), t_road=wp("15-06", "道") - 0.1))
+    add(s("16-01") - 0.05, e("16-02") + 0.4, "pip", dict(f="subway", t0=s("16-01"), t_up=wp("16-02", "電波の届く所") - 0.1, t_buzz=wp("16-02", "まとめて届く") - 0.1))
+    add(s("16-03") - 0.05, e("16-04") + 0.4, "imagine", {})
+    add(s("16-03") + 0.2, e("16-04") + 0.4, "tag", dict(text="つながるまで、箱で待つ", pos=(560, 92), size=48))
+    add(s("17-01") - 0.05, e("17-02") + 0.4, "pip", dict(f="machines", t0=wp("17-01", "たくさんの機械") - 0.1))
+    add(s("17-04") + 0.1, e("17-05") + 0.4, "bubble", dict(obj="packet", icon="lock"))
+    add(s("17-06") - 0.05, e("17-06") + 0.4, "pip", dict(f="readtag", t0=s("17-06"), t_b=wp("17-06", "外の札") - 0.1))
+    add(s("17-07") - 0.05, e("17-07") + 0.5, "pip", dict(f="lockpaths", t0=s("17-07")))
     return E
 
 
@@ -163,6 +177,14 @@ def sfx_list():
     for k_ in ("14-13:光の線", "14-14:電波", "14-14:機械の前で待つ", "14-14:機械の中で調べる"):
         i_, w_ = k_.split(":"); L.append((wp(i_, w_) - 0.1, "pop", 0.2))
     L.append((s("14-15"), "pop", 0.25))
+    # 5章
+    L.append((wp("15-02", "アプリの会社") - 0.1, "pi", 0.3)); L.append((s("15-03"), "paper", 0.3)); L.append((wp("15-03", "この建物") - 0.1, "pop", 0.25))
+    L.append((s("15-05") + 0.8, "pop", 0.2)); L.append((e("15-05") - 0.5, "slide", 0.25)); L.append((s("15-06"), "pop", 0.25)); L.append((s("15-08") + 0.4, "slide", 0.25))
+    L.append((s("16-01"), "pop", 0.25))
+    for k in range(3): L.append((wp("16-02", "まとめて届く") - 0.1 + k * 0.5, "buzz", 0.2))
+    L.append((s("16-04") + 0.4, "slide", 0.25))
+    for k in range(4): L.append((wp("17-01", "たくさんの機械") - 0.1 + k * 0.6, "pop", 0.18))
+    L.append((s("17-06"), "pop", 0.25)); L.append((wp("17-06", "外の札") - 0.1, "pi", 0.25)); L.append((s("17-07"), "pop", 0.25))
     return L
 
 
@@ -197,6 +219,11 @@ def bubble_sprite(kind):
                 for ox in (-24, 24):
                     pts = [(cx + ox * ss + math.cos(u * 0.35) * u * 0.9 * ss, cy + math.sin(u * 0.35) * u * 0.9 * ss) for u in range(0, 22)]
                     d.line(pts, fill=NAVY, width=5 * ss)
+            elif kind == "lock":                           # 鍵の印（17-04：包みの中身には鍵がかかっている）
+                d.rounded_rectangle((cx - 26 * ss, cy - 4 * ss, cx + 26 * ss, cy + 34 * ss), radius=6 * ss, fill=D.ORANGE)
+                d.arc((cx - 18 * ss, cy - 32 * ss, cx + 18 * ss, cy + 4 * ss), 180, 360, fill=NAVY, width=8 * ss)
+                d.line((cx - 18 * ss, cy - 14 * ss, cx - 18 * ss, cy - 2 * ss), fill=NAVY, width=8 * ss); d.line((cx + 18 * ss, cy - 14 * ss, cx + 18 * ss, cy - 2 * ss), fill=NAVY, width=8 * ss)
+                d.ellipse((cx - 6 * ss, cy + 8 * ss, cx + 6 * ss, cy + 20 * ss), fill=NAVY)
             elif kind == "heart":
                 r_ = 26 * ss
                 d.ellipse((cx - r_, cy - r_ * 0.8, cx, cy + r_ * 0.2), fill=RED); d.ellipse((cx, cy - r_ * 0.8, cx + r_, cy + r_ * 0.2), fill=RED)
@@ -395,6 +422,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "title":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
             _paste(base, title_sprite(), 640, 290, k, a)
+        elif kind == "imagine":    # 16-03〜16-04：たとえの場面（「つながらないとき」）は、画面に少し青みを足す（2D の想像の小窓と同じ色）
+            u = (t - t0) / max(1e-6, t1 - t0); al = int(60 * min(1.0, (t - t0) / 0.3, (t1 - t) / 0.3))
+            base.alpha_composite(Image.new("RGBA", base.size, (70, 110, 210, max(0, al))))
         elif kind == "slow":       # ゆっくりの世界に入る：画面が少し青くなって、もどる
             u = (t - t0) / max(1e-6, t1 - t0); al = int(70 * math.sin(math.pi * min(1.0, u)))
             base.alpha_composite(Image.new("RGBA", base.size, (60, 110, 200, al)))
@@ -568,12 +598,13 @@ def _route_dot(v):
 
 def minimap_sprite(t):
     """右上の時計の下の、小さな「いまここ」の地図（09-02 から出したまま。4章からは、建物から先の「機械が並ぶ道」の地図）"""
-    net = t >= s("12-01") - 0.05
-    v = round(net_x(t) * 2) / 2 if net else round(clock_val(t), 3)
-    key = ("mini", net, v)
+    net = t >= s("12-01") - 0.05; app = t >= e("14-16") + 0.75
+    v = round(app_x(t) * 2) / 2 if app else (round(net_x(t) * 2) / 2 if net else round(clock_val(t), 3))
+    key = ("mini", net, app, v)
     if key not in _cache:
         im = Image.new("RGB", (1088, 612)); d = ImageDraw.Draw(im)
-        if net: _netmap(d, v)
+        if app: _appmap(d, v)
+        elif net: _netmap(d, v)
         else: _route(d, dot=_route_dot(v))
         sm = im.resize((300, 169), Image.LANCZOS)
         fr = Image.new("RGBA", (308, 177), (255, 255, 255, 255)); fr.paste(sm, (4, 4)); _cache[key] = fr
@@ -856,9 +887,6 @@ def chart_sprite(t, p):
     return _cache[key]
 
 
-PIPS = dict(nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
-            sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)
-
 
 def chartscene_sprite(t, p):
     """14-12〜14-14：帯グラフの右の小さな道すじの絵（スマホ →電波→ アンテナ →光の線→ 機械（前に包みの行列・中を調べる虫めがね））。
@@ -890,3 +918,138 @@ def chartscene_sprite(t, p):
         _cache[key] = fr
     return _cache[key]
 
+
+# ---------------------------------------------------------------- 5章（S15〜S17）
+AX_IN, AX_OUT, SHX0, SHX1 = 0.0, 60.0, 32.0, 34.5        # scenes19.py の b_app と同じ
+
+
+def app_x(t):
+    """包みの x（5章）。scenes19.py の app_x_keys と同じ道すじ（右上の地図の赤い点に使う）"""
+    CELL = (SHX0 + SHX1) / 2
+    K = [(e("14-16") + 0.75, -46.0), (e("15-01") - 0.3, AX_IN + 2.0), (s("15-02") + 1.2, 10.0), (s("15-05") + 0.4, 10.0), (e("15-05") - 0.3, CELL),
+         (s("15-08") + 0.4, CELL), (s("16-01") + 0.2, AX_OUT + 4.0), (s("16-03") - 0.06, AX_OUT + 4.0), (s("16-03") - 0.05, CELL),
+         (s("16-04") + 0.4, CELL), (s("16-05") + 0.8, AX_OUT + 2.0), (e("17-07") + 3.0, AX_OUT + 36.0)]
+    if t <= K[0][0]: return K[0][1]
+    for (ta, xa), (tb, xb) in zip(K, K[1:]):
+        if t <= tb: u = (t - ta) / max(1e-6, tb - ta); u = u * u * (3 - 2 * u); return xa + (xb - xa) * u
+    return K[-1][1]
+
+
+def _appmap(d, x):
+    """「いまここ」の地図（5章）：左から光の線と機械、まん中にアプリの会社の大きな建物、右へ出口の線。赤い点＝包み"""
+    d.rectangle((0, 0, 1088, 612), fill=(26, 42, 64))
+    X = lambda wx: 120 + (wx + 46) / 142 * 900
+    y = 330
+    d.line((0, y, 1088, y), fill=(63, 217, 200), width=26)
+    for wx in (-34, -24, -14):
+        d.line((X(wx), y, X(wx) + 70, y - 150), fill=(40, 140, 130), width=20)
+        d.rectangle((X(wx) - 40, y + 46, X(wx) + 40, y + 126), fill=(170, 180, 198), outline=(230, 236, 246), width=6)
+    d.rectangle((X(AX_IN), y - 190, X(AX_OUT), y + 190), fill=(150, 160, 178), outline=(230, 236, 246), width=8)   # アプリの会社の建物
+    d.rectangle((X(SHX0) - 10, y - 120, X(SHX1) + 10, y + 120), outline=(255, 143, 176), width=10)              # 中の棚
+    d.line((X(AX_IN), y, X(AX_OUT), y), fill=(63, 217, 200), width=18)
+    px_ = X(x); d.ellipse((px_ - 30, y - 30, px_ + 30, y + 30), fill=RED, outline=WHITE, width=8)
+
+
+def _tag_card(d, x, y, w_, h, kind):
+    """札の絵（3D の札と同じ。kind=dest：建物と赤い印・friend：スマホにハート）"""
+    d.rounded_rectangle((x - w_ / 2, y - h / 2, x + w_ / 2, y + h / 2), radius=16, fill=(250, 250, 247), outline=(200, 206, 214), width=5)
+    if kind == "dest":
+        _bldg_icon(d, x, y + h * 0.38, w_ * 0.5, h * 0.48); d.ellipse((x - 20, y - h * 0.38, x + 20, y - h * 0.38 + 40), fill=RED)
+    else:
+        d.rounded_rectangle((x - w_ * 0.25, y - h * 0.38, x + w_ * 0.25, y + h * 0.38), radius=14, fill=NAVY)
+        d.rounded_rectangle((x - w_ * 0.2, y - h * 0.3, x + w_ * 0.2, y + h * 0.3), radius=6, fill=(255, 226, 232))
+        r = w_ * 0.07; d.ellipse((x - 2 * r, y - r, x, y + r), fill=(230, 70, 110)); d.ellipse((x, y - r, x + 2 * r, y + r), fill=(230, 70, 110))
+        d.polygon([(x - 2 * r + 3, y + 6), (x + 2 * r - 3, y + 6), (x, y + 2.3 * r)], fill=(230, 70, 110))
+
+
+def pip_tagdest(t, p):
+    """15-03：1 枚目の札（建物の絵）→「この建物」で、となりのこの建物（同じ形）が光る"""
+    im, d = _cv((236, 244, 250))
+    _tag_card(d, 260, 306, 260, 340, "dest")
+    hl = t >= p["t_hl"]
+    if hl: d.rounded_rectangle((640, 90, 1000, 530), radius=20, fill=(255, 240, 180))
+    _bldg_icon(d, 820, 500, 260, 340)
+    _arrow(d, (420, 306), (620, 306), ORANGE if hl else (190, 198, 210), 18, 50)
+    return _done(im)
+
+
+def pip_approute(t, p):
+    """15-06：この建物 → 友だちのスマホへ、点線の道がいつもつながっている（点線の上を小さな光が行き来する）"""
+    im, d = _cv((236, 244, 250))
+    _bldg_icon(d, 210, 470, 260, 320)
+    _tag_card(d, 880, 300, 200, 280, "friend")
+    for k in range(9): d.ellipse((380 + k * 44 - 8, 300 - 8, 380 + k * 44 + 8, 300 + 8), fill=(150, 160, 178))
+    u = ((t - p["t0"]) * 0.6) % 1.0; xx = 380 + 352 * u
+    d.ellipse((xx - 18, 282, xx + 18, 318), fill=(63, 217, 200))
+    xx2 = 380 + 352 * ((u + 0.5) % 1.0); d.ellipse((xx2 - 14, 286, xx2 + 14, 314), fill=(255, 190, 60))
+    return _done(im)
+
+
+def pip_subway(t, p):
+    """16-01〜16-02（たとえ。青みの色）：地下鉄の中の友だち（電波の印が ×）→「電波の届く所」で地上へ出る → 電波の印がもどり、「まとめて届く」でスマホがぶるっと 3 回（知らせが 3 つ重なる）"""
+    up = t >= p["t_up"]
+    im, d = _cv((200, 214, 240) if not up else (196, 226, 250))
+    if not up:
+        d.rectangle((0, 0, 1088, 612), fill=(150, 160, 190)); d.rectangle((60, 120, 1028, 470), fill=(214, 222, 236), outline=(110, 120, 150), width=8)
+        for k in range(4): d.rectangle((110 + k * 230, 160, 280 + k * 230, 280), fill=(70, 80, 110))   # 暗い窓（トンネル）
+        _person(d, 560, 470, (230, 120, 90)); _phone(d, 650, 330, 110)
+        d.line((720, 240, 790, 310), fill=RED, width=14); d.line((720, 310, 790, 240), fill=RED, width=14)
+    else:
+        d.rectangle((0, 420, 1088, 612), fill=(170, 176, 186))
+        for k in range(5): d.rectangle((80 + k * 60, 520 - k * 30, 140 + k * 60, 612), fill=(140, 146, 156))   # 地上への階段
+        _person(d, 560, 470, (230, 120, 90))
+        sh = 0
+        if t >= p["t_buzz"]:
+            n = min(3, int((t - p["t_buzz"]) / 0.5) + 1); sh = 8 if int((t - p["t_buzz"]) * 16) % 2 == 0 and t - p["t_buzz"] < 1.6 else 0
+            for k in range(n): d.rounded_rectangle((720, 120 + k * 64, 960, 172 + k * 64), radius=12, fill=WHITE, outline=(63, 217, 200), width=5)
+        _phone(d, 650 + sh, 330, 110, bars=4)
+    fr = _done(im)
+    tint = Image.new("RGBA", fr.size, (70, 110, 210, 40)); fr.alpha_composite(tint)
+    return fr
+
+
+def pip_machines(t, p):
+    """17-01：通ってきた機械を左から順に（アンテナ・携帯の会社の建物・道案内の機械・この建物）。1 つずつ出る"""
+    im, d = _cv((236, 244, 250))
+    n = 0 if t < p["t0"] else min(4, int((t - p["t0"]) / 0.6) + 1)
+    d.line((60, 470, 1028, 470), fill=(63, 217, 200), width=12)
+    if n >= 1: _antenna(d, 140, 470, 220)
+    if n >= 2: _bldg_icon(d, 380, 470, 170, 230)
+    if n >= 3:
+        for k in range(3): _router_icon(d, 580 + k * 110, 420, 0.6)
+    if n >= 4:
+        d.rectangle((870, 220, 1020, 470), fill=(150, 160, 178), outline=(100, 108, 120), width=5)
+    return _done(im)
+
+
+def pip_readtag(t, p):
+    """17-06：12-04 と同じ絵。機械のランプの光は、包みの外の札だけを照らす（中身は照らさない）"""
+    im, d = _cv((26, 42, 64))
+    _router_icon(d, 220, 330, 1.6)
+    d.rounded_rectangle((560, 200, 900, 520), radius=18, fill=(47, 201, 184), outline=(28, 150, 138), width=6)
+    for k in range(3): d.rounded_rectangle((600 + k * 100, 300, 670 + k * 100, 400), radius=8, fill=(244, 244, 240))
+    if t >= p["t_b"]:
+        d.polygon([(150, 330), (600, 300), (600, 400)], fill=(190, 255, 224))
+        d.rounded_rectangle((596, 296, 674, 404), radius=8, outline=YEL, width=8)
+    return _done(im)
+
+
+def pip_lockpaths(t, p):
+    """17-07：鍵のかけ方（字なし）。上＝送る人のスマホから友だちのスマホまで、1 つの鍵がずっと。下＝建物の所で鍵が 2 つに分かれ、建物では開いている"""
+    im, d = _cv((236, 244, 250))
+    def lock(x, y, op=False, c=ORANGE):
+        d.rounded_rectangle((x - 30, y - 6, x + 30, y + 40), radius=6, fill=c)
+        if op: d.arc((x - 6, y - 44, x + 38, y), 180, 360, fill=NAVY, width=9)
+        else: d.arc((x - 22, y - 40, x + 22, y + 4), 180, 360, fill=NAVY, width=9)
+    for row, y in ((0, 170), (1, 440)):
+        _phone(d, 90, y, 120); _phone(d, 1000, y, 120); _bldg_icon(d, 545, y + 70, 120, 150)
+        if row == 0:
+            d.rounded_rectangle((150, y - 22, 940, y + 22), radius=20, fill=(255, 214, 150)); lock(545, y - 100)
+        else:
+            d.rounded_rectangle((150, y - 22, 470, y + 22), radius=20, fill=(255, 214, 150)); d.rounded_rectangle((620, y - 22, 940, y + 22), radius=20, fill=(255, 214, 150))
+            lock(310, y - 100); lock(780, y - 100); lock(545, y - 150, op=True, c=(190, 198, 210))
+    return _done(im)
+
+
+PIPS = dict(tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
+            sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)
