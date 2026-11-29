@@ -730,6 +730,119 @@ def b_glass(cl):
     M.at(s("11-04") + 0.3, look=-6); M.at(e("11-06"), look=0)
     return M
 
+
+# ======================================================================== F：光の線の分かれ道（4章 S12〜S14）
+RX = [12.0, 40.0, 64.0, 88.0, 108.0, 130.0]      # 機械の x（道の右 −y に置く）。12-01 の分かれ道・13 の 3 台・13-09 で通る 1 台・14 の行列の 1 台
+RY = -2.7                                          # 機械の y（包みの −y の面＝札の側）
+QN = 6                                             # 行列の白い包みの数
+
+
+def b_route(cl):
+    """12-01〜14-16：分かれ道の機械（ルーター）。札だけを読む → 光った道へ → となりしか知らない地図 → 行列"""
+    world("#0E1A2B", 1.0)
+    cube(mat("net_floor", "#1A2A40", rough=0.85), (70, 0, -0.1), (260, 120, 0.2))
+    bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-25))); sn = bpy.context.object; sn.data.energy = 2.2
+    for k in range(8):
+        bpy.ops.object.light_add(type='AREA', location=(k * 20.0, -3, 9)); l_ = bpy.context.object; l_.data.energy = 1400; l_.data.size = 8
+    road = glow_mat("road", "#3FD9C8", 1.6); road_hi = glow_mat("road_hi", "#7FFFF0", 1.6); spark = glow_mat("spark", "#FFE58A", 6.0)
+    def seg(m, a, b, r=0.16):
+        a = Vector(a); b = Vector(b); dv = b - a
+        o = cyl(m, tuple((a + b) / 2), r, dv.length, verts=12); o.rotation_euler = Vector((0, 0, 1)).rotation_difference(dv.normalized()).to_euler(); return o
+    seg(road, (-60, 0, 0.16), (RX[0], 0, 0.16))
+    seg(road_hi, (RX[0], 0, 0.16), (200, 0, 0.16))                    # まっすぐ（光る道）
+    seg(road, (RX[0], 0, 0.16), (RX[0] + 30, 22, 0.16))               # 左へななめ（きらきら）
+    seg(road, (RX[0], 0, 0.16), (RX[0] + 30, -26, 0.16))              # 右へななめ
+    for x_ in RX[1:]:                                                   # ほかの分かれ道（短い枝）
+        seg(road, (x_, 0, 0.16), (x_ + 14, 12, 0.16)); seg(road, (x_, 0, 0.16), (x_ + 12, -14, 0.16))
+    tm_ = s("12-06"); emit_key(road_hi, -100.0, 1.6); emit_key(road_hi, tm_ - 0.05, 1.6); emit_key(road_hi, tm_ + 0.35, 5.0); emit_key(road_hi, e("12-08") + 1.0, 5.0); emit_key(road_hi, e("12-08") + 2.0, 2.4)
+    rnd = random.Random(7)
+    for k in range(18):                                                 # きらきらの道の上を流れる粒
+        u0 = rnd.random(); sp_ = sphere(spark, (0, 0, 0.45), 0.09, seg=10)
+        for j in range(0, 46):
+            tt = s("12-01") - 2 + j * 1.0; u = (u0 + j * 0.06) % 1.0
+            key(sp_, "location", tt, (RX[0] + 30 * u, 22 * u, 0.45), "LINEAR")
+    track("spark_road", empty((RX[0] + 12, 9, 0.5)), 0.0)
+    # 機械（灰色の箱・前のランプ・上の地図）
+    lamps = []
+    for k, x_ in enumerate(RX):
+        cube(mat("router", "#7D8691", rough=0.5, metal=0.3), (x_, RY, 0.7), (2.4, 2.0, 1.4), bevel=0.06)
+        lm = glow_mat("rlamp%d" % k, "#7CFFB0", 1.0); lamps.append(lm)
+        sphere(lm, (x_ - 0.6, RY + 1.0, 1.05), 0.11, seg=12)
+        tp, tb = tex_plane("rmap%d" % k, os.path.join(TEX19, "router_map%d.png" % (k % 3)), (x_, RY, 1.405), 1.8, rot=(0, 0, 0))
+        track("router%d" % k, empty((x_, RY, 1.4)), 0.0)
+    # 包み（まるロボが乗る）の道すじ
+    Z0 = 0.3
+    pk, lid, tags = packet((-6.0, 0, Z0)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    for k_, (tg, tmm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
+    STOP = [RX[0] - 3.0, RX[1] - 3.0, RX[2] - 3.0, RX[3] - 3.0]
+    QX0 = RX[5] - 1.6 - 1.6 * QN                                       # 行列のいちばんうしろ（まるロボの包みが止まる所）
+    STEP = 1.6; TQ = [s("14-03") + 0.3 + 2.4 * k for k in range(QN)]  # 先頭を送り出す時刻
+    K = [(s("12-01") - 1.0, -6.0), (s("12-03"), STOP[0]), (wp("12-08", "迷わず") - 0.1, STOP[0]), (s("13-01") - 0.4, STOP[1]),
+         (s("13-04") + 0.2, STOP[1]), (wp("13-04", "もう一度") - 0.4, STOP[2]), (s("13-05") - 0.1, STOP[2]), (s("13-05") + 1.0, STOP[3]),
+         (s("13-09") + 0.3, STOP[3]), (e("13-09") + 0.4, QX0 - 6.0), (s("14-01") + 1.6, QX0)]
+    for k in range(QN): K += [(TQ[k], QX0 + STEP * k), (TQ[k] + 0.6, QX0 + STEP * (k + 1))]
+    def px(t):
+        if t <= K[0][0]: return K[0][1]
+        for (ta, xa), (tb, xb) in zip(K, K[1:]):
+            if t <= tb: u = (t - ta) / max(1e-6, tb - ta); u = u * u * (3 - 2 * u); return xa + (xb - xa) * u
+        return K[-1][1]
+    n_ = int((e("14-16") + 2.0 - (s("12-01") - 1.5)) * FPS)
+    for k in range(n_ + 1):
+        tt = s("12-01") - 1.5 + k / FPS; key(pk, "location", tt, (px(tt), 0, Z0), "LINEAR")
+    # 行列の白い包み（先頭から 1 つずつ送り出す）
+    wm = mat("pk_white", "#F4F6F8", rough=0.4)
+    for k in range(QN):
+        q = cube(wm, (0, 0, 0), (PK_S, PK_S, PK_S * 0.92), bevel=0.03); x0_ = RX[5] - 1.6 - STEP * k
+        j = QN - 1 - k                                                   # 先頭（いちばん前）が j=0
+        key(q, "location", -100.0, (x0_, 0, Z0 + PK_S * 0.46), "CONSTANT")
+        xs_ = x0_
+        for m_ in range(QN):
+            if m_ < j: key(q, "location", TQ[m_], (xs_, 0, Z0 + PK_S * 0.46)); xs_ += STEP; key(q, "location", TQ[m_] + 0.6, (xs_, 0, Z0 + PK_S * 0.46))
+            elif m_ == j:
+                key(q, "location", TQ[m_], (xs_, 0, Z0 + PK_S * 0.46)); key(q, "location", TQ[m_] + 1.4, (xs_ + 22.0, 0, Z0 + PK_S * 0.46))
+                hide_key(q, -100.0, False); hide_key(q, TQ[m_] + 1.45, True); ev(TQ[m_], "swish", 0.15, "queue"); break
+    track("queue", empty((RX[5] - 1.6 - STEP * (QN - 1) / 2, 0, 1.0)), 0.0)
+    # 12-04：機械のランプから、1 枚目の札（あて先）へ光の筋。札が光る
+    t4 = wp("12-04", "札だけ") - 0.1
+    bx = cyl(glow_mat("beam", "#BFFFE0", 4.0), (0, 0, 0), 0.04, 1.0, verts=8)
+    a_ = Vector((RX[0] - 0.6, RY + 1.0, 1.05)); b_ = Vector((STOP[0] - 0.3 * PK_S, -PK_S / 2 - 0.02, Z0 + PK_S * 0.5)); dv = b_ - a_
+    bx.location = (a_ + b_) / 2; bx.scale = (1, 1, dv.length); bx.rotation_euler = Vector((0, 0, 1)).rotation_difference(dv.normalized()).to_euler()
+    hide_key(bx, -100.0, True); hide_key(bx, t4, False); hide_key(bx, e("12-04") + 0.2, True)
+    tg0m = tags[0][1]; emit_key(tg0m, -100.0, 0.0); emit_key(tg0m, t4, 0.0); emit_key(tg0m, t4 + 0.25, 4.0); emit_key(tg0m, e("12-04") + 0.2, 4.0); emit_key(tg0m, e("12-04") + 0.7, 0.0)
+    ev(t4, "pi", 0.25, "router0"); ev(tm_, "pop", 0.25, "packet")
+    for lm in lamps: emit_key(lm, -100.0, 1.0)
+    emit_key(lamps[0], t4 - 0.05, 1.0); emit_key(lamps[0], t4 + 0.15, 6.0); emit_key(lamps[0], e("12-04") + 0.3, 1.0)
+    # 13-09：通るたびに機械のランプがともる
+    for k_ in (3, 4):
+        tk = next((tt for tt in [s("13-09") + 0.3 + i * 0.05 for i in range(200)] if px(tt) >= RX[k_] - 0.6), None)
+        if tk: emit_key(lamps[k_], tk - 0.05, 1.0); emit_key(lamps[k_], tk + 0.1, 7.0); emit_key(lamps[k_], tk + 0.9, 1.0); ev(tk, "pi", 0.15, "router%d" % k_)
+    for tq in TQ: emit_key(lamps[5], tq - 0.05, 1.0); emit_key(lamps[5], tq + 0.1, 6.0); emit_key(lamps[5], tq + 0.6, 1.0)
+    # まるロボ（+x を向いて包みの上）
+    M = MaruR((-6.0, 0, Z0 + TOPZ + 0.025), face=0.0, s=BS)
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    lt_ = bpy.data.lights.new("pk_light3", "POINT"); lt_.energy = 300; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light3", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.4, -1.4, 2.4)
+    M.carry(s("12-01") - 1.4, e("14-16") + 2.0, lambda t: (px(t) + 6.0, 0.0, 0.0))
+    M.confused(s("12-03") + 0.2)
+    M.at(s("12-04"), look=-12); M.at(e("12-04"), look=0)
+    M.tilt(s("12-07") + 0.3, -16.0, d=0.7); M.at(s("12-07") + 0.3, look=10)          # 左（きらきらの道）へ体を傾けてのぞく
+    M.tilt(wp("12-08", "迷わず") - 0.05, 0.0, d=0.25); M.surprise(wp("12-08", "ぐいっと") - 0.1)
+    # のぞく：機械の方（右前）を向いて前へ乗り出す。13-04〜13-05 は向いたまま進む（向き直りが 0.95 秒おくれたため。計画 MARU_LATE）
+    M.at(s("13-01") + 0.1, face=-55.0); M.lean(s("13-01") + 0.7, s("13-01") + 1.2, 22.0, hold=e("13-03") - s("13-01") - 1.6)
+    # 13-03 の終わりで正面に戻さず、13-05 まで機械の方を向いたまま（戻して向き直すと 0.59 秒おくれたため）
+    for (tt, dd) in ((wp("13-04", "もう一度") + 0.1, e("13-04")), (s("13-05") + 1.1, e("13-05") + 0.2)):
+        M.lean(tt, tt + 0.5, 22.0, hold=max(0.2, dd - tt - 1.0))
+    M.at(e("13-05") + 0.4, face=0.0)
+    M.confused(s("13-03") + 0.8); M.confused(wp("13-04", "やっぱり") + 0.2)
+    M.surprise(s("13-06") + 0.3)
+    M.hops(s("13-09") + 3.8, n=1, height=0.12)
+    M.lean(s("14-02") + 0.2, s("14-02") + 0.8, -10.0, hold=2.4)                        # 背のびしてのぞく
+    M.hops(s("14-05") + 0.3, n=6, height=0.04, sound=False)
+    for k in range(10): ev(s("14-05") + 0.35 + k * 0.42, "step", 0.05, "maru_c")
+    M.confused(s("14-06") + 0.3); M.confused(s("14-11") + 0.3); M.surprise(s("14-16") + 1.0)
+    return M
+
+
 CUTS = [
     # 冒頭（A まるロボの部屋）。スマホは (0.6, 0.6)。まるロボは画面の上で窓（+x）を向く。顔を写すカメラは +x の側。ベッド（x 1.25〜・y −0.35 まで）の上にカメラを置かない
     ("A01", b_room, s("01-01") - 0.5, C((-0.8, -1.4, 1.4), (0.8, 0.6, 0.2), 24, (-0.7, -1.3, 1.35)), "A"),
@@ -818,8 +931,28 @@ CUTS = [
     ("F11b", None, s("11-02"), C((BX0 + 2.0, -3.4, 4.8), (BX0 + 28.0, 0.0, -0.8), 22), "E"),
     ("F11c", None, s("11-03"), None, "E"),
     ("F11d", None, s("11-04"), C((BX1 - 14.0, -3.4, 3.4), (BX1 - 8.0, 0.0, 0.4), 26), "E"),
+    # 4章（F 光の線の分かれ道）
+    ("G12", None, s("12-01"), C((-12.0, -18.0, 11.0), (16.0, 2.0, 0.0), 26, (-8.0, -17.0, 10.0)), "F"),
+    ("G12b", None, s("12-02"), C((3.0, -9.5, 3.4), (11.0, -1.4, 0.9), 26), "F"),
+    ("G12c", None, s("12-04"), C((6.4, -6.2, 2.4), (9.6, -1.2, 0.9), 30), "F"),
+    ("G12e", None, s("12-06"), C((2.0, -14.0, 9.0), (18.0, 1.0, 0.0), 24), "F"),
+    ("G12f", None, s("12-07"), C((17.0, 3.4, 2.6), (9.8, 1.4, 1.4), 26), "F"),
+    ("G12g", None, wp("12-08", "迷わず") - 0.2, None, "F"),
+    ("G12h", None, s("12-09"), C((31.0, -10.0, 3.4), (39.0, -1.5, 0.8), 26), "F"),
+    ("G13", None, s("13-01"), C((34.8, -7.2, 3.8), (38.4, -2.2, 1.3), 28), "F"),
+    ("G13b", None, s("13-03"), C((39.4, -4.6, 5.2), (40.0, -2.7, 1.4), 32), "F"),
+    ("G13c", None, s("13-04"), None, "F"),
+    ("G13d", None, s("13-05") + 1.0, C((82.6, -7.2, 3.8), (86.4, -2.2, 1.3), 28), "F"),
+    ("G13e", None, s("13-06"), C((89.6, 4.0, 2.6), (85.0, 0.0, 1.6), 30), "F"),
+    ("G13f", None, s("13-09"), C((78.0, -24.0, 15.0), (98.0, 0.0, 0.0), 24, (98.0, -24.0, 15.0), (116.0, 0.0, 0.0)), "F"),
+    ("G14", None, s("14-01"), C((111.0, -8.5, 3.4), (123.0, -0.5, 0.8), 26), "F"),
+    ("G14b", None, s("14-03"), C((133.5, -7.5, 2.8), (124.0, 0.0, 0.8), 26), "F"),
+    ("G14c", None, s("14-05"), None, "F"),
+    ("G14d", None, s("14-06"), C((118.0, -11.0, 4.5), (126.0, 0.0, 0.8), 26), "F"),
+    ("G14e", None, s("14-11"), None, "F"),
+    ("G14f", None, s("14-12"), C((118.0, -11.0, 4.5), (126.0, 0.0, 0.8), 26), "F"),
 ]
-STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass}
+STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route}
 
 
 def _follow_pk(dx, dy, dz, lens=30, tx=0.0, ty=0.0, tz=0.3):
@@ -879,8 +1012,8 @@ def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
         return cam((q.x + dx, q.y + dy, q.z + dz), (q.x + tdx, q.y + tdy, q.z + tdz), lens)
     return mk
 
-CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
-END_T = e("11-07") + 1.5
+CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G12g": _follow_pk(-4.0, -6.0, 3.0, 26, tz=1.0), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G14c": _follow_pk(2.2, 4.6, 1.0, 28, tz=1.5), "G14e": _follow_pk(2.2, 4.6, 1.0, 28, tz=1.5)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
+END_T = e("14-16") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

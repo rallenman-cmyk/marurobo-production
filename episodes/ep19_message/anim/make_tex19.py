@@ -160,6 +160,27 @@ def tag_imgs():
     im.resize((440, 560), Image.LANCZOS).save(os.path.join(OUT, "tag_num.png"))
 
 
+def router_maps():
+    """4章：機械の上の面の地図（字なし）。まん中に自分の印、となりへの短い線 3 本と、となりの機械の小さな印だけ。その先は白い（13-03「となりの道しか描いてない」）"""
+    N = 512 * SS
+    for k, angs in enumerate(((0, 120, 230), (20, 150, 260), (350, 100, 200))):
+        im = Image.new("RGB", (N, N), (246, 246, 240)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((10 * SS, 10 * SS, N - 10 * SS, N - 10 * SS), radius=30 * SS, outline=(190, 196, 204), width=8 * SS)
+        c = N / 2
+        for a_ in angs:
+            x1 = c + math.cos(math.radians(a_)) * 150 * SS; y1 = c - math.sin(math.radians(a_)) * 150 * SS
+            d.line((c, c, x1, y1), fill=(47, 201, 184), width=22 * SS)
+            d.rounded_rectangle((x1 - 26 * SS, y1 - 26 * SS, x1 + 26 * SS, y1 + 26 * SS), radius=6 * SS, fill=(150, 158, 170))
+            # その先は点線で消えていく（知らない）
+            for j in range(3):
+                xa = c + math.cos(math.radians(a_)) * (190 + j * 26) * SS; ya = c - math.sin(math.radians(a_)) * (190 + j * 26) * SS
+                d.ellipse((xa - 5 * SS, ya - 5 * SS, xa + 5 * SS, ya + 5 * SS), fill=(205, 210, 216))
+        d.rounded_rectangle((c - 44 * SS, c - 44 * SS, c + 44 * SS, c + 44 * SS), radius=10 * SS, fill=(80, 88, 100))
+        d.ellipse((c - 14 * SS, c - 14 * SS, c + 14 * SS, c + 14 * SS), fill=(80, 230, 140))
+        im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "router_map%d.png" % k))
+
+
+router_maps()
 tag_imgs()
 stamp_img(); photo_img()
 for nm, kd in (("ph_home", "home"), ("ph_stamp", "stamp"), ("ph_photo", "photo"), ("ph_sent", "sent"), ("ph_read", "read")):
