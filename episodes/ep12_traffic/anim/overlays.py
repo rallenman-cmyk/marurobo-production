@@ -100,7 +100,7 @@ def ev_list():
     add(wp("21-05", "97") - 0.1, e("21-05") + 0.4, "tag", dict(text="97%以上の移動で正確", pos=(640, 150), size=60, bg=YEL))
     add(wp("21-05", "2020") - 0.1, e("21-05") + 0.4, "tag", dict(text="2020年の発表", pos=(330, 230), size=46, bg=WHITE))   # v5 の点検：着く時刻の札と重なった → 左へ
     # 6章（S22〜S25）
-    add(wp("22-01", "見つけ") - 0.1, e("22-01") + 0.5, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("22-01", "見つけ") - 0.1, e("22-01") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))   # 寄り：頭の上だと目を隠した → 頭の右よこ
     add(wp("22-02", "緑") - 0.1, e("22-02") + 0.3, "ring", dict(obj="ph_side", r=50, col=YEL))
     add(wp("22-02", "抜け道") - 0.1, e("22-02") + 0.3, "tag", dict(text="抜け道", obj="ph_side", dy=-95, size=52, bg=GREEN, fg=WHITE))
     add(s("23-01") + 0.1, e("23-01") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))
@@ -113,7 +113,7 @@ def ev_list():
     add(wp("24-07", "2020") - 0.1, e("24-08") + 0.4, "card50", dict())
     add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
     add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-130, size=52, bg=WHITE))
-    add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", pos=(640, 110), size=52, bg=YEL))
+    add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", obj="owncar", dy=-215, size=52, bg=YEL))   # 自分の点検：(640,110) だと「着いた」の札と重なった → 車の上で「着いた」の上に重ねて並べる
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "オフに", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
@@ -266,6 +266,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None or not (-60 <= q[0] <= 1340): continue
             spr, off = bubble_sprite(p["icon"])
+            q = (q[0] + p.get("dx", 0), q[1] + p.get("dy", 0))   # 6章 v6 の点検：寄りでは頭の上の吹き出しが目を隠した → dx・dy で横へずらせるように
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
             _paste(base, spr, cx, cy, k, a)
         elif kind == "jamtimes":                              # 12本目 21-03：渋滞の始まる時刻が日によってずれる図（月・火・水 × 16〜18時）
