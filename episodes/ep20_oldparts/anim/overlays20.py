@@ -35,7 +35,8 @@ def ev_list():
     add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 98), size=84, bg=YEL))
     add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 290)))   # v1 の cover_check：下のまるロボの頭にかかった → 40 上
     add(PL.T_OUT1 + 0.2, s("02-02") - 0.15, "bubble", dict(obj="maru_top", icon="!"))   # 下書きの点検：カットの替わり目をまたいで、位置が飛んだ
-    add(wp("02-03", "どれくらい") - 0.1, s("02-04") - 0.15, "title", {})
+    add(PL.T_DOT_UP + 0.3, e("02-02") + 0.4, "arrowtag2", dict(text="今のスイッチ 1 つ", obj="dot", pos=(760, 150), size=48, bg=TEAL))   # v1 の確認役：スマホの上の青緑の点が何か分からなかった → 名前と矢印
+    add(e("02-03") + 0.1, s("02-04") - 0.15, "title", {})   # v1 の確認役：声の途中（「どれくらい」）で出ていた。表は「声のあと 2 秒以上」→ 02-04 の前の間を 2.6 秒にして、声のあとに出す
     add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 1章
     add(wp("03-03", "大きな丸いボタン") - 0.1, e("03-03") + 0.4, "tag", dict(text="スイッチ（大きくした模型）", obj="btn0", dy=-150, size=46))
@@ -78,14 +79,15 @@ def sfx_list():
     L = []
     L.append((wp("01-06", "頭脳") - 0.1, "pop", 0.25)); L.append((wp("01-09", "小さなスイッチ") - 0.1, "pop", 0.22))
     L.append((PL.T_190 - 0.05, "jaan", 0.3)); L.append((wp("01-14", "2倍以上") - 0.1, "pop_many", 0.22))
-    L.append((wp("02-03", "どれくらい") - 0.1, "pop", 0.35))
+    L.append((e("02-03") + 0.1, "jaan", 0.3))   # 表：題の「ジャン」
     L.append((wp("03-03", "大きな丸いボタン") - 0.1, "pop", 0.22)); L.append((PL.T_8, "pi", 0.3))
     L.append((s("04-07") - 0.05, "swish", 0.22)); L.append((wp("04-08", "100万分の1") - 0.1, "pi", 0.25)); L.append((wp("04-09", "ゴマ") - 0.1, "pop", 0.22))
     L.append((wp("04-10", "何キロメートル") - 0.2, "rise", 0.3)); L.append((wp("04-10", "富士山") - 0.1, "pi", 0.25))
     L.append((wp("04-12", "昔のスイッチ") - 0.1, "pop", 0.25)); L.append((wp("04-16", "熱く") - 0.1, "pop", 0.22))
     L.append((wp("05-06", "わけではありません") - 0.2, "x_mark", 0.25)); L.append((wp("05-07", "数だけ") - 0.1, "pop", 0.3))
     L.append((s("06-03") - 0.05, "pop", 0.25)); L.append((wp("06-08", "約190億個") - 0.1, "pi", 0.25))
-    L.append((wp("07-06", "有名な") - 0.2, "pop", 0.25)); L.append((s("07-07") - 0.05, "pop", 0.22)); L.append((wp("07-07", "30秒") - 0.1, "pi", 0.25))
+    L.append((wp("07-06", "有名な") - 0.2, "pop", 0.25)); L.append((s("07-07") - 0.05, "pop", 0.22)); L.append((s("07-07") + 0.45, "tick", 0.16)); L.append((s("07-07") + 0.95, "tick", 0.13)); L.append((s("07-07") + 1.45, "tick", 0.16))   # 表：時計の「チクタク」（v1 の確認役：鳴っていなかった）
+    L.append((wp("07-07", "30秒") - 0.1, "pi", 0.25))
     return L
 
 
@@ -209,11 +211,11 @@ def patterns_sprite(n):
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
             for k in range(n):
-                pat = PL.PATTERNS[k]; x0 = (34 + k * 128) * ss; cy = H_ / 2
+                pat = PL.PATTERNS[k]; x0 = (40 + k * 148) * ss; cy = H_ / 2   # v1 の確認役：幅 390px で丸が 6px ほど → 半径 15 → 20
                 for j in range(3):
-                    x = x0 + j * 36 * ss
-                    d.ellipse((x - 15 * ss, cy - 15 * ss, x + 15 * ss, cy + 15 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=2 * ss)
-        _cache[key] = D.card(1060, 76, draw=dr)[0]
+                    x = x0 + j * 44 * ss
+                    d.ellipse((x - 20 * ss, cy - 20 * ss, x + 20 * ss, cy + 20 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=2 * ss)
+        _cache[key] = D.card(1200, 92, draw=dr)[0]
     return _cache[key]
 
 
@@ -261,8 +263,9 @@ def sizefig_sprite(t, p):
     if t < p["t_goma"]:
         dr_ = max(3, 18 * sh); d.ellipse(((rx - dr_) * S, (ry - dr_) * S, (rx + dr_) * S, (ry + dr_) * S), fill=TEAL)
     else:                                                                      # ゴマ 1 つぶ（しずくの形）
-        d.ellipse(((rx - 12) * S, (ry - 8) * S, (rx + 12) * S, (ry + 13) * S), fill=(245, 236, 210), outline=(150, 130, 90), width=2 * S)
-        d.polygon([((rx - 11) * S, (ry - 3) * S), (rx * S, (ry - 21) * S), ((rx + 11) * S, (ry - 3) * S)], fill=(245, 236, 210))
+        g = 2.6                                                                # v1 の確認役：幅 390px で 3px ほどしかなかった → 2.6 倍
+        d.ellipse(((rx - 12 * g) * S, (ry - 8 * g) * S, (rx + 12 * g) * S, (ry + 13 * g) * S), fill=(245, 236, 210), outline=(150, 130, 90), width=3 * S)
+        d.polygon([((rx - 11 * g) * S, (ry - 3 * g) * S), (rx * S, (ry - 21 * g) * S), ((rx + 11 * g) * S, (ry - 3 * g) * S)], fill=(245, 236, 210))
     im = im.resize((W_, H_), Image.LANCZOS)
     return im
 
@@ -366,7 +369,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 26 * math.cos(ang), q[1] - 26 * math.sin(ang)
                 d.line((x0, y0 + 30, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
                 d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
-            spr, off = tag_sprite(p["text"], p.get("size", 48), ORANGE, WHITE)
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", ORANGE), WHITE)
             _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
         elif kind == "ring":
             q = where(p["obj"], t)
@@ -430,7 +433,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "desk":                      # 06-04〜06-06：机 1 つ分の大きさ（点線の四角）
             qs = [where(nm, t) for nm in ("desk0", "desk1", "desk2", "desk3")]
             if any(q is None for q in qs): continue
-            d = ImageDraw.Draw(base); _dashed(d, [(q[0], q[1]) for q in qs], (255, 140, 30, int(255 * a)), 6)
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); _dashed(ImageDraw.Draw(lay), [(q[0], q[1]) for q in qs], (255, 140, 30, int(255 * a)), 6)
+            ImageDraw.Draw(lay).rectangle((0, SUB_TOP + 30, base.size[0], base.size[1]), fill=(0, 0, 0, 0))   # v1 の確認役：点線が字幕の帯の中まで入った → 字幕の上で切る
+            base.alpha_composite(lay)
             cxs = sum(q[0] for q in qs) / 4; cys = max(q[1] for q in qs) + 34   # v1 の文ごとの点検：四角の上に付けると、奥のまるロボの顔にかかった → 四角の下（手前）
             spr, off = tag_sprite("机 1 つ分", 44, WHITE); _paste(base, spr, cxs, min(SUB_TOP - 40, cys), k, a)
         elif kind == "ff":

@@ -173,6 +173,7 @@ def _tube_template():
     g = bpy.data.materials.new("tb_glass"); g.use_nodes = True; b = g.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = srgb("#DDE6EE"); b.inputs["Roughness"].default_value = 0.05
     b.inputs["Transmission Weight"].default_value = 0.92; b.inputs["IOR"].default_value = 1.2
+    b.inputs["Emission Color"].default_value = srgb("#FF9A3A"); b.inputs["Emission Strength"].default_value = 0.0   # 05-05：ガラスごと光らせる時の色（ふだんは 0）
     TUBE_MATS["glass"] = g
     TUBE_MATS["plate"] = _m("tb_plate", "#8E959E", rough=0.35, metal=0.8)
     TUBE_MATS["fil0"] = glow_obj_mat("tb_fil0", "#FF8A2A", 0.0)
@@ -459,13 +460,13 @@ def button(loc, name):
 def btn_set(gm, t, on):
     """ボタンの明かり：オン＝黄色に光る・オフ＝灰色"""
     b = gm.node_tree.nodes["Principled BSDF"]; bc = b.inputs["Base Color"]
-    emit_set(gm, t, 2.6 if on else 0.0)
+    emit_set(gm, t, 4.0 if on else 0.0)   # v1 の確認役：光ったボタンがうすいクリーム色で、灰色との差が小さい → 強く・濃い黄
     fc = None
     if gm.node_tree.animation_data and gm.node_tree.animation_data.action:
         fc = [c for c in gm.node_tree.animation_data.action.fcurves if "Base Color" in c.data_path]
     if fc: bc.default_value = tuple(c.evaluate(f(t - 0.05)) for c in sorted(fc, key=lambda c: c.array_index))
     bc.keyframe_insert("default_value", frame=f(t - 0.05))
-    bc.default_value = srgb("#FFE27A" if on else "#B9C0CA"); bc.keyframe_insert("default_value", frame=f(t))
+    bc.default_value = srgb("#FFCF33" if on else "#B9C0CA"); bc.keyframe_insert("default_value", frame=f(t))
 
 
 def b_floor(cl):
@@ -495,7 +496,7 @@ def b_floor(cl):
     # v1 の点検（決まり：まるロボが乗った物は、乗っている間ずっと沈む）：カチッのあと 0.45 秒で戻り、乗ったまま上がっていた
     #   → 乗っている間は沈んだまま。上がるのは、跳んで足が離れている間（体の高さを測った：ぴょん 126.35〜126.78 秒・降りる跳び 134.17 秒〜）だけ
     UP_, DN_ = PL.BTN_H / 2 + 0.004, PL.BTN_H / 2 - 0.008
-    T_HOP_OFF, T_LEAVE = PL.T_CLICK2 - 0.47, PL.T_OFF_BTN + 0.02
+    T_HOP_OFF, T_LEAVE = PL.T_CLICK2 - 0.47, PL.T_OFF_BTN + 0.6   # 降りる跳びを 0.6 秒おそくしたので測り直した：足が離れるのは T_OFF_BTN + 0.63 秒
     for t_, v_ in ((PL.T_CLICK1 - 0.06, UP_), (PL.T_CLICK1, DN_), (T_HOP_OFF, DN_), (T_HOP_OFF + 0.12, UP_),
                    (PL.T_CLICK2 - 0.06, UP_), (PL.T_CLICK2, DN_), (T_LEAVE, DN_), (T_LEAVE + 0.15, UP_)):
         key(top1, ("location", 2), t_, v_)
@@ -508,7 +509,8 @@ def b_floor(cl):
     btn_set(btns[0][1], PL.T_CLICK2, False)
     M.tilt(s("03-07") + 0.5, 24, d=0.4); M.tilt(e("03-07") - 0.2, 0, d=0.4)
     # ---- 03-08：前へ降りる → ボタンが 2 つせり上がる
-    M.jump(PL.T_OFF_BTN + 0.6, (0.0, -0.05, 0.0))
+    M.jump(PL.T_OFF_BTN + 1.2, (0.0, -0.05, 0.0))                # v1 の確認役：降りる前に向きを変え、03-07 の終わり（前のカメラ）が背中ばかり → 跳ぶのを 0.6 秒おそくし、
+                                                                      #   向きを変えるのを 03-08 のカメラ（手前から）に入ってからにする（うしろへ跳んでからふり向くと 2.9 秒おくれた）
     # ---- 03-09：8 通り（左・まん中・右。声の「並べ方」から 0.55 秒ずつ）
     for k, pat in enumerate(PL.PATTERNS):
         tk = PL.pat_t(k)
@@ -566,7 +568,7 @@ def b_floor(cl):
     M.walk(s("04-13") + 0.1, PL.T_TOUCH - 0.3, (0.0, 0.15, 0.0))   # v1 の動きの点検：0.13 では、かたむいても筒まで 2 cm 足りず、ふれていなかった（測って 0.15）
     M.push(PL.T_TOUCH, d=0.5)
     emit_set(fm, PL.T_TOUCH - 0.4, 0.0)
-    M.surprise(PL.T_ACHI)
+    M.hopto(PL.T_ACHI + 0.35, (0.0, -0.06, 0.0), silent=True)      # v1 の確認役：驚く動き（うしろへ少しかたむく）では「跳びのく」に見えなかった → すぐうしろへ跳ぶ
     ev(PL.T_ACHI + 0.05, "achi", 0.45, "maru_c")
     emit_set(fm, PL.T_HOT, 7.0)
     emit_set(fm, PL.T_CUT - 0.05, 7.0); emit_set(fm, PL.T_CUT, 0.0)
@@ -582,18 +584,23 @@ def b_floor(cl):
     # 右：今のスイッチの点 100 個（10×10 のます目。はじめは 1 つだけ見える）
     dots = []; tubes = []
     DM = [glow_obj_mat("nd_a", "#2FD9C8", 0.0), glow_obj_mat("nd_b", "#2FD9C8", 0.0), glow_obj_mat("nd_c", "#2FD9C8", 0.0)]   # 1 個目・2〜10 個目・11〜100 個目
-    dsrc = sphere(DM[0], (0, 0, -50), 0.006, seg=10); dsrc.hide_render = True
+    for dm_ in DM: emit_set(dm_, s("05-01") - 0.5, 0.0)           # 光る前は暗い点。v1 の試しの絵：この印を 1 つ目の「光る」の印よりあとに打つと、そこまでゆっくり明るくなった → 先に打つ
+    for dm_ in DM: dm_.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = srgb("#16403D")   # 試しの絵：光る前から明るい青緑で、光った 1 つと見分けがつかなかった → 地は暗い青緑
+    # v1 の確認役：うかぶ点と輪では「すじの板と半円」に見え、何の物か分からなかった → 頭脳と同じ暗い板の上に、光の点を並べる
+    dsrc = sphere(DM[0], (0, 0, -50), 0.009, seg=10); dsrc.hide_render = True
+    D_Z = 0.03
     for k in range(100):
         i, j = k % 10, k // 10
-        p = (PL.CNT_R[0] - 0.135 + i * 0.03, PL.CNT_R[1] - 0.135 + j * 0.03, 0.1)
+        p = (PL.CNT_R[0] - 0.135 + i * 0.03, PL.CNT_R[1] - 0.135 + j * 0.03, D_Z)
         dm = DM[0 if k == 0 else (1 if k < 10 else 2)]
         o = dsrc.copy(); bpy.context.scene.collection.objects.link(o); o.location = p; o.hide_render = False
         o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = dm
         dots.append((o, dm))
-    for o, dm in dots: vis(o, s("05-01"), PL.T_C_SINK)
-    rg = bpy.ops.mesh.primitive_torus_add(location=(PL.CNT_R[0], PL.CNT_R[1], 0.1), major_radius=0.21, minor_radius=0.004, rotation=(R(90), 0, 0))
-    rg = bpy.context.object; rg.data.materials.append(ring); vis(rg, s("05-01"), PL.T_C_SINK)
-    track("now", rg, 0.0); track("now_top", rg, 0.17)
+    rg = cube(_m("now_plate", "#2A2E36", rough=0.5), (PL.CNT_R[0], PL.CNT_R[1], 0.01), (0.34, 0.34, 0.02), bevel=0.004)
+    for o, dm in dots + [(rg, None)]:                             # v1 の確認役：0.25 秒でぱっと消えた → 1 秒かけて床へ沈む
+        vis(o, s("05-01"), PL.T_C_SINK + 1.1)
+        z0 = o.location.z; key(o, ("location", 2), PL.T_C_SINK, z0); key(o, ("location", 2), PL.T_C_SINK + 1.0, z0 - 0.06)
+    track("now", rg, 0.0); track("now_top", rg, 0.05)
     # 左：昔のスイッチ 100 本（10×10。0.06 m ずつ）。光る線は全部同じ材質（いっしょに光る）
     CT_FIL = glow_obj_mat("ct_fil", "#FF8A2A", 0.0)
     for k in range(100):
@@ -612,20 +619,22 @@ def b_floor(cl):
     show_n(1, PL.T_C1); ev(PL.T_C1 + 0.2, "pop", 0.3, "old")
     show_n(10, PL.T_C10); ev(PL.T_C10 + 0.2, "pop_many", 0.25, "old")
     show_n(100, PL.T_C100); ev(PL.T_C100 + 0.2, "pop_many", 0.3, "old")
-    for dm in DM: emit_set(dm, s("05-02"), 0.6)                  # 光る前も、点はうす暗く見える
     t = PL.T_SAME0; on = True
-    while t < PL.T_SAME1:                                         # 同じ役目：左と右が同時に光る・消える
-        emit_set(CT_FIL, t, 3.0 if on else 0.0)
+    while t < PL.T_SAME1:                                         # 同じ役目：左と右が同時に光る・消える（v1 の確認役：筒の光が見えなかった → 強く）
+        emit_set(CT_FIL, t, 16.0 if on else 0.0)
+        emit_set(TUBE_MATS["glass"], t, 1.2 if on else 0.0)        # 試しの絵：中の線は小さくて、光っても見えなかった → ガラスごと橙に光らせる（このとき出ている筒はこの 100 本だけ）
         for dm in DM: emit_set(dm, t, 5.0 if on else 0.5)
         on = not on; t += 0.5
-    emit_set(CT_FIL, PL.T_SAME1 + 0.05, 0.0)
-    for k in range(1, 100):                                       # 05-08 の終わり：100 本が沈み、1 本だけ残る
-        o = tubes[k][0]; key(o, ("location", 2), PL.T_C_SINK, 0.0); key(o, ("location", 2), PL.T_C_SINK + 0.6, -0.25)
+    emit_set(CT_FIL, PL.T_SAME1 + 0.05, 0.0); emit_set(TUBE_MATS["glass"], PL.T_SAME1 + 0.05, 0.0)
+    for k in range(1, 100):                                       # 05-08 の終わり：100 本が沈み、1 本だけ残る（v1 の確認役：0.6 秒ではぱっと消えた → 1.2 秒・奥から順に）
+        o = tubes[k][0]; t_ = PL.T_C_SINK + 0.3 * (k // 10) / 9; key(o, ("location", 2), t_, 0.0); key(o, ("location", 2), t_ + 1.2, -0.25)
     ev(PL.T_C_SINK, "sink", 0.3, "")
     M.at(PL.T_C1 - 0.4, look=-8); M.at(e("05-04") + 0.3, look=0)
     # ---- 06：1 本ずつ並べる（ぴょん、コトッ）。まるロボは列の手前を横へ移りながら
     keep = tubes[0][0]
-    key(keep, "location", PL.T_C_SINK + 0.6, (PL.CNT_L[0] + 0.495, PL.CNT_L[1] - 0.495, 0.0)); key(keep, "location", s("06-01") - 0.2, (PL.CNT_L[0] + 0.495, PL.CNT_L[1] - 0.495, -0.25))
+    kx, ky = PL.CNT_L[0] + 0.495, PL.CNT_L[1] - 0.495                # v1 の確認役：残した 1 本が 06-01 の前に消え、「1 本ずつ並べていきます」の間に 1 本もなかった → 06-01 の終わりまで残す
+    key(keep, "location", e("06-01") + 0.05, (kx, ky, 0.0)); key(keep, "location", e("06-01") + 0.85, (kx, ky, -0.25))
+    track("keep", keep, 0.12)
     pt = PL.place_times(); rowt = []
     for k in range(100):
         x, y = PL.slot(k)
@@ -653,7 +662,7 @@ def b_floor(cl):
     M.walk(PL.T_KOTO[1] + 0.4, wp("06-04", "10本") - 0.3, (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.0))
     M.at(s("06-05") - 0.2, face=0.0)
     M.gakkuri(PL.T_TIRED, e("06-07") + 0.2)       # v1 の文ごとの点検：slump は後ろへそって目が上を向き、見上げたように見えた（へとへとに見えない）→ がっくり（前へ倒れて沈む）
-    ev(PL.T_TIRED + 0.2, "tired", 0.35, "maru_c")
+    ev(PL.T_TIRED + 0.35, "tired", 0.35, "maru_c")                 # 声の「へとへと」の時刻
     # ---- 07：早送り。床に昔のスイッチの列が広がる（横 92 本 × 縦 185 列）→ 棚に組み上がる
     gt = tube_simple_mesh("grid_tubes")
     gt.location = (PL.ROW_ORIGIN[0], PL.ROW_ORIGIN[1], 0.0)
@@ -663,7 +672,7 @@ def b_floor(cl):
         mod.count = v; mod.keyframe_insert("count", frame=f(t))
     cnt(a1, -100.0, 10); cnt(a2, -100.0, 10); cnt(a1, PL.T_FF0, 10); cnt(a2, PL.T_FF0, 10)
     cnt(a1, PL.T_FF0 + 1.0, PL.GX); cnt(a2, PL.T_FF0 + 1.0, 11)
-    cnt(a2, PL.T_1K, 11); cnt(a2, PL.T_10K, 109); cnt(a2, PL.T_17K, PL.GY)
+    cnt(a2, PL.T_1K, 11); cnt(a2, PL.T_1K + PL.HOLD, 11); cnt(a2, PL.T_10K, 109); cnt(a2, PL.T_10K + PL.HOLD, 109); cnt(a2, PL.T_17K, PL.GY)   # 言った数で止める（右上の数と同じ）
     vis(gt, PL.T_FF0 + 0.15, PL.T_RISE_M1 + 0.1)
     key(gt, ("location", 2), PL.T_RISE_M0, 0.0); key(gt, ("location", 2), PL.T_RISE_M1, -0.1)
     gx1 = PL.ROW_ORIGIN[0] + PL.GX * PL.DX; gy1 = PL.ROW_ORIGIN[1] - PL.GY * PL.DY
@@ -737,7 +746,7 @@ CUTS = [
     # ---- 冒頭 A：外へ戻る → 題 → 頭脳の寄り → 問い
     ("A02", b_dark, s("02-01") - 0.5, C((0.98, -0.25, 0.5), (0.0, 0.2, 0.42), 32, (0.92, -0.2, 0.5)), "A"),
     ("A02b", b_dark, s("02-02"), C((0.35, -0.9, 0.95), (A_PH[0], A_PH[1], A_PH[2] + 0.06), 45, (0.33, -0.85, 0.93)), "A"),
-    ("A02b2", b_dark, s("02-03"), C((1.0, 0.1, 0.62), (0.05, 0.25, 0.55), 32, (0.95, 0.12, 0.6)), "A"),   # 長いカットを分けた（同じ絵を 8 秒以上続けない）
+    ("A02b2", b_dark, s("02-03"), C((0.75, -1.1, 0.75), (0.0, 0.2, 0.55), 30, (0.72, -1.05, 0.74)), "A"),   # 長いカットを分けた（同じ絵を 8 秒以上続けない）。v1 の確認役：まるロボの寄りで、光の点が大きくなりかけるのが見えなかった → 点とまるロボを 1 枚に
     ("N02", b_in, s("02-04"), C((2.6, 2.2, 2.2), (0.0, 5.8, 0.5), 30, (2.45, 2.4, 2.1)), "N"),
     ("N02b", b_in, s("02-05"), C((0.0, 5.6, 1.3), (0.0, 6.6, 0.6), 28, (0.0, 5.7, 1.25)), "N"),
     ("A02c", b_dark, s("02-06"), C((0.72, 0.42, 0.36), (A_MARU[0], A_MARU[1], 0.27), 38), "A"),
@@ -750,7 +759,7 @@ CUTS = [
     ("B03e", b_floor, s("03-06"), C((-0.8, 1.6, 0.72), (0.0, 0.5, 0.3), 32), "B"),
     ("B03f", b_floor, s("03-07"), C((0.45, 1.45, 0.58), (0.0, 0.6, 0.42), 36), "B"),
     ("B03g", b_floor, s("03-08"), C((0.0, -1.6, 0.9), (0.0, 0.5, 0.05), 30, (0.0, -1.5, 0.88)), "B"),
-    ("B03g2", b_floor, s("03-09"), C((0.0, -1.25, 0.62), (0.0, 0.6, 0.04), 32), "B"),   # 3 つのボタンの 8 通りを正面から
+    ("B03g2", b_floor, s("03-09"), C((0.0, -1.2, 1.55), (0.0, 0.5, 0.05), 30), "B"),   # 3 つのボタンの 8 通りを正面から。v1 の確認役：まん中のボタンがまるロボの体に隠れた → 上から見下ろして 3 つとも見せる
     ("B03h", b_floor, s("03-10"), CA(s("03-10"), e("03-12"), (0.0, -1.6, 0.9), (0.0, 0.8, 0.05), 30, (0.0, -3.4, 3.0), (0.0, 2.4, 0.0), 28), "B"),
     ("B03i", b_floor, s("03-11"), C((2.2, -1.6, 1.4), (0.0, 2.0, 0.0), 28, (2.0, -1.5, 1.35)), "B"),
     ("B03j", b_floor, s("03-12"), CA(s("03-12"), e("03-12"), (0.0, -2.0, 1.6), (0.0, 2.2, 0.0), 30, (0.0, -3.6, 3.4), (0.0, 2.6, 0.0), 28), "B"),
@@ -762,31 +771,31 @@ CUTS = [
     ("B04c2", b_floor, s("04-09"), C((-0.6, 1.38, 0.4), (0.0, 0.3, 0.12), 32), "B"),
     ("B04d", b_floor, s("04-11"), C((0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (0.53, 0.33, 0.15)), "B"),
     ("B04e", b_floor, s("04-12"), C((0.55, 1.3, 0.4), (0.0, 0.35, 0.12), 34), "B"),
-    ("B04f", b_floor, s("04-13"), C((1.45, 0.3, 0.42), (0.0, 0.25, 0.17), 34), "B"),   # v1 の点検：近すぎて、まるロボの顔が画面の外
-    ("B04g", b_floor, s("04-15"), C((0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (0.53, 0.33, 0.15)), "B"),
-    ("B04g2", b_floor, s("04-16"), C((-0.6, 1.3, 0.4), (0.0, 0.3, 0.12), 32), "B"),
-    ("B04g3", b_floor, s("04-17"), C((-0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (-0.53, 0.33, 0.15)), "B"),
+    ("B04f", b_floor, s("04-13"), C((1.2, 0.9, 0.45), (0.0, 0.3, 0.17), 34), "B"),   # v1 の点検：近すぎて、まるロボの顔が画面の外。v1 の確認役：真横では目が見えない → 斜め前から（ふれる所も見える）
+    ("B04g", b_floor, s("04-15"), C((0.3, 1.2, 0.3), (0.0, 0.35, 0.16), 36, (0.29, 1.17, 0.3)), "B"),   # v1 の確認役：左上にまるロボの体のはしが映った → 筒のうしろから。光る筒の向こうに、筒を見るまるロボの顔
+    ("B04g2", b_floor, s("04-16"), C((0.6, 1.3, 0.4), (0.0, 0.3, 0.12), 32), "B"),   # v1 の確認役：04-14〜04-18 で撮る向きが毎回ひっくり返った → いつも右（+x）の側から
+    ("B04g3", b_floor, s("04-17"), C((0.3, 1.2, 0.3), (0.0, 0.35, 0.16), 36, (0.29, 1.17, 0.3)), "B"),   # 同じ（筒のうしろから）
     ("B04h", b_floor, s("04-18"), C((0.7, 1.3, 0.5), (0.0, 0.25, 0.15), 32), "B"),
-    ("B05", b_floor, s("05-01"), C((0.0, -1.45, 0.85), (0.0, 0.6, 0.05), 32, (0.0, -1.35, 0.82)), "B"),
+    ("B05", b_floor, s("05-01"), C((0.95, -0.5, 1.0), (-0.1, 1.0, 0.1), 30, (0.9, -0.45, 0.98)), "B"),   # 試しの絵：うしろからでは、まるロボの頭が手前で大きく切れた → 斜めから   # v1 の確認役：遠くて、昔のスイッチ・今のスイッチが小さかった → 寄る
     ("B05b", b_floor, s("05-02"), C((1.3, 0.1, 0.45), (PL.CNT_R[0], PL.CNT_R[1], 0.1), 34), "B"),
-    ("B05c", b_floor, s("05-03"), C((0.0, -1.3, 0.75), (0.0, 0.65, 0.05), 32, (0.0, -1.25, 0.72)), "B"),
+    ("B05c", b_floor, s("05-03"), C((0.0, -0.55, 0.62), (0.0, 0.95, 0.08), 28, (0.0, -0.5, 0.6)), "B"),   # v1 の確認役：「ぽこっ」と出る 1 本が 5px ほど → 寄る
     ("B05c2", b_floor, s("05-04"), C((0.95, -0.95, 0.8), (0.0, 0.8, 0.1), 30, (0.9, -0.9, 0.78)), "B"),
     ("B05c3", b_floor, s("05-05"), C((-0.95, -0.9, 0.6), (0.0, 0.8, 0.15), 32), "B"),
     ("B05d", b_floor, s("05-06"), C((-1.15, -0.9, 0.72), (0.0, 0.6, 0.05), 30), "B"),
     ("B05e", b_floor, s("05-08"), C((0.95, -1.0, 0.62), (-0.3, 0.9, 0.15), 30), "B"),
     # ---- 2章 B：1 本ずつ → 早送り → 1 台
-    ("B06", b_floor, s("06-01"), C((0.3, 0.04, 0.6), (-0.4, 1.34, 0.1), 32), "B"),
+    ("B06", b_floor, s("06-01"), C((0.6, -0.6, 0.9), (-0.35, 0.95, 0.15), 30), "B"),   # v1 の確認役：06-01 に昔のスイッチが 1 本も映らなかった → 残した 1 本とまるロボを 1 枚に
     ("B06b", b_floor, s("06-03"), C((0.5, -0.51, 0.9), (0.0, 0.99, 0.0), 30, (0.45, -0.46, 0.88)), "B"),
     ("B06b2", b_floor, s("06-04"), C((1.2, -0.21, 0.8), (0.0, 0.89, 0.0), 30), "B"),
     ("B06c", b_floor, s("06-05"), C((0.2, -0.91, 1.6), (0.0, 0.89, 0.0), 28, (0.2, -0.81, 1.55)), "B"),
-    ("B06d", b_floor, s("06-07"), C((0.4, 0.54, 0.62), (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.18), 36), "B"),
+    ("B06d", b_floor, s("06-07"), C((1.25, 1.1, 0.5), (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.3, 0.2), 30), "B"),   # v1 の確認役：前の上からでは、前へ倒れると目が字幕と手前の列に隠れた → 横の少し前から、体の高さで
     ("B06e", b_floor, s("06-08"), C((0.5, 0.89, 0.78), (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.42), 40), "B"),
     ("B06f", b_floor, s("06-09"), CA(s("06-09"), e("06-09") + 0.5, (0.2, 3.59, 1.6), (0.0, 0.99, 0.0), 26, (0.6, 7.79, 6.0), (0.0, -0.21, 0.0), 26), "B"),
     ("B07", b_floor, s("07-01"), CA(s("07-01"), PL.T_17K, (1.0, 5.29, 3.0), (2.5, -0.71, 0.0), 26, (2.0, 10.79, 9.0), (4.5, -3.71, 0.0), 26), "B"),
     ("B07a", b_floor, s("07-03"), CA(s("07-03"), PL.T_17K + 0.5, (-2.5, 5.79, 5.0), (4.0, -2.21, 0.0), 24, (-3.5, 7.79, 8.0), (4.5, -3.71, 0.0), 24), "B"),
     ("B07b", b_floor, s("07-05") - 0.3, CA(s("07-05"), e("07-06"), (4.5, 7.79, 4.5), (4.97, -3.51, 1.0), 26, (11.0, 3.79, 5.0), (4.97, -3.51, 1.0), 26), "B"),
     ("B07c", b_floor, s("07-07"), C((4.97, 4.19, 1.0), (4.97, -3.51, 1.3), 24, (4.97, 3.99, 1.0)), "B"),
-    ("B07d", b_floor, s("07-08"), C((6.1, 1.19, 0.5), (5.0, 1.49, 0.4), 30), "B"),
+    ("B07d", b_floor, s("07-08"), C((6.45, 1.0, 0.5), (5.0, 1.49, 0.28), 30), "B"),   # v1 の確認役：足が画面の外で、跳ねているのが分かりにくい → 引いて足もとまで
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
 END_T = e("07-08") + 2.5

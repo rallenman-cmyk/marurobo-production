@@ -94,10 +94,11 @@ def place_times():
     a, b = e("06-05") + 0.2, wp("06-06", "100本") - 0.15
     for k in range(50, 100): t[k] = a + (b - a) * (k - 50) / 50
     return t
-T_TIRED = s("06-07") + 0.1                    # へとへと（へたりこむ）
+T_TIRED = wp("06-07", "へとへと") - 0.35   # へとへと（がっくり）。v1 の確認役：「まるロボ」の所で始まり、声の「へとへと」より 1.6 秒早かった
 T_UP_AGAIN = e("06-09") + 0.2
 # 07：早送り
 T_FF0 = e("07-01") + 0.2
+HOLD = 1.2
 T_1K = wp("07-02", "1,000本") - 0.1; T_10K = wp("07-03", "1万本") - 0.1; T_17K = wp("07-04", "1万7千本") - 0.1
 GX, GY = 92, 185                              # 早送りの床：横 92 本 × 縦 185 列 ＝ 17,020 本（約 11 m × 18.5 m）
 T_RISE_M0 = e("07-04") + 0.1; T_RISE_M1 = T_RISE_M0 + 1.4   # 棚が床から組み上がる
@@ -110,7 +111,10 @@ def count_at(t):
     if t < s("06-03") - 0.05: return None
     pt = place_times(); n = sum(1 for k in range(100) if pt[k] <= t)
     if t < T_FF0: return n
+    # v1 の確認役：「1,000本」と言う時に札は 1,228、字幕の間に 7,115 まで進み、声の数と合わなかった → 言った数で HOLD 秒止めてから進む（床の列も同じ）
     if t < T_1K: return 100 + int((1000 - 100) * min(1, (t - T_FF0) / max(0.1, T_1K - T_FF0)))
-    if t < T_10K: return 1000 + int(9000 * min(1, (t - T_1K) / max(0.1, T_10K - T_1K)))
-    if t < T_17K: return 10000 + int(7000 * min(1, (t - T_10K) / max(0.1, T_17K - T_10K)))
+    if t < T_1K + HOLD: return 1000
+    if t < T_10K: return 1000 + int(9000 * min(1, (t - T_1K - HOLD) / max(0.1, T_10K - T_1K - HOLD)))
+    if t < T_10K + HOLD: return 10000
+    if t < T_17K: return 10000 + int(7000 * min(1, (t - T_10K - HOLD) / max(0.1, T_17K - T_10K - HOLD)))
     return 17000
