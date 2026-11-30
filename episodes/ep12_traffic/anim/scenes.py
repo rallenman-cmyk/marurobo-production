@@ -916,8 +916,8 @@ def b_side(par):
     city_side(ROAD_W / 2 + SIDEWALK + 4.0, 200.0, yo, -1, seed=4, axis="y", gaps=[(Y_S - gw, Y_S + gw)])
     city_side(ROAD_W / 2 + SIDEWALK + 4.0, 200.0, yo, +1, seed=5, axis="y")
     so = SIDE_W / 2 + SIDEWALK + 0.3
-    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, +1, seed=61, off=Y_S)
-    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, -1, seed=62, off=Y_S)
+    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, +1, seed=61, off=Y_S, clip=True)
+    city_side(-260.0, -ROAD_W / 2 - SIDEWALK - 2.0, so, -1, seed=62, off=Y_S, clip=True)
     rnd = random.Random(606)
     # ---------------------------------------------------------------- 曲がった先の道の列（3〜5章と同じ並び。おじさんの車のすぐ前の 1 台はいない）
     Q = []

@@ -66,9 +66,9 @@ def road_strip(c, length, axis="x", w=ROAD_W, center=(0.0, 0.0), lanes=True, nam
                 cube(white, P(u + 1.5, sg * LANE, 0.002), S(3.0, 0.12, 0.01)); u += 8.0
 
 
-def city_side(x0, x1, y_off, sgn, seed=1, axis="x", night=False, gaps=(), off=0.0):
+def city_side(x0, x1, y_off, sgn, seed=1, axis="x", night=False, gaps=(), off=0.0, clip=False):
     """道のわきの町：街路樹・街灯・低い建物（窓の列）。y_off＝道の中心から歩道の外のはしまで
-    gaps：物を置かない所 [(始め, 終わり)]（交わる道の入り口。乱数の並びは同じなので、ほかの所は前と同じ）。off＝道の中心の横のずれ（6章のわき道）"""
+    gaps：物を置かない所 [(始め, 終わり)]（交わる道の入り口。乱数の並びは同じなので、ほかの所は前と同じ）。off＝道の中心の横のずれ（6章のわき道）。clip＝終わり x1 をはみ出す建物は置かない（6章：わき道の最後の建物が渋滞の道にはみ出し、車の中のカメラが建物に入った）"""
     rnd = random.Random(seed)
     def _gap(a, b): return any(a < g1 and b > g0 for (g0, g1) in gaps)
     trunk = _m("trunk", "#5A4632", rough=0.9); leaf = noise_mat("leaf", "#4E8A47", "#3E7339", 3.0, 0.9)
@@ -96,7 +96,7 @@ def city_side(x0, x1, y_off, sgn, seed=1, axis="x", night=False, gaps=(), off=0.
         wb = rnd.uniform(9.0, 16.0); d_ = rnd.uniform(9.0, 14.0); h = rnd.choice([6.5, 9.5, 12.5, 15.5, 7.5])
         v = sgn * (y_off + 1.5 + d_ / 2)
         nm_, col_ = "bld%d" % rnd.randint(0, 6), rnd.choice(cols)
-        if not _gap(u, u + wb):
+        if not _gap(u, u + wb) and not (clip and u + wb > x1):
             b_ = cube(_m(nm_, col_, rough=0.85), P(u + wb / 2, v, h / 2), S(wb - 0.6, d_, h))
             for fz in range(1, int(h // 3)):       # 窓の列（道の側の面）
                 cube(winm, P(u + wb / 2, sgn * (y_off + 1.47), fz * 3.0 + 0.2), S(wb - 2.0, 0.06, 1.2))
