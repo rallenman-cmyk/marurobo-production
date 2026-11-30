@@ -126,16 +126,16 @@ def ev_list():
     add(wp("27-02", "どう"), e("27-02") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))
     add(wp("27-03", "少し") - 0.4, e("27-03") - 0.2, "icon7", dict(obj="ownpt", icon="clock", dx=130, dy=-70))
     add(wp("27-04", "知らせ") - 0.1, e("27-04") + 0.3, "tag", dict(text="知らせ", obj="notice", dy=-80, size=52, bg=YEL))
-    add(wp("27-05", "ここで") - 0.1, wp("27-05", "そんな") + 1.2, "icon7", dict(obj="nsky_work", icon="work", dy=0))
-    add(wp("27-05", "ここで") - 0.1, wp("27-05", "そんな") + 1.2, "tag", dict(text="ここで工事", obj="nsky_work", dy=-120, size=50, bg=WHITE, tail=(0, 70)))
-    add(wp("27-05", "この先") - 0.1, wp("27-05", "そんな") + 1.2, "icon7", dict(obj="nsky_noentry", icon="noentry", dy=0))
-    add(wp("27-05", "この先") - 0.1, wp("27-05", "そんな") + 1.2, "tag", dict(text="この先、通れない", obj="nsky_noentry", dy=-120, size=50, bg=WHITE, tail=(0, 70)))
+    add(wp("27-05", "ここで") - 0.1, wp("27-05", "出る") - 0.3, "icon7", dict(obj="nsky_work", icon="work", dy=0, keep=True))
+    add(wp("27-05", "ここで") - 0.1, wp("27-05", "出る") - 0.3, "tag", dict(text="ここで工事", obj="nsky_work", keep=True, dy=-120, size=50, bg=WHITE, tail=(0, 70)))
+    add(wp("27-05", "この先") - 0.1, wp("27-05", "出る") - 0.3, "icon7", dict(obj="nsky_noentry", icon="noentry", dy=0, keep=True))
+    add(wp("27-05", "この先") - 0.1, wp("27-05", "出る") - 0.3, "tag", dict(text="この先、通れない", obj="nsky_noentry", keep=True, dy=-120, size=50, bg=WHITE, tail=(0, 70)))   # v7 の点検：「そんな」+1.2 で消え、「地図に印で出る」と言っている間に印がなかった → まるロボの寄りに替わる直前まで残す（物に付く札は次のカットで急に消えるので、替わり目の前に消し終える）
     add(wp("27-05", "出る") + 0.4, wp("27-05", "出る") + 2.1, "puff", dict(obj="maru_top", dx=110, dy=10))
     add(wp("28-01", "ナビ") - 0.1, e("28-01") + 0.3, "tag", dict(text="車のナビ", obj="phone", dy=-150, size=56, bg=WHITE))
     add(wp("28-02", "感知器") - 0.1, wp("28-02", "苦手") - 0.4, "tag", dict(text="感知器", obj="sensor", dy=-120, size=56, bg=WHITE))
     add(wp("28-02", "機械") - 0.1, e("28-02") + 0.3, "tag", dict(text="機械のない道", obj="edge_road", dy=-110, size=52, bg=WHITE, tail=(0, 98)))
     add(wp("28-03", "データ") - 0.1, e("28-03") + 0.3, "tag", dict(text="走る車のデータ", obj="pt8", dy=-90, size=50, bg=WHITE))
-    add(wp("28-03", "感知器") - 0.1, e("28-03") + 0.3, "tag", dict(text="感知器の情報", pos=(330, 600), size=46, bg=(111, 208, 240)))
+    add(wp("28-03", "感知器") - 0.1, e("28-03") + 0.3, "tag", dict(text="感知器の情報", pos=(300, 470), size=46, bg=(111, 208, 240)))   # v7 の点検：(330,600) だと 2 行の字幕にくっついた → 上へ、感知器の輪の左
     add(wp("28-04", "誰の物") - 0.1, e("28-04") + 0.3, "tag", dict(text="誰の物か分からない形に", obj="hub8", dy=-150, size=50, bg=WHITE))
     add(wp("28-05", "2025") - 0.1, e("28-05") + 0.4, "card25", dict())
     add(wp("28-06", "高速") - 0.1, s("28-07") - 0.15, "card20", dict())
@@ -273,6 +273,18 @@ def ring_img(q, r, col, a):
     return _down(im)
 
 
+_LASTQ = {}
+
+
+def _where_keep(where, p, t):
+    """p["keep"] のとき、物が次のカットで画面の外へ出ても、前のカットの最後の位置に札を残す（替わり目で急に消えないように。v7 の点検）"""
+    q = where(p["obj"], t)
+    k_ = (p["obj"], p.get("text") or p.get("icon"))
+    if q is not None and (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740):
+        _LASTQ[k_] = q; return q
+    return _LASTQ.get(k_) if p.get("keep") else q
+
+
 def draw(t, base, where, frame_of=None, fontdir=None):
     global EVENTS
     if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
@@ -283,7 +295,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         if kind == "tag":
             if "pos" in p: cx, cy = p["pos"]
             else:
-                q = where(p["obj"], t)
+                q = _where_keep(where, p, t)
                 if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue   # 物が画面の外なら出さない
                 cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"), tuple(p["tail"]) if "tail" in p else None)   # v6：しっぽで指す道を示す
@@ -328,7 +340,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 if t >= wp("24-08", "最大") - 0.1: D.ctext(dd_, (W_ / 2, 350), "最大50% 良く", D.font(56), (226, 58, 48))
             _paste(base, im_, 640, 285, k, a)
         elif kind == "icon7":                                 # 7章：字のない印（時計・工事・通れない）。物の画面の位置に
-            q = where(p["obj"], t)
+            q = _where_keep(where, p, t)
             if q is None: continue
             S_ = 120; im_ = Image.new("RGBA", (S_, S_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_); c_ = S_ / 2
             if p["icon"] == "clock":
