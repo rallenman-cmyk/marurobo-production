@@ -110,7 +110,7 @@ def ev_list():
     add(wp("24-05", "つながった") - 0.1, e("24-05") + 0.3, "tag", dict(text="つながった網として見る", pos=(640, 110), size=56, bg=WHITE))
     add(wp("24-06", "となり") - 0.1, e("24-06") + 0.3, "tag", dict(text="となりの道", obj="hl_next", dy=-90, size=50, bg=WHITE))
     add(wp("24-06", "交わる") - 0.1, e("24-06") + 0.3, "tag", dict(text="交わる道", obj="hl_cross", dy=-90, size=50, bg=WHITE))
-    add(wp("24-07", "2020") - 0.1, e("24-08") + 0.4, "card50", dict())
+    add(wp("24-07", "2020") - 0.1, s("25-01") - 0.15, "card50", dict())   # v6 の点検：e+0.4 で消すと、次のカットまで 0.5 秒、何もない空の地図だけになった
     add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
     add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-130, size=52, bg=WHITE))
     add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", obj="owncar", dy=-215, size=52, bg=YEL))   # 自分の点検：(640,110) だと「着いた」の札と重なった → 車の上で「着いた」の上に重ねて並べる
@@ -320,7 +320,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                     for (a1, b1) in ((0, 1), (1, 2), (3, 4), (4, 5), (0, 3), (1, 4), (2, 5)): dd_.line([cxi + P_[a1][0], cyi + P_[a1][1], cxi + P_[b1][0], cyi + P_[b1][1]], fill=(52, 178, 102, 255), width=8)
                     for (ox, oy) in P_: dd_.ellipse([cxi + ox - 12, cyi + oy - 12, cxi + ox + 12, cyi + oy + 12], fill=(255, 255, 255, 255), outline=NAVY, width=4)
                 D.ctext(dd_, (180, 180), txt_, D.font(40), NAVY)
-                x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.35
+                x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.2   # v6 の点検：0.35 だとカードが重なり「これまでの流れ」の字が次のカードに隠れた → 0.2（間 312 ≧ 幅 306）でぴったり並ぶ
                 k_, a_ = _pop(t, ta_, t1)
                 _paste(base, im_, x_, 220, k_ * (1.0 - 0.15 * um_), a_)
             if t >= t_r:
