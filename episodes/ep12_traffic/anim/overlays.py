@@ -287,7 +287,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, im_, 640, 290, k, a)
         elif kind == "card50":                                # 12本目 24-07・24-08：2020年の発表のカード（字は 2D）。横の棒がのびて「最大50%」
             W_, H_ = 900, 400; im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
-            dd_.rounded_rectangle([0, 0, W_ - 1, H_ - 1], radius=28, fill=(255, 255, 255, 245))
+            def _gh(t0_, h0_, h1_):                      # v6 の点検：はじめから 400 の高さだと、題だけの白い大きな板が 2 秒あいた → 中身に合わせてのばす
+                u0_ = min(1.0, max(0.0, (t - t0_) / 0.3)); u0_ = u0_ * u0_ * (3 - 2 * u0_); return h0_ + (h1_ - h0_) * u0_
+            hc_ = _gh(wp("24-08", "東京") - 0.4, _gh(wp("24-07", "新しい") - 0.4, 104, 168), 400)   # 字が出る前にのび終わる
+            dd_.rounded_rectangle([0, 0, W_ - 1, int(hc_) - 1], radius=28, fill=(255, 255, 255, 245))
             D.ctext(dd_, (W_ / 2, 52), "2020年の発表", D.font(44), NAVY)
             if t >= wp("24-07", "新しい") - 0.1: D.ctext(dd_, (W_ / 2, 118), "新しい計算（道のつながり）", D.font(44), (47, 160, 150))
             if t >= wp("24-08", "東京") - 0.1:
