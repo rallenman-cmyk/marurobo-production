@@ -15,13 +15,14 @@ sc = bpy.context.scene
 FPS = sc.render.fps
 bad = 0
 seen = set()
-for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 2)):
+# 12本目 v7 の点検：0.5 秒おきでは、車について動くカメラが矢印板を通り抜けた一瞬（0.4 秒）を飛ばした → 1/8 秒おき
+for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 8)):
     sc.frame_set(k)
     cp = sc.camera.matrix_world.translation
     for ob in sc.objects:
         if ob.type != "MESH" or ob.hide_render or not ob.visible_camera: continue
         d = ob.dimensions
-        if max(d) > 30 or min(d) < 0.03: continue        # 床・空・薄い板は除く
+        if max(d) > 30 or d.z < 0.03: continue        # 床・空（平らな物）は除く。12本目 v7：立てたうすい板（矢印 2 cm）も「うすい」で除いていて、通り抜けを数えなかった → 除くのは平らな物だけ
         lp = ob.matrix_world.inverted() @ cp
         bb = [Vector(c) for c in ob.bound_box]
         lo = Vector([min(c[i] for c in bb) for i in range(3)]); hi = Vector([max(c[i] for c in bb) for i in range(3)])
