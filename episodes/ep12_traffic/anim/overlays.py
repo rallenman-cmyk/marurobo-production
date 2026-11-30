@@ -108,12 +108,14 @@ def ev_list():
     add(wp("24-03", "となり") - 0.1, e("24-03") + 0.3, "tag", dict(text="となりの道へ", obj="av_jam", dy=-150, size=52, bg=WHITE))
     add(wp("24-04", "細い") - 0.1, e("24-04") + 0.3, "tag", dict(text="わき道 → 大きな道", obj="gx60", dy=-150, size=52, bg=WHITE))
     add(wp("24-05", "つながった") - 0.1, e("24-05") + 0.3, "tag", dict(text="つながった網として見る", pos=(640, 110), size=56, bg=WHITE))
-    add(wp("24-06", "となり") - 0.1, e("24-06") + 0.3, "tag", dict(text="となりの道", obj="hl_next", dy=-90, size=50, bg=WHITE))
-    add(wp("24-06", "交わる") - 0.1, e("24-06") + 0.3, "tag", dict(text="交わる道", obj="hl_cross", dy=-90, size=50, bg=WHITE))
-    add(wp("24-07", "2020") - 0.1, s("25-01") - 0.15, "card50", dict())   # v6 の点検：e+0.4 で消すと、次のカットまで 0.5 秒、何もない空の地図だけになった
+    # v6 の確認役：札が交差点の近くに浮き、どの線を指すか分からなかった → しっぽで光る道を指す。言う道（抜け道）にも札
+    add(s("24-06") + 0.2, e("24-06") + 0.3, "tag", dict(text="抜け道", obj="hl_side", dy=-100, size=46, bg=GREEN, fg=WHITE, tail=(0, 88)))
+    add(wp("24-06", "となり") - 0.1, e("24-06") + 0.3, "tag", dict(text="となりの道", obj="hl_next", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
+    add(wp("24-06", "交わる") - 0.1, e("24-06") + 0.3, "tag", dict(text="交わる道", obj="hl_cross", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
+    add(max(wp("24-07", "2020") - 0.1, s("24-07") + 0.4), s("25-01") - 0.15, "card50", dict())   # v6 の確認役：前のカットで出て、替わり目で大きさ・位置が跳んだ → 替わり終わってから   # v6 の点検：e+0.4 で消すと、次のカットまで 0.5 秒、何もない空の地図だけになった
     add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
-    add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-130, size=52, bg=WHITE))
-    add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", obj="owncar", dy=-215, size=52, bg=YEL))   # 自分の点検：(640,110) だと「着いた」の札と重なった → 車の上で「着いた」の上に重ねて並べる
+    add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-90, size=52, bg=WHITE))   # v6 の確認役：遠くの小さな車から離れて空に浮いた → 車の近くへ
+    add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", obj="owncar", dy=-175, size=52, bg=YEL))   # 自分の点検：(640,110) だと「着いた」の札と重なった → 車の上で「着いた」の上に重ねて並べる
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "オフに", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
@@ -259,7 +261,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 q = where(p["obj"], t)
                 if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue   # 物が画面の外なら出さない
                 cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
-            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"), tuple(p["tail"]) if "tail" in p else None)   # v6：しっぽで指す道を示す
             cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
             _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
         elif kind == "bubble":
@@ -320,6 +322,11 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                     for (a1, b1) in ((0, 1), (1, 2), (3, 4), (4, 5), (0, 3), (1, 4), (2, 5)): dd_.line([cxi + P_[a1][0], cyi + P_[a1][1], cxi + P_[b1][0], cyi + P_[b1][1]], fill=(52, 178, 102, 255), width=8)
                     for (ox, oy) in P_: dd_.ellipse([cxi + ox - 12, cyi + oy - 12, cxi + ox + 12, cyi + oy + 12], fill=(255, 255, 255, 255), outline=NAVY, width=4)
                 D.ctext(dd_, (180, 180), txt_, D.font(40), NAVY)
+                if i_ == 0 and um_ > 0:            # v6 の確認役：3 つが 1 つにまとまって見えなかった → 寄るにつれて、3 枚を包む黄色の 1 枚の板を出す
+                    sk_ = 1.0 - 0.15 * um_; wE_ = int((390 * 0.8 * 2 + 360) * sk_ + 60); hE_ = int(230 * sk_ + 40)
+                    en_ = Image.new("RGBA", (wE_, hE_), (0, 0, 0, 0)); de_ = ImageDraw.Draw(en_)
+                    de_.rounded_rectangle([0, 0, wE_ - 1, hE_ - 1], radius=32, fill=(255, 201, 40, int(255 * um_)))
+                    _paste(base, en_, 640, 220, 1.0, _pop(t, t_m, t1)[1])
                 x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.2   # v6 の点検：0.35 だとカードが重なり「これまでの流れ」の字が次のカードに隠れた → 0.2（間 312 ≧ 幅 306）でぴったり並ぶ
                 k_, a_ = _pop(t, ta_, t1)
                 _paste(base, im_, x_, 220, k_ * (1.0 - 0.15 * um_), a_)

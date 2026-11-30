@@ -949,7 +949,7 @@ def b_side(par):
         key(head, "rotation_euler", t, (R(-3 if k_ % 2 else 3), 0, R(2 if k_ % 2 else -2))); t += 0.6; k_ += 1
     ph, scr = phone_on_holder(cr, [(0.0, os.path.join(TEX, "ph_map_q.png")), (s("22-02") - 0.3, os.path.join(TEX, "ph_side.png"))]); track("phone", ph, 0.0)
     track("ph_side", screen_pt(scr, 0.33, 0.259, "ph_side"), 0.0)
-    op = sphere(glow_mat("pt_own", TEAL_C, 6.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr); op.scale = (30.0, 30.0, 30.0)   # 自分の点検：引いた空の地図で、ほかの白い点にまぎれた → 少し大きく; track("ownpt", op, 0.0)
+    op = sphere(glow_mat("pt_own", TEAL_C, 6.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr); op.scale = (45.0, 45.0, 45.0); track("ownpt", op, 0.0)   # 自分の点検：引いた空の地図で、ほかの白い点にまぎれた → 少し大きく。v6 の確認役：まだ白い点と同じに見えた → 45。track がコメントの中に入っていて、23-01 の輪が出なかった
     ev(T["go"] + 0.1, "turn", 0.3, "car"); ev(T["stop"] - 0.8, "brake", 0.3, "car")
     # ---------------------------------------------------------------- わき道の前の車（先に走っていて、23-02 からゆっくり → 止まる）と、後ろから入ってくる車
     def ahead_x(j, t):
@@ -996,11 +996,16 @@ def b_side(par):
     M.peer(s("22-01") + 0.3, 1.2)          # 自分の点検：1.6 秒だと「見つけ」の驚きが 0.21 秒遅れた
     M.surprise(wp("22-01", "見つけ") - 0.2); ev(wp("22-01", "見つけ"), "beep_question", 0.35, "maru")
     M.at(wp("22-03", "得意げ") - 0.3, face=MFACE(40.0))          # 運転席の方へ（前の窓のカメラから目が見える向き）
-    M.hops(wp("22-03", "得意げ") + 0.05, n=2, height=0.08); M.glow(wp("22-03", "得意げ"), 1.6, d=0.3); M.glow(wp("22-03", "得意げ") + 1.6, 0.9, d=0.5)
+    M.hops(wp("22-03", "得意げ") + 0.05, n=2, height=0.25)   # v6 の確認役：0.08（大きさを掛けると 3 cm）では跳ねが見えなかった（SKILL ⑰）; M.glow(wp("22-03", "得意げ"), 1.6, d=0.3); M.glow(wp("22-03", "得意げ") + 1.6, 0.9, d=0.5)
     ev(wp("22-03", "得意げ") + 0.1, "beep_happy", 0.3, "maru")
     M.at(T["go"] - 0.4, face=MFACE(90.0)); M.at(T["ge"] + 0.2, face=MFACE(180.0))    # 曲がる間は前（車の向き）を向く
     M.at(t_win, face=MFACE(270.0))                                                   # 止まったら左の窓の外へ
-    M.sigh(wp("23-04", "がっくり") - 0.3); M.droop(wp("23-04", "がっくり") - 0.1, e("23-04") + 1.0)
+    # v6 の確認役：E65 で、夕日の逆光でまるロボが茶色く見え、白い球に見えなかった → 窓の外に弱い白い光（E65 の始めから。前のカットには当てない）
+    ld_ = bpy.data.lights.new("fill6", "POINT"); ld_.color = (0.92, 0.96, 1.0); ld_.shadow_soft_size = 0.6
+    lo_ = bpy.data.objects.new("fill6", ld_); bpy.context.scene.collection.objects.link(lo_); lo_.parent = cr; lo_.location = (1.0, 1.9, 1.35)
+    t_f6 = wp("23-04", "まるロボ") - 0.4
+    key(ld_, "energy", -100.0, 0.0, "CONSTANT"); key(ld_, "energy", t_f6, 60.0, "CONSTANT")
+    M.gakkuri(wp("23-04", "がっくり") - 0.25, e("23-04") + 1.6)   # v6 の確認役：sigh・droop では、がっくりが見えなかった（画面の 2%）→ 大きく沈んで前へ倒れる
     # ---------------------------------------------------------------- 空の地図（3〜5章と同じ板・ふち・線）
     plate = plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (-45.0, 70.0, SKY_H - 0.05), (310.0, 290.0))
     for (cx_, cy_, sx_, sy_) in ((-45.0, -75.0, 311.5, 1.5), (-45.0, 215.0, 311.5, 1.5), (-200.0, 70.0, 1.5, 291.5), (110.0, 70.0, 1.5, 291.5)):
@@ -1061,15 +1066,24 @@ def b_side(par):
     for y_ in YS_ + (Y_S,):
         o_ = cube(wl, (-45.0, y_, SKY_H + 0.45), (310.0, 0.9, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True)
     # 24-06：抜け道（青緑）→「となりの道」（大通りの先の y=120）→「交わる道」（x=−60・−120）が順に光る
-    hl = glow_mat("hl6", TEAL_C, 5.0); t_6a, t_6b = wp("24-06", "となり") - 0.1, wp("24-06", "交わる") - 0.1
-    for (c_, sz_, ta_) in (((-100.0, Y_S), (200.0, 1.6), s("24-06") + 0.1), ((-100.0, 120.0), (200.0, 1.6), t_6a), ((-60.0, 140.0), (1.6, 160.0), t_6b), ((-120.0, 140.0), (1.6, 160.0), t_6b + 0.2)):
-        o_ = cube(hl, (c_[0], c_[1], SKY_H + 0.7), (sz_[0], sz_[1], 0.3)); hide_key(o_, -100.0, True); hide_key(o_, ta_, False); hide_key(o_, e("24-06") + 0.4, True)
+    hl = glow_mat("hl6", TEAL_C, 8.0); hlw = glow_mat("hl6w", "#F4FBFF", 6.0); t_6a, t_6b = wp("24-06", "となり") - 0.1, wp("24-06", "交わる") - 0.1
+    # v6 の確認役：網の線が全部同じ明るさで、どの道を言っているか分からなかった → 地図を暗くして、言う道だけを太く光らせる（抜け道は青緑、ほかは白）
+    def dimmer(t_a, t_b, nm):
+        o_ = plane(mat(nm, "#0B1426", rough=1.0, alpha=0.72, emit=0.0), (-45.0, 70.0, SKY_H + 0.55), (312.0, 292.0)); hide_key(o_, -100.0, True); hide_key(o_, t_a, False); hide_key(o_, t_b, True)
+    dimmer(s("24-06") + 0.1, e("24-06") + 0.4, "dim6a")
+    for (c_, sz_, ta_, m_) in (((-100.0, Y_S), (200.0, 3.4), s("24-06") + 0.1, hl), ((-100.0, 120.0), (200.0, 3.0), t_6a, hlw), ((-60.0, 140.0), (3.0, 160.0), t_6b, hlw), ((-120.0, 140.0), (3.0, 160.0), t_6b + 0.2, hlw)):
+        o_ = cube(m_, (c_[0], c_[1], SKY_H + 0.9), (sz_[0], sz_[1], 0.3)); hide_key(o_, -100.0, True); hide_key(o_, ta_, False); hide_key(o_, e("24-06") + 0.4, True)
     ev(t_6a, "pop", 0.25, ""); ev(t_6b, "pop", 0.25, "")
     # 25-02：これからの色の線：自分の点の前から先へ、色の線がのびて描かれていく（赤 → 黄 → 緑）
+    # v6 の確認役：もとの赤い道のすぐ横の細い線で、前からの赤い道と見分けられなかった → 「この3つ」から地図を暗くし、抜け道の真上に太い線を、ペンの先の光とともに描く
     t_d = wp("25-02", "これから") - 0.1; xo = XS6
+    dimmer(wp("25-02", "この3つ") - 0.1, T_END, "dim6b")
+    pen = sphere(glow_mat("pen6", "#FFFFFF", 8.0), (xo - 2.0, Y_S, SKY_H + 1.6), 1.6, seg=16); hide_key(pen, -100.0, True); hide_key(pen, t_d, False)
+    key(pen, "location", t_d, (xo - 2.0, Y_S, SKY_H + 1.6), "LINEAR")
     for i in range(14):
         x_ = xo - 4.0 - 9.0 * i; col = RED_C if i < 5 else (YELLOW_C if i < 9 else GREEN_C)
-        o_ = cube(glow_mat("draw6_%s" % col, col, 6.0), (x_, Y_S + 6.0, SKY_H + 1.0), (8.0, 1.6, 0.4)); hide_key(o_, -100.0, True); hide_key(o_, t_d + 0.12 * i, False)
+        o_ = cube(glow_mat("draw6_%s" % col, col, 7.0), (x_, Y_S, SKY_H + 1.2), (8.6, 3.6, 0.5)); hide_key(o_, -100.0, True); hide_key(o_, t_d + 0.16 * i, False)
+    key(pen, "location", t_d + 0.16 * 13 + 0.1, (xo - 4.0 - 9.0 * 13 - 4.5, Y_S, SKY_H + 1.6), "LINEAR"); hide_key(pen, t_d + 0.16 * 13 + 0.6, True)
     ev(t_d, "swish", 0.25, "")
     # 町の網の点（動く白い点）と、地図の下の町
     pm = glow_mat("pt", "#FFFFFF", 5.0); rr = random.Random(66)
@@ -1106,7 +1120,7 @@ P_TURN_X = 20.0; P_STOP_Y = 22.0
 
 def park_state(t):
     """おじさんの車（公園）：+x へ 8 m/秒 → x=P_TURN_X で左へ曲がる → 公園の中で止まる"""
-    T0 = wp("25-03", "公園") - 1.6; RT_ = 3.2; DT_ = 1.1; DS_ = 2.0
+    T0 = wp("25-03", "着いた") - 1.0; RT_ = 3.2; DT_ = 1.1; DS_ = 1.4   # v6 の確認役：「しばらく」の間にもう止まっていた → 「着いた」の少し前に曲がり始める
     if t <= T0:
         v1 = (math.pi / 2 * RT_) / DT_; tau = T0 - t; tb = 1.5
         d_ = v1 * tau + (V_CAR - v1) / (2 * tb) * tau * tau if tau <= tb else v1 * tb + (V_CAR - v1) * tb / 2 + V_CAR * (tau - tb)
@@ -1169,7 +1183,7 @@ def b_park(par):
     M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptp(t), p0)))
     M.at(T0 + 1.4, face=MFACE(90.0)); M.at(t_win, face=MFACE(180.0))
-    M.nod(wp("25-04", "うんうん") - 0.1, n=2); ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
+    M.nodbig(wp("25-04", "うんうん") - 0.1, n=2)   # v6 の確認役：ライブラリの nod は画面の 0.7% しか動かず、うなずきが見えなかった; ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
 
 
 # ======================================================================== カット

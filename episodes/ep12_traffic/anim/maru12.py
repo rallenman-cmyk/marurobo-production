@@ -111,6 +111,8 @@ class MaruR:
     def droop(self, t0, t1): self.cmds.append((t0, "droop", dict(t1=t1)))
     def wobble(self, t0, t1, deg=10, period=0.5): self.cmds.append((t0, "wobble", dict(t1=t1, deg=deg, period=period)))
     def nod(self, t, n=2): self.cmds.append((t, "nod", dict(n=n)))
+    def nodbig(self, t, n=2): self.cmds.append((t, "nodbig", dict(n=n)))      # 12本目 v6：うんうん（ライブラリの nod は画面の 0.7% しか動かなかった）。体ごと前へ 2 回
+    def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))  # 12本目 v6：がっくり（droop は 2% しか動かなかった）。0.45 秒で大きく沈んで前へ倒れ、t1 まで止める
     def shake(self, t): self.cmds.append((t, "shake", {}))
     def surprise(self, t): self.cmds.append((t, "surprise", {}))
     def confused(self, t): self.cmds.append((t, "confused", {}))
@@ -240,6 +242,17 @@ class MaruR:
                 p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {
                     "pitch": 16.0 * k, "lift": -0.03 * k, "gaze_pitch": -28.0 * k, "ant": 14.0 * k, "light": -0.35 * k})(
                     mm.env(u, t0_, 0.6, max(0.01, t1_ - t0_ - 0.6), 0.7)))
+            elif kind == "gakkuri":                        # 12本目 v6 の確認役：droop（前へ 16°・沈み 3）では、がっくりが見えなかった → relief と同じ大きさの沈み＋前へ 26°
+                t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
+                p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {
+                    "pitch": 26.0 * k, "lift": -0.30 * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
+                    mm.env(u, t0_, 0.45, max(0.01, t1_ - t0_ - 0.45), 0.7)))
+            elif kind == "nodbig":                         # 12本目 v6 の確認役：ライブラリの nod では上下が見えなかった → 体ごと前へ 22°・少し沈む を 2 回（1 回 0.5 秒）
+                t0_, n_ = t, a["n"]; p.no_blink.append((t0_ - 0.2, t0_ + 0.5 * n_ + 0.3))
+                p.layer(t0_, t0_ + 0.5 * n_ + 0.1, lambda u, t0_=t0_, n_=n_: (lambda k: {
+                    "pitch": 22.0 * k, "lift": -0.10 * k, "gaze_pitch": -12.0 * k})(
+                    max(0.0, math.sin(math.pi * (u - t0_) / 0.5)) if 0.0 <= u - t0_ <= 0.5 * n_ else 0.0))
+                self.quiet.append((t0_, t0_ + 0.5 * n_))
             elif kind == "wobble":
                 t0, t1, deg, per = t, a["t1"], a["deg"], a["period"]
                 p.layer(t0, t1 + 0.3, lambda u, t0=t0, t1=t1, deg=deg, per=per: {
