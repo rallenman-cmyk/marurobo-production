@@ -251,7 +251,7 @@ class MaruR:
                 t0_, n_ = t, a["n"]; p.no_blink.append((t0_ - 0.2, t0_ + 0.5 * n_ + 0.3))
                 p.layer(t0_, t0_ + 0.5 * n_ + 0.1, lambda u, t0_=t0_, n_=n_: (lambda k: {
                     "pitch": 34.0 * k, "lift": -0.17 * k, "gaze_pitch": -22.0 * k})(   # v6 の自分の点検：22°・−0.10 では画面の 3%（目で見ても小さい）→ 34°・−0.17
-                    max(0.0, math.sin(math.pi * (u - t0_) / 0.5)) if 0.0 <= u - t0_ <= 0.5 * n_ else 0.0))
+                    abs(math.sin(math.pi * (u - t0_) / 0.5)) if 0.0 <= u - t0_ <= 0.5 * n_ else 0.0))   # v6 の自分の点検：max(0, sin) では 2 回目が負で 0 になり、1 回しかうなずかなかった → abs
                 self.quiet.append((t0_, t0_ + 0.5 * n_))
             elif kind == "wobble":
                 t0, t1, deg, per = t, a["t1"], a["deg"], a["period"]
