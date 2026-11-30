@@ -4,7 +4,7 @@ import os, sys, json, subprocess
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 V, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True)
-P = json.load(open(os.path.join(HERE, "..", "voice", "placement.json"), encoding="utf-8"))
+P = [p for p in json.load(open(os.path.join(HERE, "..", "voice", "placement.json"), encoding="utf-8")) if p["no"] <= int(os.environ.get("LAST_NO", "9999"))]   # 20本目：章ごとの下書き（LAST_NO＝最後の文の番号）
 S = {x["no"]: x for x in json.load(open(os.path.join(HERE, "..", "voice", "script_v1_0.json"), encoding="utf-8"))}
 W_, H_ = 320, 180
 rows = []

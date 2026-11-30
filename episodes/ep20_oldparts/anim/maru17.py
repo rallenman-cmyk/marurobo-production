@@ -116,6 +116,7 @@ class MaruR:
     def wobble(self, t0, t1, deg=10, period=0.5): self.cmds.append((t0, "wobble", dict(t1=t1, deg=deg, period=period)))
     def nod(self, t, n=2): self.cmds.append((t, "nod", dict(n=n)))
     def shake(self, t): self.cmds.append((t, "shake", {}))
+    def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))  # 20本目：12本目 maru12 から写した。0.7 秒で大きく沈んで前へ倒れ、t1 まで止める
     def surprise(self, t): self.cmds.append((t, "surprise", {}))
     def confused(self, t): self.cmds.append((t, "confused", {}))
     def sigh(self, t): self.cmds.append((t, "sigh", {}))
@@ -199,6 +200,12 @@ class MaruR:
                 p.tracks["lift"].set(t, 0.08, -0.06); p.tracks["lift"].set(t + 0.1, 0.45, 0.0)
                 p.tracks["pitch"].set(t, 0.08, 6.0); p.tracks["pitch"].set(t + 0.1, 0.5, 0.0)
                 p.event(t, "land", 2.5)
+            elif kind == "gakkuri":                        # 12本目 v6 の確認役：droop では見えなかった → 沈み＋前へ 26°（20本目：slump は見上げたように見えた）
+                t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
+                p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {
+                    "pitch": 26.0 * k, "lift": -0.30 * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
+                    mm.env(u, t0_, 0.7, max(0.01, t1_ - t0_ - 0.7), 0.7)))
+                self.quiet.append((t0_, t1_ + 0.8))
             elif kind == "lean":                           # 前へゆっくり傾く（手すりに引っぱられる）→ 戻す
                 t0_, t1_, deg_, h_ = t, a["t1"], a["deg"], a.get("hold", 0.0)
                 p.layer(t0_, t1_ + h_ + 0.5, lambda u, t0_=t0_, t1_=t1_, deg_=deg_, h_=h_: {"pitch": deg_ * max(0.0, min(1.0, (u - t0_) / max(0.01, t1_ - t0_))) * (1.0 if u <= t1_ + h_ else max(0.0, 1 - (u - t1_ - h_) / 0.5))})

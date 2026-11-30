@@ -32,8 +32,8 @@ def ev_list():
     add(wp("01-09", "小さなスイッチ") - 0.1, e("01-09") + 0.4, "arrowtag", dict(text="スイッチ", pos=(640, 96), to=(640, 300), size=52))
     add(PL.T_BLINK0, e("01-10") + 0.4, "onoff", {})
     add(wp("01-11", "写真") - 0.1, e("01-11") + 0.4, "screenpip", dict(t_msg=wp("01-11", "メッセージ") - 0.1))
-    add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 150), size=84, bg=YEL))
-    add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 330)))
+    add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 98), size=84, bg=YEL))
+    add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 290)))   # v1 の cover_check：下のまるロボの頭にかかった → 40 上
     add(PL.T_OUT1 + 0.2, s("02-02") - 0.15, "bubble", dict(obj="maru_top", icon="!"))   # 下書きの点検：カットの替わり目をまたいで、位置が飛んだ
     add(wp("02-03", "どれくらい") - 0.1, s("02-04") - 0.15, "title", {})
     add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
@@ -42,7 +42,7 @@ def ev_list():
     add(wp("03-05", "オン") - 0.1, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 下書きの点検：「カチッ」で出すと、声の「オン」より 3 秒早かった（答えを先に見せない）   # 下書きの点検：ボタンの上に置くと、乗ったまるロボの顔にかかった → 頭の上
     add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="maru_top", dy=-70, size=60, bg=LGREY))
     add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
-    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(640, 185), size=56, bg=YEL))
+    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(300, 185), size=56, bg=YEL))
     t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
     add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(200, 275), size=48))
     add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1080, 275), size=48))
@@ -57,10 +57,10 @@ def ev_list():
     add(s("04-14") - 0.05, s("04-14") + 1.5, "bubble", dict(obj="maru_top", icon="!"))
     add(wp("04-16", "熱く") - 0.1, e("04-18") + 0.4, "tag", dict(text="熱い", pos=(150, 290), size=60, bg=RED, fg=WHITE))   # 下書きの点検：まん中では、まるロボの頭にかかった → 左上
     add(wp("04-17", "切れて") - 0.1, e("04-18") + 0.4, "tag", dict(text="切れる", pos=(150, 390), size=60, bg=GREY, fg=WHITE))
-    add(wp("05-02", "今のスイッチ") - 0.1, PL.T_C1 - 0.1, "tag", dict(text="今のスイッチ", obj="now_top", dy=-40, size=48, bg=TEAL, fg=WHITE))   # 05-03 からは表（今＝青緑・昔＝橙）が名前を言う（札どうしが重なった）
+    add(wp("05-02", "今のスイッチ") - 0.1, PL.T_C1 - 0.1, "tag", dict(text="今のスイッチ", obj="now", dy=70, size=48, bg=TEAL, fg=WHITE))   # v1 の文ごとの点検：上に付けると、すぐうしろのまるロボの目にかかった → 下   # 05-03 からは表（今＝青緑・昔＝橙）が名前を言う（札どうしが重なった）
     add(PL.T_C1 - 0.05, e("05-05") + 0.4, "ratio", dict(rows=[(PL.T_C1 - 0.05, "1 個", "1 本"), (PL.T_C10 - 0.05, "10 個", "10 本"), (PL.T_C100 - 0.05, "100 個", "100 本")]))
     add(s("05-06") - 0.05, e("05-06") + 0.4, "neq", dict(t_x=wp("05-06", "わけではありません") - 0.2))
-    add(wp("05-07", "数だけ") - 0.1, e("05-07") + 0.5, "tag", dict(text="数だけ そろえる", pos=(640, 160), size=64, bg=YEL))
+    add(wp("05-07", "数だけ") - 0.1, e("05-07") + 0.5, "tag", dict(text="数だけ そろえる", pos=(880, 300), size=64, bg=YEL))
     add(s("05-08") + 0.4, s("05-08") + 2.0, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 2章
     add(s("06-03") - 0.05, 1e9, "counter", {})
@@ -273,11 +273,11 @@ def ratio_sprite(t, rows):
     key = ("ratio", n)
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            f = D.font(42 * ss)
+            f = D.font(36 * ss)
             for k in range(n):
-                _, a, b = rows[k]; y = (44 + k * 60) * ss
-                D.ctext(d, (W_ * 0.24, y), "今 " + a, f, TEAL_D); D.ctext(d, (W_ * 0.50, y), "→", f, NAVY); D.ctext(d, (W_ * 0.76, y), "昔 " + b, f, ORANGE)   # 下書きの点検：560 幅では「今 100 個→昔 100 本」の矢印がくっついた
-        _cache[key] = D.card(520, 30 + 60 * max(1, n), draw=dr)[0]
+                _, a, b = rows[k]; y = (40 + k * 52) * ss
+                D.ctext(d, (W_ * 0.23, y), "今 " + a, f, TEAL_D); D.ctext(d, (W_ * 0.50, y), "→", f, NAVY); D.ctext(d, (W_ * 0.77, y), "昔 " + b, f, ORANGE)   # 下書きの点検：560 幅では「今 100 個→昔 100 本」の矢印がくっついた
+        _cache[key] = D.card(440, 28 + 52 * max(1, n), draw=dr)[0]
     return _cache[key]
 
 
@@ -392,7 +392,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, people_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "title":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
-            _paste(base, title_sprite(), 640, 280, k, a)
+            _paste(base, title_sprite(), 640, 150, k, a)   # v1 の cover_check：大きく写るまるロボの頭にかかった → 上
         elif kind == "patterns":
             n = sum(1 for j in range(8) if t >= PL.pat_t(j) - 0.02)
             if n: _paste(base, patterns_sprite(n), 640, 95, 1.0, a)   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
@@ -410,13 +410,18 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if t >= p["t_fuji"]:
                 spr, off = tag_sprite("富士山（3,776 m）より高い", 44, YEL); _paste(base, spr, 355, 455, 1.0, a)   # 試しの札：伸びた筒の先を隠した → 下へ
         elif kind == "ratio":
-            spr = ratio_sprite(t, p["rows"]); q = where("maru_c", t)
-            cx = 20 + spr.width / 2 if (q is not None and q[0] > 640) else 1260 - spr.width / 2   # v1 の 3 秒ごとの点検：左上に固定すると、カットによってまるロボの顔にかかった → まるロボのいない側
+            spr = ratio_sprite(t, p["rows"]); q = where("maru_c", t); qt = where("maru_top", t)
+            # v1 の 3 秒ごとの点検：左上に固定すると、カットによってまるロボの顔にかかった → まるロボのいない側。
+            #   v1 の文ごとの点検：まるロボのまん中だけで決めると、体のはしに表がかかった → 体の半径（まん中〜頭のてっぺん）も見て、空きの広い側
+            if q is None: cx = 20 + 220
+            else:
+                r = abs(q[1] - qt[1]) if qt is not None else 120
+                cx = 20 + 220 if (q[0] - r) > (1280 - (q[0] + r)) else 1260 - 220   # 表の白い所は幅 440（spr.width は影のふちを含む）
             _paste(base, spr, cx, 40 + spr.height / 2, 1.0, a)   # 下書きの点検：まん中では、奥のまるロボと札に重なった → 左上
         elif kind == "neq":
-            _paste(base, neq_sprite(t, p), 640, 250, k, a)
+            _paste(base, neq_sprite(t, p), 940, 165, k, a)   # v1 の cover_check：まん中では、まるロボを隠した → 右上
             if t >= p["t_x"]:
-                spr, off = tag_sprite("できることは同じではない", 46, WHITE); _paste(base, spr, 640, 430, 1.0, a)
+                spr, off = tag_sprite("できることは同じではない", 46, WHITE); _paste(base, spr, 940, 330, 1.0, a)
         elif kind == "counter":
             n = PL.count_at(t)
             if n is not None: _paste(base, counter_sprite(n), CNT_POS[0], CNT_POS[1], 1.0, 1.0)
@@ -426,10 +431,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             qs = [where(nm, t) for nm in ("desk0", "desk1", "desk2", "desk3")]
             if any(q is None for q in qs): continue
             d = ImageDraw.Draw(base); _dashed(d, [(q[0], q[1]) for q in qs], (255, 140, 30, int(255 * a)), 6)
-            cxs = sum(q[0] for q in qs) / 4; cys = min(q[1] for q in qs) - 34
-            spr, off = tag_sprite("机 1 つ分", 44, WHITE); _paste(base, spr, cxs, max(130, cys), k, a)
+            cxs = sum(q[0] for q in qs) / 4; cys = max(q[1] for q in qs) + 34   # v1 の文ごとの点検：四角の上に付けると、奥のまるロボの顔にかかった → 四角の下（手前）
+            spr, off = tag_sprite("机 1 つ分", 44, WHITE); _paste(base, spr, cxs, min(SUB_TOP - 40, cys), k, a)
         elif kind == "ff":
-            _paste(base, ff_sprite(), 1130, 500, 1.0, a)
+            _paste(base, ff_sprite(), 170, 60, 1.0, a)   # v1 の cover_check：走るまるロボが右下の札の下を通った → 左上（右上は数の札）
         elif kind == "clocks":
             _paste(base, clocks_sprite(t, p), 640, 330, k, a)
     return base

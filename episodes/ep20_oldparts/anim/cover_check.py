@@ -42,8 +42,12 @@ import numpy as np
 from multiprocessing import Pool
 
 
+T_LAST = max(v[1] for v in CL.values())
+
+
 def one(ev):
     t0, t1, kind, p = ev
+    t1 = min(t1, T_LAST)                            # 20本目：終わりが「ずっと」（1e9）の札（右上の数）で止まらなかった
     OV.EVENTS = [ev]
     n = hit = 0; t = t0 + 0.3
     while t < t1 - 0.2:
