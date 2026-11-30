@@ -120,8 +120,8 @@ def ev_list():
     # 7章（S26〜S28）
     add(wp("26-02", "苦手") - 0.1, e("26-02") + 0.5, "bubble", dict(obj="maru_top", icon="?", dx=230, dy=60))
     add(wp("26-05", "点は") - 0.1, e("26-05") + 0.3, "ring", dict(obj="ownpt", r=46, col=YEL))
-    add(wp("26-06", "こんで") - 0.1, e("26-06") + 0.3, "tag", dict(text="こんでいる？", obj="ownpt", dx=-190, dy=-100, size=52, bg=WHITE))
-    add(wp("26-06", "のんびり") - 0.1, e("26-06") + 0.3, "tag", dict(text="のんびり？", obj="ownpt", dx=190, dy=-100, size=52, bg=WHITE))
+    add(wp("26-06", "こんで") - 0.1, s("26-07") - 0.1, "tag", dict(text="こんでいる？", pos=(450, 330), size=52, bg=WHITE))
+    add(wp("26-06", "のんびり") - 0.1, s("26-07") - 0.1, "tag", dict(text="のんびり？", pos=(830, 330), size=52, bg=WHITE))   # v7 の確認役 2 回目：道の真横のカメラで点が画面の上にあり、上に出すと 2 枚が押し下げられて重なった → 点の下（車との間）。点が左のはしへ動いて 2 枚が押し寄せられたので、止めたカメラの画面の決まった所に並べる
     add(wp("27-01", "たった今") - 0.1, e("27-01") + 0.3, "tag", dict(text="たった今 起きたこと", pos=(640, 110), size=56, bg=WHITE))
     add(wp("27-02", "どう"), e("27-02") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))
     add(wp("27-03", "少し") - 0.4, e("27-03") - 0.2, "icon7", dict(obj="ownpt", icon="clock", dx=130, dy=-70))
@@ -134,7 +134,7 @@ def ev_list():
     add(wp("28-01", "ナビ") - 0.1, e("28-01") + 0.3, "tag", dict(text="車のナビ", obj="phone", dy=-150, size=56, bg=WHITE))
     add(wp("28-02", "感知器") - 0.1, wp("28-02", "苦手") - 0.4, "tag", dict(text="感知器", obj="sensor", dy=-120, size=56, bg=WHITE))
     add(wp("28-02", "機械") - 0.1, e("28-02") + 0.3, "tag", dict(text="機械のない道", obj="edge_road", dy=-110, size=52, bg=WHITE, tail=(0, 98)))
-    add(wp("28-03", "データ") - 0.1, e("28-03") + 0.3, "tag", dict(text="走る車のデータ", obj="pt8", dy=-90, size=50, bg=WHITE))
+    add(wp("28-03", "データ") - 0.1, e("28-03") + 0.3, "tag", dict(text="走る車のデータ", obj="pt8", dx=-110, dy=-90, size=50, bg=WHITE))
     add(wp("28-03", "感知器") - 0.1, e("28-03") + 0.3, "tag", dict(text="感知器の情報", obj="sens8", dy=-100, size=46, bg=(111, 208, 240), tail=(0, 88)))   # v7 の確認役 2 回目：左のはしに浮いて、感知器を指していなかった → 感知器を指す   # v7 の点検：(330,600) だと 2 行の字幕にくっついた → 上へ、感知器の輪の左
     add(wp("28-04", "誰の物") - 0.1, e("28-04") + 0.3, "tag", dict(text="誰の物か分からない形に", obj="hub8", dy=-150, size=50, bg=WHITE))
     add(wp("28-05", "2025") - 0.1, e("28-05") + 0.4, "card25", dict())

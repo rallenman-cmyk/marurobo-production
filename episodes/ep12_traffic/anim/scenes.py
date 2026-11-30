@@ -817,7 +817,7 @@ def b_town(par):
         flow8([top_, ((top_[0] + hubp[0]) / 2, (top_[1] + hubp[1]) / 2, 60.0), hubp], t_d8 + 0.08 * i, t_d8 + 0.9 + 0.08 * i, "#FFFFFF", "f8w%d" % i, s("28-04") + 0.2)   # 試しの絵：28-04 の寄りで線が画面を横切ってごちゃごちゃ → 線は 28-03 の間だけ
     for k_, (x, y) in enumerate(SENS):
         flow8([(x, y, 8.0), ((x + hubp[0]) / 2, (y + hubp[1]) / 2, 45.0), hubp], t_s8 + 0.1 * k_, t_s8 + 1.0 + 0.1 * k_, "#1E90FF", "f8s%d" % k_, s("28-04") + 0.2, st=1.6)   # v7 の確認役 2 回目：水色が白く見え、車からの白い線と分からなかった → こい青
-        if k_ == 0: track("sens8", empty((x, y, 8.0)), 0.0)
+        if k_ == 1: track("sens8", empty((x, y, 8.0)), 0.0)   # 右の感知器（左の感知器では「走る車のデータ」の札と重なった）
     ev(t_r8, "float", 0.25, ""); ev(t_d8, "swish", 0.25, ""); ev(t_s8, "swish", 0.25, ""); ev(t_n8 + 0.8, "pop_s", 0.22, "")
     track("hub8", empty((HUB[0], HUB[1], 26.0)), 0.0)
     hl8 = cube(glow_mat("hub8_hl", "#5FE0FF", 5.0), (HUB[0], HUB[1], 25.0), (58.0, 46.0, 2.0))   # v7 の確認役：線が空の 1 点に集まって見え、まとめる所（白い建物）が分からなかった → 屋上を光らせる
@@ -1351,6 +1351,7 @@ def b_night(par):
         sg = 1 if k % 2 == 0 else -1; x_ = -340.0 + 5.8 * k + rm.uniform(-2.0, 2.0); y_ = sg * rm.uniform(6.5, 22.0)
         h_ = rm.uniform(3.0, 6.0)
         if y_ < 0 and XC - 45.0 < x_ < XC + 25.0: continue      # E78（道の右の上から）で、工事の所の車が木に隠れないように
+        if y_ > 0 and CLIPNAME in ("E72", "E73"): continue      # v7：道の真横（左）からのカットで、手前の木が車と光の線を隠した
         cyl(trunk, (x_, y_, h_ * 0.3), 0.18, h_ * 0.6, verts=8)
         bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=rm.uniform(1.4, 2.2), depth=h_, location=(x_, y_, h_ * 0.75)); bpy.context.object.data.materials.append(leaf)
     # v7 の確認役：板より下から写すと、空の地図の線が空へのびる光の帯・探照灯に見えた → 下から写すカットでは空の地図を出さない（点と知らせの印だけ）。上から写すカットでは、板の下に透ける矢印板の光を出さない
@@ -1434,7 +1435,7 @@ def b_night(par):
     op = sphere(glow_mat("pt_own", TEAL_C, 6.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr); op.scale = (45.0, 45.0, 45.0); track("ownpt", op, 0.0)
     b_ = cyl(glow_mat("pt_beam", "#FFFFFF", 1.2), (0.0, 0.0, 1.5 + (SKY_H - 1.5) / 2), 0.05, SKY_H - 1.5, parent=cr, verts=6)
     if LOWCUT: op.hide_render = True; b_.hide_render = True   # v7 の確認役：26-03 の空のはしの青白い丸が何か分からなかった → 下からのカットでは、点を言う 26-05 だけ
-    hide_key(b_, -100.0, True); hide_key(b_, wp("26-05", "点") - 0.2, False); hide_key(b_, e("26-05") + 0.4, True)
+    hide_key(b_, -100.0, True); hide_key(b_, wp("26-05", "点") - 0.2, False); hide_key(b_, e("26-06") + 0.4, True)   # v7：26-06「この1台が」でも、車と点を結ぶ（26-05 の終わりで消すと、どの車の点か分からなかった）
     ev(wp("26-05", "点") - 0.1, "ping", 0.25, "")
     ev(t_k + 0.5, "brake", 0.3, "car")
     # まるロボ：助手席 → 26-04 から窓のふち（外を見る）。26-05 見上げる・26-07 しょんぼり・27-02「！」・27-05 ほっとする
