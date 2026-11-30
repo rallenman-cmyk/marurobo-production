@@ -110,9 +110,9 @@ def ev_list():
     add(wp("24-04", "大きな道") - 0.1, e("24-04") + 0.3, "tag", dict(text="→ 大きな道", obj="av_r", dy=-110, size=50, bg=WHITE, tail=(0, 98)))
     add(wp("24-05", "つながった") - 0.1, e("24-05") + 0.3, "tag", dict(text="つながった網として見る", pos=(640, 110), size=56, bg=WHITE))
     # v6 の確認役：札が交差点の近くに浮き、どの線を指すか分からなかった → しっぽで光る道を指す。言う道（抜け道）にも札
-    add(s("24-06") + 0.2, e("24-06") + 0.3, "tag", dict(text="抜け道", obj="hl_side", dy=-100, size=46, bg=GREEN, fg=WHITE, tail=(0, 88)))
-    add(wp("24-06", "となり") - 0.1, e("24-06") + 0.3, "tag", dict(text="となりの道", obj="hl_next", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
-    add(wp("24-06", "交わる") - 0.1, e("24-06") + 0.3, "tag", dict(text="交わる道", obj="hl_cross", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
+    add(s("24-06") + 0.2, s("24-07") - 0.05, "tag", dict(text="抜け道", obj="hl_side", dy=-100, size=46, bg=GREEN, fg=WHITE, tail=(0, 88)))
+    add(wp("24-06", "となり") - 0.1, s("24-07") - 0.05, "tag", dict(text="となりの道", obj="hl_next", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
+    add(wp("24-06", "交わる") - 0.1, s("24-07") - 0.05, "tag", dict(text="交わる道", obj="hl_cross", dy=-100, size=50, bg=WHITE, tail=(0, 88)))
     add(max(wp("24-07", "2020") - 0.1, s("24-07") + 0.4), s("25-01") - 0.15, "card50", dict())   # v6 の確認役：前のカットで出て、替わり目で大きさ・位置が跳んだ → 替わり終わってから   # v6 の点検：e+0.4 で消すと、次のカットまで 0.5 秒、何もない空の地図だけになった
     add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
     add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-90, size=52, bg=WHITE))   # v6 の確認役：遠くの小さな車から離れて空に浮いた → 車の近くへ
@@ -334,8 +334,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.2   # v6 の点検：0.35 だとカードが重なり「これまでの流れ」の字が次のカードに隠れた → 0.2（間 312 ≧ 幅 306）でぴったり並ぶ
                 k_, a_ = _pop(t, ta_, t1)
                 _paste(base, im_, gx_ + (x_ - 640) * g_, gy_, k_ * (1.0 - 0.15 * um_) * g_, a_)
-            if t >= t_r:
-                k_, a_ = _pop(t, t_r, t1); spr, off = tag_sprite("→ これからの赤い線", 56, YEL, None)
+            if t >= t_r + 0.4:                  # 自分の点検：まとめた板が小さくなり終わる前に出すと、板の右上に重なった → 小さくなってから
+                k_, a_ = _pop(t, t_r + 0.4, t1); spr, off = tag_sprite("→ これからの赤い線", 56, YEL, None)
                 _paste(base, spr, 1000, 92, k_ * 0.85, a_)
         elif kind == "puff":                                  # 12本目 v4：ほっと息をつく小さな雲（字なし）。物の横から、ゆっくり上へ流れて消える
             q = where(p["obj"], t)

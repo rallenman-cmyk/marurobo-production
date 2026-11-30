@@ -1121,7 +1121,7 @@ P_TURN_X = 20.0; P_STOP_Y = 22.0
 
 def park_state(t):
     """おじさんの車（公園）：+x へ 8 m/秒 → x=P_TURN_X で左へ曲がる → 公園の中で止まる"""
-    T0 = wp("25-03", "着いた") - 3.2; RT_ = 3.2; DT_ = 1.1; DS_ = 2.2   # v6 の確認役：「しばらく」の間にもう止まっていた → 「着いた」の少し前に曲がり始める。確認役 2 回目：止まり終わりが「着いた」の 1.5 秒あと（寄りに切り替わってから止まった）→ 「しばらく」の終わりに曲がって入り、「着いた」の 0.1 秒あとに止まり終える
+    T0 = wp("25-03", "着いた") + 0.1 - 0.84 - 2.66; RT_ = 3.2; DT_ = 0.84; TB_ = 0.8   # v6 の確認役：「しばらく」の間にもう止まっていた。確認役 2 回目：止まり終わりが「着いた」の 1.5 秒あと。自分の点検：ゆっくり止める（2.2 秒の一様な減速）では、最後の 1 秒がほとんど動かず「しばらく」で止まって見えた → 曲がった速さ（6 m/秒）のまま進み、最後の 0.8 秒でブレーキ、「着いた」の 0.1 秒あとに止まる
     if t <= T0:
         v1 = (math.pi / 2 * RT_) / DT_; tau = T0 - t; tb = 1.5
         d_ = v1 * tau + (V_CAR - v1) / (2 * tb) * tau * tau if tau <= tb else v1 * tb + (V_CAR - v1) * tb / 2 + V_CAR * (tau - tb)
@@ -1129,9 +1129,10 @@ def park_state(t):
     if t <= T0 + DT_:
         u = (t - T0) / DT_; a = -90.0 + 90.0 * u
         return (P_TURN_X - RT_ + RT_ * math.cos(R(a)), LANE_Y + RT_ + RT_ * math.sin(R(a)), a + 90.0)
-    u = min(1.0, (t - T0 - DT_) / DS_); u = 1 - (1 - u) ** 2
-    y0_ = LANE_Y + RT_
-    return (P_TURN_X, y0_ + (P_STOP_Y - y0_) * u, 90.0)
+    y0_ = LANE_Y + RT_; D_ = P_STOP_Y - y0_; v_ = (math.pi / 2 * RT_) / DT_; tc_ = max(0.0, (D_ - v_ * TB_ / 2) / v_)
+    tt = t - T0 - DT_
+    d_ = v_ * tt if tt <= tc_ else (v_ * tc_ + v_ * min(tt - tc_, TB_) - v_ / (2 * TB_) * min(tt - tc_, TB_) ** 2)
+    return (P_TURN_X, y0_ + min(D_, d_), 90.0)
 
 
 def b_park(par):
