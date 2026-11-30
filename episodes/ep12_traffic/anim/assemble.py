@@ -234,7 +234,7 @@ def frame(nm, t):
 VOICE_DB = -24.0; FX_GAIN = 0.5; TYPE_GAIN = 0.35
 
 
-HARD_CUT = {"A04e", "B05f", "C10d", "D67"}   # D67：（v6 の確認役 2 回目）暗くした地図から、暗くしていない高い所の地図が溶けてちらっと見えた   # B05f・C10d：（v1 の確認役 3 回目）同じまるロボを別の向きから撮った 2 つのカットが溶けて重なり、2 体に見えた
+HARD_CUT = {"A04e", "B05f", "C10d", "D67", "E72m"}   # E72m：（v7）窓の外からのまるロボ（E71）と寄りが溶けて 2 体に見える   # D67：（v6 の確認役 2 回目）暗くした地図から、暗くしていない高い所の地図が溶けてちらっと見えた   # B05f・C10d：（v1 の確認役 3 回目）同じまるロボを別の向きから撮った 2 つのカットが溶けて重なり、2 体に見えた
 
 
 def active(t):
@@ -296,13 +296,20 @@ def _seen(src, t):
     return _seen1(src, t)
 
 
+def _far(src, t, lim=30.0):
+    """まるロボがカメラから lim m より遠いか（記録の 4 つ目＝カメラからの距離）"""
+    nm = max(active(t), key=lambda q: q[1])[0]; lg = LOG.get(nm)
+    if not lg or src not in lg["track"]: return False
+    k = (t - CL[nm][0]) * lg["fps"]; q = min(lg["track"][src], key=lambda p: abs(p[0] - k))
+    return q[3] > lim
+
+
 def _seen1(src, t):
     nm = max(active(t), key=lambda q: q[1])[0]
     lg = LOG.get(nm)
     if not lg or src not in lg["track"]: return False
     k = (t - CL[nm][0]) * lg["fps"]; pts = lg["track"][src]
     q = min(pts, key=lambda p: abs(p[0] - k))
-    if src.startswith("maru") and q[3] > 30.0: return False   # 12本目 v7 の確認役：58 m 先の車の中の点のようなまるロボの足音が鳴った → 30 m より遠いまるロボは映っていないとみなす
     return 0 <= q[1] <= 1280 and 0 <= q[2] <= 720 and q[3] > 0
 DROP = []
 SRC3D = set()   # 12本目 v1 の点検：絵の物（まるロボの目の光など）が鳴らす音。声と重なっても動かさない（2 回の「ピッ」が同じ時刻に寄り、光とずれた）
@@ -317,6 +324,7 @@ for nm in ORDER:
         if kind == "street": continue                                   # 町の音は鳴らさない（SKILL §3。前に描いたカットの記録に残っている分も）
         if (round(t, 2), kind) in EV: continue
         if src and not _seen(src, t): DROP.append((round(t, 2), kind)); EV[(round(t, 2), kind)] = 0.0; continue
+        if src.startswith("maru") and kind.startswith("step") and _far(src, t): DROP.append((round(t, 2), kind)); EV[(round(t, 2), kind)] = 0.0; continue   # 12本目 v7 の確認役：58 m 先の点のようなまるロボの足音が鳴った → 30 m より遠いまるロボの足音は鳴らさない（足音だけ。気持ちの電子音は承認ずみの章で鳴っているので変えない）
         EV[(round(t, 2), kind)] = gain * (TYPE_GAIN if kind == "key" and src.startswith("typist") else 1.0)
         if src: SRC3D.add((round(t, 2), kind))
 # 17本目 v1 の点検：まるロボの電子音（beep_）が 1 秒の中に同じ種類で重なったら、大きい 1 つだけ鳴らす（首振りが自分で鳴らす音と、場面で足した音が重なっていた）
