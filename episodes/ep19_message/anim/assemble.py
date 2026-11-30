@@ -425,6 +425,8 @@ chk.append("25 字・2 行をこえる字幕：" + ("、".join(over) or "なし"
 chk.append("終わりを早めに止めた場面（置き直しの手前）：" + ("、".join("%s %.2f 秒前" % (k_, CL[ORDER[ORDER.index(k_) + 1]][2] - v_) for k_, v_ in HOLD.items() if CL[ORDER[ORDER.index(k_) + 1]][2] - v_ > 0.11) or "なし"))
 chk.append("絵の足りないクリップ：" + ("、".join(sorted(missing | SHORT)) or "なし"))
 if SHORT: print("\n".join(chk)); raise SystemExit("描画が途中までのカットがある（0.5 秒以上コマがない）：" + "、".join(sorted(SHORT)))
+# 19本目 v6 の点検：場面の作りが途中でエラーになり絵が 0 枚のカット（H15h・H16b）を、前のカットの絵のまま組み立て、止まらなかった
+if missing: print("\n".join(chk)); raise SystemExit("絵が 1 枚もないカットがある（描画の失敗）：" + "、".join(sorted(missing)))
 chk.append("声のすき間へずらした効果音：" + ("、".join("%.2f %s → %+.2f 秒" % m for m in moves) or "なし"))
 chk.append("声と重なるので半分の大きさにした効果音（札が言葉の瞬間に出る音）：" + ("、".join("%.2f %s" % m for m in overl) or "なし"))
 small = [p.get("text") for t0_, t1_, kind, p in OV.EVENTS if kind == "tag" and p.get("size", 48) < 44]

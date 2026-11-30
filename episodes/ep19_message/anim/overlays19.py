@@ -144,7 +144,7 @@ def ev_list():
     add(s("16-01") - 0.05, e("16-02") + 0.4, "pip", dict(f="subway", t0=s("16-01"), t_up=wp("16-02", "電波の届く所") - 0.1, t_buzz=wp("16-02", "まとめて届く") - 0.1))
     add(s("16-03") - 0.05, e("16-04") + 0.4, "imagine", {})
     add(s("16-03") + 0.2, e("16-04") + 0.4, "tag", dict(text="つながるまで、箱で待つ", pos=(560, 92), size=48))
-    add(s("17-01") - 0.05, e("17-01") + 0.4, "pip", dict(f="machines", t0=wp("17-01", "たくさんの機械") - 0.1))
+    add(s("17-01") - 0.05, e("17-01") + 0.4, "pip", dict(f="machines", t0=s("17-01") + 0.3))   # v6 の 390px の点検：言葉に合わせると 4 つ目が文のあとに出た → 文の頭から 0.6 秒ごと
     add(s("17-04") + 0.1, e("17-05") + 0.4, "bubble", dict(obj="packet", icon="lock"))
     add(s("17-06") - 0.05, e("17-06") + 0.4, "pip", dict(f="readtag", t0=s("17-06"), t_b=wp("17-06", "外の札") - 0.1))
     add(s("17-07") - 0.05, e("17-07") + 0.5, "pip", dict(f="lockpaths", t0=s("17-07")))
@@ -183,7 +183,7 @@ def sfx_list():
     L.append((s("16-01"), "pop", 0.25))
     for k in range(3): L.append((wp("16-02", "まとめて届く") - 0.1 + k * 0.5, "buzz", 0.2))
     L.append((s("16-04") + 0.4, "slide", 0.25))
-    for k in range(4): L.append((wp("17-01", "たくさんの機械") - 0.1 + k * 0.6, "pop", 0.18))
+    for k in range(4): L.append((s("17-01") + 0.3 + k * 0.6, "pop", 0.18))
     L.append((s("17-06"), "pop", 0.25)); L.append((wp("17-06", "外の札") - 0.1, "pi", 0.25)); L.append((s("17-07"), "pop", 0.25))
     return L
 

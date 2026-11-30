@@ -7,7 +7,8 @@ m=re.search(r'\{.*\}',sys.stdin.read()); d=json.loads(m.group(0)); print(' '.joi
 one(){
   if [ -f "$OUT/$1/_done" ]; then echo "skip $1"; return; fi
   mkdir -p "$OUT/$1"
-  if TEX19=$TEX19 timeout 2400 "$B" -b --factory-startup --python scenes19.py -- "$1" "$OUT/$1" --samples 4 --res 480 270 --step 3 > "$OUT/$1/r.log" 2>&1; then
+  # 19本目 v6 の点検：場面の作りがエラーでも Blender は 0 で終わり、絵 0 枚で「done」になった → エラーで止まる印を付け、絵が 0 枚なら失敗にする
+  if TEX19=$TEX19 timeout 2400 "$B" -b --factory-startup --python-exit-code 1 --python scenes19.py -- "$1" "$OUT/$1" --samples 4 --res 480 270 --step 3 > "$OUT/$1/r.log" 2>&1 && [ "$(ls $OUT/$1/*.png 2>/dev/null | wc -l)" -gt 0 ]; then
     touch "$OUT/$1/_done"; echo "done $1 $(ls $OUT/$1/*.png 2>/dev/null | wc -l)"
   else
     echo "FAIL $1"; grep -A4 "Error\|Traceback" "$OUT/$1/r.log" | tail -5
