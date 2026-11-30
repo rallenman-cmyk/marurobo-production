@@ -348,6 +348,10 @@ for (t, kind), gain in sorted(EV.items()):
     if kind in SHIFT and voiced(t, t + dur):
         best = None
         win = 0.9 if kind in ("pipi", "click") else 0.5     # 返事の「ピッ、ピッ」・バンパーのカチッは、言葉の「……」の間まで探す
+        # 19本目 v6：後ろへ 0.3〜0.5 秒ずらすと、絵（物が出る・光る）より音があとになった（光は 0.25 秒で消える）
+        # → 前へも後ろへも 0.15 秒まで（SKILL の 12本目の決まり ②。前へ 0.44 秒だと 1 つ前の光の所で鳴った）
+        #   「ピッ、ピッ」・カチッは、言葉の「……」の間まで探すので前のまま
+        if kind not in ("pipi", "click"): win = 0.15
         for d_ in np.arange(-win, win + 0.01, 0.02):
             if not voiced(t + d_, t + d_ + dur) and (best is None or abs(d_) < abs(best)): best = d_
         if best is not None: moves.append((round(t, 2), kind, round(best, 2))); t += best

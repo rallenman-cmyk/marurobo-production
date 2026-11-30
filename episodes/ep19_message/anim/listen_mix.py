@@ -40,9 +40,17 @@ t = T0
 while t < T1 - 1:
     a, b = int(t * sr), int(min(T1, t + 30) * sr)
     y = x[a:b]
-    r = post({"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(wavb(y)).decode()}}, {"text": ASK}]}],
-              "generationConfig": {"responseMimeType": "application/json"}})
-    txt = r["candidates"][0]["content"]["parts"][0]["text"]
+    for k in range(4):  # 答えが空（candidates なし）のときは 3 回まで聞き直す。黙って飛ばさない
+        r = post({"contents": [{"parts": [{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(wavb(y)).decode()}}, {"text": ASK}]}],
+                  "generationConfig": {"responseMimeType": "application/json"}})
+        try:
+            txt = r["candidates"][0]["content"]["parts"][0]["text"]
+            break
+        except (KeyError, IndexError):
+            print("  答えが空、聞き直す：", json.dumps(r, ensure_ascii=False)[:300], flush=True)
+            time.sleep(5)
+    else:
+        raise SystemExit("%.0f〜 の区切りが 4 回とも答えなし" % t)
     try: j = json.loads(txt)
     except Exception: j = {"raw": txt}
     lv = 20 * np.log10(np.sqrt((y ** 2).mean()) + 1e-9); pk = 20 * np.log10(np.abs(y).max() + 1e-9)
