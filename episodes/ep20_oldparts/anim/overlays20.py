@@ -39,9 +39,8 @@ def ev_list():
     add(e("02-03") + 0.1, s("02-04") - 0.15, "title", {})
     # 2 回目の確認役（言うことと絵のずれ）：04-03「細い金属の線」は太い板に見えた → 線を矢印で指す。03-13「昔のコンピューターも、今のスマホも」は何も映らなかった → 2 つの名前の札。
     #   05-03 の 1 本は札がなく、何か分からなかった → 名前の札
-    add(wp("04-03", "細い") - 0.1, e("04-03") + 0.4, "arrowtag2", dict(text="細い金属の線", obj="tube_mid", pos=(980, 200), size=48, bg=NAVY))
-    add(wp("03-13", "80年前") - 0.1, e("03-13") + 0.4, "tag", dict(text="80 年前のコンピューター", pos=(960, 150), size=48, bg=ORANGE, fg=WHITE))
-    add(wp("03-13", "今の") - 0.1, e("03-13") + 0.4, "tag", dict(text="今のスマホ", pos=(960, 240), size=48, bg=TEAL, fg=WHITE))
+    add(wp("04-03", "細い") - 0.1, e("04-03") + 0.4, "arrowtag2", dict(text="細い金属の線", obj="tube_fil", pos=(980, 200), size=48, bg=NAVY))
+    add(wp("03-13", "80年前") - 0.1, e("03-13") + 0.4, "same", dict(t_now=wp("03-13", "今の") - 0.1, t_eq=wp("03-13", "ここは同じ") - 0.1))   # 3 回目の確認役：名前の札だけでは指す物がなかった → 昔の機械とスマホの絵と「＝」
     add(PL.T_C1 + 0.2, PL.T_C10 - 0.1, "tag", dict(text="昔のスイッチ 1 本", obj="old_top", dy=-50, size=44, bg=ORANGE, fg=WHITE))   # v1 の確認役：声の途中（「どれくらい」）で出ていた。表は「声のあと 2 秒以上」→ 02-04 の前の間を 2.6 秒にして、声のあとに出す
     add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 1章
@@ -49,7 +48,7 @@ def ev_list():
     add(wp("03-05", "オン") - 0.1, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 下書きの点検：「カチッ」で出すと、声の「オン」より 3 秒早かった（答えを先に見せない）   # 下書きの点検：ボタンの上に置くと、乗ったまるロボの顔にかかった → 頭の上
     add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="maru_top", dy=-70, size=60, bg=LGREY))
     add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
-    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(1030, 104), size=56, bg=YEL))
+    add(PL.pat_t(7) + 0.1, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(1030, 104), size=56, bg=YEL))
     t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
     add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(200, 275), size=48))
     add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1080, 275), size=48))
@@ -221,7 +220,7 @@ def patterns_sprite(n):
                 pat = PL.PATTERNS[k]; x0 = (52 + (k % 4) * 188) * ss; cy = (52 + (k // 4) * 72) * ss
                 for j in range(3):
                     x = x0 + j * 60 * ss
-                    d.ellipse((x - 26 * ss, cy - 26 * ss, x + 26 * ss, cy + 26 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=3 * ss)
+                    d.ellipse((x - 26 * ss, cy - 26 * ss, x + 26 * ss, cy + 26 * ss), fill=(242, 169, 0) if pat[j] else LGREY, outline=GREY, width=3 * ss)   # 3 回目の確認役：ボタンの色（だいだいに近い黄）と合わせる
         _cache[key] = D.card(780, 176, draw=dr)[0]
     return _cache[key]
 
@@ -307,6 +306,28 @@ def neq_sprite(t, p):
     return _cache[key]
 
 
+def same_sprite(t, p):
+    """03-13：80 年前のコンピューター（左：橙の筒の棚）＝ 今のスマホ（右）。言った所まで出す"""
+    key = ("same", t >= p["t_now"], t >= p["t_eq"])
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(34 * ss)
+            d.rounded_rectangle((40 * ss, 40 * ss, 250 * ss, 190 * ss), 10 * ss, fill=(40, 44, 52))
+            for r in range(3):
+                for k in range(6):
+                    x = (62 + k * 32) * ss; y = (60 + r * 44) * ss
+                    d.rounded_rectangle((x - 9 * ss, y, x + 9 * ss, y + 34 * ss), 9 * ss, fill=(255, 190, 120))
+            D.ctext(d, (145 * ss, 222 * ss), "80 年前の機械", f, ORANGE)
+            if key[1]:
+                px = W_ - 140 * ss
+                d.rounded_rectangle((px - 50 * ss, 36 * ss, px + 50 * ss, 196 * ss), 18 * ss, fill=(30, 34, 40))
+                d.rounded_rectangle((px - 42 * ss, 46 * ss, px + 42 * ss, 186 * ss), 12 * ss, fill=(120, 170, 230))
+                D.ctext(d, (px, 222 * ss), "今のスマホ", f, TEAL_D)
+            if key[2]: D.ctext(d, (W_ / 2, 115 * ss), "＝", D.font(100 * ss), NAVY)
+        _cache[key] = D.card(560, 250, draw=dr)[0]
+    return _cache[key]
+
+
 def clocks_sprite(t, p):
     """07-07：左「人の手 20 時間ほど」右「この機械 30 秒ほど」"""
     key = ("clk", t >= p["t2"])
@@ -373,7 +394,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = where(p["obj"], t)
             (x0, y0) = p["pos"]
             if q is not None:
-                d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 26 * math.cos(ang), q[1] - 26 * math.sin(ang)
+                d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 44 * math.cos(ang), q[1] - 44 * math.sin(ang)   # 3 回目の確認役：矢じりが光の点にかかり、点が欠けて見えた → 先を少し手前で止める
                 d.line((x0, y0 + 30, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
                 d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", ORANGE), WHITE)
@@ -428,6 +449,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 r = abs(q[1] - qt[1]) if qt is not None else 120
                 cx = 20 + 220 if (q[0] - r) > (1280 - (q[0] + r)) else 1260 - 220   # 表の白い所は幅 440（spr.width は影のふちを含む）
             _paste(base, spr, cx, 40 + spr.height / 2, 1.0, a)   # 下書きの点検：まん中では、奥のまるロボと札に重なった → 左上
+        elif kind == "same":
+            _paste(base, same_sprite(t, p), 960, 170, k, a)
         elif kind == "neq":
             _paste(base, neq_sprite(t, p), 940, 165, k, a)   # v1 の cover_check：まん中では、まるロボを隠した → 右上
             if t >= p["t_x"]:
