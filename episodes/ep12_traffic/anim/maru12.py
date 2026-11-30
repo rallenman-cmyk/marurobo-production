@@ -250,7 +250,7 @@ class MaruR:
             elif kind == "nodbig":                         # 12本目 v6 の確認役：ライブラリの nod では上下が見えなかった → 体ごと前へ 22°・少し沈む を 2 回（1 回 0.5 秒）
                 t0_, n_ = t, a["n"]; p.no_blink.append((t0_ - 0.2, t0_ + 0.5 * n_ + 0.3))
                 p.layer(t0_, t0_ + 0.5 * n_ + 0.1, lambda u, t0_=t0_, n_=n_: (lambda k: {
-                    "pitch": 22.0 * k, "lift": -0.10 * k, "gaze_pitch": -12.0 * k})(
+                    "pitch": 34.0 * k, "lift": -0.17 * k, "gaze_pitch": -22.0 * k})(   # v6 の自分の点検：22°・−0.10 では画面の 3%（目で見ても小さい）→ 34°・−0.17
                     max(0.0, math.sin(math.pi * (u - t0_) / 0.5)) if 0.0 <= u - t0_ <= 0.5 * n_ else 0.0))
                 self.quiet.append((t0_, t0_ + 0.5 * n_))
             elif kind == "wobble":
