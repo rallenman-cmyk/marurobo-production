@@ -1749,3 +1749,9 @@
 - ユーザー：「声はボイスボックスのやつになってる？」。この作業場所（claude/focused-cannon-l5328u）の SKILL.md は Gemini の Achernar のままで、前のセッションも Gemini 用の道具（style_gentle_old.txt・make_narration.py の手順）をそろえていた。VOICEVOX の決まりと道具は、別のブランチ（claude/lucid-ramanujan-thl9nd）にだけあった。
 - 直し方：voicevox_up.sh・voicevox_maru.py・tts_batch_maru.py・gemini_log.py・lovart.py・handoff_template.md を写し、SKILL.md の声の決まり・道具の表・§11（使う量を減らす）を足した。エンジンを動かし、トバリのノーマル（118）で 01-01・01-13 を試しに作って聞いてもらった。
 - 新しい決まり（SKILL.md §6）：声・絵・道具を使い始める前に `git fetch origin` して、ほかのブランチの skill/ との差を見る。
+
+### 2026-11-30 20本目：トバリで 204 本を作り、読み・切り方・聞きちがいを直した
+- ユーザー：「トバリノノーマル」（トバリのノーマルで作るのを決めた）。
+- 見つけたこと：エンジンの読み（kana）で 8 本の読みちがい。-42 dB の切り方で、文の終わりの弱い音が切れていた（SKILL §3 の「-55 dB まで余韻をのばす」が VOICEVOX の道具に入っていなかった）。読みは合っていても聞きちがえられる文が 5 本（あちっ・オンとオフ・1秒に・ななせんぼん 2 本）。
+- 直し方：読みは fix_tobari.json、切り方は voicevox_maru.py を -55 dB に、聞きちがいは tweak.json（音の長さ・間）。全部を作り直して、聞き取りをし直した。雑音 0 本、1 秒の音の数は中央 9.6（短い文の 6.5〜12.5 はふつう）。
+- 決まり：SKILL.md §6「トバリの声の点検」。
