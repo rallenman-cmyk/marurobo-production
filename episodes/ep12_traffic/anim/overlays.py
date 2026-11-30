@@ -103,10 +103,11 @@ def ev_list():
     add(wp("22-01", "見つけ") - 0.1, e("22-01") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))   # 寄り：頭の上だと目を隠した → 頭の右よこ
     add(wp("22-02", "緑") - 0.1, e("22-02") + 0.3, "ring", dict(obj="ph_side", r=50, col=YEL))
     add(wp("22-02", "抜け道") - 0.1, e("22-02") + 0.3, "tag", dict(text="抜け道", obj="ph_side", dy=-95, size=52, bg=GREEN, fg=WHITE))
-    add(s("23-01") + 0.1, e("23-01") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))
+    add(s("23-01") + 0.1, e("23-03") + 0.3, "ring", dict(obj="ownpt", r=40, col=YEL))   # v6 の確認役 2 回目：23-01 の終わりで輪が消え、自分の点を見失った → 23-03 の終わりまで
     add(wp("24-02", "網") - 0.1, e("24-02") + 0.3, "tag", dict(text="道の網", obj="net_mid", dy=-110, size=56, bg=WHITE))
-    add(wp("24-03", "となり") - 0.1, e("24-03") + 0.3, "tag", dict(text="となりの道へ", obj="av_jam", dy=-150, size=52, bg=WHITE))
-    add(wp("24-04", "細い") - 0.1, e("24-04") + 0.3, "tag", dict(text="わき道 → 大きな道", obj="gx60", dy=-150, size=52, bg=WHITE))
+    add(wp("24-03", "となり") - 0.1, e("24-03") + 0.3, "tag", dict(text="となりの道へ", obj="jam_side", dy=-110, size=52, bg=WHITE, tail=(0, 98)))   # v6 の確認役 2 回目：板のまん中に浮いた → あふれる先の道を指す
+    add(wp("24-04", "細い") - 0.1, e("24-04") + 0.3, "tag", dict(text="細いわき道", obj="gx60", dy=-110, size=50, bg=WHITE, tail=(0, 98)))   # v6 の確認役 2 回目：どれが細い道で、どれが大きな道か分からなかった → それぞれの道を指す
+    add(wp("24-04", "大きな道") - 0.1, e("24-04") + 0.3, "tag", dict(text="→ 大きな道", obj="av_r", dy=-110, size=50, bg=WHITE, tail=(0, 98)))
     add(wp("24-05", "つながった") - 0.1, e("24-05") + 0.3, "tag", dict(text="つながった網として見る", pos=(640, 110), size=56, bg=WHITE))
     # v6 の確認役：札が交差点の近くに浮き、どの線を指すか分からなかった → しっぽで光る道を指す。言う道（抜け道）にも札
     add(s("24-06") + 0.2, e("24-06") + 0.3, "tag", dict(text="抜け道", obj="hl_side", dy=-100, size=46, bg=GREEN, fg=WHITE, tail=(0, 88)))
@@ -306,6 +307,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             items = (("今の点", "今の点"), ("これまでの流れ", "これまで"), ("道のつながり", "道のつながり"))
             t_m = wp("25-02", "この3つ") - 0.1; t_r = wp("25-02", "これから") - 0.1
             um_ = min(1.0, max(0.0, (t - t_m) / 0.7)); um_ = um_ * um_ * (3 - 2 * um_)
+            # v6 の確認役 2 回目：描かれていく線（画面の y 225〜530）がカードと札の下に隠れた → 「これから」で、まとめた板を小さくして左上へ、札は右上へ（上の 170 点の空に収める）
+            vr_ = min(1.0, max(0.0, (t - t_r) / 0.5)); vr_ = vr_ * vr_ * (3 - 2 * vr_)
+            g_ = 1.0 - 0.38 * vr_; gx_ = 640 + (430 - 640) * vr_; gy_ = 220 + (92 - 220) * vr_
             for i_, (txt_, w_) in enumerate(items):
                 ta_ = wp("25-01", w_) - 0.1
                 if t < ta_: continue
@@ -326,13 +330,13 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                     sk_ = 1.0 - 0.15 * um_; wE_ = int((390 * 0.8 * 2 + 360) * sk_ + 60); hE_ = int(230 * sk_ + 40)
                     en_ = Image.new("RGBA", (wE_, hE_), (0, 0, 0, 0)); de_ = ImageDraw.Draw(en_)
                     de_.rounded_rectangle([0, 0, wE_ - 1, hE_ - 1], radius=32, fill=(255, 201, 40, int(255 * um_)))
-                    _paste(base, en_, 640, 220, 1.0, _pop(t, t_m, t1)[1])
+                    _paste(base, en_, gx_, gy_, g_, _pop(t, t_m, t1)[1])
                 x_ = 250 + 390 * i_; x_ = x_ + (640 - x_) * um_ * 0.2   # v6 の点検：0.35 だとカードが重なり「これまでの流れ」の字が次のカードに隠れた → 0.2（間 312 ≧ 幅 306）でぴったり並ぶ
                 k_, a_ = _pop(t, ta_, t1)
-                _paste(base, im_, x_, 220, k_ * (1.0 - 0.15 * um_), a_)
+                _paste(base, im_, gx_ + (x_ - 640) * g_, gy_, k_ * (1.0 - 0.15 * um_) * g_, a_)
             if t >= t_r:
                 k_, a_ = _pop(t, t_r, t1); spr, off = tag_sprite("→ これからの赤い線", 56, YEL, None)
-                _paste(base, spr, 640 + off[0] + spr.width / 2, 400 + off[1] + spr.height / 2, k_, a_)
+                _paste(base, spr, 1000, 92, k_ * 0.85, a_)
         elif kind == "puff":                                  # 12本目 v4：ほっと息をつく小さな雲（字なし）。物の横から、ゆっくり上へ流れて消える
             q = where(p["obj"], t)
             if q is None: continue

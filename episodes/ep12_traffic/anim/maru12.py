@@ -246,7 +246,7 @@ class MaruR:
                 t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
                 p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {
                     "pitch": 26.0 * k, "lift": -0.30 * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
-                    mm.env(u, t0_, 0.45, max(0.01, t1_ - t0_ - 0.45), 0.7)))
+                    mm.env(u, t0_, 0.7, max(0.01, t1_ - t0_ - 0.7), 0.7)))   # v6 の確認役 2 回目：0.45 秒では沈むのが速く、脚がいっぺんに消えた → 0.7 秒
             elif kind == "nodbig":                         # 12本目 v6 の確認役：ライブラリの nod では上下が見えなかった → 体ごと前へ 22°・少し沈む を 2 回（1 回 0.5 秒）
                 t0_, n_ = t, a["n"]; p.no_blink.append((t0_ - 0.2, t0_ + 0.5 * n_ + 0.3))
                 p.layer(t0_, t0_ + 0.5 * n_ + 0.1, lambda u, t0_=t0_, n_=n_: (lambda k: {

@@ -11,6 +11,7 @@ import pauses as PZ
 LEAD = 0.05
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 import subs_pause_align as PA
+PA.load_fix(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice", "pause_fix.json"))   # 回ごとの直し表（v6：96）
 P_TEXT = {}
 
 

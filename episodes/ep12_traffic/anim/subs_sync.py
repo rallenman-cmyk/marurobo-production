@@ -9,6 +9,7 @@ import os, sys, json, wave
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 import subs_pause_align as PA
+PA.load_fix(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "voice", "pause_fix.json"))   # v6 の点検：96「道が、｜30分後も」で、読点を 0.06 秒の谷に当て、字幕が 0.5 秒早く替わった（本当の間は 2.59〜2.81 秒。聞き取りでも頭に「みちが」）
 
 HEAD_TOL, TOL = 0.2, 0.15
 

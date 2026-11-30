@@ -1005,7 +1005,7 @@ def b_side(par):
     lo_ = bpy.data.objects.new("fill6", ld_); bpy.context.scene.collection.objects.link(lo_); lo_.parent = cr; lo_.location = (1.0, 1.9, 1.35)
     t_f6 = wp("23-04", "まるロボ") - 0.4
     key(ld_, "energy", -100.0, 0.0, "CONSTANT"); key(ld_, "energy", t_f6, 60.0, "CONSTANT")
-    M.gakkuri(wp("23-04", "がっくり") - 0.25, e("23-04") + 1.6)   # v6 の確認役：sigh・droop では、がっくりが見えなかった（画面の 2%）→ 大きく沈んで前へ倒れる
+    M.gakkuri(wp("23-04", "がっくり") - 0.4, e("23-04") + 1.6)   # v6 の確認役：sigh・droop では、がっくりが見えなかった（画面の 2%）→ 大きく沈んで前へ倒れる
     # ---------------------------------------------------------------- 空の地図（3〜5章と同じ板・ふち・線）
     plate = plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (-45.0, 70.0, SKY_H - 0.05), (310.0, 290.0))
     for (cx_, cy_, sx_, sy_) in ((-45.0, -75.0, 311.5, 1.5), (-45.0, 215.0, 311.5, 1.5), (-200.0, 70.0, 1.5, 291.5), (110.0, 70.0, 1.5, 291.5)):
@@ -1070,9 +1070,9 @@ def b_side(par):
     # v6 の確認役：網の線が全部同じ明るさで、どの道を言っているか分からなかった → 地図を暗くして、言う道だけを太く光らせる（抜け道は青緑、ほかは白）
     def dimmer(t_a, t_b, nm):
         o_ = plane(mat(nm, "#0B1426", rough=1.0, alpha=0.72, emit=0.0), (-45.0, 70.0, SKY_H + 0.55), (312.0, 292.0)); hide_key(o_, -100.0, True); hide_key(o_, t_a, False); hide_key(o_, t_b, True)
-    dimmer(s("24-06") + 0.1, e("24-06") + 0.4, "dim6a")
+    dimmer(s("24-06") + 0.1, s("24-07"), "dim6a")   # v6 の確認役 2 回目：e+0.4 で消え、次のカット（D67）までの 0.5 秒、暗くしていない地図がはさまった → 次のカットの始まりまで（D67 はすぱっと切りかえる）
     for (c_, sz_, ta_, m_) in (((-100.0, Y_S), (200.0, 3.4), s("24-06") + 0.1, hl), ((-100.0, 120.0), (200.0, 3.0), t_6a, hlw), ((-60.0, 140.0), (3.0, 160.0), t_6b, hlw), ((-120.0, 140.0), (3.0, 160.0), t_6b + 0.2, hlw)):
-        o_ = cube(m_, (c_[0], c_[1], SKY_H + 0.9), (sz_[0], sz_[1], 0.3)); hide_key(o_, -100.0, True); hide_key(o_, ta_, False); hide_key(o_, e("24-06") + 0.4, True)
+        o_ = cube(m_, (c_[0], c_[1], SKY_H + 0.9), (sz_[0], sz_[1], 0.3)); hide_key(o_, -100.0, True); hide_key(o_, ta_, False); hide_key(o_, s("24-07"), True)
     ev(t_6a, "pop", 0.25, ""); ev(t_6b, "pop", 0.25, "")
     # 25-02：これからの色の線：自分の点の前から先へ、色の線がのびて描かれていく（赤 → 黄 → 緑）
     # v6 の確認役：もとの赤い道のすぐ横の細い線で、前からの赤い道と見分けられなかった → 「この3つ」から地図を暗くし、抜け道の真上に太い線を、ペンの先の光とともに描く
@@ -1108,6 +1108,7 @@ def b_side(par):
                 cube(rb.choice(bmats), (bx_, by_, h_ / 2), (w_, d_, h_))
     # 札の印（overlays.py）
     track("side_in", empty((-30.0, Y_S, SKY_H)), 0.0); track("side_ahead", empty((XS6 - 30.0, Y_S, SKY_H)), 0.0)
+    track("jam_side", empty((-60.0, 30.0, SKY_H)), 0.0); track("av_r", empty((95.0, 0.0, SKY_H)), 0.0)   # v6 の確認役 2 回目：「となりの道へ」が板のまん中に浮いた・24-04 でどれが細い道か大きな道か分からなかった → あふれる先の道に札の印
     track("net_mid", empty((-45.0, 90.0, SKY_H)), 0.0); track("av_jam", empty((-90.0, 0.0, SKY_H)), 0.0); track("gx60", empty((60.0, 30.0, SKY_H)), 0.0)
     track("hl_side", empty((-100.0, Y_S, SKY_H)), 0.0); track("hl_next", empty((-100.0, 120.0, SKY_H)), 0.0); track("hl_cross", empty((-60.0, 140.0, SKY_H)), 0.0)
     track("side_q", empty((XS6, Y_S, 1.5)), 0.0)
@@ -1120,7 +1121,7 @@ P_TURN_X = 20.0; P_STOP_Y = 22.0
 
 def park_state(t):
     """おじさんの車（公園）：+x へ 8 m/秒 → x=P_TURN_X で左へ曲がる → 公園の中で止まる"""
-    T0 = wp("25-03", "着いた") - 1.0; RT_ = 3.2; DT_ = 1.1; DS_ = 1.4   # v6 の確認役：「しばらく」の間にもう止まっていた → 「着いた」の少し前に曲がり始める
+    T0 = wp("25-03", "着いた") - 3.2; RT_ = 3.2; DT_ = 1.1; DS_ = 2.2   # v6 の確認役：「しばらく」の間にもう止まっていた → 「着いた」の少し前に曲がり始める。確認役 2 回目：止まり終わりが「着いた」の 1.5 秒あと（寄りに切り替わってから止まった）→ 「しばらく」の終わりに曲がって入り、「着いた」の 0.1 秒あとに止まり終える
     if t <= T0:
         v1 = (math.pi / 2 * RT_) / DT_; tau = T0 - t; tb = 1.5
         d_ = v1 * tau + (V_CAR - v1) / (2 * tb) * tau * tau if tau <= tb else v1 * tb + (V_CAR - v1) * tb / 2 + V_CAR * (tau - tb)
@@ -1183,6 +1184,10 @@ def b_park(par):
     M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptp(t), p0)))
     M.at(T0 + 1.4, face=MFACE(90.0)); M.at(t_win, face=MFACE(180.0))
+    # v6 の確認役 2 回目：夕方の光で、まるロボの白い体が茶色く見えた → 23-04 と同じ、窓の外の弱い白い光（25-04 のカットから）
+    lp_ = bpy.data.lights.new("fill7", "POINT"); lp_.color = (0.92, 0.96, 1.0); lp_.shadow_soft_size = 0.6
+    lq_ = bpy.data.objects.new("fill7", lp_); bpy.context.scene.collection.objects.link(lq_); lq_.parent = cr; lq_.location = (1.0, 1.9, 1.35)
+    key(lp_, "energy", -100.0, 0.0, "CONSTANT"); key(lp_, "energy", s("25-04") - 0.1, 60.0, "CONSTANT")
     M.nodbig(wp("25-04", "うんうん") - 0.1, n=2)   # v6 の確認役：ライブラリの nod は画面の 0.7% しか動かず、うなずきが見えなかった; ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
 
 
