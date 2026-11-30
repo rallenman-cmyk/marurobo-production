@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # PC の描画係に、描画を頼む（クラウドの各回のセッションが使う）
-#   python3 pc_render/request.py <一式の zip> --ps1 run_pc_render_ep05.ps1 --name ep05_v3 [--only S10a,S11a] [--order 5] [--workers 3] [--samples 24]
+#   python3 pc_render/request.py <一式の zip> --ps1 run_pc_render_ep05.ps1 --name ep05_v3 [--only S10a,S11a] [--order 5] [--workers 1] [--samples 12]
 #   やること：1) zip を GitHub の枝 pc-kit/<id> に 1 つだけ入れて push（main の枝は重くしない）
 #             2) 依頼票 pc_render/queue/<id>.json を作って commit・fetch・rebase・push
 #   --only を付けると「短い直し」（先に描かれる）。付けないと「全部描き」。順番：短い直し → --order の小さい順 → 受付の順
@@ -16,7 +16,8 @@ def sh(*a, inp=None, check=True):
 ap = argparse.ArgumentParser()
 ap.add_argument("zip"); ap.add_argument("--ps1", required=True); ap.add_argument("--name", required=True, help="回と版。例 ep05_v3")
 ap.add_argument("--only", default=""); ap.add_argument("--order", type=int, default=0)
-ap.add_argument("--workers", type=int, default=0); ap.add_argument("--samples", type=int, default=24, help="描く細かさ。決まりは 24（2026-11-15 ユーザー）。手順の既定が古くても、ここで 24 が渡る")
+ap.add_argument("--workers", type=int, default=1, help="同時に描く本数。決まりは 1 本ずつ（2026-11-30 ユーザー。2〜3 本同時は 1 本ずつより 19〜22% 遅い）")
+ap.add_argument("--samples", type=int, default=12, help="描く細かさ。決まりは 12（2026-11-30 ユーザー。24 の約半分の時間で、絵の差は平均 1/255）。手順の既定が古くても、ここで 12 が渡る")
 ap.add_argument("--fresh", action="store_true", help="同じ出力フォルダに残っている前の絵を捨ててから描く（同じ版の名前で描き直すときは必ず付ける）")
 ap.add_argument("--replace", default="", help="置きかえる前の依頼の id（その依頼票を消す。描いている途中なら止まる）")
 ap.add_argument("--session", default="", help="頼んだセッションの名前（記録用）")
