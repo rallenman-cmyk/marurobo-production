@@ -301,7 +301,7 @@ def after_dark(M):
     for o in [par] + list(par.children_recursive):
         if o.type in ("MESH", "CURVE"):
             vis(o, None, None); hide_key(o, PL.T_DIVE1 + 0.02, True); hide_key(o, PL.T_OUT0, False)
-    ev(PL.T_DIVE0, "shimmer", 0.35, "maru_c"); ev(PL.T_OUT0, "shimmer", 0.35, "phone")
+    ev(PL.T_DIVE0, "shimmer", 0.35, "maru_c"); ev(PL.T_OUT0, "shimmer", 0.35, "")
 
 
 # ======================================================================== A2：スマホの中（冒頭 S01 の 01-05〜01-14、02-04〜02-05）
@@ -423,7 +423,7 @@ def b_in(cl):
     for o in [M.h.parent] + list(M.h.parent.children_recursive):
         if o.type in ("MESH", "CURVE"): vis(o, None, e("01-14") + 1.0)        # 02-01 からは外（中の場面の 02-04〜02-05 にはいない）
     ev(PL.T_LAND_IN - 0.55, "whoosh", 0.25, "maru_c")
-    ev(PL.T_DOTS, "twinkle", 0.3, "cpu"); ev(PL.T_BLINK0, "chichi", 0.18, "cpu"); ev(PL.T_FLASH_PHOTO, "chichi", 0.18, "cpu"); ev(PL.T_FLASH_MSG, "chichi", 0.18, "cpu")
+    ev(PL.T_DOTS, "twinkle", 0.3, "cpu"); ev(PL.T_BLINK0, "chichi", 0.18, ""); ev(PL.T_FLASH_PHOTO, "chichi", 0.18, ""); ev(PL.T_FLASH_MSG, "chichi", 0.18, "")
     ev(PL.T_GRID0, "zoom_in", 0.25, "cpu")
     return M
 
@@ -499,7 +499,7 @@ def b_floor(cl):
     btn_set(btns[0][1], PL.T_CLICK1, True)
     M.surprise(wp("03-04", "明かりが") + 0.05)
     # ---- 03-06：もう一度ぴょん → 消える
-    M.hop(PL.T_CLICK2 - 0.25)
+    M.hop(PL.T_CLICK2 - 0.55)          # 下書きの点検：着く前に明かりが消えていた → 早めに跳んで、着いた時に「カチッ」
     btn_set(btns[0][1], PL.T_CLICK2, False)
     M.tilt(s("03-07") + 0.5, 24, d=0.4); M.tilt(e("03-07") - 0.2, 0, d=0.4)
     # ---- 03-08：前へ降りる → ボタンが 2 つせり上がる
@@ -558,8 +558,8 @@ def b_floor(cl):
         emit_set(fm, tt, 4.0 if k == 0 else 0.0)
         ev(tt, "click", 0.18, "tube")
     M.peer(s("04-12") + 0.4, dur=1.4)
-    M.walk(s("04-13") + 0.1, PL.T_TOUCH - 0.3, (0.0, 0.13, 0.0))
-    M.push(PL.T_TOUCH, d=0.35)
+    M.walk(s("04-13") + 0.1, PL.T_TOUCH - 0.3, (0.0, 0.15, 0.0))   # v1 の動きの点検：0.13 では、かたむいても筒まで 2 cm 足りず、ふれていなかった（測って 0.15）
+    M.push(PL.T_TOUCH, d=0.5)
     emit_set(fm, PL.T_TOUCH - 0.4, 0.0)
     M.surprise(PL.T_ACHI)
     ev(PL.T_ACHI + 0.05, "achi", 0.45, "maru_c")
@@ -593,7 +593,7 @@ def b_floor(cl):
     CT_FIL = glow_obj_mat("ct_fil", "#FF8A2A", 0.0)
     for k in range(100):
         i, j = k % 10, k // 10
-        p = (PL.CNT_L[0] - 0.495 + i * 0.11, PL.CNT_L[1] - 0.495 + j * 0.11, 0.0)
+        p = (PL.CNT_L[0] + 0.495 - i * 0.11, PL.CNT_L[1] - 0.495 + j * 0.11, 0.0)   # 下書きの点検：1 本目が左の奥の角（画面の外）に出た → 1 本目は手前の右の角（まん中より）から
         o, fmk = tube_obj(p, 0.9, "ct%d" % k, fil=CT_FIL); tubes.append((o, fmk))
     track("old", tubes[0][0], 0.05); track("old_top", tubes[0][0], 0.12)
     track("old_all", empty((PL.CNT_L[0], PL.CNT_L[1], 0.0)), 0.1)
@@ -620,7 +620,7 @@ def b_floor(cl):
     M.at(PL.T_C1 - 0.4, look=-8); M.at(e("05-04") + 0.3, look=0)
     # ---- 06：1 本ずつ並べる（ぴょん、コトッ）。まるロボは列の手前を横へ移りながら
     keep = tubes[0][0]
-    key(keep, "location", PL.T_C_SINK + 0.6, (PL.CNT_L[0] - 0.495, PL.CNT_L[1] - 0.495, 0.0)); key(keep, "location", s("06-01") - 0.2, (PL.CNT_L[0] - 0.495, PL.CNT_L[1] - 0.495, -0.25))
+    key(keep, "location", PL.T_C_SINK + 0.6, (PL.CNT_L[0] + 0.495, PL.CNT_L[1] - 0.495, 0.0)); key(keep, "location", s("06-01") - 0.2, (PL.CNT_L[0] + 0.495, PL.CNT_L[1] - 0.495, -0.25))
     pt = PL.place_times(); rowt = []
     for k in range(100):
         x, y = PL.slot(k)
@@ -629,20 +629,24 @@ def b_floor(cl):
         key(o, "location", -100.0, (x, y, 0.35), "CONSTANT"); key(o, "location", tk - 0.28, (x, y, 0.35)); key(o, "location", tk, (x, y, 0.0), "LINEAR")
         vis(o, tk - 0.3, PL.T_FF0 + 0.2)
         rowt.append(o)
-        if k < 2: ev(tk, "koto", 0.45, "row%d" % k)
+        if k < 2: ev(tk, "koto", 0.45, "")              # 声がまねする「コトッ」：物を付けず、必ず鳴らす（SKILL §6）
         elif k < 10: ev(tk, "koto", 0.3, "")
         elif k in (10, 20, 30, 40, 50, 60, 70, 80, 90): ev(tk, "koto_many", 0.22, "")
-    track("row0", rowt[0], 0.05); track("row9", rowt[9], 0.05); track("row_mid", empty((PL.ROW_ORIGIN[0] + 0.54, PL.ROW_ORIGIN[1] + 0.27, 0.0)), 0.04)
-    track("desk_c", empty((PL.ROW_ORIGIN[0] + 0.54, PL.ROW_ORIGIN[1] + 0.27, 0.0)), 0.0)
-    for nm, (x, y) in (("desk0", (PL.ROW_ORIGIN[0] - 0.06, PL.ROW_ORIGIN[1] - 0.03)), ("desk1", (PL.ROW_ORIGIN[0] + 1.14, PL.ROW_ORIGIN[1] - 0.03)),
-                       ("desk2", (PL.ROW_ORIGIN[0] + 1.14, PL.ROW_ORIGIN[1] + 0.57)), ("desk3", (PL.ROW_ORIGIN[0] - 0.06, PL.ROW_ORIGIN[1] + 0.57))):
+    track("row0", rowt[0], 0.05); track("row9", rowt[9], 0.05); track("row_mid", empty((PL.ROW_ORIGIN[0] + 0.54, PL.ROW_ORIGIN[1] - 0.45, 0.0)), 0.04)
+    track("desk_c", empty((PL.ROW_ORIGIN[0] + 0.54, PL.ROW_ORIGIN[1] - 0.45, 0.0)), 0.0)
+    for nm, (x, y) in (("desk0", (PL.ROW_ORIGIN[0] - 0.06, PL.ROW_ORIGIN[1] + 0.05)), ("desk1", (PL.ROW_ORIGIN[0] + 1.14, PL.ROW_ORIGIN[1] + 0.05)),
+                       ("desk2", (PL.ROW_ORIGIN[0] + 1.14, PL.ROW_ORIGIN[1] - 0.95)), ("desk3", (PL.ROW_ORIGIN[0] - 0.06, PL.ROW_ORIGIN[1] - 0.95))):
         track(nm, empty((x, y, 0.0)), 0.0)
     # まるロボ：列の手前で、ぴょん（2 回）→ そのあとは置かれるのを見ながら少しずつ右へ
     x0 = PL.slot(0)[0]
-    M.walk(s("06-01") + 0.1, s("06-01") + 2.6, (x0 + 0.06, PL.ROW_ORIGIN[1] - 0.36, 0.0))
-    M.hop(PL.T_POP[0]); M.hop(PL.T_POP[1])
-    M.walk(PL.T_KOTO[1] + 0.4, wp("06-04", "10本") - 0.3, (PL.slot(5)[0], PL.ROW_ORIGIN[1] - 0.36, 0.0))
-    M.at(s("06-05") - 0.2, face=180.0)
+    # 遅れの数え：沈むのを待って歩くと、列の方を向くのが 2.3 秒おくれた → 05-08 のうちに、左の 100 本と右の輪のあいだ（x 0.12）を手前へ歩いておく
+    #   最後は下から上（+y）へ歩いて着くので、着いたときには列の方を向いている（向き直りの 2 秒がいらない）
+    M.walk(PL.T_C_SINK + 0.3, s("06-01") + 1.2, (x0 + 0.06, PL.ROW_ORIGIN[1] + 0.36, 0.0))   # 05 で立っていた所（y 1.6）から、横へ少しだけ
+    M.at(s("06-01") + 3.0, face=0.0)                                                         # 列（手前）の方を向く
+    M.hop(PL.T_POP[0], sound=False); M.hop(PL.T_POP[1], sound=False)
+    for tp_ in PL.T_POP: ev(tp_ + 0.05, "jump", 0.3, "")          # 声がまねする「ぴょん」：言葉の時刻に跳ぶ音（物を付けず、必ず鳴らす）
+    M.walk(PL.T_KOTO[1] + 0.4, wp("06-04", "10本") - 0.3, (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.0))
+    M.at(s("06-05") - 0.2, face=0.0)
     M.act(PL.T_TIRED, "slump", dur=1.6)
     M.act(PL.T_UP_AGAIN, "get_up")
     ev(PL.T_TIRED + 0.2, "tired", 0.35, "maru_c")
@@ -650,7 +654,7 @@ def b_floor(cl):
     gt = tube_simple_mesh("grid_tubes")
     gt.location = (PL.ROW_ORIGIN[0], PL.ROW_ORIGIN[1], 0.0)
     a1 = gt.modifiers.new("ax", "ARRAY"); a1.use_relative_offset = False; a1.use_constant_offset = True; a1.constant_offset_displace = (PL.DX, 0, 0)
-    a2 = gt.modifiers.new("ay", "ARRAY"); a2.use_relative_offset = False; a2.use_constant_offset = True; a2.constant_offset_displace = (0, PL.DY, 0)
+    a2 = gt.modifiers.new("ay", "ARRAY"); a2.use_relative_offset = False; a2.use_constant_offset = True; a2.constant_offset_displace = (0, -PL.DY, 0)
     def cnt(mod, t, v):
         mod.count = v; mod.keyframe_insert("count", frame=f(t))
     cnt(a1, -100.0, 10); cnt(a2, -100.0, 10); cnt(a1, PL.T_FF0, 10); cnt(a2, PL.T_FF0, 10)
@@ -658,17 +662,17 @@ def b_floor(cl):
     cnt(a2, PL.T_1K, 11); cnt(a2, PL.T_10K, 109); cnt(a2, PL.T_17K, PL.GY)
     vis(gt, PL.T_FF0 + 0.15, PL.T_RISE_M1 + 0.1)
     key(gt, ("location", 2), PL.T_RISE_M0, 0.0); key(gt, ("location", 2), PL.T_RISE_M1, -0.1)
-    gx1 = PL.ROW_ORIGIN[0] + PL.GX * PL.DX; gy1 = PL.ROW_ORIGIN[1] + PL.GY * PL.DY
+    gx1 = PL.ROW_ORIGIN[0] + PL.GX * PL.DX; gy1 = PL.ROW_ORIGIN[1] - PL.GY * PL.DY
     track("grid_c", empty(((PL.ROW_ORIGIN[0] + gx1) / 2, (PL.ROW_ORIGIN[1] + gy1) / 2, 0.0)), 0.0)
     ev(PL.T_FF0 + 0.2, "ff_koto", 0.3, ""); ev(PL.T_1K - 0.6, "ff_koto", 0.3, ""); ev(PL.T_10K - 1.0, "ff_koto", 0.3, "")
     # まるロボ：列の前を走り回る（早送り）
-    ry = PL.ROW_ORIGIN[1] - 0.45
+    ry = PL.ROW_ORIGIN[1] + 0.45
     pts = [(5.0, ry)]        # 下書きの点検：行ったり来たりでは、向きを変えるたびに 2 秒ほどおくれた → 列の前を一方向へ走る（最後は機械の口の前）
     ta = s("07-01") + 0.3; tb_ = PL.T_17K + 0.2; dt = (tb_ - ta) / len(pts)
     for k, p in enumerate(pts): M.walk(ta + k * dt, ta + (k + 1) * dt - 0.1, (p[0], p[1], 0.0))
     RUN_RANGES.append((ta, tb_))
     # 棚（U の字。奥と左右）が床から組み上がる。棚の前の面に、昔のスイッチがずらり（光る）
-    MC = ((PL.ROW_ORIGIN[0] + gx1) / 2, 5.3)        # 機械（U の字）は手前寄り。口（y 1.3）の前にまるロボ
+    MC = ((PL.ROW_ORIGIN[0] + gx1) / 2, -3.51)        # 機械（U の字）。口（y 0.49）の前にまるロボ（列は −y へ並ぶので、機械も −y 側）
     cab = empty((MC[0], MC[1], 0.0)); cab.name = "cabinets"
     cm_ = _m("cab", "#2A2E35", rough=0.5, metal=0.5)
     sh_m = _m("cab_shelf", "#4A505A", rough=0.45, metal=0.6)
@@ -676,7 +680,7 @@ def b_floor(cl):
     bb.inputs["Base Color"].default_value = srgb("#C9D3DC"); bb.inputs["Emission Color"].default_value = srgb("#FF9A3C"); bb.inputs["Emission Strength"].default_value = 0.0
     emit_key(gl, -100.0, 0.0)
     L_ = 9.0; W_ = 8.0; H_ = 2.4; Dp = 0.5
-    walls = [((0, W_ / 2, H_ / 2), (L_, Dp, H_), 0.0, (0, -1)), ((-L_ / 2, 0, H_ / 2), (Dp, W_, H_), 90.0, (1, 0)), ((L_ / 2, 0, H_ / 2), (Dp, W_, H_), -90.0, (-1, 0))]
+    walls = [((0, -W_ / 2, H_ / 2), (L_, Dp, H_), 0.0, (0, 1)), ((-L_ / 2, 0, H_ / 2), (Dp, W_, H_), 90.0, (1, 0)), ((L_ / 2, 0, H_ / 2), (Dp, W_, H_), -90.0, (-1, 0))]
     for (c_, sz, rz, nv) in walls:
         cube(cm_, c_, sz, parent=cab)
         ln = sz[0] if rz == 0.0 else sz[1]
@@ -699,9 +703,9 @@ def b_floor(cl):
     vis(cab, PL.T_RISE_M0 - 0.05, None)
     emit_set(gl, PL.T_DONE, 0.0); emit_set(gl, PL.T_DONE + 0.6, 1.8)
     ev(PL.T_RISE_M0 + 0.2, "rise", 0.35, ""); ev(PL.T_RISE_M1, "gashan", 0.4, ""); ev(PL.T_DONE, "jaan", 0.35, "")
-    track("machine", empty((MC[0], MC[1] + 2.0, 1.2)), 0.0)
+    track("machine", empty((MC[0], MC[1] - 2.0, 1.2)), 0.0)
     # 07-05〜07-08：まるロボは U の字の口（手前）に立って、機械を見る → 大喜び
-    M.at(s("07-05") + 0.2, face=180.0)
+    M.at(s("07-05") + 0.2, face=0.0)
     M.at(PL.T_DONE + 0.2, look=14); M.at(e("07-06") - 0.5, look=0)
     M.hops(PL.T_JOY, n=3, height=0.12)
     return M
@@ -738,9 +742,9 @@ CUTS = [
     ("B03", b_floor, s("02-08") + 0.3, C((-1.4, -2.6, 1.3), (-1.2, 0.4, 0.2), 28, (-1.0, -2.5, 1.25), None, None, 9.0), "B"),
     ("B03b", b_floor, s("03-02"), C((1.2, 1.4, 0.6), (-0.4, 0.2, 0.2), 30), "B"),
     ("B03c", b_floor, s("03-03"), C((0.5, 1.55, 0.62), (0.0, 0.35, 0.15), 32, (0.46, 1.5, 0.6)), "B"),
-    ("B03d", b_floor, s("03-04"), C((0.8, 1.6, 0.6), (0.0, 0.5, 0.2), 32), "B"),
-    ("B03e", b_floor, s("03-06"), C((-0.8, 1.6, 0.6), (0.0, 0.5, 0.2), 32), "B"),
-    ("B03f", b_floor, s("03-07"), C((0.45, 1.45, 0.5), (0.0, 0.6, 0.36), 36), "B"),
+    ("B03d", b_floor, s("03-04"), C((0.8, 1.6, 0.72), (0.0, 0.5, 0.3), 32), "B"),
+    ("B03e", b_floor, s("03-06"), C((-0.8, 1.6, 0.72), (0.0, 0.5, 0.3), 32), "B"),
+    ("B03f", b_floor, s("03-07"), C((0.45, 1.45, 0.58), (0.0, 0.6, 0.42), 36), "B"),
     ("B03g", b_floor, s("03-08"), C((0.0, -1.6, 0.9), (0.0, 0.5, 0.05), 30, (0.0, -1.5, 0.88)), "B"),
     ("B03g2", b_floor, s("03-09"), C((0.0, -1.25, 0.62), (0.0, 0.6, 0.04), 32), "B"),   # 3 つのボタンの 8 通りを正面から
     ("B03h", b_floor, s("03-10"), CA(s("03-10"), e("03-12"), (0.0, -1.6, 0.9), (0.0, 0.8, 0.05), 30, (0.0, -3.4, 3.0), (0.0, 2.4, 0.0), 28), "B"),
@@ -748,13 +752,13 @@ CUTS = [
     ("B03j", b_floor, s("03-12"), CA(s("03-12"), e("03-12"), (0.0, -2.0, 1.6), (0.0, 2.2, 0.0), 30, (0.0, -3.6, 3.4), (0.0, 2.6, 0.0), 28), "B"),
     ("B03k", b_floor, s("03-13"), C((0.9, -1.3, 0.6), (0.0, 0.4, 0.1), 30), "B"),
     ("B03l", b_floor, s("04-01"), C((0.6, 1.4, 0.45), (0.0, 0.3, 0.15), 32), "B"),
-    ("B04", b_floor, s("04-02"), C((0.4, 1.3, 0.32), (0.0, 0.3, 0.15), 34), "B"),
+    ("B04", b_floor, s("04-02"), C((0.4, 1.35, 0.4), (0.0, 0.3, 0.22), 34), "B"),   # 下書きの点検：まるロボの頭が画面の上で切れ、「？」が顔にかかった
     ("B04b", b_floor, s("04-03"), C((0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (0.53, 0.33, 0.15)), "B"),
     ("B04c", b_floor, s("04-05"), C((0.6, 1.4, 0.4), (0.0, 0.3, 0.12), 32), "B"),
     ("B04c2", b_floor, s("04-09"), C((-0.6, 1.38, 0.4), (0.0, 0.3, 0.12), 32), "B"),
     ("B04d", b_floor, s("04-11"), C((0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (0.53, 0.33, 0.15)), "B"),
     ("B04e", b_floor, s("04-12"), C((0.55, 1.3, 0.4), (0.0, 0.35, 0.12), 34), "B"),
-    ("B04f", b_floor, s("04-13"), C((0.95, 0.35, 0.3), (0.0, 0.3, 0.15), 34), "B"),
+    ("B04f", b_floor, s("04-13"), C((1.45, 0.3, 0.42), (0.0, 0.25, 0.17), 34), "B"),   # v1 の点検：近すぎて、まるロボの顔が画面の外
     ("B04g", b_floor, s("04-15"), C((0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (0.53, 0.33, 0.15)), "B"),
     ("B04g2", b_floor, s("04-16"), C((-0.6, 1.3, 0.4), (0.0, 0.3, 0.12), 32), "B"),
     ("B04g3", b_floor, s("04-17"), C((-0.55, 0.32, 0.15), (0.0, 0.45, 0.1), 42, (-0.53, 0.33, 0.15)), "B"),
@@ -767,18 +771,18 @@ CUTS = [
     ("B05d", b_floor, s("05-06"), C((-1.15, -0.9, 0.72), (0.0, 0.6, 0.05), 30), "B"),
     ("B05e", b_floor, s("05-08"), C((0.95, -1.0, 0.62), (-0.3, 0.9, 0.15), 30), "B"),
     # ---- 2章 B：1 本ずつ → 早送り → 1 台
-    ("B06", b_floor, s("06-01"), C((0.3, 1.75, 0.6), (-0.4, 0.45, 0.1), 32), "B"),
-    ("B06b", b_floor, s("06-03"), C((0.5, 2.3, 0.9), (0.0, 0.8, 0.0), 30, (0.45, 2.25, 0.88)), "B"),
-    ("B06b2", b_floor, s("06-04"), C((1.2, 2.0, 0.8), (0.0, 0.9, 0.0), 30), "B"),
-    ("B06c", b_floor, s("06-05"), C((0.2, 2.7, 1.6), (0.0, 0.9, 0.0), 28, (0.2, 2.6, 1.55)), "B"),
-    ("B06d", b_floor, s("06-07"), C((0.4, 1.25, 0.62), (PL.slot(5)[0], PL.ROW_ORIGIN[1] - 0.36, 0.18), 36), "B"),
-    ("B06e", b_floor, s("06-08"), C((0.5, 0.9, 0.78), (PL.slot(5)[0], PL.ROW_ORIGIN[1] - 0.36, 0.42), 40), "B"),
-    ("B06f", b_floor, s("06-09"), CA(s("06-09"), e("06-09") + 0.5, (0.2, -1.8, 1.6), (0.0, 0.8, 0.0), 26, (0.6, -6.0, 6.0), (0.0, 2.0, 0.0), 26), "B"),
-    ("B07", b_floor, s("07-01"), CA(s("07-01"), PL.T_17K, (1.0, -3.5, 3.0), (2.5, 2.5, 0.0), 26, (2.0, -9.0, 9.0), (4.5, 5.5, 0.0), 26), "B"),
-    ("B07a", b_floor, s("07-03"), CA(s("07-03"), PL.T_17K + 0.5, (-2.5, -4.0, 5.0), (4.0, 4.0, 0.0), 24, (-3.5, -6.0, 8.0), (4.5, 5.5, 0.0), 24), "B"),
-    ("B07b", b_floor, s("07-05") - 0.3, CA(s("07-05"), e("07-06"), (4.5, -6.0, 4.5), (4.97, 5.3, 1.0), 26, (11.0, -2.0, 5.0), (4.97, 5.3, 1.0), 26), "B"),
-    ("B07c", b_floor, s("07-07"), C((4.97, -2.4, 1.0), (4.97, 5.3, 1.3), 24, (4.97, -2.2, 1.0)), "B"),
-    ("B07d", b_floor, s("07-08"), C((6.1, 0.6, 0.5), (5.0, 0.3, 0.4), 30), "B"),
+    ("B06", b_floor, s("06-01"), C((0.3, 0.04, 0.6), (-0.4, 1.34, 0.1), 32), "B"),
+    ("B06b", b_floor, s("06-03"), C((0.5, -0.51, 0.9), (0.0, 0.99, 0.0), 30, (0.45, -0.46, 0.88)), "B"),
+    ("B06b2", b_floor, s("06-04"), C((1.2, -0.21, 0.8), (0.0, 0.89, 0.0), 30), "B"),
+    ("B06c", b_floor, s("06-05"), C((0.2, -0.91, 1.6), (0.0, 0.89, 0.0), 28, (0.2, -0.81, 1.55)), "B"),
+    ("B06d", b_floor, s("06-07"), C((0.4, 0.54, 0.62), (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.18), 36), "B"),
+    ("B06e", b_floor, s("06-08"), C((0.5, 0.89, 0.78), (PL.slot(5)[0], PL.ROW_ORIGIN[1] + 0.36, 0.42), 40), "B"),
+    ("B06f", b_floor, s("06-09"), CA(s("06-09"), e("06-09") + 0.5, (0.2, 3.59, 1.6), (0.0, 0.99, 0.0), 26, (0.6, 7.79, 6.0), (0.0, -0.21, 0.0), 26), "B"),
+    ("B07", b_floor, s("07-01"), CA(s("07-01"), PL.T_17K, (1.0, 5.29, 3.0), (2.5, -0.71, 0.0), 26, (2.0, 10.79, 9.0), (4.5, -3.71, 0.0), 26), "B"),
+    ("B07a", b_floor, s("07-03"), CA(s("07-03"), PL.T_17K + 0.5, (-2.5, 5.79, 5.0), (4.0, -2.21, 0.0), 24, (-3.5, 7.79, 8.0), (4.5, -3.71, 0.0), 24), "B"),
+    ("B07b", b_floor, s("07-05") - 0.3, CA(s("07-05"), e("07-06"), (4.5, 7.79, 4.5), (4.97, -3.51, 1.0), 26, (11.0, 3.79, 5.0), (4.97, -3.51, 1.0), 26), "B"),
+    ("B07c", b_floor, s("07-07"), C((4.97, 4.19, 1.0), (4.97, -3.51, 1.3), 24, (4.97, 3.99, 1.0)), "B"),
+    ("B07d", b_floor, s("07-08"), C((6.1, 1.19, 0.5), (5.0, 1.49, 0.4), 30), "B"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
 END_T = e("07-08") + 2.5

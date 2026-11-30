@@ -6,7 +6,7 @@ import os, sys, json, glob
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import overlays as OV
+import overlays20 as OV
 
 R3, FONTS = sys.argv[1], sys.argv[2]
 CL = json.load(open(os.path.join(HERE, "clips.json")))
@@ -38,10 +38,12 @@ def where(name, t):
 SKIP = ("ring", "bubble", "vline", "tint", "dbl")
 ALL = OV.ev_list()
 OV.D.FDIR[0] = FONTS
-bad = 0
-for ev in ALL:
+import numpy as np
+from multiprocessing import Pool
+
+
+def one(ev):
     t0, t1, kind, p = ev
-    if kind in SKIP: continue
     OV.EVENTS = [ev]
     n = hit = 0; t = t0 + 0.3
     while t < t1 - 0.2:
@@ -49,11 +51,15 @@ for ev in ALL:
         if pts:
             im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
             OV.draw(t, im, where)
-            bb = im.getchannel("A").point(lambda v: 255 if v > 100 else 0).getbbox()
+            A = np.asarray(im.getchannel("A")) > 100      # 20本目：point(lambda) が遅く 20 分かかった → numpy で
+            ys, xs = np.nonzero(A); bb = (xs.min(), ys.min(), xs.max(), ys.max()) if len(xs) else None
             n += 1
             if bb and any(bb[0] <= m[0] <= bb[2] and bb[1] <= m[1] <= bb[3] for m in pts): hit += 1
         t += 0.25
-    if hit:
-        bad += 1
-        print("COVER %-9s %7.1f〜%7.1f  まるロボが隠れる %d/%d（%s）" % (kind, t0, t1, hit, n, clip_at(t0)))
-print("COVER_DONE 隠す札 %d" % bad)
+    return ("COVER %-9s %7.1f〜%7.1f  まるロボが隠れる %d/%d（%s）" % (kind, t0, t1, hit, n, clip_at(t0))) if hit else None
+
+
+with Pool(4) as pl:
+    res = [r for r in pl.map(one, [ev for ev in ALL if ev[2] not in SKIP]) if r]
+for r in res: print(r, flush=True)
+print("COVER_DONE 隠す札 %d" % len(res))

@@ -1,4 +1,4 @@
-# 19本目（17本目から写した）：確認用の通しを組む（3D のクリップ＋2D の札＋字幕＋声・BGM・効果音）
+# 20本目（19本目から写した。17本目から）：確認用の通しを組む（3D のクリップ＋2D の札＋字幕＋声・BGM・効果音）
 # MARU_WORK=<作業フォルダ> python3 assemble.py <描いたクリップの親フォルダ> <フォントの親フォルダ> <出力.mp4> [--from 秒 --to 秒]
 #   クリップ：<親>/<名前>/<名前>_NNNNN.png（--step で間引いたコマ）と <名前>_log.json（効果音・画面の場所）。clips.json（scenes.py --list）の範囲
 #   つなぎ：切り替わる時刻（＝その文の字幕が出る時刻）から 0.35 秒で溶かす。章の変わり目は 0.6 秒（SKILL §3-5）
@@ -12,9 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 W = os.environ["MARU_WORK"]
 sys.path.insert(0, os.path.join(W, "tools"))
-os.environ.setdefault("MARU_VOICE", os.path.join(W, "stage", "voice", "achernar"))
+os.environ.setdefault("MARU_VOICE", os.path.join(W, "stage", "voice", "tobari"))   # 20本目から声は VOICEVOX の夜語トバリ
 import timing as T
-import overlays19 as OV
+import overlays20 as OV
 import sfx
 import subs_jp as SJ
 # 4章（2026-11-26）：字幕の道具は声のフォルダの placement.json を読む。リポジトリの置き場所の表と食いちがわないよう、組むたびに写す
@@ -29,14 +29,14 @@ FPS, SR, WV, HV = 24, 48000, 1280, 720
 CL = json.load(open(os.path.join(HERE, "clips.json")))
 PIP_ONLY = set()      # 小窓だけに使うクリップ（この回の小窓は 2D の絵なので、なし）
 ORDER = sorted([k for k in CL if k not in PIP_ONLY], key=lambda k: CL[k][2])
-CHAPTER = {"B04", "C08", "D09", "E10", "G12"}   # 舞台が変わる所（部屋 → スマホの中・スマホの中 → 空・空 → 柱の中・ガラスの線の寄り → 線の中）：0.6 秒で溶かす
+CHAPTER = {"N01", "A02", "N02", "A02c", "B03"}   # 舞台が変わる所（スマホの外 ↔ 中・暗い所 → 白い床）：0.6 秒で溶かす（SKILL J）
 SEPIA = set()
 # v3（5本目 v2「左上の小窓を出しつつ、メインの映像もそこのシーンを」）：26-05「ぶつかって曲がるだけだった先輩たち」で、
 #   メインの絵も昔の先輩がぶつかって曲がる場面（S06b・セピア）にする：(差しかえるカット, 始め, 使うクリップ, そのクリップの秒)
 REPLAY = []   # 冒頭・1章は差し替えなし
 
 # ---------------------------------------------------------------- 字幕（声の終わり +0.35 秒・次の字幕の 0.05 秒前まで。1.2 秒未満なら次の前までのばす）
-P = T.P
+P = [p for p in T.P if p["start"] < TO - 0.3]   # v1 の点検：--to のすぐ前に次の章の文（08-01）の頭 0.3 秒と字幕が入った → 範囲の中で始まる文だけ
 lines = []
 for k, p in enumerate(P):
     nxt = P[k + 1]["start"] if k + 1 < len(P) else p["end"] + 1.5
@@ -65,7 +65,7 @@ SUBS = SO.balance(sorted(SUBS), MIN=2.02, CPS=7.9)      # 2 秒に足りない�
 json.dump(SUBS, open(os.path.join(HERE, "subs_events_pre.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)   # 声の切れ目へ合わせる前（subs_sync.py を試すため）
 import subs_sync as SY     # 9本目 v2：切り替わりを声の切れ目へ（関所 subs_sync_check.py で 10 枚がずれていた。時刻で長さを合わせず、足りない 1 枚はとなりとまとめる）
 SUBS = SY.fix(SUBS, json.load(open(os.path.join(HERE, "..", "voice", "placement.json"), encoding="utf-8")),
-              os.path.join(os.environ.get("MARU_WORK", ""), "stage", "voice", "achernar"))
+              os.path.join(os.environ.get("MARU_WORK", ""), "stage", "voice", "tobari"))
 # 16本目：1 行が 25 字をこえる字幕は、まん中に近い「、」で 2 行にする（関所の「1 行 25 字まで」。1 か所だけでなく全部に効く）
 def _wrap(t_):
     out = []
@@ -232,7 +232,10 @@ def active(t):
         if CL[nm][2] <= t: cur = i
     if cur is None: return [(ORDER[0], 1.0)]
     nm = ORDER[cur]; tc = CL[nm][2]; dur = 0.6 if nm in CHAPTER else 0.35
-    if cur > 0 and t < tc + dur:
+    # 20本目 下書きの点検：同じ舞台の中のカットを 0.35 秒で溶かすと、同じまるロボが 2 体に見えた（SKILL 12本目「同じまるロボを別の向きから撮った 2 つのカットは溶かさず、すぱっと切りかえる」）
+    #   → 舞台が変わる所（CHAPTER）だけ溶かし、同じ舞台の中はすぱっと切りかえる
+    if nm not in CHAPTER: dur = 0.0
+    if cur > 0 and dur > 0 and t < tc + dur:
         k = (t - tc) / dur; k = k * k * (3 - 2 * k)
         return [(ORDER[cur - 1], 1 - k), (nm, k)]
     return [(nm, 1.0)]
@@ -295,6 +298,8 @@ for nm in ORDER:
     if nm not in LOG: continue
     for e_ in LOG[nm]["events"]:
         t, kind, gain = e_[:3]; src = e_[3] if len(e_) > 3 else ""
+        if src in ("row0", "row1") and kind == "koto": src = ""      # 20本目：声がまねする「コトッ」は必ず鳴らす（描いたあとに直した。記録に古い名前が残っていても）
+        if kind in ("chichi", "shimmer"): src = ""      # 20本目 下書きの点検：光の点のちかちか・画面から出てくる音が、目じるしの点（頭脳のまん中・スマホ）が画面の外で消えていた。点・まるロボは映っている
         # 17本目 v1 の点検：同じ場面の全部のカットの記録に、場面全部の音が入っている。直す前に描いたカットの古い時刻の音まで鳴っていた
         #   → 音は、その時刻に映っているカット（小窓だけのクリップは除く）の記録からだけ取る
         if nm in PIP_ONLY or not (CL[nm][2] - 0.05 <= t < _SHOWN_END[nm] + 0.05): continue
@@ -309,8 +314,9 @@ for i_, (t_, k_) in enumerate(_bp):
         if t2 - t_ > 1.0: break
         if k2 == k_ and EV[(t_, k_)] > 0 and EV[(t2, k2)] > 0:
             lo = (t_, k_) if EV[(t_, k_)] < EV[(t2, k2)] else (t2, k2); EV[lo] = 0.0
+OVKEYS = set()
 for (t_, k_, g_) in OV.sfx_list():      # 16本目：札・図に合わせて鳴らす音（絵の物の記録にない音）
-    EV[(round(t_, 2), k_)] = g_
+    EV[(round(t_, 2), k_)] = g_; OVKEYS.add((round(t_, 2), k_))
 # 17本目 v1 のコメント「SEの音量大きい」（4:53 のブー）：種類ごとに測ると、ブーは平均 −29 dB で声と同じ大きさだった。
 #   長く鳴る音は、声（平均 −27 dB）より 10 dB 以上小さく（平均 −38 dB 以下）なるよう、種類ごとの上限を決める
 KIND_CAP = {"buzz_ng": 0.14, "chime_ok": 0.16, "pi": 0.2, "buzz": 0.25, "land": 0.2, "bubu": 0.2, "rattle": 0.35, "thump": 0.2}   # 3章：ブッブー・ドンは長いので、平均が声より 10 dB 以上小さく（−38 dB）
@@ -345,10 +351,11 @@ for (t, kind), gain in sorted(EV.items()):
     if x is None: continue
     x = x.astype(np.float32) * gain
     dur = len(x) / SR
-    if kind in SHIFT and voiced(t, t + dur):
+    # 20本目 下書きの点検：ボタンの「カチッ」（3D の物が鳴らす音）が声をよけて 0.82 秒ずれた。SKILL（12本目）の決まり：
+    #   物が鳴らす音は声と重なっても動かさない。ずらすのは札の音（OV.sfx_list）だけで、札より前へは 0.15 秒まで
+    if kind in SHIFT and (round(t, 2), kind) in OVKEYS and voiced(t, t + dur):
         best = None
-        win = 0.9 if kind in ("pipi", "click") else 0.5     # 返事の「ピッ、ピッ」・バンパーのカチッは、言葉の「……」の間まで探す
-        for d_ in np.arange(-win, win + 0.01, 0.02):
+        for d_ in np.arange(-0.15, 0.4 + 0.01, 0.02):
             if not voiced(t + d_, t + d_ + dur) and (best is None or abs(d_) < abs(best)): best = d_
         if best is not None: moves.append((round(t, 2), kind, round(best, 2))); t += best
         else: overl.append((round(t, 2), kind)); x = x * 0.5      # 言葉の瞬間に出る札の音：ずらせないときは半分の大きさに（声をじゃましない）
@@ -358,6 +365,11 @@ for (t, kind), gain in sorted(EV.items()):
 # 16本目：駅の環境音（9本目の床の音）は使わない。夜の虫の声などは効果音（crickets）で鳴らす
 bed = 0.0
 mix = voice + music * g + fx * FX_GAIN + bed
+if os.environ.get("MARU_DUMP_STEMS"):     # 20本目：声・BGM・効果音を別に残して、大きさの差を測る（SKILL §6：BGM は声より約 26 dB 下・効果音は声より小さく）
+    _st = os.path.splitext(OUT)[0] + "_stems"; os.makedirs(_st, exist_ok=True)
+    for _nm, _x in (("voice", voice), ("bgm", music * g), ("fx", fx * FX_GAIN)):
+        with wave.open(os.path.join(_st, _nm + ".wav"), "wb") as _w:
+            _w.setnchannels(1); _w.setsampwidth(2); _w.setframerate(SR); _w.writeframes((np.clip(_x[int(FROM * SR):int(TO * SR)], -1, 1) * 32767).astype(np.int16).tobytes())
 mix /= max(1.0, np.abs(mix).max() / 0.89)
 a0, a1 = int(FROM * SR), int(TO * SR)
 tmp = os.path.splitext(OUT)[0] + "_tmp"; os.makedirs(tmp, exist_ok=True)

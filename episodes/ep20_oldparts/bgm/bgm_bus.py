@@ -8,7 +8,7 @@ _sp = importlib.util.spec_from_file_location("bgm_bus_ep03", os.path.join(HERE, 
 B3 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B3)
 
 PLAN = [("D", "S01"), ("W", "S03"), ("M", "S07")]
-OFFSET = {}
+OFFSET = {("D", "S01"): 16.5, ("W", "S03"): 14.0, ("M", "S07"): 16.5}   # 下書きの点検（BGM のへこみを道具で数えた）：D・M は出だし約 16 秒が音の少ない前奏で、早送りの所で 0.3〜0.7 秒ずつ 8 回途切れた → 前奏を飛ばす
 RMS = 0.0054   # 19本目と同じ大きさ（19本目 v4 のコメント「bgm もう少し音量下げて」→ 0.0076 から −3 dB（曲ごとでなく全体を下げ、章の間の大きさはそろえたまま）
 _RMS_OLD = 0.0076   # 7本目と同じ（声 -24 dB に合わせた大きさ）   # 7本目 v6：声を 4 dB 下げたので、曲も 4 dB 下げて差をそのままに（v5 まで 0.012）   # SKILL：新しい回は最初から 0.012（声より約 23 dB 下）
 _load0 = B3.load

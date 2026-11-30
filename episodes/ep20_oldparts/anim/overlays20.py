@@ -34,18 +34,18 @@ def ev_list():
     add(wp("01-11", "写真") - 0.1, e("01-11") + 0.4, "screenpip", dict(t_msg=wp("01-11", "メッセージ") - 0.1))
     add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 150), size=84, bg=YEL))
     add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 330)))
-    add(PL.T_OUT1 + 0.2, PL.T_OUT1 + 1.8, "bubble", dict(obj="maru_top", icon="!"))
+    add(PL.T_OUT1 + 0.2, s("02-02") - 0.15, "bubble", dict(obj="maru_top", icon="!"))   # 下書きの点検：カットの替わり目をまたいで、位置が飛んだ
     add(wp("02-03", "どれくらい") - 0.1, s("02-04") - 0.15, "title", {})
     add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 1章
     add(wp("03-03", "大きな丸いボタン") - 0.1, e("03-03") + 0.4, "tag", dict(text="スイッチ（大きくした模型）", obj="btn0", dy=-150, size=46))
-    add(PL.T_CLICK1 + 0.05, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="btn0", dy=-200, size=60, bg=YEL))
-    add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="btn0", dy=-200, size=60, bg=LGREY))
+    add(wp("03-05", "オン") - 0.1, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 下書きの点検：「カチッ」で出すと、声の「オン」より 3 秒早かった（答えを先に見せない）   # 下書きの点検：ボタンの上に置くと、乗ったまるロボの顔にかかった → 頭の上
+    add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="maru_top", dy=-70, size=60, bg=LGREY))
     add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
-    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(640, 330), size=56, bg=YEL))
+    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(640, 185), size=56, bg=YEL))
     t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
-    add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(400, 100), size=48))
-    add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(880, 100), size=48))
+    add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(200, 275), size=48))
+    add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1080, 275), size=48))
     add(wp("04-02", "何か") + 0.1, wp("04-02", "何か") + 1.8, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("04-05", "手のひら") - 0.1, e("04-05") + 0.5, "palm", dict(obj="tube"))
     add(s("04-07") - 0.05, e("04-10") + 0.5, "sizefig", dict(t_small=wp("04-08", "100万分の1") - 0.1, t_goma=wp("04-09", "ゴマ") - 0.1,
@@ -53,12 +53,11 @@ def ev_list():
     for k, tt in enumerate(PL.T_ONOFF):
         nxt = PL.T_ONOFF[k + 1] if k + 1 < len(PL.T_ONOFF) else e("04-11") + 0.4
         add(tt, nxt - 0.03, "tag", dict(text="オン" if k == 0 else "オフ", obj="tube_top", dy=-60, size=56, bg=YEL if k == 0 else LGREY))
-    add(wp("04-12", "昔のスイッチ") - 0.1, e("04-12") + 0.5, "tag", dict(text="昔のスイッチ", obj="tube_top", dy=-70, size=56, bg=ORANGE, fg=WHITE))
+    add(wp("04-12", "昔のスイッチ") - 0.1, e("04-12") + 0.5, "arrowtag2", dict(text="昔のスイッチ", obj="tube_top", pos=(860, 140), size=56))   # v1 の 3 秒ごとの点検：左上では札がまるロボの目にかかった → 右の空いた所   # 下書きの点検：筒の上に置くと、うしろのまるロボの顔にかかった → 左上に置き、矢印で筒を指す
     add(s("04-14") - 0.05, s("04-14") + 1.5, "bubble", dict(obj="maru_top", icon="!"))
-    add(wp("04-16", "熱く") - 0.1, e("04-18") + 0.4, "tag", dict(text="熱い", pos=(520, 96), size=60, bg=RED, fg=WHITE))
-    add(wp("04-17", "切れて") - 0.1, e("04-18") + 0.4, "tag", dict(text="切れる", pos=(760, 96), size=60, bg=GREY, fg=WHITE))
-    add(wp("05-02", "今のスイッチ") - 0.1, e("05-05") + 0.4, "tag", dict(text="今のスイッチ", obj="now_top", dy=-40, size=48, bg=TEAL, fg=WHITE))
-    add(PL.T_C1 - 0.05, e("05-05") + 0.4, "tag", dict(text="昔のスイッチ", obj="old_top", dy=-60, size=48, bg=ORANGE, fg=WHITE))
+    add(wp("04-16", "熱く") - 0.1, e("04-18") + 0.4, "tag", dict(text="熱い", pos=(150, 290), size=60, bg=RED, fg=WHITE))   # 下書きの点検：まん中では、まるロボの頭にかかった → 左上
+    add(wp("04-17", "切れて") - 0.1, e("04-18") + 0.4, "tag", dict(text="切れる", pos=(150, 390), size=60, bg=GREY, fg=WHITE))
+    add(wp("05-02", "今のスイッチ") - 0.1, PL.T_C1 - 0.1, "tag", dict(text="今のスイッチ", obj="now_top", dy=-40, size=48, bg=TEAL, fg=WHITE))   # 05-03 からは表（今＝青緑・昔＝橙）が名前を言う（札どうしが重なった）
     add(PL.T_C1 - 0.05, e("05-05") + 0.4, "ratio", dict(rows=[(PL.T_C1 - 0.05, "1 個", "1 本"), (PL.T_C10 - 0.05, "10 個", "10 本"), (PL.T_C100 - 0.05, "100 個", "100 本")]))
     add(s("05-06") - 0.05, e("05-06") + 0.4, "neq", dict(t_x=wp("05-06", "わけではありません") - 0.2))
     add(wp("05-07", "数だけ") - 0.1, e("05-07") + 0.5, "tag", dict(text="数だけ そろえる", pos=(640, 160), size=64, bg=YEL))
@@ -224,11 +223,14 @@ def palm_sprite():
     if key not in _cache:
         S = 2; W_, H_ = 260 * S, 300 * S
         im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        wcol = (255, 255, 255, 235); lw = 7 * S
+        wcol = (22, 38, 74, 255); lw = 7 * S       # 下書きの点検：白い線は白い床で見えなかった → 紺の線に白いふち
         d.rounded_rectangle((60 * S, 120 * S, 200 * S, 280 * S), 50 * S, outline=wcol, width=lw)
         for k, (x, h) in enumerate(((78, 90), (110, 110), (142, 105), (174, 85))):
             d.rounded_rectangle(((x - 14) * S, (130 - h) * S, (x + 14) * S, 150 * S), 14 * S, outline=wcol, width=lw)
         d.rounded_rectangle((18 * S, 160 * S, 70 * S, 210 * S), 24 * S, outline=wcol, width=lw)
+        from PIL import ImageFilter
+        al = im.getchannel("A").filter(ImageFilter.MaxFilter(9)); halo = Image.new("RGBA", im.size, (255, 255, 255, 0)); halo.putalpha(al.point(lambda v: int(v * 0.9)))
+        halo.alpha_composite(im); im = halo
         _cache[key] = im.resize((W_ // S, H_ // S), Image.LANCZOS)
     return _cache[key]
 
@@ -271,11 +273,11 @@ def ratio_sprite(t, rows):
     key = ("ratio", n)
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            f = D.font(46 * ss)
+            f = D.font(42 * ss)
             for k in range(n):
-                _, a, b = rows[k]; y = (46 + k * 66) * ss
-                D.ctext(d, (W_ * 0.30, y), "今 " + a, f, TEAL_D); D.ctext(d, (W_ * 0.52, y), "→", f, NAVY); D.ctext(d, (W_ * 0.74, y), "昔 " + b, f, ORANGE)
-        _cache[key] = D.card(560, 30 + 66 * max(1, n), draw=dr)[0]
+                _, a, b = rows[k]; y = (44 + k * 60) * ss
+                D.ctext(d, (W_ * 0.24, y), "今 " + a, f, TEAL_D); D.ctext(d, (W_ * 0.50, y), "→", f, NAVY); D.ctext(d, (W_ * 0.76, y), "昔 " + b, f, ORANGE)   # 下書きの点検：560 幅では「今 100 個→昔 100 本」の矢印がくっついた
+        _cache[key] = D.card(520, 30 + 60 * max(1, n), draw=dr)[0]
     return _cache[key]
 
 
@@ -357,6 +359,15 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             d.polygon([(x1 - 22, y1 - 36), (x1 + 22, y1 - 36), (x1, y1)], fill=(255, 255, 255, int(255 * a)))
             spr, off = tag_sprite(p["text"], p.get("size", 48), YEL)
             _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
+        elif kind == "arrowtag2":                 # 札を決まった所に置き、矢印で物を指す
+            q = where(p["obj"], t)
+            (x0, y0) = p["pos"]
+            if q is not None:
+                d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 26 * math.cos(ang), q[1] - 26 * math.sin(ang)
+                d.line((x0, y0 + 30, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
+                d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
+            spr, off = tag_sprite(p["text"], p.get("size", 48), ORANGE, WHITE)
+            _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
         elif kind == "ring":
             q = where(p["obj"], t)
             if q is None: continue
@@ -367,6 +378,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if q is None or not (-60 <= q[0] <= 1340): continue
             spr, off = bubble_sprite(p["icon"])
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
+            if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:      # 下書きの点検：頭の上が画面の外のとき、上のはしに押しこまれて顔にかかった → 頭の横（右）へ
+                cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
             if t >= s("06-03") - 0.05 and cx + spr.width / 2 > 810 and cy - spr.height / 2 < 170: cx = 810 - spr.width / 2
             _paste(base, spr, cx, cy, k, a)
         elif kind == "onoff":                     # 01-10：「オン」「オフ」の小さな札（左右）
@@ -374,7 +387,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 spr, off = tag_sprite(tx, 52, bg)
                 _paste(base, spr, (360 if j == 0 else 920), 110, k, a)
         elif kind == "screenpip":
-            _paste(base, screen_pip(t, p), 1140, 220, k, a)
+            _paste(base, screen_pip(t, p), 140, 220, k, a)   # 下書きの点検：右では、まるロボの頭に重なった → 左
         elif kind == "people":
             _paste(base, people_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "title":
@@ -382,7 +395,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, title_sprite(), 640, 280, k, a)
         elif kind == "patterns":
             n = sum(1 for j in range(8) if t >= PL.pat_t(j) - 0.02)
-            if n: _paste(base, patterns_sprite(n), 640, 470, 1.0, a)
+            if n: _paste(base, patterns_sprite(n), 640, 95, 1.0, a)   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
         elif kind == "palm":
             q = where(p["obj"], t)
             if q is None: continue
@@ -397,7 +410,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if t >= p["t_fuji"]:
                 spr, off = tag_sprite("富士山（3,776 m）より高い", 44, YEL); _paste(base, spr, 355, 455, 1.0, a)   # 試しの札：伸びた筒の先を隠した → 下へ
         elif kind == "ratio":
-            spr = ratio_sprite(t, p["rows"]); _paste(base, spr, 640, 60 + spr.height / 2, 1.0, a)
+            spr = ratio_sprite(t, p["rows"]); q = where("maru_c", t)
+            cx = 20 + spr.width / 2 if (q is not None and q[0] > 640) else 1260 - spr.width / 2   # v1 の 3 秒ごとの点検：左上に固定すると、カットによってまるロボの顔にかかった → まるロボのいない側
+            _paste(base, spr, cx, 40 + spr.height / 2, 1.0, a)   # 下書きの点検：まん中では、奥のまるロボと札に重なった → 左上
         elif kind == "neq":
             _paste(base, neq_sprite(t, p), 640, 250, k, a)
             if t >= p["t_x"]:

@@ -1,3 +1,4 @@
+# 20本目：16本目の sub_hear.py（合わない字幕だけ、台本の読みと聞こえた読みを選ばせる作りがある）を写した。声は tobari
 # 字幕 1 枚ぶんの声を書き起こして、その字幕の読みと合っているかを確かめる（7本目 anim/sub_hear.py を 9本目用に。2026-11-21 v2 の点検）
 #   関所（pre_upload_gate.py）が、字幕 1 枚ずつの聞き取りを求める。切る所がずれていると、前の字幕の終わりの言葉や、
 #   次の字幕の頭の言葉が入る・抜けるので、似ている度が下がる。
@@ -11,13 +12,13 @@ H = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SUBP = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, "subs_events.json")
 KEY = os.environ["GEMINI_API_KEY"]
-VD = os.path.join(os.environ["MARU_WORK"], "stage", "voice", "achernar")
+VD = os.path.join(os.environ["MARU_WORK"], "stage", "voice", "tobari")
 P = json.load(open(os.path.join(H, "..", "voice", "placement.json"), encoding="utf-8"))
 SC = {x["no"]: x for x in json.load(open(os.path.join(H, "..", "voice", "script_v1_0.json"), encoding="utf-8"))}
 kata2hira = lambda s: "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
 # 16本目 v1：「まるロボは」の助詞「は」を「わ」、のばす音「ー」を別の音として数え、合っている字幕を「合わない」としていた。
 #   のばす音は消し、助詞になりうる「は・を・へ」は「わ・お・え」にそろえてから比べる（両方に同じことをする）
-norm = lambda s: re.sub(r"[^ぁ-ゖ]", "", kata2hira(s)).translate(str.maketrans("はをへ", "わおえ"))
+norm = lambda s: re.sub(r"っ$", "", re.sub(r"[^ぁ-ゖ]", "", kata2hira(s)).translate(str.maketrans("はをへ", "わおえ")))   # 終わりの小さな「っ」（「え？」→「えっ」）は数えない
 MODEL = os.environ.get("HEAR_MODEL", "gemini-3.8-flash")
 
 
@@ -43,6 +44,19 @@ def hear(x, sr):
                  {"text": "この音声を、聞こえた音のとおりに、すべてひらがなで書き起こしてください。漢字・カタカナ・英字は使わない（英字の読みもひらがなで）。書き起こしだけを出力。"}]) or "（聞き取り失敗）"
 
 
+def choose(x, sr, yomi, wrong):
+    """台本の読みと、聞き取りの答え（まちがい）を並べて選ばせる。3 回。並べる順は毎回まぜる。台本の読みを選んだ回を True で返す"""
+    import random
+    opts = [yomi] + [w_ for w_ in dict.fromkeys(norm(w) for w in wrong) if w_ and w_ != norm(yomi)][:3]
+    out = []
+    for k in range(3):
+        o = opts[:]; random.Random(k * 7 + len(yomi)).shuffle(o)
+        r = call([{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(wav_bytes(x, sr)).decode()}},
+                  {"text": "この音声の言葉は、次のどれですか。1 つだけ選んで、そのまま答えてください（ほかの字は書かない）：" + "／".join(o)}]) or ""
+        out.append(norm(r) == norm(yomi))
+    return out
+
+
 # 声だけの音
 sr = None; tr = None
 for p in P:
@@ -60,10 +74,6 @@ for m, (a, c, t) in enumerate(SUBS):
     ls = [p for p in P if p["start"] < max(c, nx) and p["end"] > a]
     jobs.append(dict(at=round(a, 2), text=t.replace("\\N", ""), lines=[p["no"] for p in ls],
                      seg=tr[int(max(0, a - 0.15) * sr):int(min(nx, c + 0.3) * sr)]))   # 頭は 0.15 秒前から（0.05 秒では「ぺ」の破裂が欠けて「でた」と聞こえた）
-# HEAR_ONLY=107.77,151.08：その時刻の字幕だけ聞き直し、前の結果（出力.json）に差し替える（17本目 v5：古い型で 2 枚だけ聞き違えたとき、197 枚を聞き直さない）
-ONLY = [float(v) for v in os.environ.get("HEAR_ONLY", "").split(",") if v]
-OLD = json.load(open(OUT, encoding="utf-8")) if ONLY and os.path.exists(OUT) else None
-if ONLY: jobs = [j for j in jobs if any(abs(j["at"] - v) < 0.02 for v in ONLY)]
 print("聞き取る字幕", len(jobs), "枚", flush=True)
 CACHE = os.path.join(os.environ["MARU_WORK"], "sub_yomi_cache9.json")
 YC = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
@@ -92,11 +102,18 @@ for j, h in zip(jobs, heard):
         if sc is None or sc >= 0.8: break
         h2 = hear(j["seg"], sr); s2 = difflib.SequenceMatcher(None, ref, norm(h2)).ratio()
         if s2 > sc: h, sc = h2, s2
-    res.append(dict(at=j["at"], text=j["text"], yomi=YC[j["text"]], heard=h, score=sc))
-    if sc is not None and sc < 0.8: bad.append(res[-1])
+    r_ = dict(at=j["at"], text=j["text"], yomi=YC[j["text"]], heard=h, score=sc)
+    if sc is not None and sc < 0.8:
+        # 2026-11-28（16本目 本番。ユーザーの選択「合わない字幕だけ聞き直す」）：書き起こしは短い言葉（「え？」「たったったっ」）で
+        #   言葉を足す・数を多く書くので、408 枚を通すたびに毎回ちがう 2 枚ほどが合わないと出た。合わない字幕だけ、
+        #   台本の読みと聞き取りの答えを並べて「どれか」を選ばせ（並べる順は毎回まぜる。位置で答える癖があるため）、
+        #   3 回のうち 2 回以上で台本の読みを選べば合格にする。選んだ結果は choice に残す（score は書き起こしの値のまま）
+        r_["choice"] = choose(j["seg"], sr, YC[j["text"]], [h])
+        r_["confirmed"] = sum(r_["choice"]) >= 2
+    res.append(r_)
+    if sc is not None and sc < 0.8 and not r_.get("confirmed"): bad.append(res[-1])
 print("読みと合わない字幕（似ている度 0.8 未満）：", len(bad), "枚 ／ 比べられない：", sum(1 for r in res if r["score"] is None), "枚")
-for r in bad: print(" ", r["at"], "%.2f" % r["score"], r["text"], "／ 読み", r["yomi"], "／ 聞こえた", r["heard"])
-if OLD is not None:
-    new = {r["at"]: r for r in res}; res = [new.get(r["at"], r) for r in OLD]
-    print("前の結果に差し替え。合わない字幕は全部で", sum(1 for r in res if r["score"] is not None and r["score"] < 0.8), "枚")
+for r in bad: print(" ", r["at"], "%.2f" % r["score"], r["text"], "／ 読み", r["yomi"], "／ 聞こえた", r["heard"], "／ 選ばせて", r.get("choice"))
+for r in res:
+    if r.get("confirmed"): print("  選ばせて合格", r["at"], r["text"], "／ 書き起こし", r["heard"], "／ 選ばせて", r["choice"])
 json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
