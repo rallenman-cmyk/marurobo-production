@@ -1,5 +1,5 @@
 {
- "id": "20261130-122843-ep17_v2",
+ "id": "20261130-160000-ep17_v2",
  "name": "ep17_v2",
  "kit_branch": "pc-kit/20261130-122843-ep17_v2",
  "zip": "marurobo_ep17.zip",
@@ -10,8 +10,8 @@
  "frames": 29009,
  "fresh": false,
  "out": "render_ep17_v2",
- "workers": 0,
- "samples": 24,
- "session": "\ud83e\udd1617\u30ab\u30fc\u30c9\u3068AI",
+ "workers": 1,
+ "samples": 12,
+ "session": "🤖17カードとAI",
  "created": "2026-11-30T12:28:43Z"
 }
