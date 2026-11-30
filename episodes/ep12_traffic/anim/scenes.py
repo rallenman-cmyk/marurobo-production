@@ -813,9 +813,9 @@ def b_town(par):
         key(mk_, "location", ta8 + 1.6 * u_ + 1.4, (mid_[0] + 30.0, mid_[1] - 25.0, mid_[2] + 40.0), "LINEAR")   # 4章と同じ：横へゆっくり流れて
         key(mk_, "scale", ta8 + 1.6 * u_, (4.5,) * 3); key(mk_, "scale", ta8 + 1.6 * u_ + 0.8, (3.8,) * 3); key(mk_, "scale", ta8 + 1.6 * u_ + 1.4, (0.001,) * 3, "CONSTANT")
         if i == 0: track("mark8", mk_, 0.0)
-        flow8([top_, ((top_[0] + hubp[0]) / 2, (top_[1] + hubp[1]) / 2, 60.0), hubp], t_d8 + 0.08 * i, t_d8 + 0.9 + 0.08 * i, "#FFFFFF", "f8w%d" % i, e("28-04") + 0.4)
+        flow8([top_, ((top_[0] + hubp[0]) / 2, (top_[1] + hubp[1]) / 2, 60.0), hubp], t_d8 + 0.08 * i, t_d8 + 0.9 + 0.08 * i, "#FFFFFF", "f8w%d" % i, s("28-04") + 0.2)   # 試しの絵：28-04 の寄りで線が画面を横切ってごちゃごちゃ → 線は 28-03 の間だけ
     for k_, (x, y) in enumerate(SENS):
-        flow8([(x, y, 8.0), ((x + hubp[0]) / 2, (y + hubp[1]) / 2, 45.0), hubp], t_s8 + 0.1 * k_, t_s8 + 1.0 + 0.1 * k_, WAVE_C, "f8s%d" % k_, e("28-04") + 0.4)
+        flow8([(x, y, 8.0), ((x + hubp[0]) / 2, (y + hubp[1]) / 2, 45.0), hubp], t_s8 + 0.1 * k_, t_s8 + 1.0 + 0.1 * k_, WAVE_C, "f8s%d" % k_, s("28-04") + 0.2)
     ev(t_r8, "float", 0.25, ""); ev(t_d8, "swish", 0.25, ""); ev(t_s8, "swish", 0.25, ""); ev(t_n8 + 0.8, "pop_s", 0.22, "")
     track("hub8", empty((HUB[0], HUB[1], 26.0)), 0.0)
     # 28-06：道が、まん中から町はずれ・橋・トンネルの道まで、つぎつぎに緑・黄に光る
@@ -1373,7 +1373,7 @@ def b_night(par):
     cyl(_m("aboard", "#2A2C30"), (XC + 14.0, NY, 0.3), 0.06, 0.6, verts=8)
     arw = []
     for k in range(3):        # 左向きの矢じり 3 つ（黄色に光る。0.5 秒おきに点く・消える）
-        a_ = cube(glow_mat("arrow_y", "#FFC21A", 3.0), (XC + 13.93, NY + 0.5 - 0.5 * k, 1.0), (0.02, 0.32, 0.32), parent=None); a_.rotation_euler = (R(45), 0, 0)
+        a_ = cube(glow_mat("arrow_y", "#FFC21A", 1.8), (XC + 13.93, NY + 0.5 - 0.5 * k, 1.0), (0.02, 0.32, 0.32), parent=None); a_.rotation_euler = (R(45), 0, 0)
         pop_in(a_, t_k + 0.3, 1.0, 0.25); arw.append(a_)
         tt = t_k + 0.6
         while tt < T_END:
@@ -1381,7 +1381,7 @@ def b_night(par):
     track("work", bd, 0.5)
     lw_ = bpy.data.lights.new("work_l", "POINT"); lw_.color = srgb("#FFD27A")[:3]; lw_.shadow_soft_size = 0.5
     lwo = bpy.data.objects.new("work_l", lw_); bpy.context.scene.collection.objects.link(lwo); lwo.location = (XC + 16.0, NY - 3.0, 2.2)
-    key(lw_, "energy", -100.0, 0.0, "CONSTANT"); key(lw_, "energy", t_k + 0.3, 140.0, "CONSTANT")   # 試しの絵：350 では、止まった車の窓のまるロボが赤っぽく見えた
+    key(lw_, "energy", -100.0, 0.0, "CONSTANT"); key(lw_, "energy", t_k + 0.3, 140.0, "CONSTANT"); key(lw_, "energy", s("27-05") + 1.5, 0.0, "CONSTANT")   # 試しの絵：350 では、止まった車の窓のまるロボが赤っぽく見えた。よけて横を通るとき（27-05 の終わり）も赤くなった → 消す
     ev(t_k, "pop", 0.3, ""); ev(t_k + 0.35, "ping", 0.2, "")
     # 夜の音（虫の声）：夜の山道の文の頭ごとに小さく
     for id_ in ("26-03", "26-04", "26-05", "26-07", "27-01"): ev(s(id_) + 0.2, "crickets", 0.12, "")
@@ -1586,7 +1586,7 @@ CUTS = [
     ("E76", b_night, wp("27-02", "工事") - 0.3, C((night_geo()["xc"] + 42.0, -4.5, 3.5), (night_geo()["xc"] - 20.0, 1.0, 0.6), 26), "N7"),   # 試しの絵：矢印板がカメラに近く、大きな光のかたまりだった → 引く
     ("E76b", b_night, wp("27-02", "どう") - 0.3, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "N7"),
     ("E77", b_night, s("27-03"), C((night_geo()["xc"] - 60.0, -70.0, 50.0), (night_geo()["xc"], 0.0, SKY_H), 26), "N7"),
-    ("E78", b_night, s("27-04"), C((night_geo()["xc"] - 8.0, -32.0, 10.0), (night_geo()["xc"] - 8.0, 2.0, 9.0), 22), "N7"),   # 試しの絵：道の上の低い所からでは、何が映っているか分からなかった → 道の右の上から、2 台の車と、上がる知らせの印と空の地図を 1 枚に
+    ("E78", b_night, s("27-04"), C((night_geo()["xc"] - 8.0, -32.0, 10.0), (night_geo()["xc"] - 8.0, 2.0, 9.0), 30), "N7"),   # 試しの絵：道の上の低い所からでは、何が映っているか分からなかった → 道の右の上から、2 台の車と、上がる知らせの印と空の地図を 1 枚に
     ("E79", b_night, s("27-05"), C((night_geo()["xc"] - 50.0, -60.0, 48.0), (night_geo()["xc"] + 30.0, 0.0, SKY_H), 26), "N7"),
     ("E79b", b_night, wp("27-05", "出る") - 0.5, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "N7"),
     ("N80", b_nav, s("28-01"), CC((-0.6, 0.0, 1.35), (1.2, 0.0, 1.05), 30, (0.62, 0.0, 1.1), (0.95, 0.0, 1.02), d=2.2), "N"),
