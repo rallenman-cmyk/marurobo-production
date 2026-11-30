@@ -1,0 +1,420 @@
+# 20本目（80 年前の部品でスマホ）：3D の上に重ねる 2D（札・題・右上の「スイッチ ○個分」・8 通りの図・大きさくらべの図・時計）
+#   19本目の overlays19.py の作りを写した。一覧 EVENTS：(始め, 終わり, 種類, 中身)。時刻は声の時刻（言葉に合わせる所は wp。plan20.py と同じ時刻）
+#   決まり：札の答えは、その言葉を言う瞬間に出す。字幕の帯（y 560 より下）に置かない。下の字幕と同じことを上に書かない（単語・数字・ラベルだけ）
+#   字の大きさ：数字は 56 以上、ほかは 44〜48（1280×720）。3D の中に字を書かないので、字は全部ここ
+#   色（最後まで同じ）：昔のスイッチ＝橙／今のスイッチ＝青緑／オン＝黄／「熱い」＝赤／「切れる」＝灰。右上の札は紺の地に白い字、数字は黄色
+import os, sys, math
+from PIL import Image, ImageDraw
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "ep04_robot", "look"))
+import design as D
+import timing as T
+import plan20 as PL
+s, e, w, wp = T.s, T.e, T.w, T.wp
+YEL = (255, 201, 40); NAVY = D.NAVY; WHITE = (255, 255, 255); RED = (226, 58, 48)
+ORANGE = (255, 138, 31); TEAL = (47, 200, 186); GREY = (150, 158, 170); LGREY = (214, 219, 226)
+SUB_TOP = 560
+TEX20 = os.environ.get("TEX20") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex20")
+_cache = {}
+EVENTS = None
+CNT_POS = (1040, 58)            # 右上の札「スイッチ ○個分」のまん中（06-03 から最後まで同じ所）
+
+
+# ---------------------------------------------------------------- 一覧
+def ev_list():
+    E = []
+    add = lambda *a: E.append(a)
+    # ---- 冒頭
+    add(wp("01-03", "いったい") + 0.1, e("01-03") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("01-05", "黒くて") - 0.1, e("01-05") + 0.3, "ring", dict(obj="cpu", r=150))
+    add(wp("01-06", "頭脳") - 0.1, e("01-06") + 0.4, "tag", dict(text="頭脳", obj="cpu", dy=-150, size=56, bg=YEL))
+    add(wp("01-09", "小さなスイッチ") - 0.1, e("01-09") + 0.4, "arrowtag", dict(text="スイッチ", pos=(640, 96), to=(640, 300), size=52))
+    add(PL.T_BLINK0, e("01-10") + 0.4, "onoff", {})
+    add(wp("01-11", "写真") - 0.1, e("01-11") + 0.4, "screenpip", dict(t_msg=wp("01-11", "メッセージ") - 0.1))
+    add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 150), size=84, bg=YEL))
+    add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 330)))
+    add(PL.T_OUT1 + 0.2, PL.T_OUT1 + 1.8, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("02-03", "どれくらい") - 0.1, s("02-04") - 0.15, "title", {})
+    add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    # ---- 1章
+    add(wp("03-03", "大きな丸いボタン") - 0.1, e("03-03") + 0.4, "tag", dict(text="スイッチ（大きくした模型）", obj="btn0", dy=-150, size=46))
+    add(PL.T_CLICK1 + 0.05, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="btn0", dy=-200, size=60, bg=YEL))
+    add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="btn0", dy=-200, size=60, bg=LGREY))
+    add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
+    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(640, 330), size=56, bg=YEL))
+    t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
+    add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(400, 100), size=48))
+    add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(880, 100), size=48))
+    add(wp("04-02", "何か") + 0.1, wp("04-02", "何か") + 1.8, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("04-05", "手のひら") - 0.1, e("04-05") + 0.5, "palm", dict(obj="tube"))
+    add(s("04-07") - 0.05, e("04-10") + 0.5, "sizefig", dict(t_small=wp("04-08", "100万分の1") - 0.1, t_goma=wp("04-09", "ゴマ") - 0.1,
+                                                            t_tall=wp("04-10", "何キロメートル") - 0.2, t_fuji=wp("04-10", "富士山") - 0.1))
+    for k, tt in enumerate(PL.T_ONOFF):
+        nxt = PL.T_ONOFF[k + 1] if k + 1 < len(PL.T_ONOFF) else e("04-11") + 0.4
+        add(tt, nxt - 0.03, "tag", dict(text="オン" if k == 0 else "オフ", obj="tube_top", dy=-60, size=56, bg=YEL if k == 0 else LGREY))
+    add(wp("04-12", "昔のスイッチ") - 0.1, e("04-12") + 0.5, "tag", dict(text="昔のスイッチ", obj="tube_top", dy=-70, size=56, bg=ORANGE, fg=WHITE))
+    add(s("04-14") - 0.05, s("04-14") + 1.5, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("04-16", "熱く") - 0.1, e("04-18") + 0.4, "tag", dict(text="熱い", pos=(520, 96), size=60, bg=RED, fg=WHITE))
+    add(wp("04-17", "切れて") - 0.1, e("04-18") + 0.4, "tag", dict(text="切れる", pos=(760, 96), size=60, bg=GREY, fg=WHITE))
+    add(wp("05-02", "今のスイッチ") - 0.1, e("05-05") + 0.4, "tag", dict(text="今のスイッチ", obj="now_top", dy=-40, size=48, bg=TEAL, fg=WHITE))
+    add(PL.T_C1 - 0.05, e("05-05") + 0.4, "tag", dict(text="昔のスイッチ", obj="old_top", dy=-60, size=48, bg=ORANGE, fg=WHITE))
+    add(PL.T_C1 - 0.05, e("05-05") + 0.4, "ratio", dict(rows=[(PL.T_C1 - 0.05, "1 個", "1 本"), (PL.T_C10 - 0.05, "10 個", "10 本"), (PL.T_C100 - 0.05, "100 個", "100 本")]))
+    add(s("05-06") - 0.05, e("05-06") + 0.4, "neq", dict(t_x=wp("05-06", "わけではありません") - 0.2))
+    add(wp("05-07", "数だけ") - 0.1, e("05-07") + 0.5, "tag", dict(text="数だけ そろえる", pos=(640, 160), size=64, bg=YEL))
+    add(s("05-08") + 0.4, s("05-08") + 2.0, "bubble", dict(obj="maru_top", icon="?"))
+    # ---- 2章
+    add(s("06-03") - 0.05, 1e9, "counter", {})
+    add(wp("06-04", "机") - 0.1, e("06-06") + 0.5, "desk", {})
+    add(wp("06-08", "約190億個") - 0.1, 1e9, "goal", {})
+    add(s("07-01") - 0.05, PL.T_17K + 0.6, "ff", {})
+    add(wp("07-06", "有名な") - 0.2, e("07-06") + 0.4, "tag", dict(text="80 年前の有名なコンピューター 1 台", pos=(560, 190), size=46))
+    add(s("07-07") - 0.05, e("07-07") + 0.5, "clocks", dict(t2=wp("07-07", "30秒") - 0.1))
+    add(s("07-08") + 0.2, e("07-08") + 0.4, "bubble", dict(obj="maru_top", icon="note"))
+    return E
+
+
+def sfx_list():
+    """札・図に合わせて鳴らす音：(時刻, 種類, 大きさ)。3D の物が鳴らす音（ボタン・コトッ）は scenes20.py の記録から"""
+    L = []
+    L.append((wp("01-06", "頭脳") - 0.1, "pop", 0.25)); L.append((wp("01-09", "小さなスイッチ") - 0.1, "pop", 0.22))
+    L.append((PL.T_190 - 0.05, "jaan", 0.3)); L.append((wp("01-14", "2倍以上") - 0.1, "pop_many", 0.22))
+    L.append((wp("02-03", "どれくらい") - 0.1, "pop", 0.35))
+    L.append((wp("03-03", "大きな丸いボタン") - 0.1, "pop", 0.22)); L.append((PL.T_8, "pi", 0.3))
+    L.append((s("04-07") - 0.05, "swish", 0.22)); L.append((wp("04-08", "100万分の1") - 0.1, "pi", 0.25)); L.append((wp("04-09", "ゴマ") - 0.1, "pop", 0.22))
+    L.append((wp("04-10", "何キロメートル") - 0.2, "rise", 0.3)); L.append((wp("04-10", "富士山") - 0.1, "pi", 0.25))
+    L.append((wp("04-12", "昔のスイッチ") - 0.1, "pop", 0.25)); L.append((wp("04-16", "熱く") - 0.1, "pop", 0.22))
+    L.append((wp("05-06", "わけではありません") - 0.2, "x_mark", 0.25)); L.append((wp("05-07", "数だけ") - 0.1, "pop", 0.3))
+    L.append((s("06-03") - 0.05, "pop", 0.25)); L.append((wp("06-08", "約190億個") - 0.1, "pi", 0.25))
+    L.append((wp("07-06", "有名な") - 0.2, "pop", 0.25)); L.append((s("07-07") - 0.05, "pop", 0.22)); L.append((wp("07-07", "30秒") - 0.1, "pi", 0.25))
+    return L
+
+
+# ---------------------------------------------------------------- 絵の部品
+def _pop(t, t0, t1):
+    k = D.ease_out_back((t - t0) / 0.3) if t - t0 < 0.3 else 1.0
+    a = 1.0 if t1 - t > 0.2 else max(0.0, (t1 - t) / 0.2)
+    return max(0.05, k), a
+
+
+def _paste(base, spr, cx, cy, k=1.0, a=1.0):
+    if k != 1.0:
+        spr = spr.resize((max(1, int(spr.width * k)), max(1, int(spr.height * k))), Image.LANCZOS)
+    if a < 1.0:
+        al = spr.getchannel("A").point(lambda v: int(v * a)); spr = spr.copy(); spr.putalpha(al)
+    base.alpha_composite(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)))
+
+
+def tag_sprite(text, size=48, bg=WHITE, fg=None):
+    key = ("tag", text, size, bg, fg)
+    if key not in _cache: _cache[key] = D.pill(text, size, fg=fg or NAVY, bg=bg)
+    return _cache[key]
+
+
+def bubble_sprite(kind):
+    key = ("bub", kind)
+    if key not in _cache:
+        def dr(d, cx, cy, ss, img):
+            f = D.font(80 * ss)
+            if kind in ("?", "!"): D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+            elif kind == "note":                           # うれしい（音符 2 つ）
+                for ox, oy in ((-20, 6), (22, -6)):
+                    d.ellipse((cx + (ox - 12) * ss, cy + (oy + 8) * ss, cx + (ox + 8) * ss, cy + (oy + 24) * ss), fill=D.ORANGE)
+                    d.line((cx + (ox + 6) * ss, cy + (oy + 16) * ss, cx + (ox + 6) * ss, cy + (oy - 26) * ss), fill=D.ORANGE, width=5 * ss)
+                    d.line((cx + (ox + 6) * ss, cy + (oy - 26) * ss, cx + (ox + 22) * ss, cy + (oy - 18) * ss), fill=D.ORANGE, width=5 * ss)
+        _cache[key] = D.bubble(120, 110, (0, 0), draw=dr, notail=True)
+    return _cache[key]
+
+
+def title_sprite():
+    key = ("title",)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(64 * ss)
+            l1a, l1b = "80年前の部品", "で"; l2 = "スマホを作ったら？"
+            wa, wb = d.textlength(l1a, font=f), d.textlength(l1b, font=f); x0 = W_ / 2 - (wa + wb) / 2
+            D.ctext(d, (x0 + wa / 2, H_ * 0.33), l1a, f, (214, 150, 0)); D.ctext(d, (x0 + wa + wb / 2, H_ * 0.33), l1b, f, NAVY)
+            D.ctext(d, (W_ / 2, H_ * 0.69), l2, f, NAVY)
+        _cache[key] = D.card(820, 260, draw=dr)[0]
+    return _cache[key]
+
+
+def counter_sprite(n, small=False):
+    """右上の札：「スイッチ ○個分」（紺の地・白い字・数は黄色）"""
+    txt = "{:,}".format(n)
+    key = ("cnt", txt)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(40 * ss); fn = D.font(58 * ss)
+            a, b = "スイッチ ", " 個分"
+            wa, wn, wb = d.textlength(a, font=f), d.textlength(txt, font=fn), d.textlength(b, font=f)
+            x0 = W_ / 2 - (wa + wn + wb) / 2; cy = H_ / 2
+            d.text((x0, cy), a, font=f, fill=WHITE, anchor="lm"); d.text((x0 + wa, cy + 2 * ss), txt, font=fn, fill=YEL, anchor="lm")
+            d.text((x0 + wa + wn, cy), b, font=f, fill=WHITE, anchor="lm")
+        _cache[key] = D.card(440, 84, bg=NAVY, draw=dr)[0]        # 試しの札：360 では「17,000」で右がはみ出した
+    return _cache[key]
+
+
+def goal_sprite():
+    key = ("goal",)
+    if key not in _cache: _cache[key] = D.pill("目標 約 190 億個", 44, fg=NAVY, bg=WHITE)[0]
+    return _cache[key]
+
+
+def _img(name):
+    if name not in _cache: _cache[name] = Image.open(os.path.join(TEX20, name)).convert("RGBA")
+    return _cache[name]
+
+
+def screen_pip(t, p):
+    """01-11：スマホの画面の小窓（写真 → メッセージ）"""
+    nm = "ph_msg.png" if t >= p["t_msg"] else "ph_photo.png"
+    key = ("spip", nm)
+    if key not in _cache:
+        im = _img(nm).resize((150, 300), Image.LANCZOS)
+        fr = Image.new("RGBA", (170, 320), (22, 25, 30, 255)); m = Image.new("L", fr.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 169, 319), 24, fill=255)
+        fr.paste(im, (10, 10)); fr.putalpha(m)
+        _cache[key] = fr
+    return _cache[key]
+
+
+def people_sprite():
+    """01-14：世界の人の数（人の印 1 列）と、スイッチ（青緑の点 2 列以上）をくらべる絵"""
+    key = ("people",)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            for k in range(10):                                         # 人（1 列）
+                x = (70 + k * 64) * ss; y = 70 * ss
+                d.ellipse((x - 13 * ss, y - 40 * ss, x + 13 * ss, y - 14 * ss), fill=(90, 110, 150))
+                d.pieslice((x - 24 * ss, y - 10 * ss, x + 24 * ss, y + 36 * ss), 180, 360, fill=(90, 110, 150))
+            for r in range(2):                                          # スイッチ（2 列 ＋ 少し）
+                n = 10 if r == 0 else 10
+                for k in range(n):
+                    x = (70 + k * 64) * ss; y = (128 + r * 46) * ss
+                    d.ellipse((x - 14 * ss, y - 14 * ss, x + 14 * ss, y + 14 * ss), fill=TEAL)
+            for k in range(3):
+                x = (70 + k * 64) * ss; y = 220 * ss
+                d.ellipse((x - 14 * ss, y - 14 * ss, x + 14 * ss, y + 14 * ss), fill=TEAL)
+            f = D.font(44 * ss)
+            d.text((W_ - 18 * ss, 70 * ss), "人", font=f, fill=NAVY, anchor="rm"); d.text((W_ - 18 * ss, 150 * ss), "スイッチ", font=f, fill=TEAL_D, anchor="rm")
+        _cache[key] = D.card(900, 250, draw=dr)[0]
+    return _cache[key]
+
+
+TEAL_D = (18, 140, 130)
+
+
+def patterns_sprite(n):
+    """03-09：オン・オフの並べ方（3 つの丸）を 8 つ、1 つずつ足す（左・まん中・右。黄＝オン、灰＝オフ）"""
+    key = ("pat", n)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            for k in range(n):
+                pat = PL.PATTERNS[k]; x0 = (34 + k * 128) * ss; cy = H_ / 2
+                for j in range(3):
+                    x = x0 + j * 36 * ss
+                    d.ellipse((x - 15 * ss, cy - 15 * ss, x + 15 * ss, cy + 15 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=2 * ss)
+        _cache[key] = D.card(1060, 76, draw=dr)[0]
+    return _cache[key]
+
+
+def palm_sprite():
+    """04-05：手のひらの形（白い線。字なし）"""
+    key = ("palm",)
+    if key not in _cache:
+        S = 2; W_, H_ = 260 * S, 300 * S
+        im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        wcol = (255, 255, 255, 235); lw = 7 * S
+        d.rounded_rectangle((60 * S, 120 * S, 200 * S, 280 * S), 50 * S, outline=wcol, width=lw)
+        for k, (x, h) in enumerate(((78, 90), (110, 110), (142, 105), (174, 85))):
+            d.rounded_rectangle(((x - 14) * S, (130 - h) * S, (x + 14) * S, 150 * S), 14 * S, outline=wcol, width=lw)
+        d.rounded_rectangle((18 * S, 160 * S, 70 * S, 210 * S), 24 * S, outline=wcol, width=lw)
+        _cache[key] = im.resize((W_ // S, H_ // S), Image.LANCZOS)
+    return _cache[key]
+
+
+def sizefig_sprite(t, p):
+    """04-07〜04-10：左に昔のスイッチ（橙の筒）、右に今のスイッチ（青緑の輪）。小さくなる → ゴマ → 筒が富士山より高く伸びる"""
+    W_, H_ = 1120, 430; S = 2
+    im = Image.new("RGBA", (W_ * S, H_ * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, x0 in enumerate((0, W_ // 2 + 10)):
+        d.rounded_rectangle((x0 * S, 0, (x0 + W_ // 2 - 10) * S, H_ * S), 28 * S, fill=(250, 251, 253, 245))
+    f = D.font(40 * S); fs = D.font(34 * S)
+    D.ctext(d, (W_ // 4 * S, 40 * S), "昔のスイッチ", f, ORANGE); D.ctext(d, ((W_ * 3 // 4 + 5) * S, 40 * S), "今のスイッチ", f, TEAL_D)
+    # 左：筒（富士山の線と一緒に伸びる）
+    gx = W_ // 4; gy = H_ - 30
+    tall = 0.0 if t < p["t_tall"] else min(1.0, (t - p["t_tall"]) / 1.4)
+    th = 130 + 220 * tall; tw = 46 - 16 * tall
+    if t >= p["t_tall"]:                                                       # 富士山の線（形だけ）
+        fx = gx + 90; fh = 270
+        d.line([((fx - 110) * S, gy * S), ((fx - 30) * S, (gy - fh) * S), ((fx + 30) * S, (gy - fh) * S), ((fx + 110) * S, gy * S)], fill=(120, 140, 170), width=5 * S)
+        d.line([((fx - 30) * S, (gy - fh) * S), ((fx - 12) * S, (gy - fh + 30) * S), ((fx + 8) * S, (gy - fh + 12) * S), ((fx + 30) * S, (gy - fh) * S)], fill=(200, 215, 235), width=4 * S)
+    d.rounded_rectangle(((gx - tw / 2) * S, (gy - th) * S, (gx + tw / 2) * S, gy * S), int(tw / 2 * S), fill=(255, 214, 170), outline=ORANGE, width=5 * S)
+    d.rectangle(((gx - tw / 2 - 6) * S, (gy - 18) * S, (gx + tw / 2 + 6) * S, gy * S), fill=(40, 44, 52))
+    # 右：今のスイッチ（輪と点）→ 小さくなる → ゴマ 1 つぶ
+    rx, ry = W_ * 3 // 4 + 5, H_ // 2 + 30
+    sh = 1.0 if t < p["t_small"] else max(0.12, 1.0 - (t - p["t_small"]) / 0.8 * 0.88)
+    rr = 90 * sh
+    d.ellipse(((rx - rr) * S, (ry - rr) * S, (rx + rr) * S, (ry + rr) * S), outline=TEAL, width=6 * S)
+    if t < p["t_goma"]:
+        dr_ = max(3, 18 * sh); d.ellipse(((rx - dr_) * S, (ry - dr_) * S, (rx + dr_) * S, (ry + dr_) * S), fill=TEAL)
+    else:                                                                      # ゴマ 1 つぶ（しずくの形）
+        d.ellipse(((rx - 12) * S, (ry - 8) * S, (rx + 12) * S, (ry + 13) * S), fill=(245, 236, 210), outline=(150, 130, 90), width=2 * S)
+        d.polygon([((rx - 11) * S, (ry - 3) * S), (rx * S, (ry - 21) * S), ((rx + 11) * S, (ry - 3) * S)], fill=(245, 236, 210))
+    im = im.resize((W_, H_), Image.LANCZOS)
+    return im
+
+
+def ratio_sprite(t, rows):
+    """05-03〜05-05：「今のスイッチ 1 個 → 昔のスイッチ 1 本」の表（言った所まで行を足す）"""
+    n = sum(1 for r in rows if t >= r[0])
+    key = ("ratio", n)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(46 * ss)
+            for k in range(n):
+                _, a, b = rows[k]; y = (46 + k * 66) * ss
+                D.ctext(d, (W_ * 0.30, y), "今 " + a, f, TEAL_D); D.ctext(d, (W_ * 0.52, y), "→", f, NAVY); D.ctext(d, (W_ * 0.74, y), "昔 " + b, f, ORANGE)
+        _cache[key] = D.card(560, 30 + 66 * max(1, n), draw=dr)[0]
+    return _cache[key]
+
+
+def neq_sprite(t, p):
+    """05-06：昔のスイッチを並べても（左）、スマホ（右）と同じことはできない（≠）"""
+    key = ("neq", t >= p["t_x"])
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            for k in range(5):                                          # 左：昔のスイッチの列（橙の筒）
+                x = (60 + k * 46) * ss; y = 150 * ss
+                d.rounded_rectangle((x - 14 * ss, y - 70 * ss, x + 14 * ss, y), 14 * ss, fill=(255, 214, 170), outline=ORANGE, width=3 * ss)
+            px = W_ - 150 * ss                                           # 右：スマホ（角の丸い黒い板。字なし）
+            d.rounded_rectangle((px - 50 * ss, 40 * ss, px + 50 * ss, 210 * ss), 18 * ss, fill=(30, 34, 40))
+            d.rounded_rectangle((px - 42 * ss, 50 * ss, px + 42 * ss, 200 * ss), 12 * ss, fill=(120, 170, 230))
+            f = D.font(110 * ss); D.ctext(d, (W_ / 2 + 10 * ss, 120 * ss), "≠" if key[1] else "？", f, RED if key[1] else NAVY)
+        _cache[key] = D.card(640, 250, draw=dr)[0]
+    return _cache[key]
+
+
+def clocks_sprite(t, p):
+    """07-07：左「人の手 20 時間ほど」右「この機械 30 秒ほど」"""
+    key = ("clk", t >= p["t2"])
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(44 * ss); fn = D.font(60 * ss)
+            for k, (x, lab, val, col) in enumerate(((W_ * 0.25, "人の手", "20 時間ほど", NAVY), (W_ * 0.75, "この機械", "30 秒ほど", ORANGE))):
+                if k == 1 and not key[1]: continue
+                cx, cy = x, 95 * ss; r = 50 * ss
+                d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=7 * ss)
+                d.line((cx, cy, cx, cy - r * 0.7), fill=col, width=6 * ss); d.line((cx, cy, cx + r * 0.5, cy + r * 0.2), fill=col, width=6 * ss)
+                D.ctext(d, (cx, 185 * ss), lab, f, NAVY); D.ctext(d, (cx, 245 * ss), val, fn, col)
+        _cache[key] = D.card(820, 290, draw=dr)[0]
+    return _cache[key]
+
+
+def ff_sprite():
+    key = ("ff",)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            cy = H_ / 2
+            for k in range(2):
+                x = (34 + k * 38) * ss
+                d.polygon([(x, cy - 24 * ss), (x + 34 * ss, cy), (x, cy + 24 * ss)], fill=NAVY)
+            d.text((120 * ss, cy), "早送り", font=D.font(44 * ss), fill=NAVY, anchor="lm")
+        _cache[key] = D.card(270, 80, draw=dr)[0]
+    return _cache[key]
+
+
+def _dashed(d, pts, col, w_=5, dash=16, gap=10):
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        L = math.hypot(x1 - x0, y1 - y0); n = max(1, int(L / (dash + gap)))
+        for k in range(n):
+            a = k * (dash + gap) / L; b = min(1.0, (k * (dash + gap) + dash) / L)
+            d.line((x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b), fill=col, width=w_)
+
+
+# ---------------------------------------------------------------- 描く
+def draw(t, base, where, frame_of=None, fontdir=None):
+    global EVENTS
+    if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
+    if EVENTS is None: EVENTS = ev_list()
+    for t0, t1, kind, p in EVENTS:
+        if not (t0 <= t < t1): continue
+        k, a = _pop(t, t0, t1)
+        if kind == "tag":
+            if "pos" in p: cx, cy = p["pos"]
+            else:
+                q = where(p["obj"], t)
+                if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue
+                cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
+            cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
+            if t >= s("06-03") - 0.05 and cy - spr.height / 2 < 165 and cx + spr.width / 2 > 810:    # 右上の札（数）に重ねない
+                cy = 165 + spr.height / 2 + 6
+            _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
+        elif kind == "arrowtag":
+            d = ImageDraw.Draw(base); (x0, y0), (x1, y1) = p["pos"], p["to"]
+            d.line((x0, y0 + 40, x1, y1 - 20), fill=(255, 255, 255, int(255 * a)), width=8)
+            d.polygon([(x1 - 22, y1 - 36), (x1 + 22, y1 - 36), (x1, y1)], fill=(255, 255, 255, int(255 * a)))
+            spr, off = tag_sprite(p["text"], p.get("size", 48), YEL)
+            _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
+        elif kind == "ring":
+            q = where(p["obj"], t)
+            if q is None: continue
+            d = ImageDraw.Draw(base); r = p["r"]
+            d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=(255, 255, 255, int(235 * a)), width=7)
+        elif kind == "bubble":
+            q = p["pos"] if "pos" in p else where(p["obj"], t)
+            if q is None or not (-60 <= q[0] <= 1340): continue
+            spr, off = bubble_sprite(p["icon"])
+            cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
+            if t >= s("06-03") - 0.05 and cx + spr.width / 2 > 810 and cy - spr.height / 2 < 170: cx = 810 - spr.width / 2
+            _paste(base, spr, cx, cy, k, a)
+        elif kind == "onoff":                     # 01-10：「オン」「オフ」の小さな札（左右）
+            for j, (tx, bg) in enumerate((("オン", YEL), ("オフ", LGREY))):
+                spr, off = tag_sprite(tx, 52, bg)
+                _paste(base, spr, (360 if j == 0 else 920), 110, k, a)
+        elif kind == "screenpip":
+            _paste(base, screen_pip(t, p), 1140, 220, k, a)
+        elif kind == "people":
+            _paste(base, people_sprite(), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "title":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
+            _paste(base, title_sprite(), 640, 280, k, a)
+        elif kind == "patterns":
+            n = sum(1 for j in range(8) if t >= PL.pat_t(j) - 0.02)
+            if n: _paste(base, patterns_sprite(n), 640, 470, 1.0, a)
+        elif kind == "palm":
+            q = where(p["obj"], t)
+            if q is None: continue
+            _paste(base, palm_sprite(), q[0], q[1] - 60, k, a)
+        elif kind == "sizefig":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
+            _paste(base, sizefig_sprite(t, p), 640, 290, k, a)
+            if t >= p["t_small"]:
+                spr, off = tag_sprite("100 万分の 1 より小さい", 44, YEL); _paste(base, spr, 925, 200, 1.0, a)   # 試しの札：見出しを隠した → 下へ
+            if t >= p["t_goma"]:
+                spr, off = tag_sprite("ゴマ 1 つぶ", 44, WHITE); _paste(base, spr, 925, 450, 1.0, a)
+            if t >= p["t_fuji"]:
+                spr, off = tag_sprite("富士山（3,776 m）より高い", 44, YEL); _paste(base, spr, 355, 455, 1.0, a)   # 試しの札：伸びた筒の先を隠した → 下へ
+        elif kind == "ratio":
+            spr = ratio_sprite(t, p["rows"]); _paste(base, spr, 640, 60 + spr.height / 2, 1.0, a)
+        elif kind == "neq":
+            _paste(base, neq_sprite(t, p), 640, 250, k, a)
+            if t >= p["t_x"]:
+                spr, off = tag_sprite("できることは同じではない", 46, WHITE); _paste(base, spr, 640, 430, 1.0, a)
+        elif kind == "counter":
+            n = PL.count_at(t)
+            if n is not None: _paste(base, counter_sprite(n), CNT_POS[0], CNT_POS[1], 1.0, 1.0)
+        elif kind == "goal":
+            _paste(base, goal_sprite(), CNT_POS[0] + 20, CNT_POS[1] + 76, k, a)
+        elif kind == "desk":                      # 06-04〜06-06：机 1 つ分の大きさ（点線の四角）
+            qs = [where(nm, t) for nm in ("desk0", "desk1", "desk2", "desk3")]
+            if any(q is None for q in qs): continue
+            d = ImageDraw.Draw(base); _dashed(d, [(q[0], q[1]) for q in qs], (255, 140, 30, int(255 * a)), 6)
+            cxs = sum(q[0] for q in qs) / 4; cys = min(q[1] for q in qs) - 34
+            spr, off = tag_sprite("机 1 つ分", 44, WHITE); _paste(base, spr, cxs, max(130, cys), k, a)
+        elif kind == "ff":
+            _paste(base, ff_sprite(), 1130, 500, 1.0, a)
+        elif kind == "clocks":
+            _paste(base, clocks_sprite(t, p), 640, 330, k, a)
+    return base

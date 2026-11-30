@@ -39,5 +39,41 @@
     1.6
    ]
   ]
+ },
+ "26": {
+  "pauses": [
+   null,
+   0.45
+  ]
+ },
+ "45": {
+  "pauses": [
+   null,
+   0.45
+  ]
+ },
+ "53": {
+  "pauses": [
+   null,
+   null,
+   0.45,
+   null
+  ]
+ },
+ "63": {
+  "pauses": [
+   null,
+   0.45,
+   null
+  ]
+ },
+ "176": {
+  "pauses": [
+   0.45,
+   null,
+   null,
+   null,
+   null
+  ]
  }
 }
