@@ -131,6 +131,11 @@ def _house_common(night=False):
     return sf, tr, tb
 
 
+# v10 のコメント「カードが頭貫通してる」：本物の体の頭のてっぺんは胴の中心から 0.49（Ivory ceramic body の大きさ z）。0.47 では
+#   カードのまん中を頭が 0.9 cm 突き抜けた（カードは角の 8 点しかないので、点で数える道具では見つからなかった → anim/card_head.py で板の下の面を格子で数える）
+CARD_ON_HEAD_Z = 0.495
+
+
 def b_night(cl):
     """S01：夜。封筒からカードが出て、まるロボが頭に載せて金庫へ運び、しまってダイヤルを回す"""
     sf, tr, tb = _house_common(night=True)
@@ -144,7 +149,7 @@ def b_night(cl):
     key(cfree, "location", t_card + 1.2, (0.80, 0.66, 0.50))              # v1 の点検：封筒の上で消えて頭に出ていた → 頭の上まで飛んでから、頭の上のカードに替える
     hide_key(cfree, -100.0, True); hide_key(cfree, t_card, False); hide_key(cfree, t_card + 1.2, True)
     for o in cfree.children: hide_key(o, -100.0, True); hide_key(o, t_card, False); hide_key(o, t_card + 1.2, True)
-    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, 0.47)
+    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, CARD_ON_HEAD_Z)
     chead = card_obj((0, 0, 0), (0, 0, R(90)), w=0.17 / HOUSE_S, parent=hc)
     t_in = e("01-03") - 0.5                 # 棚へ入れる時刻（金庫の前に着いて、向き終わってから）
     for o in [chead] + list(chead.children): hide_key(o, -100.0, True); hide_key(o, t_card + 1.2, False); hide_key(o, t_in, True)
@@ -154,10 +159,10 @@ def b_night(cl):
     hide_key(cshelf, t_in, True); hide_key(cshelf, t_in + 0.7, False)
     for o in cshelf.children: hide_key(o, t_in, True); hide_key(o, t_in + 0.7, False)
     bpy.context.view_layer.update(); sp_ = sf["shelf"].matrix_world.translation.copy()
-    cfly = card_obj((0, 0, 0), (0, 0, R(90))); hp_ = (SAFE_FRONT[0], SAFE_FRONT[1], 0.50)
+    cfly = card_obj((0, 0, 0), (0, 0, R(90))); hp_ = (SAFE_FRONT[0], SAFE_FRONT[1], 0.486)     # v11：頭のカード（CARD_ON_HEAD_Z）の高さから飛ぶ（入れ替えで 1.4 cm 跳ねていた）
     key(cfly, "location", -100.0, hp_, "CONSTANT"); key(cfly, "location", t_in, hp_)
-    key(cfly, "location", t_in + 0.35, (sp_.x, (hp_[1] + sp_.y) / 2, max(hp_[2], sp_.z) + 0.08)); key(cfly, "location", t_in + 0.7, tuple(sp_))
-    key(cfly, "rotation_euler", t_in, (0, 0, R(90))); key(cfly, "rotation_euler", t_in + 0.7, (0, 0, 0))
+    key(cfly, "location", t_in + 0.35, (sp_.x, (hp_[1] + sp_.y) / 2, max(hp_[2], sp_.z) + 0.08)); key(cfly, "location", t_in + 0.66, tuple(sp_))     # v11：棚のカードに替わる（t_in + 0.7）前に着ききる（1.2 cm 下がっていた）
+    key(cfly, "rotation_euler", t_in, (0, 0, R(90))); key(cfly, "rotation_euler", t_in + 0.66, (0, 0, 0))
     for o in [cfly] + list(cfly.children): hide_key(o, -100.0, True); hide_key(o, t_in, False); hide_key(o, t_in + 0.7, True)
     ev(t_in + 0.5, "slide", 0.3, "safe")
     # まるロボ：封筒の前 → カードが頭に（01-01）→ うれしくて跳ねる（01-02）→ 金庫へ歩く（01-03）→ とびらを閉めてダイヤル（01-04）→ 得意顔
@@ -1262,7 +1267,7 @@ def b_house30(cl):
     bx = cardboard_box(BOX0); track("box", bx["root"], 0.4)
     bs = big_safe((0.0, 0.0, 0.0), 0.0); bs["root"].parent = bx["root"]
     M = MaruR((BOX0[0], BOX0[1] - PUSH_OFF, 0.0), face=180.0, s=HOUSE_S); track("maru", M.body, 0.25); track("maru_top", M.body, 0.32)
-    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, 0.47)
+    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, CARD_ON_HEAD_Z)
     card_obj((0, 0, 0), (0, 0, R(90)), w=0.17 / HOUSE_S, parent=hc)            # 頭の上のカード（冒頭と同じ持ち方）
     # 30-01：うしろから体で押して、手前から運ぶ（箱は、まるロボの歩きにコマごとに合わせる：M.follow）
     t_p0 = s("30-01") + 0.4; t_p1 = e("30-01") - 0.1
@@ -1288,7 +1293,7 @@ def b_house30r(cl):
     flat_boxes(FLAT30, 8.0)
     bs = big_safe(BOX1, 0.0); track("bigsafe", bs["root"], 0.36); track("bigsafe_in", bs["shelf"], 0.0)
     M = MaruR(STAND30, face=150.0, s=HOUSE_S); track("maru", M.body, 0.25); track("maru_top", M.body, 0.32)   # 大きな金庫の方を向く（135 度では目のふちが先にとびらに当たり、頭がダイヤルに届かなかった → 150 度）
-    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, 0.47)
+    hc = empty((0, 0, 0)); hc.parent = M.torso; hc.location = (0, 0.0, CARD_ON_HEAD_Z)
     chead = card_obj((0, 0, 0), (0, 0, R(90)), w=0.17 / HOUSE_S, parent=hc)
     t_in = wp("30-04", "しまって") - 0.1                              # 「しまって」の言葉で飛ぶ
     for o in [chead] + list(chead.children): hide_key(o, -100.0, False); hide_key(o, t_in, True)
@@ -1299,7 +1304,7 @@ def b_house30r(cl):
     t_do = s("30-04") - 1.1
     safe_open(bs, t_do, 0.9, deg=-95); ev(t_do, "click", 0.4, "bigsafe"); ev(t_do + 0.15, "creak_s", 0.3, "bigsafe")
     sh_w = (BOX1[0], BOX1[1] - 0.02 * 1.45, (SAFE_H * 0.42 + 0.012) * 1.45)
-    hp_ = (STAND30[0], STAND30[1], 0.50)
+    hp_ = (STAND30[0], STAND30[1], 0.486)     # v11：頭のカードの高さから飛ぶ
     cfly = card_obj((0, 0, 0), (0, 0, R(90))); track("cardfly", cfly, 0.0)
     key(cfly, "location", -100.0, hp_, "CONSTANT"); key(cfly, "location", t_in, hp_)
     key(cfly, "location", t_in + 0.3, ((hp_[0] + sh_w[0]) / 2, (hp_[1] + sh_w[1]) / 2, 0.66)); key(cfly, "location", t_in + 0.6, sh_w)
@@ -1570,6 +1575,9 @@ if __name__ == "__main__" or True:
         fn, t0, t1, cm, par = CLIPS[CLIPNAME]
         CLOCK["T0"] = t0; CLOCK["T1"] = t1
         fn(par)
+        # v10 のコメント「ソファの横が点滅」「ゴミ箱の上が点滅」：止まっている物どうしの、ぴったり同じ平面の面を 0.5 mm ずらす（anim/zfix.py。
+        #   ユーザーの選択「重なりを全部直して描き直す」2026-11-30）。動く物は手で直す（カードの表・数字のタイルのふち）
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import zfix as _zfix; _zfix.fix()
         if os.environ.get("MARU_PLANONLY"):
             for m_ in MARU_ALL:
                 m_.plan(END_T)

@@ -15,7 +15,16 @@ plan5 = importlib.util.module_from_spec(_sp5); _sp5.loader.exec_module(plan5)
 RUGOBJ = []
 _src5 = open(os.path.join(_K17, "..", "..", "ep05_vacuum", "anim", "kit.py"), encoding="utf-8").read()
 _a5 = _src5.index("DESK_TOP = 0.755"); _b5 = _src5.index("# ---------------- 点の地図")
-exec(_src5[_a5:_b5].replace("plan.", "plan5."))
+# v10 のコメント「ソファの横が点滅」：同じ平面で重なった面（ぴったり同じ所に 2 つの面）は、カメラが少し動くたびに前後が入れ替わって点滅する
+#   （anim/zfight_check.py で数える）。5本目の部屋の物は 5本目のファイルを変えずに、読みこむときに 0.5〜2 mm ずらす：
+#   ソファのひじかけを 2 mm 大きく・背もたれを横へ 1 mm ずつ広く／床の段の縁（stepedge）の上の面を床から 0.5 mm 下げる
+_seg5 = _src5[_a5:_b5]
+for _o5, _n5 in (("cube(sofa, (sx, (y0 + y1) / 2, 0.47), (0.2, y1 - y0, 0.24), bevel=0.06)", "cube(sofa, (sx, (y0 + y1) / 2, 0.47), (0.204, y1 - y0 + 0.004, 0.244), bevel=0.06)"),
+                 ("cube(sofa, ((x0 + x1) / 2, y1 - 0.12, 0.6), (x1 - x0, 0.22, 0.5), bevel=0.06)", "cube(sofa, ((x0 + x1) / 2, y1 - 0.12, 0.6), (x1 - x0 + 0.002, 0.22, 0.5), bevel=0.06)"),
+                 ("(plan.STEP_X + 0.02, sum(plan.DOOR) / 2, -plan.STEP_H / 2), (0.04,", "(plan.STEP_X + 0.02, sum(plan.DOOR) / 2, -plan.STEP_H / 2 - 0.0005), (0.04,")):
+    assert _seg5.count(_o5) == 1, _o5
+    _seg5 = _seg5.replace(_o5, _n5)
+exec(_seg5.replace("plan.", "plan5."))
 
 PURPLE = "#7B5BD6"
 BLUE_C, PURP_C, ORANGE_C, GREY_C, GREEN_C, RED_C = "#3478E6", "#8A5BD6", "#FF8A1F", "#9AA4B2", "#34B266", "#E23A30"
@@ -36,9 +45,11 @@ def safe(loc, face=0.0):
     body = _m("safebody", "#4A5260", rough=0.45, metal=0.6)
     inner = _m("safein", "#2A2F38", rough=0.8)
     W, D, H, T = SAFE_W, SAFE_D, SAFE_H, 0.04
+    # v10 のコメント「点滅」から：板どうしの外の面がぴったり重なっていた（zfight_check.py で 2:51 に 13 組）。横の板を 1 mm ずつ大きく、
+    #   後ろの板は上下を 1 mm ずつ縮めて後ろへ 0.5 mm 出す（どの面も 0.5 mm 以上ずれる。見た目は同じ）
     cube(body, (0, 0, T / 2), (W, D, T), parent=root); cube(body, (0, 0, H - T / 2), (W, D, T), parent=root)
-    cube(body, (-W / 2 + T / 2, 0, H / 2), (T, D, H), parent=root); cube(body, (W / 2 - T / 2, 0, H / 2), (T, D, H), parent=root)
-    cube(body, (0, D / 2 - T / 2, H / 2), (W, T, H), parent=root)
+    cube(body, (-W / 2 + T / 2, 0, H / 2), (T + 0.002, D + 0.002, H + 0.002), parent=root); cube(body, (W / 2 - T / 2, 0, H / 2), (T + 0.002, D + 0.002, H + 0.002), parent=root)
+    cube(body, (0, D / 2 - T / 2 + 0.0005, H / 2), (W, T, H - 0.002), parent=root)
     cube(inner, (0, 0.0, T + 0.005), (W - 2 * T, D - 2 * T, 0.01), parent=root)
     cube(inner, (0, 0.0, H * 0.42), (W - 2 * T, D - 2 * T, 0.015), parent=root)         # 棚
     shelf = empty((0, -0.02, H * 0.42 + 0.012)); shelf.parent = root
@@ -131,7 +142,7 @@ def card_obj(loc=(0, 0, 0), rot=(0, 0, 0), tex="card_blue", w=0.17, parent=None)
     if parent is not None: e.parent = parent
     h = w * 540 / 856
     cube(_m("cardedge", "#E8ECF2", rough=0.4), (0, 0, 0), (w, h, 0.003), bevel=0.001, parent=e)
-    plane(img_mat("cardface_" + tex, os.path.join(TEX, tex + ".png"), emit=0.25), (0, 0, 0.0016), (w, h), parent=e)
+    plane(img_mat("cardface_" + tex, os.path.join(TEX, tex + ".png"), emit=0.25), (0, 0, 0.002), (w, h), parent=e)     # v10：箱の上の面（0.0015）から 0.5 mm 上（0.1 mm では、小さくしたカードで重なると数えた）
     return e
 
 
@@ -214,7 +225,7 @@ def trash_can(loc):
     can = _m("trash", "#7DA6C9", rough=0.5)
     body = empty((0, 0, 0)); body.parent = root
     cyl(can, (0, 0, 0.11), 0.10, 0.22, parent=body)
-    cyl(_m("trashin", "#3A4250", rough=0.8), (0, 0, 0.215), 0.09, 0.01, parent=body)
+    cyl(_m("trashin", "#3A4250", rough=0.8), (0, 0, 0.2165), 0.09, 0.01, parent=body)     # v10 のコメント「ゴミ箱の上が点滅」：上の面がふた（0.22）とぴったり重なっていた → 1.5 mm 上へ
     papers = []
     for k in range(5):
         p = sphere(_m("crumple", "#F4F1EA", rough=0.9), (0.0, 0.0, 0.18), 0.04, scale=(1, 0.9, 0.8), seg=10, parent=root)
@@ -236,7 +247,7 @@ def tile_row(center, n=8, size=0.12, gap=0.03, face=0.0, parent=None, num=None):
         cube(_m("tileback", "#FFFFFF", rough=0.4), (0, 0.006, 0), (size, 0.012, size), bevel=0.012, parent=r)
         plane(img_mat("tileface_" + num[k], os.path.join(TEX, "tile_%s.png" % num[k]), emit=0.35), (0, -0.0005, 0), (size * 0.92, size * 0.92), rot=(R(90), 0, 0), parent=r)
         gm = mat("tileglow%d_%d" % (len(TILES_ALL), k), "#FFFFFF", rough=0.4, emit=0.001)
-        fr = cube(gm, (0, 0.014, 0), (size * 1.24, 0.006, size * 1.24), bevel=0.016, parent=r)      # ふちを太く（試しの絵：光ってもうすかった）
+        fr = cube(gm, (0, 0.014 + 0.0006 * (k % 2), 0), (size * 1.24, 0.006, size * 1.24 + 0.001 * (k % 2)), bevel=0.016, parent=r)      # ふちを太く（試しの絵：光ってもうすかった）。v10：となりのふちと重なる面を、1 つおきに 0.6 mm 後ろへ・上下を 0.5 mm 大きく（動く列もあるので手で）
         out.append(dict(root=r, glow=gm, frame=fr))
     TILES_ALL.append(out)
     return base, out
