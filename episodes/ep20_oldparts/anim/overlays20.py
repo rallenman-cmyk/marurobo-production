@@ -35,15 +35,21 @@ def ev_list():
     add(PL.T_190 - 0.05, e("01-14") + 0.5, "tag", dict(text="約 190 億個", pos=(640, 98), size=84, bg=YEL))
     add(wp("01-14", "2倍以上") - 0.1, e("01-14") + 0.5, "people", dict(pos=(640, 290)))   # v1 の cover_check：下のまるロボの頭にかかった → 40 上
     add(PL.T_OUT1 + 0.2, s("02-02") - 0.15, "bubble", dict(obj="maru_top", icon="!"))   # 下書きの点検：カットの替わり目をまたいで、位置が飛んだ
-    add(PL.T_DOT_UP + 0.3, e("02-02") + 0.4, "arrowtag2", dict(text="今のスイッチ 1 つ", obj="dot", pos=(760, 150), size=48, bg=TEAL))   # v1 の確認役：スマホの上の青緑の点が何か分からなかった → 名前と矢印
-    add(e("02-03") + 0.1, s("02-04") - 0.15, "title", {})   # v1 の確認役：声の途中（「どれくらい」）で出ていた。表は「声のあと 2 秒以上」→ 02-04 の前の間を 2.6 秒にして、声のあとに出す
+    add(PL.T_DOT_UP + 0.3, e("02-02") + 0.4, "arrowtag2", dict(text="今のスイッチ 1 つ", obj="dot", pos=(980, 330), size=48, bg=TEAL))   # 2 回目の確認役：札が点を隠した → 点の右下から矢印   # v1 の確認役：スマホの上の青緑の点が何か分からなかった → 名前と矢印
+    add(e("02-03") + 0.1, s("02-04") - 0.15, "title", {})
+    # 2 回目の確認役（言うことと絵のずれ）：04-03「細い金属の線」は太い板に見えた → 線を矢印で指す。03-13「昔のコンピューターも、今のスマホも」は何も映らなかった → 2 つの名前の札。
+    #   05-03 の 1 本は札がなく、何か分からなかった → 名前の札
+    add(wp("04-03", "細い") - 0.1, e("04-03") + 0.4, "arrowtag2", dict(text="細い金属の線", obj="tube_mid", pos=(980, 200), size=48, bg=NAVY))
+    add(wp("03-13", "80年前") - 0.1, e("03-13") + 0.4, "tag", dict(text="80 年前のコンピューター", pos=(330, 110), size=48, bg=ORANGE, fg=WHITE))
+    add(wp("03-13", "今の") - 0.1, e("03-13") + 0.4, "tag", dict(text="今のスマホ", pos=(950, 110), size=48, bg=TEAL, fg=WHITE))
+    add(PL.T_C1 + 0.2, PL.T_C10 - 0.1, "tag", dict(text="昔のスイッチ 1 本", obj="old_top", dy=-50, size=44, bg=ORANGE, fg=WHITE))   # v1 の確認役：声の途中（「どれくらい」）で出ていた。表は「声のあと 2 秒以上」→ 02-04 の前の間を 2.6 秒にして、声のあとに出す
     add(s("02-06") + 0.3, e("02-06") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 1章
     add(wp("03-03", "大きな丸いボタン") - 0.1, e("03-03") + 0.4, "tag", dict(text="スイッチ（大きくした模型）", obj="btn0", dy=-150, size=46))
     add(wp("03-05", "オン") - 0.1, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 下書きの点検：「カチッ」で出すと、声の「オン」より 3 秒早かった（答えを先に見せない）   # 下書きの点検：ボタンの上に置くと、乗ったまるロボの顔にかかった → 頭の上
     add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="maru_top", dy=-70, size=60, bg=LGREY))
     add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
-    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(300, 185), size=56, bg=YEL))
+    add(PL.T_8, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(1080, 104), size=56, bg=YEL))
     t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
     add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(200, 275), size=48))
     add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1080, 275), size=48))
@@ -211,11 +217,12 @@ def patterns_sprite(n):
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
             for k in range(n):
-                pat = PL.PATTERNS[k]; x0 = (40 + k * 148) * ss; cy = H_ / 2   # v1 の確認役：幅 390px で丸が 6px ほど → 半径 15 → 20
+                # v1 の確認役：幅 390px で丸が 6px ほど。2 回目：13px でもまだ小さい → 4 つずつ 2 段にして半径 26
+                pat = PL.PATTERNS[k]; x0 = (52 + (k % 4) * 188) * ss; cy = (52 + (k // 4) * 72) * ss
                 for j in range(3):
-                    x = x0 + j * 44 * ss
-                    d.ellipse((x - 20 * ss, cy - 20 * ss, x + 20 * ss, cy + 20 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=2 * ss)
-        _cache[key] = D.card(1200, 92, draw=dr)[0]
+                    x = x0 + j * 60 * ss
+                    d.ellipse((x - 26 * ss, cy - 26 * ss, x + 26 * ss, cy + 26 * ss), fill=YEL if pat[j] else LGREY, outline=GREY, width=3 * ss)
+        _cache[key] = D.card(780, 176, draw=dr)[0]
     return _cache[key]
 
 
@@ -398,7 +405,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, title_sprite(), 640, 150, k, a)   # v1 の cover_check：大きく写るまるロボの頭にかかった → 上
         elif kind == "patterns":
             n = sum(1 for j in range(8) if t >= PL.pat_t(j) - 0.02)
-            if n: _paste(base, patterns_sprite(n), 640, 95, 1.0, a)   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
+            if n: _paste(base, patterns_sprite(n), 520, 104, 1.0, a)   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
         elif kind == "palm":
             q = where(p["obj"], t)
             if q is None: continue
