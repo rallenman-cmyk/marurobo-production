@@ -537,7 +537,7 @@ def b_floor(cl):
         t = PL.T_FLICK0 + rnd.uniform(0, 0.3); on = False
         while t < PL.T_FLICK1:
             on = not on if rnd.random() < 0.7 else on
-            emit_set(gm, t, 4.5 if on else 0.0)   # v1 の確認役：光ったボタンがうすい → 強く; t += rnd.uniform(0.12, 0.3)
+            emit_set(gm, t, 4.5 if on else 0.0); t += rnd.uniform(0.12, 0.3)   # v1 の確認役：光ったボタンがうすい → 強く
         emit_set(gm, PL.T_FLICK1 + 0.05, 0.0)
     ev(PL.T_FLICK0, "chichi", 0.2, "")
     # 03-12：もう一度、少しちかちか（たくさんの計算を一度に）
