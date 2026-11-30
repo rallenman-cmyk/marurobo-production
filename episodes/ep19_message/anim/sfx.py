@@ -69,6 +69,17 @@ def make16(kind, sr):
 
 def make17(kind, sr):
     """17本目で足した音。None ならほかへ"""
+    if kind == "rumble":    # 19本目 18-01：うしろから写真の包みの大行列が来る「ゴゴゴ……」（低いうなりと、こもった雑音が、だんだん大きく。2.6 秒）
+        n = int(2.6 * sr); tt = np.arange(n) / sr
+        x = np.sin(2 * np.pi * (52 + 6 * np.sin(2 * np.pi * 3.1 * tt)) * tt) + 0.6 * np.sin(2 * np.pi * 78 * tt)
+        x = x * (0.7 + 0.3 * np.sin(2 * np.pi * 7.5 * tt)) + 1.4 * _n(2.6, sr, 40, 400, a=0.0001, d=1e9)[:n]
+        env = np.clip(tt / 2.0, 0, 1) ** 1.3 * np.clip((2.6 - tt) / 0.5, 0, 1)
+        return (0.16 * x * env).astype(np.float32)
+    if kind == "flurry":    # 19本目 18-10：包みの波にもまれる「わたわた」（こもった短い音を 3 つ、少しずつ高く）
+        n = int(0.6 * sr); x = np.zeros(n)
+        for i in range(3):
+            c = _mx(_n(0.06, sr, 300 + 150 * i, 2500, a=0.001, d=0.03), 0.4 * _t(330 + 60 * i, 300 + 60 * i, 0.08, sr, a=0.001, d=0.04)); j = int(i * 0.18 * sr); x[j:j + len(c)] += c[:n - j]
+        return 0.22 * x
     if kind == "buzz":      # スマホが震える（ブルッ、ブルッ）：低いうなりを 2 回
         n = int(0.7 * sr); tt = np.arange(n) / sr
         g = ((tt % 0.35) < 0.22).astype(np.float32)

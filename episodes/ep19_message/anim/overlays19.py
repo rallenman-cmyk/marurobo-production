@@ -11,6 +11,11 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "ep04_robot", "look"))
 import design as D
 import timing as T
 s, e, w, wp = T.s, T.e, T.w, T.wp
+import wave19 as WV
+_wvp = lambda: WV.plan(s, e, wp)                 # 6章の包みの動き（3D と同じ計画）
+# 18-07：写真に線が入る時刻（2 → 4 → 8 → 16 のます目。文の頭から「細かく」まで）と、ます目が橙の包みになる時刻（「運ぶ」）
+SLICE_TS = [s("18-07") + 0.4 + k * (wp("18-07", "細かく") - s("18-07") - 0.4) / 3 for k in range(4)]
+SLICE_BOX = wp("18-07", "運ぶ") - 0.2
 # 17-01 の小窓の 4 つの物が出る時刻（音も同じ時刻）。声の間に置く：「ところで、」のあと（「旅」の前）に 3 つ、「途中には、」のあと（「たくさん」の前）に 1 つ
 MACH_TS = [wp("17-01", "旅") - 0.82, wp("17-01", "旅") - 0.50, wp("17-01", "旅") - 0.18, wp("17-01", "たくさん") - 0.30]
 YEL = (255, 201, 40); NAVY = D.NAVY; WHITE = (255, 255, 255); RED = (226, 58, 48)
@@ -33,7 +38,9 @@ def clock_keys():
          (s("12-01") + 0.2, 0.045), (e("12-06"), 0.055), (s("13-01"), 0.055), (e("13-05"), 0.062), (s("13-09"), 0.062), (e("13-09"), 0.068),
          (s("14-01"), 0.068), (e("14-05"), 0.080),
          # 5章：乗りついで建物まで（→0.090）→ 説明は止める → 札を付けかえて送り出す（→0.095）→ 16・17 は止める（たとえ・のぞく）
-         (s("15-01") + 0.2, 0.080), (e("15-01"), 0.090), (s("15-07"), 0.090), (e("15-08"), 0.095)]
+         (s("15-01") + 0.2, 0.080), (e("15-01"), 0.090), (s("15-07"), 0.090), (e("15-08"), 0.095),
+         # 6章：うしろから追いつかれる（→0.100）→ 写真の大きさの説明は止める → もみくちゃ（→0.105）→ 分かれ道・行列・門（→0.120）→ 順番の説明は止める
+         (s("18-01") + 0.2, 0.095), (e("18-02"), 0.100), (s("18-10"), 0.100), (e("18-10"), 0.105), (s("19-01"), 0.105), (e("19-04"), 0.120)]
     return K
 
 
@@ -153,6 +160,23 @@ def ev_list():
     add(s("17-04") + 0.1, e("17-05") + 0.4, "bubble", dict(obj="packet", icon="lock"))
     add(s("17-06") - 0.05, e("17-06") + 0.4, "pip", dict(f="readtag", t0=s("17-06"), t_b=wp("17-06", "外の札") - 0.1))
     add(s("17-07") - 0.05, e("17-07") + 0.5, "pip", dict(f="lockpaths", t0=s("17-07")))
+    # 6章（S18〜S19）
+    add(wp("18-02", "橙色") + 0.4, wp("18-02", "橙色") + 2.0, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("18-03") - 0.05, e("18-03") + 0.4, "pip", dict(f="photosent", t0=s("18-03"), t_ph=s("18-03") + 0.6))
+    add(s("18-04") + 0.3, s("18-04") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("18-05") - 0.05, e("18-05") + 0.4, "pip", dict(f="size3m", t_m=wp("18-05", "3メガ") - 0.1, t_c=wp("18-05", "100万文字") - 0.1))
+    add(wp("18-05", "3メガ") - 0.1, e("18-05") + 0.4, "tag", dict(text="3 メガ", pos=(160, 380), size=52, bg=YEL))
+    add(wp("18-05", "100万文字") - 0.1, e("18-05") + 0.4, "tag", dict(text="約 100 万文字", pos=(480, 380), size=52, bg=YEL))
+    add(s("18-06") - 0.05, e("18-06") + 0.4, "pip", dict(f="pk480", t0=s("18-06")))
+    add(wp("18-06", "480文字") - 0.1, e("18-06") + 0.4, "tag", dict(text="1 つの包み：約 480 文字", pos=(308, 380), size=48))
+    add(s("18-07") - 0.05, e("18-08") + 0.4, "pip", dict(f="slice", ts=SLICE_TS, t_box=SLICE_BOX))
+    add(wp("18-08", "2,000個") - 0.1, e("18-08") + 0.4, "tag", dict(text="約 2,000 個", pos=(308, 380), size=56, bg=YEL))
+    add(s("18-09") - 0.05, e("18-09") + 0.4, "pip", dict(f="kakera", t_c=wp("18-09", "この包み") - 0.1))
+    add(wp("18-10", "もみくちゃ") + 0.3, e("18-10") + 0.6, "bubble", dict(obj="maru_top", icon="dizzy"))
+    add(s("19-05") - 0.05, e("19-05") + 0.4, "pip", dict(f="order", t0=s("19-05"), t_sw=wp("19-05", "入れかわる") - 0.1))
+    add(s("19-05") + 0.2, e("19-05") + 0.4, "tag", dict(text="送った順 → 着いた順", pos=(308, 380), size=48))
+    add(s("19-06") - 0.05, e("19-06") + 0.4, "pip", dict(f="kakeraq", t0=s("19-06")))
+    # 19-06 の「？」は小窓の中だけ（v7 の 390px の点検：まるロボの「？」の吹き出しが小窓のはしに重なった）
     return E
 
 
@@ -190,6 +214,13 @@ def sfx_list():
     L.append((s("16-04") + 0.4, "slide", 0.25))
     for t_ in MACH_TS: L.append((t_, "pop", 0.18))
     L.append((s("17-06"), "pop", 0.25)); L.append((wp("17-06", "外の札") - 0.1, "pi", 0.25)); L.append((s("17-07"), "pop", 0.25))
+    # 6章
+    L.append((s("18-03"), "pop", 0.25)); L.append((wp("18-05", "3メガ") - 0.1, "pop", 0.25)); L.append((wp("18-05", "100万文字") - 0.1, "pop", 0.25))
+    L.append((wp("18-06", "480文字") - 0.1, "pop", 0.25))
+    for t_ in SLICE_TS: L.append((t_, "slide", 0.15))
+    L.append((wp("18-08", "2,000個") - 0.1, "pop", 0.25)); L.append((wp("18-09", "この包み") - 0.1, "shimmer", 0.25))
+    L.append((wp("19-03", "こちら") - 0.1, "pi", 0.2)); L.append((wp("19-03", "あちら") - 0.1, "pi", 0.2))     # 道が光る（3D）
+    L.append((s("19-05"), "pop", 0.25)); L.append((wp("19-05", "入れかわる") - 0.1, "pi", 0.25)); L.append((s("19-06"), "pop", 0.25))
     return L
 
 
@@ -603,12 +634,15 @@ def _route_dot(v):
 
 def minimap_sprite(t):
     """右上の時計の下の、小さな「いまここ」の地図（09-02 から出したまま。4章からは、建物から先の「機械が並ぶ道」の地図）"""
-    net = t >= s("12-01") - 0.05; app = t >= e("14-16") + 0.75
-    v = round(app_x(t) * 2) / 2 if app else (round(net_x(t) * 2) / 2 if net else round(clock_val(t), 3))
-    key = ("mini", net, app, v)
+    net = t >= s("12-01") - 0.05; app = t >= e("14-16") + 0.75; wv = t >= e("17-07") + 0.75
+    if wv:
+        xy_ = WV.pos(_wvp(), _wvp()["teal"], t); v = (round(xy_[0] * 2) / 2, round(xy_[1], 1))
+    else: v = round(app_x(t) * 2) / 2 if app else (round(net_x(t) * 2) / 2 if net else round(clock_val(t), 3))
+    key = ("mini", net, app, wv, v)
     if key not in _cache:
         im = Image.new("RGB", (1088, 612)); d = ImageDraw.Draw(im)
-        if app: _appmap(d, v)
+        if wv: _wavemap(d, v)
+        elif app: _appmap(d, v)
         elif net: _netmap(d, v)
         else: _route(d, dot=_route_dot(v))
         sm = im.resize((300, 169), Image.LANCZOS)
@@ -1056,5 +1090,143 @@ def pip_lockpaths(t, p):
     return _done(im)
 
 
-PIPS = dict(tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
+# ---------------------------------------------------------------- 6章（S18〜S19）
+ORG = (242, 155, 56); ORG_D = (200, 110, 30)
+
+
+def _obox(d, x, y, w_, col=ORG, num=None, hi=False):
+    """橙の包みの絵（上から少し見た箱。札 3 枚は白い四角）。num：中の数（19-05）"""
+    d.rounded_rectangle((x - w_ / 2, y - w_ / 2, x + w_ / 2, y + w_ / 2), radius=w_ * 0.12, fill=col, outline=(255, 255, 255) if hi else ORG_D, width=int(w_ * (0.10 if hi else 0.05)))
+    if num is None:
+        for k in range(3): d.rectangle((x - w_ * 0.36 + k * w_ * 0.26, y + w_ * 0.08, x - w_ * 0.18 + k * w_ * 0.26, y + w_ * 0.32), fill=(246, 246, 240))
+    else:
+        D.ctext(d, (x, y), str(num), D.font(int(w_ * 0.62)), WHITE)
+
+
+def _photo_at(im, x, y, sz):
+    ph = _img("photo_maru.png").convert("RGB").resize((sz, sz)); im.paste(ph, (int(x - sz / 2), int(y - sz / 2)))
+
+
+def pip_photosent(t, p):
+    """18-03：冒頭のスマホの画面（写真を選ぶ所。01-03 と同じ絵）→ 選んだまるロボの写真 → 橙の包みの列"""
+    im, d = _cv((236, 244, 250))
+    sc = _img("ph_photo.png").convert("RGB").resize((236, 472))
+    d.rounded_rectangle((92, 60, 92 + 256, 60 + 492), radius=30, fill=NAVY); im.paste(sc, (102, 70))
+    if t >= p["t_ph"]:
+        u = min(1.0, (t - p["t_ph"]) / 0.4)
+        d.rounded_rectangle((102 + 76, 70 + 226, 102 + 160, 70 + 316), outline=(255, 120, 30), width=int(4 + 6 * u))
+        d.line((380, 306, 470, 306), fill=NAVY, width=10); d.polygon([(470, 286), (500, 306), (470, 326)], fill=NAVY)
+        _photo_at(im, 610, 306, 180)
+        n = int(max(0.0, t - p["t_ph"] - 0.4) / 0.15)
+        for k in range(min(n, 8)):
+            _obox(d, 760 + (k % 4) * 80, 250 + (k // 4) * 110, 64)
+    return _done(im)
+
+
+def pip_size3m(t, p):
+    """18-05：まるロボの写真（3 メガ）＝ 原稿用紙の山（約 100 万文字）。字は札で重ねる"""
+    im, d = _cv((236, 244, 250))
+    _photo_at(im, 260, 290, 300)
+    if t >= p["t_c"]:
+        D.ctext(d, (545, 290), "=", D.font(120), NAVY)
+        u = min(1.0, (t - p["t_c"]) / 0.8)
+        for k in range(int(3 + 13 * u)):                   # 原稿用紙の山（重なって高くなる。小窓の上ではみ出さない高さまで）
+            x0, y0 = 700 + (k % 2) * 10, 540 - k * 16
+            d.rectangle((x0, y0 - 150, x0 + 260, y0), fill=WHITE, outline=(200, 120, 110), width=3)
+            for c in range(10): d.line((x0 + 12 + c * 24, y0 - 140, x0 + 12 + c * 24, y0 - 10), fill=(230, 170, 160), width=2)
+    return _done(im)
+
+
+def pip_pk480(t, p):
+    """18-06：包み 1 つ（1章の青緑の包み）に、原稿用紙 1 枚ぶん。札「約 480 文字」は下に重ねる"""
+    im, d = _cv((236, 244, 250))
+    u = min(1.0, max(0.0, (t - p["t0"] - 0.4) / 0.6))
+    x0 = 260 - 60 * (1 - u)                                 # 原稿用紙 1 枚（左）→ 包み 1 つ（右）に入る
+    d.rectangle((x0, 150, x0 + 200, 410), fill=WHITE, outline=(200, 120, 110), width=4)
+    for r in range(10):
+        for c in range(8): d.rectangle((x0 + 12 + c * 23, 162 + r * 24, x0 + 30 + c * 23, 180 + r * 24), outline=(220, 150, 140), width=1)
+    d.line((500, 280, 580, 280), fill=NAVY, width=10); d.polygon([(580, 260), (610, 280), (580, 300)], fill=NAVY)
+    d.rounded_rectangle((650, 150, 910, 410), radius=24, fill=(47, 201, 184), outline=(28, 150, 138), width=8)
+    for k in range(3): d.rectangle((680 + k * 72, 330, 730 + k * 72, 390), fill=(246, 246, 240))
+    return _done(im)
+
+
+def pip_slice(t, p):
+    """18-07〜18-08：写真に線が入り、ます目が細かくなる（2 → 4 → 8 → 16）→ ます目が 1 つずつ橙の包みになる"""
+    im, d = _cv((236, 244, 250))
+    S_ = 440; x0, y0 = 544 - S_ // 2, 306 - S_ // 2
+    _photo_at(im, 544, 306, S_)
+    n = 1
+    for k, t_ in enumerate(p["ts"]):
+        if t >= t_: n = 2 ** (k + 1)
+    cs = S_ / n
+    if t >= p["t_box"]:                                    # ます目が、左上から 1 つずつ橙の包みの色になる（1.5 秒で全部）
+        m = int(min(1.0, (t - p["t_box"]) / 1.5) * n * n)
+        for i in range(m):
+            r, c = divmod(i, n)
+            d.rectangle((x0 + c * cs + 1, y0 + r * cs + 1, x0 + (c + 1) * cs - 1, y0 + (r + 1) * cs - 1), fill=ORG, outline=ORG_D)
+    for k in range(1, n):
+        d.line((x0 + k * cs, y0, x0 + k * cs, y0 + S_), fill=WHITE, width=3); d.line((x0, y0 + k * cs, x0 + S_, y0 + k * cs), fill=WHITE, width=3)
+    return _done(im)
+
+
+def pip_kakera(t, p):
+    """18-09：冒頭 02-05 のかけらの絵（写真が 10×10 に割れて散った）→ かけら 1 つずつに橙の包みのふち"""
+    im, d = _cv((236, 244, 250))
+    import random
+    ph = _img("photo_maru.png").convert("RGB").resize((400, 400)); rnd = random.Random(5); n = 10; cs = 40
+    for i in range(n):
+        for j in range(n):
+            dx = (i - n / 2 + 0.5) * 16 + rnd.uniform(-22, 22); dy = (j - n / 2 + 0.5) * 8 + rnd.uniform(-14, 14)      # 写真と分かる散り方（v7 の試し：散りすぎて写真に見えなかった）
+            x, y = int(544 - 200 + i * cs + dx), int(306 - 200 + j * cs + dy)
+            im.paste(ph.crop((i * cs, j * cs, (i + 1) * cs, (j + 1) * cs)), (x, y))
+            if t >= p["t_c"] + (i * n + j) * 0.008:
+                d.rectangle((x - 3, y - 3, x + cs + 2, y + cs + 2), outline=ORG, width=6)
+    return _done(im)
+
+
+def pip_order(t, p):
+    """19-05：送った順に 1・2・3・4（左）→ 2 本の道 → 着いた順は 1・3・2・4（右）。入れかわった 2 と 3 を光らせる"""
+    im, d = _cv((236, 244, 250))
+    for k in range(4): _obox(d, 150, 120 + k * 125, 96, num=k + 1)
+    d.line((240, 306, 360, 306), fill=(63, 217, 200), width=14)
+    d.line((360, 306, 460, 150), fill=(63, 217, 200), width=14); d.line((460, 150, 640, 150), fill=(63, 217, 200), width=14); d.line((640, 150, 740, 306), fill=(63, 217, 200), width=14)
+    d.line((360, 306, 740, 306), fill=(63, 217, 200), width=14); d.line((740, 306, 830, 306), fill=(63, 217, 200), width=14)
+    d.rectangle((520, 340, 600, 400), fill=(125, 134, 145)); _obox(d, 470, 306, 56); _obox(d, 410, 306, 56)   # まっすぐの道の機械の前の行列
+    arr = [1, 3, 2, 4]
+    n = int(max(0.0, t - p["t0"] - 0.6) / 0.5) + (1 if t >= p["t0"] + 0.6 else 0)
+    for k in range(min(4, n)):
+        hi = t >= p["t_sw"] and arr[k] in (2, 3)
+        _obox(d, 940, 120 + k * 125, 96, num=arr[k], hi=hi)
+    return _done(im)
+
+
+def pip_kakeraq(t, p):
+    """19-06：ばらばらのかけら（02-05 と同じ）と、大きな「？」"""
+    im, d = _cv((236, 244, 250))
+    import random
+    ph = _img("photo_maru.png").convert("RGB").resize((300, 300)); rnd = random.Random(7); n = 6; cs = 50
+    for i in range(n):
+        for j in range(n):
+            x, y = int(140 + rnd.uniform(0, 560)), int(80 + rnd.uniform(0, 420))
+            im.paste(ph.crop((i * cs, j * cs, (i + 1) * cs, (j + 1) * cs)), (x, y))
+    D.ctext(d, (900, 306), "?", D.font(300), NAVY)
+    return _done(im)
+
+
+def _wavemap(d, v):
+    """「いまここ」の地図（6章）：左から光の線、分かれ道（上へ横の道）、まっすぐの道の機械、2 本をまたぐ門。赤い点＝青緑の包み"""
+    (x, y) = v
+    d.rectangle((0, 0, 1088, 612), fill=(26, 42, 64))
+    X = lambda wx: 90 + (wx + 10) / 170 * 920
+    Y = lambda wy: 400 - wy * 26
+    d.line((0, Y(0), 1088, Y(0)), fill=(63, 217, 200), width=24)
+    pts = [(X(WV.XF), Y(1.3))] + [(X(WV.XF + k), Y(1.3 + 4.1 * (k / 6) ** 2 * (3 - 2 * k / 6))) for k in range(1, 7)] + [(1088, Y(5.4))]
+    d.line(pts, fill=(63, 217, 200), width=20); d.line((X(WV.XF - 1), Y(0), X(WV.XF), Y(1.3)), fill=(63, 217, 200), width=20)
+    d.rectangle((X(WV.XR) - 26, Y(-2.7) - 22, X(WV.XR) + 26, Y(-2.7) + 22), fill=(170, 180, 198), outline=(230, 236, 246), width=5)
+    d.line((X(WV.XM), Y(-1.6), X(WV.XM), Y(8.0)), fill=(255, 233, 168), width=12)
+    px_ = X(x); py_ = Y(y); d.ellipse((px_ - 28, py_ - 28, px_ + 28, py_ + 28), fill=RED, outline=WHITE, width=8)
+
+
+PIPS = dict(photosent=pip_photosent, size3m=pip_size3m, pk480=pip_pk480, slice=pip_slice, kakera=pip_kakera, order=pip_order, kakeraq=pip_kakeraq, tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
             sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)

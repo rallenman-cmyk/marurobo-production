@@ -977,6 +977,126 @@ def b_app(cl):
     return M
 
 
+
+# ---------------------------------------------------------------- 6章（S18〜S19）H 写真の包み（橙）の大行列・分かれ道・行列
+WV = {}
+exec(open(os.path.join(KIT_HERE, "wave19.py"), encoding="utf-8").read(), WV)   # 動きの計画（2D の地図と同じ物）
+WVX = WV
+
+
+def fast_loc(ob, ts, xs, ys, zs):
+    """動きの印を、まとめて付ける（key() は 1 つずつ全部の印を見直すので、数万の印では遅い）。間は直線"""
+    ob.animation_data_create(); act = bpy.data.actions.new(ob.name + "_mv"); ob.animation_data.action = act
+    for i, vs in enumerate((xs, ys, zs)):
+        fc = act.fcurves.new("location", index=i); fc.keyframe_points.add(len(ts))
+        co = []
+        for t, v in zip(ts, vs): co += [float(f(t)), float(v)]
+        fc.keyframe_points.foreach_set("co", co)
+        fc.keyframe_points.foreach_set("interpolation", [1] * len(ts))         # 1 = LINEAR
+        fc.update()
+
+
+def b_wave(cl):
+    """18-01〜19-06：5章の出口から続く光の線の帯。うしろから写真の包み（橙）の大行列が追いぬいていく → 分かれ道で横の道へ行く物と、
+    まっすぐの道（機械の前に行列）へ行く物に分かれる → 2 本の道の先の門をくぐる順番が入れかわる"""
+    P = WV["plan"](s, e, wp); XF, XR, XM = WV["XF"], WV["XR"], WV["XM"]
+    world("#0E1A2B", 1.0)
+    cube(mat("wv_ground", "#1A2A40", rough=0.85), (40, 0, -0.1), (420, 160, 0.2))
+    bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-25))); sn = bpy.context.object; sn.data.energy = 1.8
+    for k in range(10):
+        bpy.ops.object.light_add(type='AREA', location=(-120 + k * 30.0, -6, 10)); l_ = bpy.context.object; l_.data.energy = 1400; l_.data.size = 9
+    road = glow_mat("wv_road", "#3FD9C8", 1.2)
+    road_b = glow_mat("wv_road_b", "#3FD9C8", 1.2); road_s = glow_mat("wv_road_s", "#3FD9C8", 1.2)    # 19-03「こちら」「あちら」で光らせる横の道・まっすぐの道
+    def seg(m, a, b, r=0.09):
+        a = Vector(a); b = Vector(b); dv = b - a
+        o = cyl(m, tuple((a + b) / 2), r, dv.length, verts=10); o.rotation_euler = Vector((0, 0, 1)).rotation_difference(dv.normalized()).to_euler(); return o
+    def curve(m, x0, y0, x1, y1, n=8):
+        ss = lambda u: u * u * (3 - 2 * u)
+        pts = [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * ss(k / n), 0.1) for k in range(n + 1)]
+        for a, b in zip(pts, pts[1:]): seg(m, a, b)
+    for y in (0.0,) + tuple(WV["LANES"]):                                       # 分かれ道までの 5 本の帯
+        seg(road, (-170, y, 0.1), (XF - 1.0 if y > -2.0 else XF + 0.6, y, 0.1))
+    seg(road_s, (XF - 1.0, 0, 0.1), (240, 0, 0.1))                             # まっすぐの道
+    curve(road_s, XF - 1.0, -1.3, XF + 4.0, 0.0); curve(road_s, XF + 0.6, -2.6, XF + 5.6, 0.0)
+    for y0, y1 in WV["BRANCH_Y"].items():                                       # 横の道
+        seg(road, (XF - 1.0, y0, 0.1), (XF, y0, 0.1)); curve(road_b, XF, y0, XF + 6.0, y1); seg(road_b, (XF + 6.0, y1, 0.1), (240, y1, 0.1))
+    tb_, ts_ = wp("19-03", "こちら") - 0.1, wp("19-03", "あちら") - 0.1
+    for m_, t_ in ((road_b, tb_), (road_s, ts_)):
+        emit_key(m_, -100.0, 1.2); emit_key(m_, t_, 1.2); emit_key(m_, t_ + 0.3, 9.0); emit_key(m_, e("19-03") + 0.2, 9.0); emit_key(m_, e("19-03") + 0.8, 1.2)
+        # 道が光る「ぴっ」は 2D の音の表（overlays19.py）で鳴らす（v7 の点検：音の元を包みにしたら、包みが映らない真上のカットで鳴らなかった）
+    # 道案内の機械（まっすぐの道の横。4章と同じ形）。送り出すたびにランプが光る
+    cube(mat("wv_router", "#7D8691", rough=0.5, metal=0.3), (XR, -2.7, 0.7), (2.4, 2.0, 1.4), bevel=0.06)
+    rl = glow_mat("wv_rlamp", "#7CFFB0", 1.0); sphere(rl, (XR - 0.6, -1.7, 1.05), 0.11, seg=12)
+    tex_plane("wv_rmap", os.path.join(TEX19, "router_map0.png"), (XR, -2.7, 1.405), 1.8, rot=(0, 0, 0))
+    track("router", empty((XR, -2.7, 1.4)), 0.0)
+    emit_key(rl, -100.0, 1.0)
+    for m in P["members"]:
+        tr = m.get("t_rel")
+        if tr: emit_key(rl, tr - 0.02, 1.0, "CONSTANT"); emit_key(rl, tr, 6.0, "CONSTANT"); emit_key(rl, tr + 0.25, 1.0, "CONSTANT")
+    # 門（2 本の道をまたぐ。くぐる所）。19-04 で白く光らせた包みがくぐると光る
+    gm = mat("wv_gate", "#C9D2DE", rough=0.5); gg = glow_mat("wv_gate_glow", "#FFE9A8", 0.6)
+    for yy in (-1.6, 8.0):
+        cube(gm, (XM, yy, 2.0), (0.5, 0.5, 4.0), bevel=0.03)
+    cube(gm, (XM, 3.2, 4.15), (0.6, 10.1, 0.5), bevel=0.03); cube(gg, (XM - 0.32, 3.2, 4.15), (0.04, 9.6, 0.24))
+    track("gate", empty((XM, 3.2, 4.0)), 0.0)
+    emit_key(gg, -100.0, 0.6)
+    M_ = {m["id"]: m for m in P["members"]}
+    for k_ in ("hiB", "hiS"):
+        ta = WV["arrive"](P, M_[P[k_]])
+        emit_key(gg, ta - 0.02, 0.6, "CONSTANT"); emit_key(gg, ta, 6.0, "CONSTANT"); emit_key(gg, ta + 0.5, 0.6)
+        ev(ta, "pop", 0.25, "gate")
+    # 写真の包み（橙）：青緑の包みと同じ形・同じ大きさ。札は白（字・絵なし）。形は 1 つ目を写して使う
+    Z0 = 0.3
+    om = mat("wv_orange", "#F29B38", rough=0.4); ol = mat("wv_orange_lid", "#DE8326", rough=0.4); tw = mat("wv_tagw", "#F4F4F0", rough=0.6)
+    hm = glow_mat("wv_hi", "#FFFFFF", 5.0)
+    grp = empty((0, 0, 0)); track("oranges", grp, 0.0)
+    tmpl = []
+    r0 = empty((0, 0, 0))
+    tmpl.append(cube(om, (0, 0, PK_S / 2), (PK_S, PK_S, PK_S * 0.92), bevel=0.03, parent=r0))
+    tmpl.append(cube(ol, (0, 0, PK_S * 0.95), (PK_S + 0.03, PK_S + 0.03, 0.06), bevel=0.02, parent=r0))
+    for k in range(3): tmpl.append(cube(tw, ((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.006, PK_S * 0.5), (0.22 * PK_S, 0.012, 0.28 * PK_S), bevel=0.01, parent=r0))
+    sub = list(range(0, len(P["ts"]), 3)); tsub = [P["ts"][i] for i in sub]
+    for i_, m in enumerate([m for m in P["members"] if m["kind"] == "orange"]):
+        if i_ == 0: root = r0
+        else:
+            root = empty((0, 0, 0))
+            for o in tmpl:
+                c_ = o.copy(); bpy.context.scene.collection.objects.link(c_); c_.parent = root
+        root.parent = grp; root.name = "wv_" + m["id"]
+        fast_loc(root, tsub, [m["xs"][i] for i in sub], [m["ys"][i] for i in sub], [Z0] * len(sub))
+        if m["id"] in (P["hiB"], P["hiS"]):                                    # 19-04：白く光るふち
+            fr_ = empty((0, 0, 0)); fr_.parent = root
+            for (xx, yy, sx, sy) in ((0, -0.58, 1.2, 0.06), (0, 0.58, 1.2, 0.06), (-0.58, 0, 0.06, 1.2), (0.58, 0, 0.06, 1.2)):
+                cube(hm, (xx, yy, PK_S * 0.5), (sx, sy, 0.08), parent=fr_)
+            hide_key(fr_, -100.0, True); hide_key(fr_, s("19-04") - 0.1, False); hide_key(fr_, e("19-05") + 0.4, True)
+            track("hi_" + ("B" if m["id"] == P["hiB"] else "S"), root, 0.5)
+    # 青緑の包み（まるロボが乗る）
+    tl = P["teal"]
+    pk, lid, tags = packet((0.0, 0, Z0)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    for k_, (tg, tmm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
+    fast_loc(pk, P["ts"], tl["xs"], tl["ys"], [Z0] * len(P["ts"]))
+    lm_ = bpy.data.materials.get("pk_lid"); bl = lm_.node_tree.nodes["Principled BSDF"]       # 5章の 17-04 のくもり（ふたは白いまま）
+    bl.inputs["Base Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Strength"].default_value = 0.6
+    # まるロボ（包みの上。進む向き +x を向いて乗る）
+    M = MaruR((0.0, 0, Z0 + TOPZ + 0.025), face=90.0, s=BS)
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    lt_ = bpy.data.lights.new("pk_light6", "POINT"); lt_.energy = 300; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light6", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.4, -1.4, 2.4)
+    M.carry(P["T0"] - 0.1, P["T1"], lambda t: (WV["pos"](P, tl, t)[0], WV["pos"](P, tl, t)[1], 0.0))
+    ev(wp("18-01", "うしろ") - 0.2, "rumble", 0.5, "packet")              # 「ゴゴゴ」はだんだん大きくなる音（2 秒で大きく）。「うしろから」で鳴り始め、「ゴゴゴ」の言葉で聞こえる（v7 の点検：言葉の 0.3 秒前からではまだ小さかった）
+    M.blink(wp("18-01", "ゴゴゴ") + 0.6)
+    M.at(wp("18-02", "橙色"), face=-90.0)                                     # 「振り返ると」で振り返り、「橙色」で向き終わる（向き終わる時刻を書く）
+    M.surprise(wp("18-02", "橙色") + 0.4)
+    M.confused(s("18-04") + 0.4)
+    M.at(s("18-06") + 0.3, face=-70.0); M.at(s("18-08") + 0.3, face=-110.0); M.at(s("18-09") + 0.5, face=-90.0)
+    M.wobble(s("18-10") + 0.2, e("18-10") + 0.2, deg=16, period=0.5)
+    M.at(wp("18-10", "のまれて") - 0.3, face=0.0); M.at(wp("18-10", "もみくちゃ") + 0.85, face=90.0)    # くるっと半回転（90 度ずつ。180 度を一度に回ると遅れた）
+    ev(wp("18-10", "のまれて"), "flurry", 0.3, "maru"); ev(wp("18-10", "もみくちゃ"), "flurry", 0.3, "maru")
+    M.at(s("19-02") + 0.2, face=160.0); M.at(e("19-02") + 0.1, face=90.0)                  # 横の道へ行く包みを見送る
+    M.confused(s("19-06") + 0.4)
+    return M
+
+
 CUTS = [
     # 冒頭（A まるロボの部屋）。スマホは (0.6, 0.6)。まるロボは画面の上で窓（+x）を向く。顔を写すカメラは +x の側。ベッド（x 1.25〜・y −0.35 まで）の上にカメラを置かない
     ("A01", b_room, s("01-01") - 0.5, C((-0.8, -1.4, 1.4), (0.8, 0.6, 0.2), 24, (-0.7, -1.3, 1.35)), "A"),
@@ -1100,8 +1220,25 @@ CUTS = [
     ("H17c", None, s("17-03"), None, "G"),
     ("H17d", None, s("17-05"), None, "G"),
     ("H17e", None, s("17-06"), None, "G"),
+    # 6章（H 写真の包みの大行列）。1 つ目のカットの始まりは e("17-07") + 0.75：5章の最後のカット H17e の範囲を v6 と同じにするため
+    ("I18", None, e("17-07") + 0.75, None, "H"),
+    ("I18b", None, s("18-02"), None, "H"),
+    ("I18c", None, s("18-03"), None, "H"),
+    ("I18d", None, s("18-04"), None, "H"),
+    ("I18e", None, s("18-05"), None, "H"),
+    ("I18e2", None, s("18-06"), None, "H"),
+    ("I18f", None, s("18-07"), None, "H"),
+    ("I18g", None, s("18-08"), None, "H"),
+    ("I18g2", None, s("18-09"), None, "H"),
+    ("I18h", None, s("18-10"), None, "H"),
+    ("J19", None, s("19-01"), C((WVX["XF"] - 14.0, -16.0, 14.0), (WVX["XF"] + 6.0, 2.0, 0.0), 24), "H"),
+    ("J19b", None, s("19-02"), None, "H"),   # v7 の 1 秒ごとの一覧：包みのうしろから写すと、門の柱が左に大きく入った → 包みの前から
+    ("J19c", None, s("19-03"), C(((WVX["XF"] + WVX["XM"]) / 2, 0.4, 34.0), ((WVX["XF"] + WVX["XM"]) / 2, 0.5, 0.0), 40), "H"),   # v7 の 390px の点検：機械が字幕のすぐ上 → 絵を上げる
+    ("J19c2", None, s("19-04"), C((WVX["XM"] + 9.0, -11.0, 15.0), (WVX["XF"] + 9.0, 2.5, 0.0), 26), "H"),   # 門のうしろの高い所から、2 本の道と分かれ道
+    ("J19c3", None, s("19-05"), C((WVX["XM"] + 7.0, -9.0, 5.5), (WVX["XM"] - 5.0, 2.5, 0.8), 26), "H"),     # 門をくぐる所（行列の包みがあとから着く）
+    ("J19d", None, s("19-06"), None, "H"),
 ]
-STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app}
+STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave}
 
 
 def _follow_pk(dx, dy, dz, lens=30, tx=0.0, ty=0.0, tz=0.3):
@@ -1161,8 +1298,8 @@ def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
         return cam((q.x + dx, q.y + dy, q.z + dz), (q.x + tdx, q.y + tdy, q.z + tdz), lens)
     return mk
 
-CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "H15": _follow_pk(-6.0, -9.0, 6.5, 26, tz=1.0), "H17": _follow_pk(4.0, -8.0, 3.0, 26, tz=1.0), "H17b": _follow_pk(1.2, -3.2, 1.6, 32, tz=1.4), "H17c": _follow_pk(0.8, -2.2, 3.0, 32, tz=1.0), "H17d": _follow_pk(0.6, -3.4, 1.7, 34, tz=1.5), "H17e": _follow_pk(4.0, -8.0, 6.0, 26, tz=1.0), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
-END_T = e("17-07") + 1.5
+CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "H15": _follow_pk(-6.0, -9.0, 6.5, 26, tz=1.0), "H17": _follow_pk(4.0, -8.0, 3.0, 26, tz=1.0), "H17b": _follow_pk(1.2, -3.2, 1.6, 32, tz=1.4), "H17c": _follow_pk(0.8, -2.2, 3.0, 32, tz=1.0), "H17d": _follow_pk(0.6, -3.4, 1.7, 34, tz=1.5), "H17e": _follow_pk(4.0, -8.0, 6.0, 26, tz=1.0), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "I18": _follow_pk(4.5, -2.2, 1.8, 28, tz=1.2), "I18b": _follow_pk(2.4, -1.4, 2.5, 24, tz=1.0), "I18c": _follow_pk(2.0, -9.0, 3.5, 24, tz=0.8), "I18d": _follow_pk(-2.6, -2.0, 1.9, 32, tz=1.4), "I18e": _follow_pk(-6.0, -12.0, 9.0, 24, tz=0.5), "I18e2": _follow_pk(-3.5, -6.0, 2.2, 26, tz=0.8), "I18f": _follow_pk(-5.0, -4.2, 2.2, 26, tz=1.0), "I18g2": _follow_pk(-4.5, -3.0, 3.2, 26, tz=1.0), "I18g": _follow_pk(6.0, -5.0, 7.0, 22, tz=0.0), "I18h": _follow_pk(-1.0, -3.6, 3.0, 28, tz=1.6), "J19b": _follow_pk(3.0, -3.4, 2.2, 30, tz=1.4), "J19d": _follow_pk(2.6, -2.2, 1.9, 32, tz=1.4)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
+END_T = e("19-06") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):
