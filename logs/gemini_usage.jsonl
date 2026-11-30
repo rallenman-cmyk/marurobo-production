@@ -867,3 +867,4 @@
 {"at": "2026-11-30T13:53:00+0000", "model": "gemini-3.5-flash", "kind": "listen", "usage": {"promptTokenCount": 4278, "candidatesTokenCount": 55, "totalTokenCount": 4726, "promptTokensDetails": [{"modality": "AUDIO", "tokenCount": 4166}, {"modality": "TEXT", "tokenCount": 112}], "thoughtsTokenCount": 393, "serviceTier": "standard"}, "ep": "ep20", "what": "bgm_check_m"}
 {"at": "2026-11-30T16:40:43+0000", "model": "gemini-3.8-flash", "kind": "listen", "ep": "ep20", "what": "v1 下書き 字幕1枚ずつの聞き取り（sub_hear）", "n": 104}
 {"at": "2026-11-30T16:48:51+0000", "model": "gemini-3.8-flash", "kind": "listen", "ep": "ep20", "what": "v1 下書き 字幕1枚ずつの聞き取り（sub_hear・2回目。頭・終わりのゆれの聞き直しを含む）", "n": 104}
+{"at": "2026-11-30T20:31:42+0000", "model": "gemini-3.8-flash", "kind": "listen", "ep": "ep20", "what": "v1 下書き 字幕1枚ずつの聞き取り（sub_hear・3回目。間をのばしたあと）", "n": 104}
