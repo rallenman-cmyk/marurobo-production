@@ -993,10 +993,10 @@ def b_side(par):
     p0 = cpt6(T_BEG)
     M = MaruR(p0, face=MFACE(90.0 - 20.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cpt6(t), p0)))
-    M.peer(s("22-01") + 0.3, 1.6)
+    M.peer(s("22-01") + 0.3, 1.2)          # 自分の点検：1.6 秒だと「見つけ」の驚きが 0.21 秒遅れた
     M.surprise(wp("22-01", "見つけ") - 0.2); ev(wp("22-01", "見つけ"), "beep_question", 0.35, "maru")
     M.at(wp("22-03", "得意げ") - 0.3, face=MFACE(40.0))          # 運転席の方へ（前の窓のカメラから目が見える向き）
-    M.hops(wp("22-03", "得意げ") + 0.2, n=2, height=0.05); M.glow(wp("22-03", "得意げ"), 1.6, d=0.3); M.glow(wp("22-03", "得意げ") + 1.6, 0.9, d=0.5)
+    M.hops(wp("22-03", "得意げ") + 0.05, n=2, height=0.05); M.glow(wp("22-03", "得意げ"), 1.6, d=0.3); M.glow(wp("22-03", "得意げ") + 1.6, 0.9, d=0.5)
     ev(wp("22-03", "得意げ") + 0.1, "beep_happy", 0.3, "maru")
     M.at(T["go"] - 0.4, face=MFACE(90.0)); M.at(T["ge"] + 0.2, face=MFACE(180.0))    # 曲がる間は前（車の向き）を向く
     M.at(t_win, face=MFACE(270.0))                                                   # 止まったら左の窓の外へ
