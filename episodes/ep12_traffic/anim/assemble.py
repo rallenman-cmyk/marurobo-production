@@ -302,6 +302,7 @@ def _seen1(src, t):
     if not lg or src not in lg["track"]: return False
     k = (t - CL[nm][0]) * lg["fps"]; pts = lg["track"][src]
     q = min(pts, key=lambda p: abs(p[0] - k))
+    if src.startswith("maru") and q[3] > 30.0: return False   # 12本目 v7 の確認役：58 m 先の車の中の点のようなまるロボの足音が鳴った → 30 m より遠いまるロボは映っていないとみなす
     return 0 <= q[1] <= 1280 and 0 <= q[2] <= 720 and q[3] > 0
 DROP = []
 SRC3D = set()   # 12本目 v1 の点検：絵の物（まるロボの目の光など）が鳴らす音。声と重なっても動かさない（2 回の「ピッ」が同じ時刻に寄り、光とずれた）

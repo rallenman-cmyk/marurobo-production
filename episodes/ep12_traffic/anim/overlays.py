@@ -125,7 +125,7 @@ def ev_list():
     add(wp("27-01", "たった今") - 0.1, e("27-01") + 0.3, "tag", dict(text="たった今 起きたこと", pos=(640, 110), size=56, bg=WHITE))
     add(wp("27-02", "どう"), e("27-02") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))
     add(wp("27-03", "少し") - 0.4, e("27-03") - 0.2, "icon7", dict(obj="ownpt", icon="clock", dx=130, dy=-70))
-    add(wp("27-04", "知らせ") - 0.1, e("27-04") + 0.3, "tag", dict(text="知らせ", obj="notice", dy=-80, size=52, bg=YEL))
+    add(wp("27-04", "知らせ") + 0.25, e("27-04") + 0.3, "tag", dict(text="知らせ", obj="notice", dy=-80, size=52, bg=YEL))   # v7 の確認役：カットの替わり目で札が跳んだ → 上からのカット（「知らせ」-0.2 から）に替わり終わってから
     add(wp("27-05", "ここで") - 0.1, wp("27-05", "出る") - 0.3, "icon7", dict(obj="nsky_work", icon="work", dy=0, keep=True))
     add(wp("27-05", "ここで") - 0.1, wp("27-05", "出る") - 0.3, "tag", dict(text="ここで工事", obj="nsky_work", keep=True, dy=-120, size=50, bg=WHITE, tail=(0, 70)))
     add(wp("27-05", "この先") - 0.1, wp("27-05", "出る") - 0.3, "icon7", dict(obj="nsky_noentry", icon="noentry", dy=0, keep=True))
@@ -195,6 +195,15 @@ def sfx_list():
     L.append((wp("25-03", "着いた") - 0.1, "pop", 0.3)); L.append((wp("25-03", "画面の時刻") - 0.1, "pop", 0.3))
     L.append((wp("13-02", "すいすい") - 0.05, "swish", 0.2)); L.append((wp("13-02", "すいすい") + 0.55, "swish", 0.2))   # v3 の点検：表の「すっ（点が通る）」が鳴っていなかった
     L.append((wp("15-01", "まるロボの車") - 0.1, "pi", 0.3)); L.append((wp("15-02", "あの点") - 0.1, "pi", 0.3))
+    # 7章（v7 の確認役：表の音のうち、札・カードの音が抜けていた）
+    L.append((wp("26-06", "こんで") - 0.1, "pop", 0.28)); L.append((wp("26-06", "のんびり") - 0.1, "pop", 0.28))
+    L.append((wp("27-01", "たった今") - 0.1, "pop", 0.28))
+    L.append((wp("27-05", "ここで") - 0.1, "pop", 0.3)); L.append((wp("27-05", "この先") - 0.1, "pop", 0.3))
+    L.append((wp("28-01", "ナビ") - 0.1, "pop", 0.28))
+    L.append((wp("28-02", "感知器") - 0.1, "pi", 0.3)); L.append((wp("28-02", "機械") - 0.1, "pop", 0.28))
+    L.append((wp("28-05", "2025") - 0.1, "pop", 0.3))
+    L.append((wp("28-06", "20万") - 0.1, "chime", 0.25))
+    L.append((wp("28-07", "色が") - 0.07, "swish", 0.25))
     ev_list()
     return [(MOVED.get(round(t_, 2), t_), k_, g_) for t_, k_, g_ in L]   # 12本目 v1 の点検：札を遅らせたのに音だけ先に鳴っていた
 
