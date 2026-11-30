@@ -112,21 +112,31 @@ def _long(s):
 
 
 _nm = lambda s: re.sub(r"[^ぁ-ゖ]", "", _long(_k2h(s))).translate(str.maketrans("はをへ", "わおえ"))
+# 2026-11-30（19本目 v6）：「ー」を前の母音にすると、聞き取りだけが のばした「えーは」（読み「えは」）は「ええわ」になり、
+#   のびた「え」1 字を「次の言葉が入る」と数えた（「では、絵は？」の次の字幕も「絵は、」で始まるため）。
+#   「ー」を消す読み方（前の作り）でも比べ、2 つの読み方のどちらでも頭・終わりがずれるときだけ数える（17本目の「かーど」／「かあど」も通る）
+_nm0 = lambda s: re.sub(r"[^ぁ-ゖ]", "", _k2h(s)).translate(str.maketrans("はをへ", "わおえ"))
+
+
+def _edge(y, g):
+    bl = [m for m in _dl.SequenceMatcher(None, y, g, autojunk=False).get_matching_blocks() if m.size >= 2]
+    if not bl: return []
+    a0, b0 = bl[0].a, bl[0].b; a1, b1 = bl[-1].a + bl[-1].size, bl[-1].b + bl[-1].size
+    why = []
+    if a0 > 1: why.append("頭の「%s」が聞こえない（字幕が早い）" % y[:a0])
+    if b0 > 1: why.append("頭に前の言葉「%s」が入る（字幕が早い）" % g[:b0])
+    if len(y) - a1 > 1: why.append("終わりの「%s」が聞こえない（次の字幕が早い）" % y[a1:])
+    if len(g) - b1 > 1: why.append("終わりに次の言葉「%s」が入る（字幕が遅い）" % g[b1:])
+    return why
+
+
 eb = None
 if hearp:
     eb = []
     for h in H:
         if h.get("confirmed") or not h.get("yomi") or not h.get("heard"): continue
-        y, g = _nm(h["yomi"]), _nm(h["heard"])
-        bl = [m for m in _dl.SequenceMatcher(None, y, g, autojunk=False).get_matching_blocks() if m.size >= 2]
-        if not bl: continue
-        a0, b0 = bl[0].a, bl[0].b; a1, b1 = bl[-1].a + bl[-1].size, bl[-1].b + bl[-1].size
-        why = []
-        if a0 > 1: why.append("頭の「%s」が聞こえない（字幕が早い）" % y[:a0])
-        if b0 > 1: why.append("頭に前の言葉「%s」が入る（字幕が早い）" % g[:b0])
-        if len(y) - a1 > 1: why.append("終わりの「%s」が聞こえない（次の字幕が早い）" % y[a1:])
-        if len(g) - b1 > 1: why.append("終わりに次の言葉「%s」が入る（字幕が遅い）" % g[b1:])
-        if why: eb.append(dict(at=h["at"], text=h["text"], why="・".join(why)))
+        why = _edge(_nm(h["yomi"]), _nm(h["heard"]))
+        if why and _edge(_nm0(h["yomi"]), _nm0(h["heard"])): eb.append(dict(at=h["at"], text=h["text"], why="・".join(why)))
 sha = hashlib.sha256(open(ass, "rb").read()).hexdigest()
 res = dict(ass_sha256=sha, subs=len(L), outside=len(bad), bad=bad, heard=(len(H) if hearp else None), heard_bad=(len(hb) if hb is not None else None),
            heard_bad_list=[dict(at=h["at"], text=h["text"], score=round(h["score"], 2)) for h in (hb or [])],
