@@ -18,7 +18,7 @@ SUB_TOP = 560
 TEX20 = os.environ.get("TEX20") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex20")
 _cache = {}
 EVENTS = None
-CNT_POS = (1040, 58)            # 右上の札「スイッチ ○個分」のまん中（06-03 から最後まで同じ所）
+CNT_POS = (995, 58)            # 右上の札「スイッチ ○個分」のまん中（06-03 から最後まで同じ所）
 
 
 # ---------------------------------------------------------------- 一覧
@@ -150,7 +150,7 @@ def counter_sprite(n, small=False):
             x0 = W_ / 2 - (wa + wn + wb) / 2; cy = H_ / 2
             d.text((x0, cy), a, font=f, fill=WHITE, anchor="lm"); d.text((x0 + wa, cy + 2 * ss), txt, font=fn, fill=YEL, anchor="lm")
             d.text((x0 + wa + wn, cy), b, font=f, fill=WHITE, anchor="lm")
-        _cache[key] = D.card(440, 84, bg=NAVY, draw=dr)[0]        # 試しの札：360 では「17,000」で右がはみ出した
+        _cache[key] = D.card(530, 84, bg=NAVY, draw=dr)[0]        # 試しの札：360 では「17,000」で右がはみ出した。v1 の幅 390px の点検：440 でも「17,000」で字が札と画面からはみ出した → 530（字の幅 約 510）
     return _cache[key]
 
 
@@ -350,7 +350,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
             cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
-            if t >= s("06-03") - 0.05 and cy - spr.height / 2 < 165 and cx + spr.width / 2 > 810:    # 右上の札（数）に重ねない
+            if t >= s("06-03") - 0.05 and cy - spr.height / 2 < 165 and cx + spr.width / 2 > 720:    # 右上の札（数）に重ねない（札を 530 幅にしたので、左のはしは 730）
                 cy = 165 + spr.height / 2 + 6
             _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
         elif kind == "arrowtag":
@@ -380,7 +380,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
             if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:      # 下書きの点検：頭の上が画面の外のとき、上のはしに押しこまれて顔にかかった → 頭の横（右）へ
                 cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
-            if t >= s("06-03") - 0.05 and cx + spr.width / 2 > 810 and cy - spr.height / 2 < 170: cx = 810 - spr.width / 2
+            if t >= s("06-03") - 0.05 and cx + spr.width / 2 > 720 and cy - spr.height / 2 < 170: cx = 720 - spr.width / 2
             _paste(base, spr, cx, cy, k, a)
         elif kind == "onoff":                     # 01-10：「オン」「オフ」の小さな札（左右）
             for j, (tx, bg) in enumerate((("オン", YEL), ("オフ", LGREY))):
@@ -426,7 +426,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             n = PL.count_at(t)
             if n is not None: _paste(base, counter_sprite(n), CNT_POS[0], CNT_POS[1], 1.0, 1.0)
         elif kind == "goal":
-            _paste(base, goal_sprite(), CNT_POS[0] + 20, CNT_POS[1] + 76, k, a)
+            _paste(base, goal_sprite(), CNT_POS[0] + 60, CNT_POS[1] + 76, k, a)   # v1 の cover_check：跳ねたまるロボの頭が左のはしにかかった（382 秒）→ 右へ
         elif kind == "desk":                      # 06-04〜06-06：机 1 つ分の大きさ（点線の四角）
             qs = [where(nm, t) for nm in ("desk0", "desk1", "desk2", "desk3")]
             if any(q is None for q in qs): continue

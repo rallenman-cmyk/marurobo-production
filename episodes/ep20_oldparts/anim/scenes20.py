@@ -492,9 +492,14 @@ def b_floor(cl):
     # ---- 03-04：乗ると……カチッ（声の「カチッ」に、着いて押す）→ 明かり → 驚く
     M.jump(PL.T_CLICK1 - 0.12, (0.0, 0.6, PL.BTN_H))
     top1 = btns[0][2]
+    # v1 の点検（決まり：まるロボが乗った物は、乗っている間ずっと沈む）：カチッのあと 0.45 秒で戻り、乗ったまま上がっていた
+    #   → 乗っている間は沈んだまま。上がるのは、跳んで足が離れている間（体の高さを測った：ぴょん 126.35〜126.78 秒・降りる跳び 134.17 秒〜）だけ
+    UP_, DN_ = PL.BTN_H / 2 + 0.004, PL.BTN_H / 2 - 0.008
+    T_HOP_OFF, T_LEAVE = PL.T_CLICK2 - 0.47, PL.T_OFF_BTN + 0.02
+    for t_, v_ in ((PL.T_CLICK1 - 0.06, UP_), (PL.T_CLICK1, DN_), (T_HOP_OFF, DN_), (T_HOP_OFF + 0.12, UP_),
+                   (PL.T_CLICK2 - 0.06, UP_), (PL.T_CLICK2, DN_), (T_LEAVE, DN_), (T_LEAVE + 0.15, UP_)):
+        key(top1, ("location", 2), t_, v_)
     for tc_ in (PL.T_CLICK1, PL.T_CLICK2):
-        key(top1, ("location", 2), tc_ - 0.06, PL.BTN_H / 2 + 0.004); key(top1, ("location", 2), tc_, PL.BTN_H / 2 - 0.008)
-        key(top1, ("location", 2), tc_ + 0.25, PL.BTN_H / 2 - 0.008); key(top1, ("location", 2), tc_ + 0.45, PL.BTN_H / 2 + 0.004)
         ev(tc_, "click", 0.45, "btn0")
     btn_set(btns[0][1], PL.T_CLICK1, True)
     M.surprise(wp("03-04", "明かりが") + 0.05)

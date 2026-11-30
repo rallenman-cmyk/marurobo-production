@@ -102,6 +102,14 @@ for j, h in zip(jobs, heard):
         if sc is None or sc >= 0.8: break
         h2 = hear(j["seg"], sr); s2 = difflib.SequenceMatcher(None, ref, norm(h2)).ratio()
         if s2 > sc: h, sc = h2, s2
+    # 20本目 v1：似ている度は高いのに、頭・終わりの 2 字だけ聞き取りがゆれる（声は「ジュッポン」なのに「じっぽん」と書く）と、
+    #   関所の「頭・終わりのずれ」に数えられた → 頭・終わりの 2 字が読みと合わないときも 2 回まで聞き直し、いちばん合う聞き取りを使う。
+    #   本当に切り替わりがずれている字幕は、何回聞いてもとなりの言葉が入る・抜けるので、これで隠れることはない
+    edge = lambda g: (ref[:2] == g[:2]) + (ref[-2:] == g[-2:])
+    for _ in range(2):
+        if sc is None or edge(norm(h)) == 2: break
+        h2 = hear(j["seg"], sr)
+        if edge(norm(h2)) > edge(norm(h)): h, sc = h2, difflib.SequenceMatcher(None, ref, norm(h2)).ratio()
     r_ = dict(at=j["at"], text=j["text"], yomi=YC[j["text"]], heard=h, score=sc)
     if sc is not None and sc < 0.8:
         # 2026-11-28（16本目 本番。ユーザーの選択「合わない字幕だけ聞き直す」）：書き起こしは短い言葉（「え？」「たったったっ」）で
