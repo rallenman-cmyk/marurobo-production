@@ -590,6 +590,9 @@ def b_bridge(par):
     cars_ = traffic([(LANE * 0.5, +1)], T_BEG, T_END, -260.0, 260.0, 11.0, 2.4, seed=31)
     cars_ += traffic([(LANE_Y, +1)], T_BEG, T_END, -260.0, 260.0, 11.0, 2.6, seed=32)
     cars_ += traffic([(-LANE * 0.5, -1), (-LANE_Y, -1)], T_BEG, T_END, -260.0, 260.0, 11.0, 2.3, seed=34)
+    # 7章 28-02：感知器をもう一度見せる間だけの車の流れ（前の章の車の並び・乱数は変えない）
+    traffic([(LANE * 0.5, +1), (LANE_Y, +1)], s("28-02") - 12.0, e("28-02") + 2.0, -260.0, 260.0, 11.0, 2.5, seed=81)
+    traffic([(-LANE * 0.5, -1), (-LANE_Y, -1)], s("28-02") - 12.0, e("28-02") + 2.0, -260.0, 260.0, 11.0, 2.4, seed=82)
     # v1 の確認役：流れる車は、止める時刻のあとも最後まで走るので、車線をあける間にも通っていた（図の前を横切った）。
     #   あける間に、見える所（x0〜x1）を通る車は、まるごと出さない
     def clear(w0, w1, xa, xb, lanes=None):
@@ -769,6 +772,61 @@ def b_town(par):
     hide_key(hl_, -100.0, True); hide_key(hl_, ta_, False); hide_key(hl_, ta_ + 1.6, True)
     key(hl_, "scale", ta_, (0.15, 0.15, 0.15), "LINEAR"); key(hl_, "scale", ta_ + 0.8, (0.6, 0.6, 0.6), "LINEAR")
     ev(ta_, "pi", 0.2, "vcar")
+    # ---------------------------------------------------------------- 7章 28-02〜28-06：走る車から上がる点（持ち主の印つき）→ まとめる所へ。感知器からも。名前の印が外れる。道が全部光る
+    track("edge_road", empty((half, -1.5 * blk, 2.0)), 0.0)      # 「機械のない道」：川のそばの町はずれの道（東のはし）
+    t_r8 = wp("28-03", "走る車") - 0.2; t_d8 = wp("28-03", "データ") - 0.1; t_s8 = wp("28-03", "感知器") - 0.1
+    t_n8 = wp("28-04", "誰の物") - 0.5; t_end8 = e("28-06") + 2.0
+    V8 = 14.0
+    LN8 = [("x", -1.5 * blk, +1), ("x", 1.5 * blk, -1), ("y", -1.5 * blk, +1), ("y", 1.5 * blk, -1), ("y", half, +1), ("x", -half, +1), ("y", -half, -1), ("x", 2.5 * blk, +1)]
+    def car8(i, t):
+        ax, u, dr = LN8[i]; d_ = -170.0 + 40.0 * (i % 3) + V8 * (t - (s("28-02") - 1.0))
+        p_ = dr * (d_ - 60.0)
+        return ((p_, u - dr * 3.5, 0.0), 0.0 if dr > 0 else 180.0) if ax == "x" else ((u + dr * 3.5, p_, 0.0), 90.0 if dr > 0 else -90.0)
+    hubp = (HUB[0], HUB[1], 26.0); mm8 = glow_mat("owner_mark", "#F28C38", 1.3); pw8 = glow_mat("pt8", "#FFFFFF", 5.0)
+    def flow8(pts, t0, t1, col, nm, t_off):
+        cu = bpy.data.curves.new(nm, "CURVE"); cu.dimensions = '3D'; sp_ = cu.splines.new('POLY'); sp_.points.add(len(pts) - 1)
+        for i_, p_ in enumerate(pts): sp_.points[i_].co = (p_[0], p_[1], p_[2], 1)
+        cu.bevel_depth = 1.0; ob_ = bpy.data.objects.new(nm, cu); bpy.context.collection.objects.link(ob_); ob_.data.materials.append(glow_mat(nm + "m", col, 5.0))
+        cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=f(t0)); cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f(t1))
+        hide_key(ob_, -100.0, True); hide_key(ob_, t0, False); hide_key(ob_, t_off, True)
+        return ob_
+    for i in range(len(LN8)):
+        c8 = car_fast((0, 0, 0), 0.0, CAR_COLS[(i * 3 + 2) % len(CAR_COLS)], name="car8"); c8.scale = (8.0, 8.0, 8.0)
+        t = s("28-02") - 1.0
+        while t <= t_end8:
+            p_, h_ = car8(i, t); key(c8, "location", t, p_, "LINEAR"); key(c8, "rotation_euler", t, (0, 0, R(h_)), "LINEAR"); t += 0.5
+        hide_key(c8, -100.0, True); hide_key(c8, s("28-02") - 1.0, False); hide_key(c8, t_end8, True)
+        tr_ = t_r8 + 0.12 * i; c0_ = car8(i, tr_)[0]; c1_ = car8(i, tr_ + 1.4)[0]; top_ = (c1_[0], c1_[1], 48.0 + 4.0 * (i % 2))
+        pt_ = sphere(pw8, (c0_[0], c0_[1], 9.0), 1.0, seg=14)
+        key(pt_, "location", tr_, (c0_[0], c0_[1], 9.0)); key(pt_, "location", tr_ + 1.4, top_)
+        key(pt_, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(pt_, "scale", tr_, (0.5,) * 3); key(pt_, "scale", tr_ + 0.5, (4.5,) * 3)
+        ta8 = t_n8 + 0.15 * i; key(pt_, "location", ta8, top_, "LINEAR"); key(pt_, "location", ta8 + 1.6, hubp, "LINEAR")
+        key(pt_, "scale", ta8 + 1.3, (4.5,) * 3); key(pt_, "scale", ta8 + 1.6, (0.001,) * 3, "CONSTANT")
+        if i == 0: track("pt8", pt_, 0.0)
+        mk_ = empty(c0_); sphere(mm8, (0.0, 0.0, 1.35), 0.58, seg=14, parent=mk_); sphere(mm8, (0.0, 0.0, 0.0), 1.0, seg=16, scale=(1.0, 1.0, 0.55), parent=mk_)
+        off8 = (0.0, 0.0, 7.0)
+        key(mk_, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(mk_, "scale", tr_ + 0.1, (0.001,) * 3); key(mk_, "scale", tr_ + 0.6, (4.5,) * 3)
+        key(mk_, "location", tr_, (c0_[0], c0_[1], 9.0 + off8[2])); key(mk_, "location", tr_ + 1.4, (top_[0], top_[1], top_[2] + off8[2]))
+        key(mk_, "location", ta8, (top_[0], top_[1], top_[2] + off8[2]), "LINEAR")
+        u_ = 0.45; mid_ = tuple(a_ + (b_ - a_) * u_ for a_, b_ in zip(top_, hubp))
+        key(mk_, "location", ta8 + 1.6 * u_, (mid_[0], mid_[1], mid_[2] + off8[2]), "LINEAR")   # 点といっしょに途中まで来て、そこで外れる
+        key(mk_, "location", ta8 + 1.6 * u_ + 1.4, (mid_[0] + 30.0, mid_[1] - 25.0, mid_[2] + 40.0), "LINEAR")   # 4章と同じ：横へゆっくり流れて
+        key(mk_, "scale", ta8 + 1.6 * u_, (4.5,) * 3); key(mk_, "scale", ta8 + 1.6 * u_ + 0.8, (3.8,) * 3); key(mk_, "scale", ta8 + 1.6 * u_ + 1.4, (0.001,) * 3, "CONSTANT")
+        if i == 0: track("mark8", mk_, 0.0)
+        flow8([top_, ((top_[0] + hubp[0]) / 2, (top_[1] + hubp[1]) / 2, 60.0), hubp], t_d8 + 0.08 * i, t_d8 + 0.9 + 0.08 * i, "#FFFFFF", "f8w%d" % i, e("28-04") + 0.4)
+    for k_, (x, y) in enumerate(SENS):
+        flow8([(x, y, 8.0), ((x + hubp[0]) / 2, (y + hubp[1]) / 2, 45.0), hubp], t_s8 + 0.1 * k_, t_s8 + 1.0 + 0.1 * k_, WAVE_C, "f8s%d" % k_, e("28-04") + 0.4)
+    ev(t_r8, "float", 0.25, ""); ev(t_d8, "swish", 0.25, ""); ev(t_s8, "swish", 0.25, ""); ev(t_n8 + 0.8, "pop_s", 0.22, "")
+    track("hub8", empty((HUB[0], HUB[1], 26.0)), 0.0)
+    # 28-06：道が、まん中から町はずれ・橋・トンネルの道まで、つぎつぎに緑・黄に光る
+    t_6 = wp("28-06", "ほぼ") - 0.1; gm8 = glow_mat("road8g", GREEN_C, 2.4); ym8 = glow_mat("road8y", YELLOW_C, 2.4)
+    rr8 = random.Random(28)
+    for k_, (ax, u, ww) in enumerate(sorted(roads, key=lambda r_: abs(r_[1]))):
+        o_ = cube(ym8 if rr8.random() < 0.25 else gm8, (u, 0, 0.12) if ax == "y" else (0, u, 0.12), (ww + 1.0, 9 * blk, 0.1) if ax == "y" else (9 * blk, ww + 1.0, 0.1))
+        hide_key(o_, -100.0, True); hide_key(o_, t_6 + 0.22 * k_, False)
+    for (c_, sz_) in (((half + 30.0, -1.5 * blk, 1.7), (36.0, 7.0, 0.3)), ((-half + 6 * blk, half + 6.0, 0.3), (8.0, 14.0, 0.3))):   # 橋とトンネルの道
+        o_ = cube(gm8, c_, sz_); hide_key(o_, -100.0, True); hide_key(o_, t_6 + 0.22 * len(roads), False)
+    for k_ in range(5): ev(t_6 + 0.9 * k_, "pop_s", 0.15, "")
     STAGE["half"] = half
 
 
@@ -798,6 +856,9 @@ def b_field(par):
     M.lookyaw(wp("10-07", "冒頭") - 0.1, -25.0, d=1.2, pitch=32.0)   # （v1 の確認役 3 回目）上でなく横を向いた・道と逆の右下を見た → 小窓（左上）へ上向きに、道（左下）へ下向きに
     M.lookyaw(wp("10-07", "細い道") - 0.1, -30.0, d=1.0, pitch=-30.0)
     M.tiltq(wp("10-08", "なぜ") - 0.2, deg=24.0, hold=1.2)
+    # 7章 28-07：左上の小窓（ナビの地図）を見上げ、「色が付きました」で 2 回跳ねる
+    M.lookyaw(s("28-07") + 0.3, -25.0, d=1.4, pitch=32.0)
+    M.hops(wp("28-07", "色が") + 0.15, n=2, height=0.28); ev(wp("28-07", "色が", end=True) + 0.05, "beep_happy", 0.3, "maru")
     # 16-03・16-04（3章）：町はずれの道を 1 台の車が走り、点が上がる。空の細い線（灰色）が、点が乗ると緑に
     # v3 の点検：遠くに残ったまるロボが、何か分からない白い点に見えた → 16-03 の前に、カメラの後ろへ移す
     t3 = s("16-03") - 0.6; FZ = 10.0
@@ -898,7 +959,7 @@ def flow_dots(path, t0, d, n=5, col=RED_C, r=1.3, name="fd"):
 def b_side(par):
     """6章：抜け道を見つけ、左のわき道へ曲がる → 大きな道の赤がわき道へあふれ、抜け道も赤 → 網・3 つを合わせる"""
     G = side_geo(); T = G["T"]; Y_S = G["y_s"]; XS6 = x_stop6()
-    T_BEG = s("22-01") - 3.0; T_END = e("25-02") + 3.0
+    T_BEG = s("22-01") - 3.0; T_END = e("26-01") + 2.0   # 7章：26-01 も網の絵（暗くする板を外して、網が全部光る）
     sky_evening()
     road_strip((-340.0, 80.0), 420.0, "x", gaps=[(+1, -ROAD_W / 2, ROAD_W / 2)])
     road_strip((ROAD_W / 2, 200.0), 200.0, "y", gaps=[(-1, Y_S - SIDE_W / 2, Y_S + SIDE_W / 2)])   # 曲がった先の道：左（−x）の歩道を、わき道の入り口で切る
@@ -1058,13 +1119,13 @@ def b_side(par):
         key(o_, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(o_, "scale", t_n + dl, (0.001,) * 3); key(o_, "scale", t_n + dl + 0.3, (1.0,) * 3)
         key(o_, "scale", t_5, (1.0,) * 3); key(o_, "scale", t_5 + 0.35, (1.6,) * 3); key(o_, "scale", t_5 + 0.9, (1.15,) * 3)
     for k in range(4): ev(t_n + 0.4 * k, "pop_s", 0.15, "")
-    ev(t_5, "ping", 0.25, "")
+    ev(t_5, "ping", 0.25, ""); ev(s("26-01") + 0.1, "ping", 0.25, "")
     # 24-05：網の線がいっせいに白く光る（細い光の線を重ねる）
     wl = glow_mat("netglow", "#E8F6FF", 3.0)
     for x_ in XS_:
-        o_ = cube(wl, (x_, 70.0, SKY_H + 0.45), (0.9, 270.0, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True)
+        o_ = cube(wl, (x_, 70.0, SKY_H + 0.45), (0.9, 270.0, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True); hide_key(o_, s("26-01") - 0.05, False)
     for y_ in YS_ + (Y_S,):
-        o_ = cube(wl, (-45.0, y_, SKY_H + 0.45), (310.0, 0.9, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True)
+        o_ = cube(wl, (-45.0, y_, SKY_H + 0.45), (310.0, 0.9, 0.2)); hide_key(o_, -100.0, True); hide_key(o_, t_5, False); hide_key(o_, s("24-06") + 0.2, True); hide_key(o_, s("26-01") - 0.05, False)
     # 24-06：抜け道（青緑）→「となりの道」（大通りの先の y=120）→「交わる道」（x=−60・−120）が順に光る
     hl = glow_mat("hl6", TEAL_C, 8.0); hlw = glow_mat("hl6w", "#F4FBFF", 6.0); t_6a, t_6b = wp("24-06", "となり") - 0.1, wp("24-06", "交わる") - 0.1
     # v6 の確認役：網の線が全部同じ明るさで、どの道を言っているか分からなかった → 地図を暗くして、言う道だけを太く光らせる（抜け道は青緑、ほかは白）
@@ -1077,7 +1138,7 @@ def b_side(par):
     # 25-02：これからの色の線：自分の点の前から先へ、色の線がのびて描かれていく（赤 → 黄 → 緑）
     # v6 の確認役：もとの赤い道のすぐ横の細い線で、前からの赤い道と見分けられなかった → 「この3つ」から地図を暗くし、抜け道の真上に太い線を、ペンの先の光とともに描く
     t_d = wp("25-02", "これから") - 0.1; xo = XS6
-    dimmer(wp("25-02", "この3つ") - 0.1, T_END, "dim6b")
+    dimmer(wp("25-02", "この3つ") - 0.1, s("26-01") - 0.05, "dim6b")
     pen = sphere(glow_mat("pen6", "#FFFFFF", 8.0), (xo - 2.0, Y_S, SKY_H + 1.6), 1.6, seg=16); hide_key(pen, -100.0, True); hide_key(pen, t_d, False)
     key(pen, "location", t_d, (xo - 2.0, Y_S, SKY_H + 1.6), "LINEAR")
     for i in range(14):
@@ -1138,7 +1199,7 @@ def park_state(t):
 def b_park(par):
     """25-03・25-04：公園に着く"""
     sky_evening()
-    T_BEG = s("25-03") - 3.0; T_END = e("25-04") + 3.0
+    T_BEG = s("25-03") - 3.0; T_END = e("26-02") + 1.5   # 7章：26-02 も公園の車の中
     road_strip((-200.0, 120.0), 320.0, "x", gaps=[(+1, P_TURN_X - 3.6, P_TURN_X + 3.6)])
     cube(_m("ground_a", "#ADA69A", rough=0.9), (-40.0, 20.0, -0.06), (400.0, 200.0, 0.1))
     yo = ROAD_W / 2 + SIDEWALK + 0.3
@@ -1189,7 +1250,196 @@ def b_park(par):
     lp_ = bpy.data.lights.new("fill7", "POINT"); lp_.color = (0.92, 0.96, 1.0); lp_.shadow_soft_size = 0.6
     lq_ = bpy.data.objects.new("fill7", lp_); bpy.context.scene.collection.objects.link(lq_); lq_.parent = cr; lq_.location = (1.0, 1.9, 1.35)
     key(lp_, "energy", -100.0, 0.0, "CONSTANT"); key(lp_, "energy", s("25-04") - 0.1, 60.0, "CONSTANT")
-    M.nodbig(wp("25-04", "うんうん") - 0.1, n=2)   # v6 の確認役：ライブラリの nod は画面の 0.7% しか動かず、うなずきが見えなかった; ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
+    M.nodbig(wp("25-04", "うんうん") - 0.1, n=2)
+    M.tiltq(wp("26-02", "苦手") - 0.2, deg=24.0, hold=1.4)   # 7章 26-02：「苦手」で首をはっきりかしげる   # v6 の確認役：ライブラリの nod は画面の 0.7% しか動かず、うなずきが見えなかった; ev(wp("25-04", "うんうん"), "beep_happy", 0.3, "maru")
+
+
+# ======================================================================== E：7章の夜の山道（26-03〜27-05）。おじさんの車だけが走る・空の地図に点 1 つ・工事と知らせ
+NY = LANE * 0.5               # おじさんの車の車線（+x へ走る。左側）
+
+
+def _night_v():
+    """おじさんの車の速さの表 [(時刻, m/秒)]（その間はまっすぐ変える）"""
+    t_y = wp("26-06", "ゆっくり"); t_k = wp("27-02", "工事")
+    t_st = s("27-04") - 0.6; t_go = s("27-05") + 0.2
+    return [(s("26-03") - 3.0, 12.0), (t_y - 0.3, 12.0), (t_y + 1.2, 4.0), (e("26-06"), 4.0), (s("26-07") + 1.2, 10.0),
+            (t_k + 0.4, 10.0), (t_k + 1.8, 3.0), (t_st - 1.0, 3.0), (t_st, 0.0), (t_go, 0.0), (t_go + 2.0, 5.0), (e("27-05") + 4.0, 7.0)]
+
+
+_NX = {}
+
+
+def night_x(t):
+    """おじさんの車の x（速さの表を足し合わせる）"""
+    if not _NX:
+        V = _night_v(); dt = 1.0 / 32; tt = V[0][0]; x = -260.0; L = []
+        while tt <= V[-1][0] + 10.0:
+            v = V[-1][1]
+            for (a, va), (b, vb) in zip(V, V[1:]):
+                if a <= tt <= b: v = va + (vb - va) * (tt - a) / max(1e-6, b - a); break
+            L.append((tt, x)); x += v * dt; tt += dt
+        _NX["L"] = L
+    L = _NX["L"]
+    if t <= L[0][0]: return L[0][1] + 12.0 * (t - L[0][0])
+    i = min(len(L) - 1, int((t - L[0][0]) * 32))
+    return L[i][1]
+
+
+def night_geo():
+    """工事の所（コーンの先頭の x）と、よける時刻"""
+    t_st = s("27-04") - 0.6
+    xc = night_x(t_st) + 14.0
+    return dict(xc=xc, t_k=wp("27-02", "工事"), t_go=s("27-05") + 0.2)
+
+
+def night_y(t):
+    """車線：止まったあと、右の車線へよけて、コーンを過ぎたら戻る"""
+    G = night_geo(); x = night_x(t)
+    t1 = G["t_go"] + 0.4
+    if t <= t1: return NY
+    u = min(1.0, (t - t1) / 2.0); u = u * u * (3 - 2 * u)
+    y = NY + (-NY - NY) * u
+    if x > G["xc"] + 14.0:
+        # 戻る（コーンの先 14 m から 20 m かけて）
+        w = min(1.0, (x - G["xc"] - 14.0) / 20.0); w = w * w * (3 - 2 * w); y = y + (NY - y) * w
+    return y
+
+
+def night_state(t):
+    y0 = night_y(t); y1 = night_y(t + 0.25); x0 = night_x(t); x1 = night_x(t + 0.25)
+    h = math.degrees(math.atan2(y1 - y0, max(0.05, x1 - x0))) if x1 - x0 > 0.02 else 0.0
+    return (x0, y0, h)
+
+
+def night_point(t, lp):
+    x, y, h = night_state(t); c_, s_ = math.cos(R(h)), math.sin(R(h))
+    return (x + lp[0] * c_ - lp[1] * s_, y + lp[0] * s_ + lp[1] * c_, lp[2] if len(lp) > 2 else 0.0)
+
+
+def b_night(par):
+    T_BEG = s("26-03") - 3.0; T_END = e("27-05") + 3.0
+    G = night_geo(); XC = G["xc"]
+    world("#0C1426", 0.22)
+    bpy.ops.object.light_add(type='SUN', rotation=(R(55), 0, R(150))); mo = bpy.context.object
+    mo.data.energy = 0.35; mo.data.color = srgb("#9FB6E8")[:3]; mo.data.angle = R(2)
+    # 道（2 車線・まん中の黄色の線・両はしの白い線）・路肩・ガードレール
+    asph = noise_mat("n_asph", "#3A3D42", "#33363A", 9.0, 0.85)
+    cube(asph, (100.0, 0.0, -0.03), (900.0, 2 * LANE + 1.0, 0.06))
+    cube(_m("lane_yellow", "#E9C040", rough=0.6), (100.0, 0.0, 0.002), (900.0, 0.15, 0.01))
+    for sg in (-1, 1): cube(_m("lane_white", "#E8E8E4", rough=0.6), (100.0, sg * (LANE + 0.25), 0.002), (900.0, 0.12, 0.01))
+    gm = _m("grail", "#C9CDD2", rough=0.4, metal=0.3); gp = _m("gpost", "#8E949A", rough=0.5)
+    for sg in (-1, 1):
+        cube(gm, (100.0, sg * (LANE + 1.3), 0.62), (900.0, 0.05, 0.3))
+        u = -340.0
+        while u < 540.0: cyl(gp, (u, sg * (LANE + 1.35), 0.32), 0.05, 0.64, verts=8); u += 4.0
+        cube(noise_mat("n_bank%d" % sg, "#2C3B2E", "#25332A", 1.0, 0.95), (100.0, sg * 14.0, -0.15), (900.0, 20.0, 0.3))
+    # 山（暗い円すい）と木
+    rm = random.Random(707); mm_ = noise_mat("n_mount", "#1B2A2A", "#162322", 0.02, 0.95)
+    for k in range(26):
+        sg = 1 if k % 2 == 0 else -1; x_ = -360.0 + 38.0 * k + rm.uniform(-10.0, 10.0)
+        r_ = rm.uniform(45.0, 80.0); h_ = rm.uniform(40.0, 75.0)
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=r_, depth=h_, location=(x_, sg * (r_ + rm.uniform(20.0, 45.0)), h_ / 2 - 3.0))
+        c_ = bpy.context.object; c_.data.materials.append(mm_)
+    trunk = _m("n_trunk", "#2E241A", rough=0.9); leaf = noise_mat("n_leaf", "#1F3A28", "#1A3122", 3.0, 0.9)
+    for k in range(150):
+        sg = 1 if k % 2 == 0 else -1; x_ = -340.0 + 5.8 * k + rm.uniform(-2.0, 2.0); y_ = sg * rm.uniform(6.5, 22.0)
+        h_ = rm.uniform(3.0, 6.0); cyl(trunk, (x_, y_, h_ * 0.3), 0.18, h_ * 0.6, verts=8)
+        bpy.ops.mesh.primitive_cone_add(vertices=10, radius1=rm.uniform(1.4, 2.2), depth=h_, location=(x_, y_, h_ * 0.75)); bpy.context.object.data.materials.append(leaf)
+    # 空の地図（3〜6章と同じ紺の板と水色のふち）：山道 1 本と交わる細い道 3 本。手がかりがないので全部灰色
+    plate = plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (100.0, 0.0, SKY_H - 0.05), (820.0, 230.0))
+    em_ = glow_mat("skyedge", "#7FD3FF", 2.0)
+    for sg in (-1, 1):
+        cube(em_, (100.0, sg * 115.0, SKY_H), (820.0, 0.8, 0.3)); cube(em_, (100.0 + sg * 410.0, 0.0, SKY_H), (0.8, 230.0, 0.3))
+    sky_line((-310.0, 0.0), (XC - 24.0, 0.0), 3.0, [(0.0, SKY_NEUTRAL)], "nmain_a")
+    sky_line((XC + 24.0, 0.0), (510.0, 0.0), 3.0, [(0.0, SKY_NEUTRAL)], "nmain_b")
+    t_y3 = e("27-03") - 0.9; t_r3 = e("27-03") - 0.2
+    sky_line((XC - 24.0, 0.0), (XC + 24.0, 0.0), 3.0, [(0.0, SKY_NEUTRAL), (t_y3, YELLOW_C), (t_r3, RED_C)], "nwork")
+    ev(t_y3, "pop", 0.2, ""); ev(t_r3, "pop", 0.25, "")
+    for (x_, y0_, y1_) in ((-150.0, 0.0, 110.0), (60.0, -110.0, 0.0), (260.0, 0.0, 110.0), (420.0, -110.0, 0.0)):
+        sky_line((x_, y0_), (x_, y1_), 2.2, [(0.0, SKY_NEUTRAL)], "nside%d" % int(x_))
+    track("nsky_work", empty((XC, 0.0, SKY_H)), 0.0); track("nsky_noentry", empty((XC + 70.0, 0.0, SKY_H)), 0.0)
+    track("nsky_mid", empty((night_x(s("26-07")) + 60.0, 0.0, SKY_H)), 0.0)
+    # 工事：コーン 5 本と、点滅する矢印板（字なし）。「工事」でぽんと出る
+    t_k = G["t_k"]; cm_ = _m("cone_o", "#F07A22", rough=0.5); cw_ = _m("cone_w", "#F4F4F0", rough=0.5)
+    for k in range(5):
+        x_ = XC - 2.0 + 3.0 * k; y_ = NY + 0.4 - 0.35 * k * 0
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.24, radius2=0.03, depth=0.75, location=(x_, NY - 0.2 + 0.25 * k, 0.375)); co = bpy.context.object; co.data.materials.append(cm_)
+        cyl(cw_, (0, 0, 0.05), 0.15, 0.1, parent=co, verts=12)
+        pop_in(co, t_k + 0.06 * k, 1.0, 0.2)
+    bd = cube(_m("aboard", "#2A2C30", rough=0.6), (XC + 14.0, NY, 1.0), (0.12, 1.8, 1.2)); pop_in(bd, t_k + 0.3, 1.0, 0.25)
+    cyl(_m("aboard", "#2A2C30"), (XC + 14.0, NY, 0.3), 0.06, 0.6, verts=8)
+    arw = []
+    for k in range(3):        # 左向きの矢じり 3 つ（黄色に光る。0.5 秒おきに点く・消える）
+        a_ = cube(glow_mat("arrow_y", "#FFC21A", 6.0), (XC + 13.93, NY + 0.5 - 0.5 * k, 1.0), (0.02, 0.32, 0.32), parent=None); a_.rotation_euler = (R(45), 0, 0)
+        pop_in(a_, t_k + 0.3, 1.0, 0.25); arw.append(a_)
+        tt = t_k + 0.6
+        while tt < T_END:
+            hide_key(a_, tt, True); hide_key(a_, tt + 0.25, False); tt += 0.5
+    track("work", bd, 0.5)
+    lw_ = bpy.data.lights.new("work_l", "POINT"); lw_.color = srgb("#FFD27A")[:3]; lw_.shadow_soft_size = 0.5
+    lwo = bpy.data.objects.new("work_l", lw_); bpy.context.scene.collection.objects.link(lwo); lwo.location = (XC + 12.0, NY - 1.5, 2.2)
+    key(lw_, "energy", -100.0, 0.0, "CONSTANT"); key(lw_, "energy", t_k + 0.3, 350.0, "CONSTANT")
+    ev(t_k, "pop", 0.3, ""); ev(t_k + 0.35, "ping", 0.2, "")
+    # 夜の音（虫の声）：夜の山道の文の頭ごとに小さく
+    for id_ in ("26-03", "26-04", "26-05", "26-07", "27-01"): ev(s(id_) + 0.2, "crickets", 0.12, "")
+    for k_ in range(4): ev(wp("27-03", "少し") - 0.3 + 0.5 * k_, "tick", 0.15, "")
+    # 向かいの車（27-04）：工事の所を先に通ってきた白い車。人は映さない（窓は暗いガラス）。屋根から黄色の知らせの印が空へ
+    t_n = wp("27-04", "知らせ") - 0.6; vv = 10.0
+    oc_x = (lambda t_: XC + 5.0 - vv * (t_ - t_n))          # 「知らせ」の少し前に工事の所を通り、止まって待つおじさんの車のとなりを過ぎる
+    oc = car_fast((0, 0, 0), 180.0, "#EDEDED", name="oncoming")
+    t = T_BEG
+    while t <= T_END:
+        key(oc, "location", t, (oc_x(t), -NY, 0.0), "LINEAR"); t += 0.5
+    for sg in (-1, 1): sphere(glow_mat("oc_hl", "#FFF6DA", 8.0), (2.2, sg * 0.6, 0.72), 0.12, parent=oc, seg=10)
+    track("oncoming", oc, 1.6)
+    nm_ = glow_mat("notice", "#FFC21A", 6.0)
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.4, depth=2.0, location=(0, 0, 0)); nt = bpy.context.object; nt.data.materials.append(nm_)
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.4, depth=2.0, location=(0, 0, -2.0), rotation=(R(180), 0, 0)); nb = bpy.context.object; nb.data.materials.append(nm_); nb.parent = nt
+    hide_key(nt, -100.0, True); hide_key(nt, t_n, False); hide_key(nt, e("27-05") + 0.5, True)
+    p_up0 = (lambda t_: (oc_x(t_), -NY, 2.0))
+    key(nt, "location", t_n, p_up0(t_n)); key(nt, "location", t_n + 2.2, (XC + 4.0, 0.0, SKY_H + 3.0))
+    key(nt, "scale", t_n, (0.15, 0.15, 0.15)); key(nt, "scale", t_n + 0.4, (0.6, 0.6, 0.6)); key(nt, "scale", t_n + 2.2, (1.2, 1.2, 1.2))
+    key(nt, "scale", wp("27-05", "ここで") - 0.2, (1.2, 1.2, 1.2)); key(nt, "scale", wp("27-05", "ここで") + 0.1, (0.001, 0.001, 0.001), "CONSTANT")
+    track("notice", nt, 0.0); ev(t_n, "swish", 0.25, "")
+    # おじさんの車（前の明かり：道を照らす 2 つのスポット）
+    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar"); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
+    t = T_BEG
+    while t <= T_END:
+        x, y, h = night_state(t); key(cr, "location", t, (x, y, 0.0), "LINEAR"); key(cr, "rotation_euler", t, (0, 0, R(h)), "LINEAR"); t += 1.0 / 8
+    for sg in (-1, 1):
+        bpy.ops.object.light_add(type='SPOT', location=(2.25, sg * 0.6, 0.75), rotation=(0, R(-84), 0)); sp_ = bpy.context.object
+        sp_.data.energy = 9000.0; sp_.data.spot_size = R(48); sp_.data.spot_blend = 0.5; sp_.data.color = srgb("#FFF1D0")[:3]; sp_.parent = cr
+    for sg in (-1, 1): sphere(glow_mat("own_hl", "#FFF6DA", 10.0), (CAR_L / 2 - 0.02, sg * 0.6, 0.72), 0.1, scale=(0.4, 1.2, 0.8), parent=cr, seg=12)
+    bpy.ops.object.light_add(type='AREA', location=(0.1, 0.1, 1.45)); il = bpy.context.object; il.data.energy = 14.0; il.data.size = 0.9
+    il.data.color = (1.0, 0.93, 0.85); il.parent = cr
+    lf = bpy.data.lights.new("fill_n", "POINT"); lf.color = (0.9, 0.95, 1.0); lf.energy = 40.0; lf.shadow_soft_size = 0.6
+    lo = bpy.data.objects.new("fill_n", lf); bpy.context.scene.collection.objects.link(lo); lo.parent = cr; lo.location = (1.0, 1.9, 1.35)
+    p_, head = ojisan(cr)
+    ph, scr = phone_on_holder(cr, [(0.0, os.path.join(TEX, "ph_map_q.png"))]); track("phone", ph, 0.0)
+    op = sphere(glow_mat("pt_own", TEAL_C, 6.0), (0.0, 0.0, SKY_H), 0.05, seg=16, parent=cr); op.scale = (45.0, 45.0, 45.0); track("ownpt", op, 0.0)
+    b_ = cyl(glow_mat("pt_beam", "#FFFFFF", 1.2), (0.0, 0.0, 1.5 + (SKY_H - 1.5) / 2), 0.05, SKY_H - 1.5, parent=cr, verts=6)
+    hide_key(b_, -100.0, True); hide_key(b_, wp("26-05", "点") - 0.2, False); hide_key(b_, e("26-05") + 0.4, True)
+    ev(wp("26-05", "点") - 0.1, "ping", 0.25, "")
+    ev(t_k + 0.5, "brake", 0.3, "car")
+    # まるロボ：助手席 → 26-04 から窓のふち（外を見る）。26-05 見上げる・26-07 しょんぼり・27-02「！」・27-05 ほっとする
+    lp = (PASS[0] + 0.02, PASS[1], BOOST)
+    t_win = s("26-04") - 0.8
+    def win_n(t):
+        u = min(1.0, max(0.0, (t - t_win) / 1.0)); return 0.46 * (u * u * (3 - 2 * u))
+    def cptn(t):
+        ex = win_n(t); return night_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
+    p0 = cptn(T_BEG)
+    M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptn(t), p0)))
+    M.at(t_win, face=MFACE(90.0))
+    M.lookup(wp("26-05", "空") - 0.3, e("26-05") + 0.2)
+    M.gakkuri(wp("26-07", "手がかり") - 0.3, e("26-07") + 0.6)
+    M.at(s("27-01") + 0.3, face=MFACE(30.0))
+    M.surprise(wp("27-02", "どう") - 0.05); ev(wp("27-02", "どう"), "beep_question", 0.35, "maru")   # 広い絵（E76）の間に驚くと見えない → 寄り（E76b）に替わってから
+    M.at(s("27-05") - 0.4, face=MFACE(80.0))
+    M.lookup(s("27-05") - 0.2, wp("27-05", "そんな") - 0.3)
+    M.relief(wp("27-05", "出る") - 0.2); ev(wp("27-05", "出る"), "beep_happy", 0.25, "maru")
+    STAGE["night"] = True
 
 
 # ======================================================================== カット
@@ -1320,6 +1570,30 @@ CUTS = [
     ("P60b", b_park, wp("25-03", "画面の時刻") - 0.3, C((P_TURN_X + 9.0, P_STOP_Y - 9.0, 4.5), (P_TURN_X, P_STOP_Y, 0.9), 28), "P"),
     ("P61", b_park, s("25-04"), CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "P"),   # v6 の点検：26 mm ではうなずきが小さかった → 寄せる
     ("C10d", b_field, s("10-08"), C((-0.2, 3.7, 0.4), (-1.0, 4.6, 0.24), 32), "C"),   # （v1 の確認役 3 回目）画面の 1/6 で小さかった → 寄る
+    # 7章（S26〜S28）。26-01 は 6章の網（b_side）、26-02 は公園（b_park）、26-03〜27-05 は夜の山道（b_night）、28 章は 2章の舞台（N・B・T・C）
+    ("D70", b_side, s("26-01"), C((-45.0, -190.0, 230.0), (-45.0, 75.0, SKY_H), 24, (-45.0, -240.0, 280.0), (-45.0, 75.0, SKY_H), d=5.0), "S"),
+    ("P62", b_park, s("26-02"), CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "P"),
+    ("E70", b_night, s("26-03"), C((-120.0, -9.0, 30.0), (-200.0, 1.0, 0.0), 28), "N7"),
+    ("E71", b_night, s("26-04"), CC((0.6, 4.2, 1.3), (-1.5, 0.8, 1.05), 30), "N7"),
+    ("E72", b_night, s("26-05"), CC((-16.0, 2.5, 1.2), (0.0, 0.3, 8.0), 20), "N7"),
+    ("E73", b_night, s("26-06"), CC((-40.0, -45.0, 42.0), (10.0, 0.0, SKY_H), 24), "N7"),
+    ("E74", b_night, s("26-07"), CC((-120.0, -200.0, 160.0), (60.0, 0.0, SKY_H), 24), "N7"),
+    ("E74b", b_night, wp("26-07", "手がかり") - 0.3, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "N7"),
+    ("E75", b_night, s("27-01"), CC((-7.5, 1.0, 3.2), (12.0, -0.2, 0.5), 26), "N7"),
+    ("E76", b_night, wp("27-02", "工事") - 0.3, C((night_geo()["xc"] + 22.0, -5.5, 3.0), (night_geo()["xc"] - 20.0, 1.0, 0.6), 26), "N7"),
+    ("E76b", b_night, wp("27-02", "どう") - 0.3, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "N7"),
+    ("E77", b_night, s("27-03"), C((night_geo()["xc"] - 60.0, -70.0, 50.0), (night_geo()["xc"], 0.0, SKY_H), 26), "N7"),
+    ("E78", b_night, s("27-04"), C((night_geo()["xc"] - 30.0, -1.0, 7.0), (night_geo()["xc"] + 5.0, -1.0, 9.0), 24), "N7"),
+    ("E79", b_night, s("27-05"), C((night_geo()["xc"] - 50.0, -60.0, 48.0), (night_geo()["xc"] + 30.0, 0.0, SKY_H), 26), "N7"),
+    ("E79b", b_night, wp("27-05", "出る") - 0.5, CC((1.3, 2.6, 0.75), (0.5, 0.86, 1.15), 40), "N7"),
+    ("N80", b_nav, s("28-01"), CC((-0.6, 0.0, 1.35), (1.2, 0.0, 1.05), 30, (0.62, 0.0, 1.1), (0.95, 0.0, 1.02), d=2.2), "N"),
+    ("B81", b_bridge, s("28-02"), C((SENSOR_X - 16.0, LANE_Y - 1.0, 1.8), (SENSOR_X, LANE_Y + 1.5, 4.6), 26, (SENSOR_X - 10.0, LANE_Y - 1.0, 2.4), (SENSOR_X, LANE_Y + 1.0, 5.6), d=3.0), "B"),
+    ("T81", b_town, wp("28-02", "苦手") - 0.2, C((560.0, -300.0, 330.0), (258.0, 18.0, 0.0), 22), "T"),
+    ("T82", b_town, s("28-03"), C((0.0, -480.0, 430.0), (0.0, 60.0, 0.0), 26), "T"),
+    ("T83", b_town, s("28-04"), C((70.0, -10.0, 120.0), (0.0, 150.0, 30.0), 28), "T"),
+    ("T84", b_town, s("28-05"), C((-80.0, -560.0, 480.0), (0.0, 40.0, 0.0), 26, (60.0, -560.0, 480.0), (40.0, 40.0, 0.0), d=6.0), "T"),
+    ("T85", b_town, s("28-06"), C((0.0, -620.0, 540.0), (0.0, 30.0, 0.0), 26), "T"),
+    ("C87", b_field, s("28-07"), C((0.5, 2.9, 0.6), (-1.6, 4.5, 0.32), 30), "C"),
     # 8 秒をこえる同じ絵を、文の切れ目で替える（下書きの最初の点検。決まり：同じ絵を 8 秒以上続けない）
     ("A02a", b_drive, s("02-02"), CC((0.62, -0.22, 1.16), (0.95, 0.02, 1.02), 38), "A"),
     ("A04d2", b_drive, s("04-05"), CC((0.6, 0.25, 1.15), (0.95, 0.0, 1.02), 36, (0.66, 0.18, 1.13), (0.95, 0.0, 1.02), d=4.0), "A"),
@@ -1332,7 +1606,7 @@ CUTS = [
     ("T09b", b_town, s("09-03"), C((180.0, -120.0, 200.0), (20.0, 120.0, 10.0), 26), "T"),
     ("T10b", b_town, s("10-05"), C((560.0, -300.0, 330.0), (258.0, 18.0, 0.0), 22), "T"),   # v1 点検：橋の輪が字幕の帯に重なった → 少し引いて下へ向ける（橋 y=466・トンネル y=173）
 ]
-END_T = e("25-04") + 2.0
+END_T = e("28-07") + 2.0
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

@@ -124,6 +124,11 @@ def main():
     d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=(255, 255, 255), width=44 * SS)
     d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=(120, 130, 146), width=30 * SS)
     me(d, W * SS * 0.45, H * SS * 0.50, 1.0, 5); save(im, "nav_grey")
+    # 7章 28-07：同じ町はずれの道に色が付いた（車から集めたデータを足したあと）。灰色の道が緑に
+    im = Image.new("RGB", (W * SS, H * SS), (178, 204, 160)); d = ImageDraw.Draw(im)
+    d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=(255, 255, 255), width=44 * SS)
+    d.line([0, H * SS * 0.55, W * SS, H * SS * 0.45], fill=GREEN, width=30 * SS)
+    me(d, W * SS * 0.45, H * SS * 0.50, 1.0, 5); save(im, "nav_field_col")
     # 7）4章 18-04：設定の絵（字なし）。スマホの形の中に、場所のピンの印と切りかえのスイッチ（入＝緑・切＝灰色）。どこのスマホの設定画面もまねしない
     #   v4 の確認役 2 回目：スマホの枠がなく「スマホの設定」と分かりにくかった → まん中に縦長のスマホの形
     for on, nm in ((True, "set_on"), (False, "set_off")):

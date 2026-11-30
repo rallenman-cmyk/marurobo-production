@@ -117,6 +117,30 @@ def ev_list():
     add(wp("25-01", "今の点") - 0.1, e("25-02") + 0.4, "three", dict())
     add(wp("25-03", "着いた") - 0.1, e("25-03") + 0.4, "tag", dict(text="着いた 17:41", obj="owncar", dy=-90, size=52, bg=WHITE))   # v6 の確認役：遠くの小さな車から離れて空に浮いた → 車の近くへ
     add(wp("25-03", "画面の時刻") - 0.1, e("25-03") + 0.4, "tag", dict(text="画面の時刻 17:40", obj="owncar", dy=-175, size=52, bg=YEL))   # 自分の点検：(640,110) だと「着いた」の札と重なった → 車の上で「着いた」の上に重ねて並べる
+    # 7章（S26〜S28）
+    add(wp("26-02", "苦手") - 0.1, e("26-02") + 0.5, "bubble", dict(obj="maru_top", icon="?", dx=230, dy=60))
+    add(wp("26-05", "点は") - 0.1, e("26-05") + 0.3, "ring", dict(obj="ownpt", r=46, col=YEL))
+    add(wp("26-06", "こんで") - 0.1, e("26-06") + 0.3, "tag", dict(text="こんでいる？", obj="ownpt", dx=-190, dy=-100, size=52, bg=WHITE))
+    add(wp("26-06", "のんびり") - 0.1, e("26-06") + 0.3, "tag", dict(text="のんびり？", obj="ownpt", dx=190, dy=-100, size=52, bg=WHITE))
+    add(wp("27-01", "たった今") - 0.1, e("27-01") + 0.3, "tag", dict(text="たった今 起きたこと", pos=(640, 110), size=56, bg=WHITE))
+    add(wp("27-02", "どう"), e("27-02") + 0.5, "bubble", dict(obj="maru_top", icon="!", dx=230, dy=60))
+    add(wp("27-03", "少し") - 0.4, e("27-03") - 0.2, "icon7", dict(obj="ownpt", icon="clock", dx=130, dy=-70))
+    add(wp("27-04", "知らせ") - 0.1, e("27-04") + 0.3, "tag", dict(text="知らせ", obj="notice", dy=-80, size=52, bg=YEL))
+    add(wp("27-05", "ここで") - 0.1, wp("27-05", "そんな") + 1.2, "icon7", dict(obj="nsky_work", icon="work", dy=0))
+    add(wp("27-05", "ここで") - 0.1, wp("27-05", "そんな") + 1.2, "tag", dict(text="ここで工事", obj="nsky_work", dy=-120, size=50, bg=WHITE, tail=(0, 70)))
+    add(wp("27-05", "この先") - 0.1, wp("27-05", "そんな") + 1.2, "icon7", dict(obj="nsky_noentry", icon="noentry", dy=0))
+    add(wp("27-05", "この先") - 0.1, wp("27-05", "そんな") + 1.2, "tag", dict(text="この先、通れない", obj="nsky_noentry", dy=-120, size=50, bg=WHITE, tail=(0, 70)))
+    add(wp("27-05", "出る") + 0.4, wp("27-05", "出る") + 2.1, "puff", dict(obj="maru_top", dx=110, dy=10))
+    add(wp("28-01", "ナビ") - 0.1, e("28-01") + 0.3, "tag", dict(text="車のナビ", obj="phone", dy=-150, size=56, bg=WHITE))
+    add(wp("28-02", "感知器") - 0.1, wp("28-02", "苦手") - 0.4, "tag", dict(text="感知器", obj="sensor", dy=-120, size=56, bg=WHITE))
+    add(wp("28-02", "機械") - 0.1, e("28-02") + 0.3, "tag", dict(text="機械のない道", obj="edge_road", dy=-110, size=52, bg=WHITE, tail=(0, 98)))
+    add(wp("28-03", "データ") - 0.1, e("28-03") + 0.3, "tag", dict(text="走る車のデータ", obj="pt8", dy=-90, size=50, bg=WHITE))
+    add(wp("28-03", "感知器") - 0.1, e("28-03") + 0.3, "tag", dict(text="感知器の情報", pos=(330, 600), size=46, bg=(111, 208, 240)))
+    add(wp("28-04", "誰の物") - 0.1, e("28-04") + 0.3, "tag", dict(text="誰の物か分からない形に", obj="hub8", dy=-150, size=50, bg=WHITE))
+    add(wp("28-05", "2025") - 0.1, e("28-05") + 0.4, "card25", dict())
+    add(wp("28-06", "高速") - 0.1, s("28-07") - 0.15, "card20", dict())
+    add(s("28-07") + 0.05, wp("28-07", "色が") + 0.35, "pip_clip", dict(clip="TEX:nav_grey", src_t=0, hold=True))   # 替わる所で小窓が消えないよう、次の小窓が出きるまで残す（4章と同じ）
+    add(wp("28-07", "色が") - 0.07, e("28-07") + 0.4, "pip_clip", dict(clip="TEX:nav_field_col", src_t=0, hold=True))
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
     add(s("18-04") + 0.2, wp("18-04", "オフに", end=True) + 1.3, "ring", dict(obj="ownpt", r=46, col=YEL))   # v4 の確認役：切ったあとも点が残った → 輪の中の点が「切る」で消える
     add(wp("18-03", "まとめて") - 0.1, e("18-03") + 0.3, "tag", dict(text="まとめて見る", obj="jam_mid", dy=-110, size=52, bg=WHITE))
@@ -303,6 +327,36 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 if u_ > 0: dd_.rounded_rectangle([90, 250, 90 + 720 * u_, 300], radius=25, fill=(242, 194, 48, 255))
                 if t >= wp("24-08", "最大") - 0.1: D.ctext(dd_, (W_ / 2, 350), "最大50% 良く", D.font(56), (226, 58, 48))
             _paste(base, im_, 640, 285, k, a)
+        elif kind == "icon7":                                 # 7章：字のない印（時計・工事・通れない）。物の画面の位置に
+            q = where(p["obj"], t)
+            if q is None: continue
+            S_ = 120; im_ = Image.new("RGBA", (S_, S_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_); c_ = S_ / 2
+            if p["icon"] == "clock":
+                dd_.ellipse([6, 6, S_ - 6, S_ - 6], fill=(255, 255, 255, 250), outline=NAVY, width=7)
+                ang_ = (t - t0) * 2.4 * math.pi; dd_.line([c_, c_, c_ + 36 * math.sin(ang_), c_ - 36 * math.cos(ang_)], fill=NAVY, width=7)
+                dd_.line([c_, c_, c_, c_ - 24], fill=(226, 58, 48), width=6); dd_.ellipse([c_ - 7, c_ - 7, c_ + 7, c_ + 7], fill=NAVY)
+            elif p["icon"] == "work":
+                dd_.rounded_rectangle([4, 4, S_ - 4, S_ - 4], radius=22, fill=(255, 201, 40, 250), outline=NAVY, width=5)
+                dd_.polygon([(c_, 18), (c_ - 30, S_ - 26), (c_ + 30, S_ - 26)], fill=(240, 122, 34))
+                dd_.polygon([(c_ - 12, 52), (c_ + 12, 52), (c_ + 16, 64), (c_ - 16, 64)], fill=(255, 255, 255))
+                dd_.rectangle([c_ - 40, S_ - 28, c_ + 40, S_ - 18], fill=NAVY)
+            else:
+                dd_.ellipse([6, 6, S_ - 6, S_ - 6], fill=(226, 58, 48, 250), outline=(255, 255, 255), width=6)
+                dd_.rounded_rectangle([24, c_ - 11, S_ - 24, c_ + 11], radius=5, fill=(255, 255, 255))
+            _paste(base, im_, q[0] + p.get("dx", 0), q[1] + p.get("dy", 0), k, a)
+        elif kind == "card25":                                # 7章 28-05：合わせ技のカード（字は 2D）
+            W_, H_ = 820, 210; im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+            dd_.rounded_rectangle([0, 0, W_ - 1, H_ - 1], radius=28, fill=(255, 255, 255, 245))
+            D.ctext(dd_, (W_ / 2, 60), "2025年4月から　本格的に", D.font(50), NAVY)
+            D.ctext(dd_, (W_ / 2, 150), "感知器 ＋ 走る車のデータ", D.font(48), (47, 160, 150))
+            _paste(base, im_, 640, 170, k, a)
+        elif kind == "card20":                                # 7章 28-06：分かる道のカード
+            W_, H_ = 820, 210; im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+            hc_ = H_ if t >= wp("28-06", "20万") - 0.5 else 112
+            dd_.rounded_rectangle([0, 0, W_ - 1, hc_ - 1], radius=28, fill=(255, 255, 255, 245))
+            D.ctext(dd_, (W_ / 2, 58), "高速道路・国道・県道", D.font(48), NAVY)
+            if t >= wp("28-06", "20万") - 0.1: D.ctext(dd_, (W_ / 2, 152), "約20万km", D.font(64), (52, 150, 90))
+            _paste(base, im_, 640, 130 + (H_ - 112) / 2 * (1 if hc_ == H_ else 0), k, a)
         elif kind == "three":                                 # 12本目 25-01・25-02：3 つを合わせる（点・これまでの流れ・道のつながり）。字と絵は 2D
             items = (("今の点", "今の点"), ("これまでの流れ", "これまで"), ("道のつながり", "道のつながり"))
             t_m = wp("25-02", "この3つ") - 0.1; t_r = wp("25-02", "これから") - 0.1
