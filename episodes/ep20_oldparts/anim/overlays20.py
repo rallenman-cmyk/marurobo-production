@@ -458,7 +458,7 @@ def houses_sprite(t):
             for k in range(n):
                 i, j = k % 10, k // 10
                 house(d, (60 + i * 58) * ss, (52 + j * 48) * ss, 1.0 * ss)
-            if n == 50: D.ctext(d, (330 * ss, 300 * ss), "家 約 50 軒分", D.font(50 * ss), NAVY)
+            if n == 50: D.ctext(d, (330 * ss, 300 * ss), "家 約 50 軒分", D.font(58 * ss), NAVY)   # 0.62 倍にしたので大きく（720 の画面で 35 以上）
         _cache[key] = D.card(660, 350, draw=dr)[0]
     return _cache[key]
 
@@ -636,7 +636,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if "tag" in p:
                 spr, off = tag_sprite(p["tag"][0], p.get("tsize", 52), p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + card.height / 2 + 30, k, a)
         elif kind == "houses":
-            _paste(base, houses_sprite(t), 255, 428, k * 0.7, a)   # 2 回目の確認役：右では 1 台の棚を隠した → 表の下（機械は右へ）   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
+            _paste(base, houses_sprite(t), 230, 452, k * 0.62, a)   # 2 回目の確認役：右では 1 台の棚を隠した → 表の下（機械は右へ）   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
         elif kind == "divide":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
             parts = divide_parts(t); sprs = []
