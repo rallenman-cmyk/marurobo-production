@@ -85,9 +85,9 @@ def ev_list():
     add(PL.T_HOT2, e("08-10") + 0.4, "heat", {})
     add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g2", src=wp("04-16", "熱く") + 0.6, pos=(1040, 330), tag=("熱い", RED)))
     add(PL.T_HOUSE0, e("08-12") + 0.4, "houses", {})
-    add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dy=-60, size=60, bg=YEL))
+    add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=60, bg=YEL))   # tag_overlap_check：左上の表にかかった → 右
     add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
-    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01g", src=PL.T_190 + 1.0, pos=(210, 150)))
+    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150)))   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
     add(PL.T_190B, s("09-07") - 0.05, "divide", {})
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
     add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(640, 300), icon="?"))
@@ -434,10 +434,10 @@ def elephants_sprite(t):
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
             D.ctext(d, (150 * ss, 80 * ss), "約 30 トン", D.font(50 * ss), (200, 90, 0))
-            D.ctext(d, (150 * ss, 150 * ss), "この機械", D.font(36 * ss), NAVY)
+            D.ctext(d, (150 * ss, 152 * ss), "この機械", D.font(46 * ss), NAVY)   # 0.8 倍にしたので、小さい字を大きく（720 の画面で 35 以上）
             D.ctext(d, (310 * ss, 100 * ss), "＝", D.font(64 * ss), NAVY)
             for k in range(n): elephant(d, (420 + k * 125) * ss, 92 * ss, 1.05 * ss, (120, 128, 140))
-            if n == 5: D.ctext(d, (670 * ss, 178 * ss), "ゾウ 5 頭分", D.font(40 * ss), NAVY)
+            if n == 5: D.ctext(d, (670 * ss, 180 * ss), "ゾウ 5 頭分", D.font(46 * ss), NAVY)
         _cache[key] = D.card(1010, 215, draw=dr)[0]   # 試しの絵：930 では「約 30 トン」が左にはみ出した
     return _cache[key]
 
@@ -476,7 +476,7 @@ def heat_layer(t, size, avoid):
     """08-08〜08-10：暑さのゆらゆら（橙のうすい波線が上へのぼる）。まるロボの体と、左上の表・右上の札にはかけない"""
     lay = Image.new("RGBA", size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for k in range(7):
-        x0 = 520 + k * 110; ph = (t * 0.6 + k * 0.37) % 1.0
+        x0 = 680 + k * 85; ph = (t * 0.6 + k * 0.37) % 1.0   # tag_overlap_check：左上の表にかかった → 620 から
         y0 = 520 - ph * 300; a = int(150 * math.sin(math.pi * ph))
         pts = [(x0 + 12 * math.sin((y0 - yy) / 18.0 + k), yy) for yy in range(int(y0), int(y0) - 120, -6)]
         if avoid and any(math.hypot(px - avoid[0], py - avoid[1]) < avoid[2] for px, py in pts): continue
@@ -611,11 +611,11 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 if any(q is None for q in qs): continue
                 col = (255, 255, 255, int(255 * a))
                 _dashed(dd, [(q[0], q[1]) for q in qs], col, 7, 22, 12)
-                cx_, cy_ = sum(q[0] for q in qs) / 4, sum(q[1] for q in qs) / 4
+                cx_, cy_ = (qs[0][0] + qs[3][0]) * 0.3 + (qs[1][0] + qs[2][0]) * 0.2, (qs[0][1] + qs[3][1]) * 0.3 + (qs[1][1] + qs[2][1]) * 0.2   # cover_check：まん中では、通路を歩くまるロボに札がかかった → 片側の棚へ寄せる
                 spr, off = tag_sprite("教室" if i < 2 else "半分", 46, WHITE); _paste(lay, spr, cx_, cy_, 1.0, a)
             base.alpha_composite(lay)
         elif kind == "elephants":
-            _paste(base, elephants_sprite(t), 640, 430, k, a)
+            _paste(base, elephants_sprite(t), 820, 345, k * 0.8, a)   # cover_check：まん中では左のまるロボを隠した → 0.8 倍で右上
         elif kind == "heat":
             q = where("maru_c", t); qt = where("maru_top", t)
             av = (q[0], q[1], abs(q[1] - qt[1]) + 30) if (q is not None and qt is not None) else None
@@ -629,7 +629,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if "tag" in p:
                 spr, off = tag_sprite(p["tag"][0], 52, p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
         elif kind == "houses":
-            _paste(base, houses_sprite(t), 640, 330, k, a)
+            _paste(base, houses_sprite(t), 1000, 345, k * 0.8, a)   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
         elif kind == "divide":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
             parts = divide_parts(t); sprs = []
@@ -640,7 +640,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             # 試しの絵：1 行では画面の左右からはみ出した → 1 行目「約 190 億個 ÷ 約 1 万 7 千本」、2 行目「＝ ？（約 109 万台）」
             for row, yy in ((sprs[:3], 280), (sprs[3:], 410)):
                 if not row: continue
-                tot = sum(x.width for x in row) + 4 * (len(row) - 1); x = 640 - tot / 2
+                tot = sum(x.width for x in row) + 4 * (len(row) - 1); x = 450 - tot / 2   # 文ごとの絵：まん中では驚くまるロボの顔を隠した → 左（まるロボは右）
                 for im in row:
                     _paste(base, im, x + im.width / 2, yy, 1.0, a); x += im.width + 4
     return base
