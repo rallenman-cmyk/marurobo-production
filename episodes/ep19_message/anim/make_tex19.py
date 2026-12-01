@@ -223,8 +223,38 @@ def friend_imgs():
         im.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "friend_%s.png" % kind))
 
 
+def japan_map():
+    """24-04〜25-07：日本の地図の板（形だけ。字なし）。海はうすい水色、陸は緑。形は overlays19.py の _JP（14-07 の小窓と同じ）を角を丸めて使う"""
+    import re, map19 as MP
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "overlays19.py"), encoding="utf-8").read()
+    i0 = src.index("\n_JP = [") + 7; dep = 0
+    for i1 in range(i0, len(src)):
+        dep += {"[": 1, "]": -1}.get(src[i1], 0)
+        if dep == 0: break
+    JP = eval(src[i0:i1 + 1])
+    W_ = 2400; Hm = int(W_ * (MP.LAT_B - MP.LAT_A) * MP.KY / ((MP.LON_B - MP.LON_A) * MP.KX))
+    im = Image.new("RGB", (W_, Hm), (176, 214, 238)); d = ImageDraw.Draw(im)
+    def px(lo, la): return ((lo - MP.LON_A) / (MP.LON_B - MP.LON_A) * W_, (MP.LAT_B - la) / (MP.LAT_B - MP.LAT_A) * Hm)
+    def smooth(pts, n=3):
+        for _ in range(n):
+            q = []
+            for i in range(len(pts)):
+                a, b = pts[i], pts[(i + 1) % len(pts)]
+                q += [(0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]), (0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1])]
+            pts = q
+        return pts
+    for poly in JP:
+        pp = [px(*q) for q in smooth(poly)]
+        d.polygon(pp, fill=(232, 238, 226), outline=None)                     # 海べ（うすい砂の色のふち）
+        d.line(pp + [pp[0]], fill=(214, 226, 206), width=18)
+    for poly in JP:
+        d.polygon([px(*q) for q in smooth(poly)], fill=(150, 196, 128))
+    im.save(os.path.join(OUT, "japan_map.png")); print("japan_map", im.size)
+
+
 router_maps()
 friend_imgs()
+japan_map()
 app_imgs()
 tag_imgs()
 stamp_img(); photo_img()
