@@ -1,0 +1,61 @@
+{
+ "created_at": "2026-12-01T15:33:11Z",
+ "created_by": "ai",
+ "from_version": "MARU-OLDPARTS-v1",
+ "to_version": "MARU-OLDPARTS-v2",
+ "project_id": "MARU-OLDPARTS",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u6ki9r48zc7nr",
+   "comment_rev": 1,
+   "explain": "8 通りの図を、組と組のすき間が丸 3 つの間より広くなるように並べ直しました（組と組のすき間 16 → 92）。図を横に広げたので、「3 つで 8 通り」「4 つで 16 通り」「5 つで 32 通り」の札は図の下に並べ、まるロボの頭にかからない所に置きました。",
+   "new_t": 147.3,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v2",
+   "original_t": 147.3,
+   "original_t_end": null,
+   "original_text": "8通りの並べ方の感覚少し広くして、近すぎて分かりにくい",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u7tzzdi5gke9j",
+   "comment_rev": 1,
+   "explain": "「80 年前の機械 ＝ 今のスマホ」の図を広げ（560 → 720）、「＝」が機械とスマホの絵に重ならないようにしました。",
+   "new_t": 168.0,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v2",
+   "original_t": 168,
+   "original_t_end": null,
+   "original_text": "イコールが重なってる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u8e8eia8xhnqz",
+   "comment_rev": 1,
+   "explain": "04-05「人の手のひらくらい」の手のひらの絵を消しました。昔のスイッチだけが映ります。",
+   "new_t": 191.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v2",
+   "original_t": 191.8,
+   "original_t_end": null,
+   "original_text": "人の手は写さなくていい",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u90o1uu6q2hth",
+   "comment_rev": 1,
+   "explain": "富士山を、線だけの形から、青い山の形に白い雪の絵にしました。「富士山（3,776 m）より高い」の札は、山にかからないよう図の下へ移しました。",
+   "new_t": 214.4,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v2",
+   "original_t": 214.4,
+   "original_t_end": null,
+   "original_text": "富士山の絵が分かりにくい",
+   "reason": ""
+  }
+ ]
+}

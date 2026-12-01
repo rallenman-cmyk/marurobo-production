@@ -48,12 +48,12 @@ def ev_list():
     add(wp("03-05", "オン") - 0.1, PL.T_CLICK2 - 0.05, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 下書きの点検：「カチッ」で出すと、声の「オン」より 3 秒早かった（答えを先に見せない）   # 下書きの点検：ボタンの上に置くと、乗ったまるロボの顔にかかった → 頭の上
     add(wp("03-06", "オフ") - 0.1, e("03-07") + 0.3, "tag", dict(text="オフ", obj="maru_top", dy=-70, size=60, bg=LGREY))
     add(PL.pat_t(0) - 0.05, e("03-10") + 0.4, "patterns", {})
-    add(PL.pat_t(7) + 0.1, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(1030, 104), size=56, bg=YEL))
+    add(PL.pat_t(7) + 0.1, e("03-10") + 0.4, "tag", dict(text="3 つで 8 通り", pos=(250, 248), size=52, bg=YEL))
     t4, t5 = PL.more_btn_times()[0][1], PL.more_btn_times()[1][1]
-    add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(200, 275), size=48))
-    add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1080, 275), size=48))
+    add(t4 + 0.2, e("03-10") + 0.4, "tag", dict(text="4 つで 16 通り", pos=(250, 330), size=48))   # まん中では、まるロボの頭にかかった（B03h）
+    add(t5 + 0.2, e("03-10") + 0.4, "tag", dict(text="5 つで 32 通り", pos=(1030, 248), size=48))
     add(wp("04-02", "何か") + 0.1, wp("04-02", "何か") + 1.8, "bubble", dict(obj="maru_top", icon="?"))
-    add(wp("04-05", "手のひら") - 0.1, e("04-05") + 0.5, "palm", dict(obj="tube"))
+    # v1 のコメント（191.8 秒「人の手は写さなくていい」）：手のひらの絵は出さない
     add(s("04-07") - 0.05, e("04-10") + 0.5, "sizefig", dict(t_small=wp("04-08", "100万分の1") - 0.1, t_goma=wp("04-09", "ゴマ") - 0.1,
                                                             t_tall=wp("04-10", "何キロメートル") - 0.2, t_fuji=wp("04-10", "富士山") - 0.1))
     for k, tt in enumerate(PL.T_ONOFF):
@@ -217,11 +217,12 @@ def patterns_sprite(n):
         def dr(d, W_, H_, ss, img):
             for k in range(n):
                 # v1 の確認役：幅 390px で丸が 6px ほど。2 回目：13px でもまだ小さい → 4 つずつ 2 段にして半径 26
-                pat = PL.PATTERNS[k]; x0 = (52 + (k % 4) * 188) * ss; cy = (52 + (k // 4) * 72) * ss
+                # v1 のコメント（147.3 秒「8通りの並べ方の間隔少し広くして、近すぎて分かりにくい」）：組と組のすき間 16 → 92（丸 3 つの間 56 より広く）
+                pat = PL.PATTERNS[k]; x0 = (56 + (k % 4) * 268) * ss; cy = (50 + (k // 4) * 74) * ss
                 for j in range(3):
-                    x = x0 + j * 60 * ss
-                    d.ellipse((x - 26 * ss, cy - 26 * ss, x + 26 * ss, cy + 26 * ss), fill=(242, 169, 0) if pat[j] else LGREY, outline=GREY, width=3 * ss)   # 3 回目の確認役：ボタンの色（だいだいに近い黄）と合わせる
-        _cache[key] = D.card(780, 176, draw=dr)[0]
+                    x = x0 + j * 58 * ss
+                    d.ellipse((x - 25 * ss, cy - 25 * ss, x + 25 * ss, cy + 25 * ss), fill=(242, 169, 0) if pat[j] else LGREY, outline=GREY, width=3 * ss)   # 3 回目の確認役：ボタンの色（だいだいに近い黄）と合わせる
+        _cache[key] = D.card(1110, 172, draw=dr)[0]
     return _cache[key]
 
 
@@ -255,10 +256,17 @@ def sizefig_sprite(t, p):
     gx = W_ // 4; gy = H_ - 30
     tall = 0.0 if t < p["t_tall"] else min(1.0, (t - p["t_tall"]) / 1.4)
     th = 130 + 220 * tall; tw = 46 - 16 * tall
-    if t >= p["t_tall"]:                                                       # 富士山の線（形だけ）
-        fx = gx + 90; fh = 270
-        d.line([((fx - 110) * S, gy * S), ((fx - 30) * S, (gy - fh) * S), ((fx + 30) * S, (gy - fh) * S), ((fx + 110) * S, gy * S)], fill=(120, 140, 170), width=5 * S)
-        d.line([((fx - 30) * S, (gy - fh) * S), ((fx - 12) * S, (gy - fh + 30) * S), ((fx + 8) * S, (gy - fh + 12) * S), ((fx + 30) * S, (gy - fh) * S)], fill=(200, 215, 235), width=4 * S)
+    if t >= p["t_tall"]:                                                       # 富士山（v1 のコメント 214.4 秒「富士山の絵が分かりにくい」：線だけ → 青い山の形に白い雪と名前）
+        fx = gx + 120; fh = 270; bw = 150; tw_ = 34
+        d.polygon([((fx - bw) * S, gy * S), ((fx - tw_) * S, (gy - fh) * S), ((fx + tw_) * S, (gy - fh) * S), ((fx + bw) * S, gy * S)], fill=(84, 120, 178))
+        sh = 80; sx = tw_ + (bw - tw_) * sh / fh                               # 雪：上から 80 のところまで、ぎざぎざに
+        pts = [((fx - tw_) * S, (gy - fh) * S), ((fx + tw_) * S, (gy - fh) * S), ((fx + sx) * S, (gy - fh + sh) * S)]
+        for k_ in range(5):
+            xx = fx + sx - (2 * sx) * (k_ + 1) / 6; yy = gy - fh + (sh - 26 if k_ % 2 == 0 else sh + 4)
+            pts.append((xx * S, yy * S))
+        pts.append(((fx - sx) * S, (gy - fh + sh) * S))
+        d.polygon(pts, fill=(255, 255, 255))
+
     d.rounded_rectangle(((gx - tw / 2) * S, (gy - th) * S, (gx + tw / 2) * S, gy * S), int(tw / 2 * S), fill=(255, 214, 170), outline=ORANGE, width=5 * S)
     d.rectangle(((gx - tw / 2 - 6) * S, (gy - 18) * S, (gx + tw / 2 + 6) * S, gy * S), fill=(40, 44, 52))
     # 右：今のスイッチ（輪と点）→ 小さくなる → ゴマ 1 つぶ
@@ -324,7 +332,7 @@ def same_sprite(t, p):
                 d.rounded_rectangle((px - 42 * ss, 46 * ss, px + 42 * ss, 186 * ss), 12 * ss, fill=(120, 170, 230))
                 D.ctext(d, (px, 222 * ss), "今のスマホ", f, TEAL_D)
             if key[2]: D.ctext(d, (W_ / 2, 115 * ss), "＝", D.font(100 * ss), NAVY)
-        _cache[key] = D.card(560, 250, draw=dr)[0]
+        _cache[key] = D.card(720, 250, draw=dr)[0]      # v1 のコメント（168 秒「イコールが重なってる」）：560 では「＝」が機械とスマホの絵に重なった → 720
     return _cache[key]
 
 
@@ -426,7 +434,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, title_sprite(), 640, 150, k, a)   # v1 の cover_check：大きく写るまるロボの頭にかかった → 上
         elif kind == "patterns":
             n = sum(1 for j in range(8) if t >= PL.pat_t(j) - 0.02)
-            if n: _paste(base, patterns_sprite(n), 420, 104, 1.0, a)   # 「3 つで 8 通り」の札（右はしで 1030 に寄せられる）と重ねない   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
+            if n: _paste(base, patterns_sprite(n), 640, 96, 1.0, a)   # v1 のコメントで横に広げた → まん中。「◯つで◯通り」の札は図の下に並べる   # 下書きの点検：下（y 470）では、まるロボの目にかかった → 上
         elif kind == "palm":
             q = where(p["obj"], t)
             if q is None: continue
@@ -439,7 +447,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if t >= p["t_goma"]:
                 spr, off = tag_sprite("ゴマ 1 つぶ", 44, WHITE); _paste(base, spr, 925, 450, 1.0, a)
             if t >= p["t_fuji"]:
-                spr, off = tag_sprite("富士山（3,776 m）より高い", 44, YEL); _paste(base, spr, 355, 455, 1.0, a)   # 試しの札：伸びた筒の先を隠した → 下へ
+                spr, off = tag_sprite("富士山（3,776 m）より高い", 40, YEL); _paste(base, spr, 400, 520, 1.0, a)   # v1 のコメントで富士山を色の山にした → 山にかからないよう、図の下の外へ   # 試しの札：伸びた筒の先を隠した → 下へ
         elif kind == "ratio":
             spr = ratio_sprite(t, p["rows"]); q = where("maru_c", t); qt = where("maru_top", t)
             # v1 の 3 秒ごとの点検：左上に固定すると、カットによってまるロボの顔にかかった → まるロボのいない側。
@@ -450,7 +458,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 cx = 20 + 220 if (q[0] - r) > (1280 - (q[0] + r)) else 1260 - 220   # 表の白い所は幅 440（spr.width は影のふちを含む）
             _paste(base, spr, cx, 40 + spr.height / 2, 1.0, a)   # 下書きの点検：まん中では、奥のまるロボと札に重なった → 左上
         elif kind == "same":
-            _paste(base, same_sprite(t, p), 960, 170, k, a)
+            _paste(base, same_sprite(t, p), 900, 170, k, a)
         elif kind == "neq":
             _paste(base, neq_sprite(t, p), 940, 165, k, a)   # v1 の cover_check：まん中では、まるロボを隠した → 右上
             if t >= p["t_x"]:
