@@ -996,13 +996,13 @@ def ch4(M, gl, cab, ph):
     # ---- 11：空から見る機械の四角（上から見た模様。1 万台・10 万台・109 万台で広がる）
     fm, ftx, fnt, fb = _img_mat("c4_field", "machines_top.png", rough=0.6, coords=origin,
                                 scale=(1 / PL.C4_DX, 1 / PL.C4_DY, 1), loc=(-(PL.MC_X - PL.C4_DX / 2) / PL.C4_DX, -(PL.MOUTH_Y + 0.05 - PL.C4_DY) / PL.C4_DY, 0))
-    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#999EA6")[:3], 1.0)   # 遠くでは模様の平均の色（細かい模様がちらつかないよう）
+    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#7A8089")[:3], 1.0)   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
     fnt.links.new(ftx.outputs["Color"], mxf.inputs[6]); fnt.links.new(mxf.outputs[2], fb.inputs["Base Color"])
     fac_keys(mxf.inputs["Factor"], [(-100.0, 0.0), (PL.T_10M + 1.0, 0.0), (PL.T_10M + 3.0, 1.0)])
     field = plane(fm, (PL.SQ_C[0], PL.SQ_C[1], 0.03), (1.0, 1.0))
     S1, S2, S3 = PL.SQ_SIDE["1m"], PL.SQ_SIDE["10m"], PL.SQ_SIDE["109m"]
     for t_, sd in ((-100.0, 480.0), (PL.T_1M - 0.05, 480.0), (PL.T_1M + 0.55, S1), (PL.T_10M - 0.05, S1), (PL.T_10M + 0.55, S2), (PL.T_109M - 0.05, S2), (PL.T_109M + 0.55, S3)):
-        key(field, "scale", t_, (sd, sd, 1.0))
+        key(field, "scale", t_, (sd / 2, sd / 2, 1.0))     # plane() は大きさ÷2 を scale にする（試しの絵：四角が 2 倍の大きさだった）
     vis(field, PL.T_1M - 0.06, PL.T_DOWN1 - 1.0)
     ev(PL.T_1M, "swish", 0.3, ""); ev(PL.T_10M, "swish", 0.3, "")
     # ---- 12-06：山手線の輪（黄緑の光る線でなぞる）と、輪の中をうすく塗る

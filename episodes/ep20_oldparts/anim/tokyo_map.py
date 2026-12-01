@@ -113,7 +113,7 @@ def machines_top():
     k = 24; W_, H_ = int(CELL[0] * k), int(CELL[1] * k)
     im = Image.new("RGB", (W_, H_), (236, 238, 240)); d = ImageDraw.Draw(im)
     x0, x1 = 0.25 * k, (0.25 + 9.0) * k; yb, yt = H_ - 0.05 * k, H_ - (0.05 + 17.5) * k   # 口が上（+y）
-    d.rectangle((x0, yt, x1, yb), fill=(170, 176, 184))                                     # 中の床（棚の影でやや暗い）
+    d.rectangle((x0, yt, x1, yb), fill=(128, 134, 142))                                     # 中の床（棚の影で暗い。試しの絵：うすいと機械に見えなかった）
     wall = 0.5 * k; c = (42, 46, 53)
     d.rectangle((x0, yt, x0 + wall, yb), fill=c); d.rectangle((x1 - wall, yt, x1, yb), fill=c); d.rectangle((x0, yb - wall, x1, yb), fill=c)
     for j in range(5): d.line((x0, yt + (j + 0.5) * 3.5 * k, x1, yt + (j + 0.5) * 3.5 * k), fill=(36, 50, 79), width=2)   # 上を渡る線のたば
