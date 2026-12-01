@@ -189,17 +189,18 @@ def ev_list():
     # 7章（S20〜S23）
     add(s("20-03") - 0.05, e("20-03") + 0.4, "pip", dict(f="ftants", t_hl=wp("20-03", "どのアンテナ") - 0.1))
     add(s("20-04") - 0.05, e("20-04") + 0.4, "pip", dict(f="ftsig", t0=s("20-04") + 0.5, t_ph=wp("20-04", "知らせて") - 0.4))
+    add(wp("20-06", "友だち") - 0.1, e("20-06") + 0.4, "pip", dict(f="ftarrive", t0=wp("20-06", "友だち"), t_arr=wp("20-06", "到着") - 0.1))   # v9 の点検：窓に入ったあと、家だけが 7 秒映った → 家の中のスマホに着く所を小窓で
     add(FTT["tf1"] - 0.6, FTT["tf1"] + 1.0, "bubble", dict(obj="maru_top", icon="!"))
     add(s("20-06") - 0.05, e("20-06") + 0.3, "clockbig", {})
     add(s("21-04") - 0.05, e("21-04") + 0.3, "clockbig", {})
     add(s("22-01") + 1.0, e("22-01") + 0.4, "tag", dict(text="※ 2,000 個を、16 個にして見せています", pos=(640, 470), size=44))
     for n in range(1, 17):
         if n == 11: continue
-        add(wp("22-03", "番号") - 0.1, e("22-05") + 0.4, "tag", dict(obj="o%d" % n, text=str(n), size=48, dy=-30))
+        add(wp("22-03", "番号") - 0.1, e("22-05") + 0.4, "tag", dict(obj="o%d" % n, text=str(n), size=48, dy=-30, strict=True))
     add(wp("22-06", "すき間") + 0.3, wp("22-06", "すき間") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("22-07", "とんでいる") - 0.1, e("22-07") + 0.4, "tag", dict(text="10 → □ → 12", pos=(640, 470), size=56, bg=YEL))
     add(wp("22-09", "そんな知らせ") - 0.1, e("22-09") + 0.4, "tag", dict(text="11 番を、もう 1 回", pos=(640, 470), size=52, bg=YEL))
-    add(s("22-10") + 0.2, e("22-10") + 0.4, "tag", dict(obj="o11", text="11", size=48, dy=-30))
+    add(s("22-10") + 0.2, e("22-10") + 0.4, "tag", dict(obj="o11", text="11", size=48, dy=-30, strict=True))
     add(wp("22-11", "0.03秒") - 0.1, e("22-11") + 0.4, "tag", dict(text="おくれ：約 0.03 秒", pos=(640, 470), size=52, bg=YEL))
     add(s("22-13") - 0.05, e("22-13") + 0.4, "pip", dict(f="kakeranum", t0=s("22-13"), t_go=wp("22-13", "元どおり") - 0.2))
     return E
@@ -249,6 +250,7 @@ def sfx_list():
     for k in range(2): L.append((s("20-04") + 0.5 + k * 1.4 + 0.9, "pop", 0.18))
     L.append((wp("22-07", "とんでいる") - 0.1, "pop", 0.25)); L.append((wp("22-09", "そんな知らせ") - 0.1, "pop", 0.25)); L.append((wp("22-11", "0.03秒") - 0.1, "pop", 0.25))
     L.append((s("22-13"), "pop", 0.25)); L.append((wp("22-03", "番号") - 0.1, "pi", 0.2))
+    L.append((wp("20-06", "友だち") - 0.1, "pop", 0.25)); L.append((wp("20-06", "到着") - 0.1, "shimmer", 0.25))   # 家の中のスマホに着く小窓
     L.append((s("19-05"), "pop", 0.25)); L.append((wp("19-05", "入れかわる") - 0.1, "pi", 0.25)); L.append((s("19-06"), "pop", 0.25))
     return L
 
@@ -471,6 +473,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 q = where(p["obj"], t)
                 if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue
                 cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
+                if p.get("strict") and (q[1] + p.get("dy", -120) < 40 or (cx > 900 and cy < 320)): continue   # 物に付ける番号の札（v9 の点検）：物が画面の上に出たとき、はしに寄せて出すと別の物の札に見えた・時計や地図に重なった → 出さない
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
             cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
             _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
@@ -1330,6 +1333,29 @@ def pip_kakeranum(t, p):
     return _done(im)
 
 
+def pip_ftarrive(t, p):
+    """20-06：家の中。窓から入った青緑の包みが、机の上の友だちのスマホに入り、画面が光る"""
+    im, d = _cv((236, 244, 250))
+    d.polygon([(90, 200), (544, 30), (998, 200)], fill=(196, 84, 70))                      # 屋根
+    d.rectangle((130, 200, 958, 580), fill=(250, 238, 214), outline=(170, 140, 110), width=8)   # 家の中（切って見せる）
+    d.rectangle((130, 280, 150, 440), fill=(190, 228, 246))                                 # 左の壁の窓
+    d.rectangle((560, 470, 900, 490), fill=(150, 110, 80)); d.rectangle((590, 490, 610, 580), fill=(150, 110, 80)); d.rectangle((850, 490, 870, 580), fill=(150, 110, 80))   # 机
+    px, py = 730, 380
+    u = min(1.0, max(0.0, (t - p["t0"]) / max(0.3, p["t_arr"] - p["t0"]))); us = u * u * (3 - 2 * u)
+    lit = t >= p["t_arr"]
+    w_, h_ = 100, 180
+    d.rounded_rectangle((px - w_ / 2, py - h_ / 2, px + w_ / 2, py + h_ / 2), radius=18, fill=NAVY)
+    d.rounded_rectangle((px - w_ / 2 + 8, py - h_ / 2 + 14, px + w_ / 2 - 8, py + h_ / 2 - 14), radius=6, fill=(255, 255, 255) if lit else (90, 100, 120))
+    if lit:
+        r0 = 70 + min(1.0, (t - p["t_arr"]) / 0.5) * 60
+        d.ellipse((px - r0, py - r0, px + r0, py + r0), outline=(63, 217, 200), width=8)
+        st = _img("stamp_screw.png").resize((72, 72)); im.paste(st, (px - 36, py - 36), st)
+    else:
+        qx = 60 + (px - 60) * us; qy = 360 + (py - 360) * us - 80 * math.sin(math.pi * us)
+        d.rectangle((qx - 26, qy - 26, qx + 26, qy + 26), fill=(63, 200, 185), outline=NAVY, width=4)   # 青緑の包み
+    return _done(im)
+
+
 def _ftmap(d, v):
     """「いまここ」の地図（7章）：光の線 → 携帯の会社の建物 → 塔 → 友だちの家。赤い点＝青緑の包み"""
     x, y = v
@@ -1344,5 +1370,5 @@ def _ftmap(d, v):
     px_, py_ = X(x), Y(y); d.ellipse((px_ - 28, py_ - 28, px_ + 28, py_ + 28), fill=RED, outline=WHITE, width=8)
 
 
-PIPS = dict(ftants=pip_ftants, ftsig=pip_ftsig, kakeranum=pip_kakeranum, photosent=pip_photosent, size3m=pip_size3m, pk480=pip_pk480, slice=pip_slice, kakera=pip_kakera, order=pip_order, kakeraq=pip_kakeraq, tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
+PIPS = dict(ftarrive=pip_ftarrive, ftants=pip_ftants, ftsig=pip_ftsig, kakeranum=pip_kakeranum, photosent=pip_photosent, size3m=pip_size3m, pk480=pip_pk480, slice=pip_slice, kakera=pip_kakera, order=pip_order, kakeraq=pip_kakeraq, tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
             sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)
