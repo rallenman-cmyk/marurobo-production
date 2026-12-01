@@ -996,7 +996,7 @@ def ch4(M, gl, cab, ph):
     # ---- 11：空から見る機械の四角（上から見た模様。1 万台・10 万台・109 万台で広がる）
     fm, ftx, fnt, fb = _img_mat("c4_field", "machines_top.png", rough=0.6, coords=origin,
                                 scale=(1 / PL.C4_DX, 1 / PL.C4_DY, 1), loc=(-(PL.MC_X - PL.C4_DX / 2) / PL.C4_DX, -(PL.MOUTH_Y + 0.05 - PL.C4_DY) / PL.C4_DY, 0))
-    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#7A8089")[:3], 1.0)   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
+    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#6E747C")[:3], 1.0)   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
     fnt.links.new(ftx.outputs["Color"], mxf.inputs[6]); fnt.links.new(mxf.outputs[2], fb.inputs["Base Color"])
     fac_keys(mxf.inputs["Factor"], [(-100.0, 0.0), (PL.T_10M + 1.0, 0.0), (PL.T_10M + 3.0, 1.0)])
     field = plane(fm, (PL.SQ_C[0], PL.SQ_C[1], 0.03), (1.0, 1.0))
@@ -1116,7 +1116,7 @@ def cam_d12c(t):
 
 def cam_d12d(t):
     a = math.radians(0.8 * (t - s("12-07")) - 4.0)
-    return (PL.SQ_C[0] + 17000.0 * math.sin(a), PL.SQ_C[1] - 17000.0 * math.cos(a), 15000.0), (PL.SQ_C[0], PL.SQ_C[1] + 1500.0, 0.0)
+    return (PL.SQ_C[0] + 17000.0 * math.sin(a), PL.SQ_C[1] - 17000.0 * math.cos(a), 15000.0), (PL.SQ_C[0], PL.SQ_C[1] - 2500.0, 0.0)   # 下書きの一覧：四角の手前が字幕の帯に入った → 見る点を手前に
 
 
 RUN_RANGES = []

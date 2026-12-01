@@ -107,10 +107,10 @@ def ev_list():
     add(wp("12-05", "約180平方キロメートル") - 0.1, e("12-05") + 0.4, "tag", dict(text="約 180 平方 km", obj="sq_c", dy=0, size=56, bg=YEL))
     add(PL.T_YAMA + 0.2, e("12-06") + 0.4, "tag", dict(text="山手線", obj="yama_n", dy=-50, size=48, bg=(139, 210, 58), fg=NAVY))
     add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="山手線の内側の 約 3 倍", pos=(640, 236), size=50, bg=YEL))
-    add(wp("12-07", "約2,900万トン") - 0.1, e("12-08") + 0.4, "tag", dict(text="重さ 約 2,900 万トン", pos=(330, 236), size=52, bg=WHITE))
+    add(wp("12-07", "約2,900万トン") - 0.1, e("12-08") + 0.4, "tag", dict(text="重さ 約 2,900 万トン", pos=(270, 150), size=52, bg=WHITE))
     add(wp("12-08", "スカイツリー") - 0.1, e("12-08") + 0.4, "skytree", dict(t_x=wp("12-08", "約800倍") - 0.05))
     add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="スマホ 1 台", obj="phone", pos=(250, 150), size=48, bg=TEAL))
-    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(980, 300), size=48, bg=ORANGE))
+    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(1010, 330), size=48, bg=ORANGE))   # 下書きの一覧：「スイッチの数は 同じ」に重なった
     add(wp("13-04", "同じ数") - 0.1, e("13-04") + 0.4, "tag", dict(text="スイッチの数は 同じ", pos=(640, 236), size=52, bg=YEL))
     add(s("13-05") + 0.5, e("13-05") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     return E
@@ -571,11 +571,11 @@ def skytree_sprite(t, p):
     key = ("sky", t >= p["t_x"])
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            skytree(d, 80 * ss, 250 * ss, 230 * ss)
-            D.ctext(d, (80 * ss, 280 * ss), "スカイツリー", D.font(34 * ss), NAVY)
-            D.ctext(d, (250 * ss, 110 * ss), "の鉄", D.font(46 * ss), NAVY)
-            if key[1]: D.ctext(d, (250 * ss, 190 * ss), "× 約 800", D.font(60 * ss), D.ORANGE)
-        _cache[key] = D.card(380, 310, draw=dr)[0]
+            skytree(d, 120 * ss, 215 * ss, 190 * ss)
+            D.ctext(d, (120 * ss, 245 * ss), "スカイツリー", D.font(34 * ss), NAVY)      # 下書きの一覧：左で字が切れた → 塔と字を右へ
+            D.ctext(d, (300 * ss, 90 * ss), "の鉄", D.font(46 * ss), NAVY)
+            if key[1]: D.ctext(d, (300 * ss, 170 * ss), "× 約 800", D.font(60 * ss), D.ORANGE)
+        _cache[key] = D.card(430, 270, draw=dr)[0]
     return _cache[key]
 
 
@@ -599,7 +599,7 @@ def clock_sprite(on):
             d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=NAVY, width=6 * ss)
             d.line((cx, cy, cx, cy - r * 0.7), fill=NAVY, width=5 * ss); d.line((cx, cy, cx + r * 0.55, cy + r * 0.25), fill=NAVY, width=5 * ss)
             d.text((130 * ss, cy), "歩いて" + (" 3 時間近く" if on else ""), font=D.font(46 * ss), fill=NAVY, anchor="lm")
-        _cache[key] = D.card(470, 110, draw=dr)[0]
+        _cache[key] = D.card(560, 110, draw=dr)[0]   # 下書きの一覧：470 では「近く」が切れた
     return _cache[key]
 
 
@@ -794,19 +794,19 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             sc_ = 170 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 10, im.height + 10), (255, 255, 255, 255)); card.alpha_composite(im, (5, 5))
             _paste(base, card, 1270 - card.width / 2, SUB_TOP - 12 - card.height / 2, k, a)
-            spr, off = tag_sprite("まるロボ（もとの大きさ）", 34, NAVY, WHITE); _paste(base, spr, 1270 - card.width / 2, SUB_TOP - 12 - card.height - 26, k, a)
+            spr, off = tag_sprite("まるロボ（もとの大きさ）", 34, NAVY, WHITE); _paste(base, spr, min(1270 - card.width / 2, 1265 - spr.width / 2), SUB_TOP - 12 - card.height - 26, k, a)   # 下書きの一覧：札が画面の右で切れた
         elif kind == "sqdims":                    # 12-03：四角の上の辺・左の辺に寸法の矢印と「約 13.5 km」
             qs = [where("sq%d" % i, t) for i in range(4)]
             if any(q is None for q in qs): continue
             dd = ImageDraw.Draw(base); col = (255, 201, 40, int(255 * a))
             o = 22
-            _arrow2(dd, (qs[3][0], qs[3][1] - o), (qs[2][0], qs[2][1] - o), col); _arrow2(dd, (qs[0][0] - o, qs[0][1]), (qs[3][0] - o, qs[3][1]), col)
+            _arrow2(dd, (qs[3][0], qs[3][1] + 8), (qs[2][0], qs[2][1] + 8), col); _arrow2(dd, (qs[0][0] - o, qs[0][1]), (qs[3][0] - o, qs[3][1]), col)
             spr, off = tag_sprite("約 13.5 km", 44, YEL)
-            _paste(base, spr, (qs[3][0] + qs[2][0]) / 2, (qs[3][1] + qs[2][1]) / 2 - o - 34, k, a)
+            _paste(base, spr, (qs[3][0] + qs[2][0]) / 2, (qs[3][1] + qs[2][1]) / 2 + 40, k, a)   # 下書きの一覧：上の辺の外では右上の数の札に重なった → 辺の内側
             _paste(base, spr, max(spr.width / 2 + 10, (qs[0][0] + qs[3][0]) / 2 - o - spr.width / 2 - 6), (qs[0][1] + qs[3][1]) / 2, k, a)
         elif kind == "walker":
             base.alpha_composite(walker_layer(t, p, base.size, where))
-            spc = clock_sprite(t >= p["t_clock"]); _paste(base, spc, 20 + spc.width / 2, 236, k, a)
+            spc = clock_sprite(t >= p["t_clock"]); _paste(base, spc, 20 + spc.width / 2, 170, k, a)   # 下書きの一覧：左の「約 13.5 km」に重なった → 上
         elif kind == "skytree":
-            spr = skytree_sprite(t, p); _paste(base, spr, 20 + spr.width / 2, 300 + spr.height / 2 - 40, k, a)
+            spr = skytree_sprite(t, p); _paste(base, spr, 20 + spr.width / 2, 390, k, a)   # 下書きの一覧：字幕の帯にかかった → 上
     return base

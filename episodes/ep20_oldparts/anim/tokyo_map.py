@@ -111,9 +111,9 @@ CELL = (9.5, 17.6)      # 機械 1 台の区画（9 m × 17.5 m ＋ すき間）
 def machines_top():
     """機械を上から見た模様（1 枚＝区画 1 つ。くり返して貼る）：黒い U の字の棚（口は +y＝絵の上）・中の床・すき間の白い床"""
     k = 24; W_, H_ = int(CELL[0] * k), int(CELL[1] * k)
-    im = Image.new("RGB", (W_, H_), (236, 238, 240)); d = ImageDraw.Draw(im)
+    im = Image.new("RGB", (W_, H_), (150, 156, 164)); d = ImageDraw.Draw(im)   # すき間（下書きの一覧：模様が本物の機械の並びより明るく、1,000 台の所とちがって見えた → 暗く）
     x0, x1 = 0.25 * k, (0.25 + 9.0) * k; yb, yt = H_ - 0.05 * k, H_ - (0.05 + 17.5) * k   # 口が上（+y）
-    d.rectangle((x0, yt, x1, yb), fill=(128, 134, 142))                                     # 中の床（棚の影で暗い。試しの絵：うすいと機械に見えなかった）
+    d.rectangle((x0, yt, x1, yb), fill=(104, 110, 118))                                     # 中の床（棚の影で暗い。試しの絵：うすいと機械に見えなかった）
     wall = 0.5 * k; c = (42, 46, 53)
     d.rectangle((x0, yt, x0 + wall, yb), fill=c); d.rectangle((x1 - wall, yt, x1, yb), fill=c); d.rectangle((x0, yb - wall, x1, yb), fill=c)
     for j in range(5): d.line((x0, yt + (j + 0.5) * 3.5 * k, x1, yt + (j + 0.5) * 3.5 * k), fill=(36, 50, 79), width=2)   # 上を渡る線のたば
