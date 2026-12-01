@@ -1,11 +1,11 @@
-﻿# まるロボ 19本目「送ったメッセージに乗れたら」：PC の本番描画（3D の 99 カット・合わせて 18391 コマ。承認ずみの章：本編 0.00〜682.50 秒）
+﻿# まるロボ 19本目「送ったメッセージに乗れたら」：PC の本番描画（3D の 16 カット・合わせて 2880 コマ。承認ずみの章：本編 682.30〜788.70 秒）
 #   使い方：PowerShell に README_PC.md の 1 行を貼って Enter
 #   同時に描く本数：最後に -Workers 2 のように付ける（既定 3、1〜4）
 #   一部だけ描く：最後に -Only B12e,I35 のように付ける（カットの名前をカンマで区切る）
 #   描く細かさ：-Samples 24（既定。光の跳ね返りを減らす --fast と合わせて、48 の約 3 倍速い）。大きくすると、きれいになるが時間がかかる
 #   途中で止まったり窓を閉じたりしても、同じ行をもう一度走らせれば、できている所は飛ばして続きから描く
 #   描いているあいだ、PC がスリープしないようにする（画面は消えてもよい。ノート PC は電源につなぎ、ふたは閉じない）
-#   終わると、送るファイルだけを C:\marurobo\marurobo_render\ep19_v1 にまとめる。Google ドライブ（パソコン版）があれば、そこへもコピーする
+#   終わると、送るファイルだけを C:\marurobo\marurobo_render\ep19_v2 にまとめる。Google ドライブ（パソコン版）があれば、そこへもコピーする
 #   （9本目の手順と同じ作り。19本目の 3D の中の絵（スマホの画面・基板・札・スタンプ・機械の上の地図）は anim/tex19 の PNG を使う）
 param([string]$Only = "", [string]$Blender = "", [int]$Workers = 3, [int]$Worker = 0, [int]$Samples = 24)
 $ErrorActionPreference = "Continue"
@@ -16,108 +16,25 @@ $env:TEX19 = Join-Path $anim "tex19"   # スマホの画面・基板・札・ス
 $root = "C:\marurobo"
 if (-not (Test-Path $root)) { $root = Split-Path -Parent $kit }
 $JOBS = @(
-  @("A01", 216, "scenes19.py"),
-  @("A01b", 142, "scenes19.py"),
-  @("A01c", 104, "scenes19.py"),
-  @("A01d", 182, "scenes19.py"),
-  @("A01d2", 69, "scenes19.py"),
-  @("A01e", 126, "scenes19.py"),
-  @("A02", 192, "scenes19.py"),
-  @("A02b", 108, "scenes19.py"),
-  @("A02c", 116, "scenes19.py"),
-  @("A02d", 145, "scenes19.py"),
-  @("A02e", 145, "scenes19.py"),
-  @("A02e2", 108, "scenes19.py"),
-  @("A02e3", 138, "scenes19.py"),
-  @("A02f", 95, "scenes19.py"),
-  @("A02g", 123, "scenes19.py"),
-  @("A03", 204, "scenes19.py"),
-  @("A03b", 116, "scenes19.py"),
-  @("A03b2", 164, "scenes19.py"),
-  @("A03b3", 132, "scenes19.py"),
-  @("A03c", 233, "scenes19.py"),
-  @("B04", 202, "scenes19.py"),
-  @("B04b", 188, "scenes19.py"),
-  @("B04c", 96, "scenes19.py"),
-  @("B04d", 168, "scenes19.py"),
-  @("B04e", 136, "scenes19.py"),
-  @("B04e2", 197, "scenes19.py"),
-  @("B04e3", 195, "scenes19.py"),
-  @("B04e4", 148, "scenes19.py"),
-  @("B04e5", 156, "scenes19.py"),
-  @("B04f", 217, "scenes19.py"),
-  @("B04f2", 155, "scenes19.py"),
-  @("B04g", 157, "scenes19.py"),
-  @("B05", 146, "scenes19.py"),
-  @("B05a", 199, "scenes19.py"),
-  @("B05b", 183, "scenes19.py"),
-  @("B05c", 127, "scenes19.py"),
-  @("B05d", 148, "scenes19.py"),
-  @("B05e", 126, "scenes19.py"),
-  @("B05f", 176, "scenes19.py"),
-  @("B05f2", 132, "scenes19.py"),
-  @("B05g", 157, "scenes19.py"),
-  @("B05h", 136, "scenes19.py"),
-  @("B06", 138, "scenes19.py"),
-  @("B06a", 105, "scenes19.py"),
-  @("B06a2", 150, "scenes19.py"),
-  @("B06a3", 204, "scenes19.py"),
-  @("B06b", 81, "scenes19.py"),
-  @("B06c", 181, "scenes19.py"),
-  @("B06d", 228, "scenes19.py"),
-  @("B07", 157, "scenes19.py"),
-  @("B07a", 135, "scenes19.py"),
-  @("B07a2", 128, "scenes19.py"),
-  @("B07a3", 165, "scenes19.py"),
-  @("B07b", 141, "scenes19.py"),
-  @("B08", 90, "scenes19.py"),
-  @("C08", 152, "scenes19.py"),
-  @("C08a", 164, "scenes19.py"),
-  @("C08b", 95, "scenes19.py"),
-  @("C08c", 49, "scenes19.py"),
-  @("C08d", 94, "scenes19.py"),
-  @("C08e", 224, "scenes19.py"),
-  @("C08f", 123, "scenes19.py"),
-  @("C08g", 159, "scenes19.py"),
-  @("D09", 216, "scenes19.py"),
-  @("D09c", 118, "scenes19.py"),
-  @("D09d", 119, "scenes19.py"),
-  @("D09e", 92, "scenes19.py"),
-  @("D09f", 178, "scenes19.py"),
-  @("D09g", 98, "scenes19.py"),
-  @("D09h", 179, "scenes19.py"),
-  @("D09i", 535, "scenes19.py"),
-  @("D09j", 209, "scenes19.py"),
-  @("D09k", 339, "scenes19.py"),
-  @("D10", 59, "scenes19.py"),
-  @("E10", 227, "scenes19.py"),
-  @("E10b", 160, "scenes19.py"),
-  @("E10c", 404, "scenes19.py"),
-  @("E10d", 545, "scenes19.py"),
-  @("F11", 107, "scenes19.py"),
-  @("F11b", 162, "scenes19.py"),
-  @("F11c", 130, "scenes19.py"),
-  @("F11d", 417, "scenes19.py"),
-  @("G12", 140, "scenes19.py"),
-  @("G12b", 198, "scenes19.py"),
-  @("G12c", 332, "scenes19.py"),
-  @("G12e", 116, "scenes19.py"),
-  @("G12h", 320, "scenes19.py"),
-  @("G13", 248, "scenes19.py"),
-  @("G13b", 110, "scenes19.py"),
-  @("G13c", 214, "scenes19.py"),
-  @("G13d", 69, "scenes19.py"),
-  @("G13e", 497, "scenes19.py"),
-  @("G13f", 221, "scenes19.py"),
-  @("G14", 279, "scenes19.py"),
-  @("G14b", 241, "scenes19.py"),
-  @("G14c", 178, "scenes19.py"),
-  @("G14d", 614, "scenes19.py"),
-  @("G14e", 130, "scenes19.py"),
-  @("G14f", 824, "scenes19.py")
+  @("H15", 115, "scenes19.py"),
+  @("H15b", 97, "scenes19.py"),
+  @("H15c", 141, "scenes19.py"),
+  @("H15d", 224, "scenes19.py"),
+  @("H15e", 125, "scenes19.py"),
+  @("H15f", 348, "scenes19.py"),
+  @("H15g", 154, "scenes19.py"),
+  @("H15h", 175, "scenes19.py"),
+  @("H16", 287, "scenes19.py"),
+  @("H16b", 248, "scenes19.py"),
+  @("H16c", 145, "scenes19.py"),
+  @("H17", 145, "scenes19.py"),
+  @("H17b", 160, "scenes19.py"),
+  @("H17c", 160, "scenes19.py"),
+  @("H17d", 143, "scenes19.py"),
+  @("H17e", 213, "scenes19.py")
 )
 if ($Only) { $want = @($Only.Split(",") | ForEach-Object { $_.Trim() }); $sel = New-Object System.Collections.ArrayList; foreach ($j in $JOBS) { if ($want -contains $j[0]) { [void]$sel.Add($j) } }; $JOBS = $sel.ToArray() }
-$out = Join-Path $root "render_ep19_v1"
+$out = Join-Path $root "render_ep19_v2"
 $log = Join-Path $root "render_log_ep19.txt"
 $done = Join-Path $out "_done"
 New-Item -ItemType Directory -Force -Path $done | Out-Null
@@ -145,7 +62,7 @@ function Left() { $n = 0; foreach ($c in (AllChunks)) { $tag = "{0}_{1:D4}-{2:D4
 # Google ドライブ（パソコン版）の場所。1 本できるたびに、そこへすぐコピーする（こちらで進み具合を見られるように）
 $gdrive = @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { $_.Root }) + @($env:USERPROFILE) | ForEach-Object { foreach ($nm in "マイドライブ", "My Drive") { Join-Path $_ $nm } } | Where-Object { Test-Path $_ } | Select-Object -First 1
 $gep = $null
-if ($gdrive) { $gep = Join-Path $gdrive "marurobo_render\ep19_v1"; New-Item -ItemType Directory -Force -Path $gep -ErrorAction SilentlyContinue | Out-Null }
+if ($gdrive) { $gep = Join-Path $gdrive "marurobo_render\ep19_v2"; New-Item -ItemType Directory -Force -Path $gep -ErrorAction SilentlyContinue | Out-Null }
 
 # ---------------------------------------------------------------- Blender 4.3 を探す
 $blender = $Blender
@@ -235,14 +152,14 @@ else {
   }
 }
 # 送るファイルをまとめる（mp4 と、場面ごとの記録 *_log.json）
-$dst = Join-Path $root "marurobo_render\ep19_v1"
+$dst = Join-Path $root "marurobo_render\ep19_v2"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
 Get-ChildItem $out -File | Where-Object { $_.Extension -eq ".mp4" -or $_.Name -like "*_log.json" } | ForEach-Object { Copy-Item $_.FullName $dst -Force }
 $left = Left
 $mb = [Math]::Round(((Get-ChildItem $dst -File | Measure-Object Length -Sum).Sum) / 1MB)
 Note ("送るファイルを {0} にまとめました（{1} MB）" -f $dst, $mb)
 $g = @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { $_.Root }) + @($env:USERPROFILE) | ForEach-Object { foreach ($nm in "マイドライブ", "My Drive") { Join-Path $_ $nm } } | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($g) { $gd = Join-Path $g "marurobo_render"; New-Item -ItemType Directory -Force -Path $gd | Out-Null; Copy-Item $dst $gd -Recurse -Force; Note ("Google ドライブ（{0}\ep19_v1）にコピーしました" -f $gd) }
+if ($g) { $gd = Join-Path $g "marurobo_render"; New-Item -ItemType Directory -Force -Path $gd | Out-Null; Copy-Item $dst $gd -Recurse -Force; Note ("Google ドライブ（{0}\ep19_v2）にコピーしました" -f $gd) }
 [void][Maru.Power]::SetThreadExecutionState([uint32]2147483648)
 if ($left -gt 0) { Note ("終わりました（{0}）。まだ {1} 本そろっていません。同じ行をもう一度走らせると、足りない所だけ描きます" -f (Fmt ((Get-Date) - $tAll)), $left) }
 elseif ($g) { Note ("ぜんぶ終わりました（{0}）。Google ドライブへのアップロードは自動で進みます（終わるまで PC は入れたままに）。チャットで知らせてください" -f (Fmt ((Get-Date) - $tAll))) }

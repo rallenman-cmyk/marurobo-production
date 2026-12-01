@@ -21,6 +21,22 @@ exec(open(os.path.join(KIT_HERE, "..", "..", "ep06_haizen", "anim", "core.py"), 
     'VO = os.path.join(KIT_HERE, "..", "voice")', 'VO = os.path.join(_K7, "..", "voice")'))
 sys.path.insert(0, _K7)
 _hide_key0 = hide_key
+FLOAT_KEYS = [False]
+_key0 = key
+
+
+def key(ob, path, t, value, interp="BEZIER"):
+    """12本目 v7 のコメント「まるロボ貫通してる」：キーをコマに丸めると、速く走る車（10 m/秒）と、車に乗るまるロボのキーが別々に丸まり、
+    カットごとに車の中のまるロボの位置が前後へ 0.3 m ずれた（座席の背・前の台に入る・替わり目で跳ぶ）→ FLOAT_KEYS のときは、丸めない時刻（コマの間）で打つ"""
+    if not FLOAT_KEYS[0]: return _key0(ob, path, t, value, interp)
+    fr = (t - CLOCK["T0"]) * FPS
+    if isinstance(path, tuple):
+        p_, idx = path; getattr(ob, p_)[idx] = value; ob.keyframe_insert(p_, index=idx, frame=fr)
+    else:
+        setattr(ob, path, value); ob.keyframe_insert(path, frame=fr)
+    _interp(ob, fr, interp)
+
+
 
 
 def hide_key(ob, t, hidden):
@@ -1287,8 +1303,8 @@ def night_x(t):
         _NX["L"] = L
     L = _NX["L"]
     if t <= L[0][0]: return L[0][1] + 12.0 * (t - L[0][0])
-    i = min(len(L) - 1, int((t - L[0][0]) * 32))
-    return L[i][1]
+    u = (t - L[0][0]) * 32; i = min(len(L) - 2, int(u)); w_ = min(1.0, max(0.0, u - i))
+    return L[i][1] + (L[i + 1][1] - L[i][1]) * w_   # v7 のコメント：1/32 秒の階段のままだと、車とまるロボの位置が別々の時刻で段になり、車の中でまるロボが前後へずれた → 間をつなぐ
 
 
 def night_geo():
@@ -1323,6 +1339,7 @@ def night_point(t, lp):
 
 
 def b_night(par):
+    FLOAT_KEYS[0] = True   # 速く走る車と、乗っているまるロボのキーを丸めない（v7 のコメント）
     T_BEG = s("26-03") - 3.0; T_END = e("27-05") + 3.0
     G = night_geo(); XC = G["xc"]
     world("#1A2A4A", 0.45)   # 試しの絵：暗すぎて山も道も見えなかった → 空と月を明るく
@@ -1418,7 +1435,7 @@ def b_night(par):
     key(nt, "scale", wp("27-05", "ここで") - 0.2, (2.4, 2.4, 2.4)); key(nt, "scale", wp("27-05", "ここで") + 0.1, (0.001, 0.001, 0.001), "CONSTANT")
     track("notice", nt, 0.0); ev(t_n, "swish", 0.25, "")
     # おじさんの車（前の明かり：道を照らす 2 つのスポット）
-    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar"); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
+    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar", roof_dz=0.12); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
     t = T_BEG
     while t <= T_END:
         x, y, h = night_state(t); key(cr, "location", t, (x, y, 0.0), "LINEAR"); key(cr, "rotation_euler", t, (0, 0, R(h)), "LINEAR"); t += 1.0 / 8
@@ -1439,23 +1456,30 @@ def b_night(par):
     ev(wp("26-05", "点") - 0.1, "ping", 0.25, "")
     ev(t_k + 0.5, "brake", 0.3, "car")
     # まるロボ：助手席 → 26-04 から窓のふち（外を見る）。26-05 見上げる・26-07 しょんぼり・27-02「！」・27-05 ほっとする
-    lp = (PASS[0] + 0.02, PASS[1], BOOST)
+    lp = (PASS[0] + 0.02 + float(os.environ.get("NIGHT_X0", "0.10")), PASS[1], BOOST)
     t_win = s("26-04") - 0.8
     def win_n(t):
-        u = min(1.0, max(0.0, (t - t_win) / 1.0)); return 0.30 * (u * u * (3 - 2 * u))   # v7 の確認役 2 回目：0.46 では走る車の窓のふちの外に出ているように見え、まねすると危ない → 窓の内側
+        u = min(1.0, max(0.0, (t - t_win) / 1.0)); return u * u * (3 - 2 * u)
+    WY_ = float(os.environ.get("NIGHT_WY", "0.10"))   # v7 のコメント「まるロボの顔貫通してる」：窓のふち（0.30）では窓の柱が顔を通った → 窓へは 0.10
+    # v7 のコメント「まるロボ貫通してる」：車の中のまるロボが、カットごとに前後へ 0.3 m ずれて、座席の背・前の台・窓の柱に入った。
+    #   原因は、速く走る車とまるロボのキーがコマに丸まること・車の位置の表が 1/32 秒の階段だったこと（どちらも直した）。
+    #   体のまん中を、窓の柱（x 0.02）・座席の背（x −0.09 より前）・前の台（x 0.71 より後ろ）から離れた x 0.27 に置く（hitcheck を車を相手に全部のカットで 0）
+    def dx_(t): return 0.10
     def cptn(t):
-        ex = win_n(t); return night_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
+        ex = win_n(t); return night_point(t, (PASS[0] + 0.02 + dx_(t), lp[1] + ex * WY_, lp[2]))
     p0 = cptn(T_BEG)
     M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.sim0 = T_BEG - 1.0   # v7 のコメント：カットごとに計算の始まりがちがうと、足踏みの位置がずれて替わり目で跳んだ
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptn(t), p0)))
     M.at(t_win, face=MFACE(90.0))
     M.lookup(wp("26-05", "空") - 0.3, e("26-05") + 0.2)
-    M.gakkuri(wp("26-07", "少なく") - 0.3, e("26-07") + 0.6); ev(wp("26-07", "少なく") - 0.1, "sigh", 0.35, "maru")   # v7 の確認役：空の地図の引きが 1.3 秒しかなかった → 寄りとしょんぼりを「少なく」に。表の「ピュ〜」を鳴らす
+    M.antlean(T_BEG, T_END, 40.0)   # v7 のコメント：車の中でアンテナが屋根を突き抜けた → 夜の山道の間ずっと後ろへ倒す
+    M.gakkuri(wp("26-07", "少なく") - 0.3, e("26-07") + 0.6, lift=-0.02, pitch=34.0);   # v7 のコメント「まるロボ貫通してる」：沈むと体がドアに入った → 沈まずに前へ倒れる ev(wp("26-07", "少なく") - 0.1, "sigh", 0.35, "maru")   # v7 の確認役：空の地図の引きが 1.3 秒しかなかった → 寄りとしょんぼりを「少なく」に。表の「ピュ〜」を鳴らす
     M.at(s("27-01") + 0.3, face=MFACE(30.0))
-    M.surprise(wp("27-02", "どう") - 0.05)   # v7 の確認役：驚く音の前に「？」の音も鳴った → 外す   # 広い絵（E76）の間に驚くと見えない → 寄り（E76b）に替わってから
+    M.surprise_s(wp("27-02", "どう") - 0.05)   # v7 のコメント：車の中で跳ぶと屋根・座席に入る → 跳ばない驚き   # v7 の確認役：驚く音の前に「？」の音も鳴った → 外す   # 広い絵（E76）の間に驚くと見えない → 寄り（E76b）に替わってから
     M.at(s("27-05") - 0.4, face=MFACE(80.0))
     M.lookup(s("27-05") - 0.2, wp("27-05", "そんな") - 0.3)
-    M.relief(wp("27-05", "出る") - 0.2); ev(wp("27-05", "出る"), "beep_happy", 0.25, "maru")
+    M.relief(wp("27-05", "出る") - 0.2, sink=0.02);   # v7 のコメント：沈むとドアに入る ev(wp("27-05", "出る"), "beep_happy", 0.25, "maru")
     STAGE["night"] = True
 
 

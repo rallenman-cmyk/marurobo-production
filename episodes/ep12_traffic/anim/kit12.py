@@ -119,7 +119,7 @@ def _wheel(m, loc, parent):
     return w_
 
 
-def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, name="car"):
+def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, name="car", roof_dz=0.0):
     """車（前＝+x）。interior=True はおじさんの車（窓に穴・座席・前の台・ハンドル・スマホの台）。brake＝赤いブレーキの光"""
     root = empty(loc, R(face)); root.name = name
     body = _m("cb_" + col, col, rough=0.28, coat=0.6)
@@ -129,13 +129,13 @@ def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, nam
     cube(body, (0, 0, 0.58), (CAR_L, CAR_W, 0.56), bevel=0.18, parent=root)          # 窓のふち（上の面）は 0.86
     # 上の箱（屋根と柱）
     if interior:
-        cube(body, (-0.05, 0, 1.47), (2.1, CAR_W - 0.06, 0.08), bevel=0.04, parent=root)                 # 屋根
+        cube(body, (-0.05, 0, 1.47 + roof_dz), (2.1, CAR_W - 0.06, 0.08), bevel=0.04, parent=root)                 # 屋根（roof_dz：12本目 v7 のコメント。アンテナが屋根を突き抜けたので、夜の山道の車だけ 12 cm 高く）
         for (px, w_) in ((0.98, 0.07), (0.02, 0.07), (-1.08, 0.12)):                                     # 前・まん中・後ろの柱（細く）
             for sg in (-1, 1):
-                cube(body, (px, sg * (CAR_W / 2 - 0.06), 1.15), (w_, 0.06, 0.62), parent=root)
+                cube(body, (px, sg * (CAR_W / 2 - 0.06), 1.15 + roof_dz / 2), (w_, 0.06, 0.62 + roof_dz), parent=root)
         cube(body, (1.05, 0, 0.97), (0.12, CAR_W - 0.06, 0.12), parent=root)                              # 前の窓の下のふち
-        cube(body, (-1.13, 0, 1.17), (0.1, CAR_W - 0.1, 0.58), parent=root)                               # 後ろ（ガラスのかわりに暗い）
-        plane(glass, (1.02, 0, 1.2), (0.6, CAR_W - 0.12), rot=(0, R(-62), 0), parent=root)               # 前のガラス（うすい）
+        cube(body, (-1.13, 0, 1.17 + roof_dz / 2), (0.1, CAR_W - 0.1, 0.58 + roof_dz), parent=root)                               # 後ろ（ガラスのかわりに暗い）
+        plane(glass, (1.02 - roof_dz * 0.27, 0, 1.2 + roof_dz / 2), (0.6 + roof_dz * 1.13, CAR_W - 0.12), rot=(0, R(-62), 0), parent=root)               # 前のガラス（うすい）
         # 中
         seatm = _m("seat", "#3A3F47", rough=0.8)
         for (sx, sy) in (PASS, DRIVE):

@@ -990,7 +990,9 @@ def fast_loc(ob, ts, xs, ys, zs):
     for i, vs in enumerate((xs, ys, zs)):
         fc = act.fcurves.new("location", index=i); fc.keyframe_points.add(len(ts))
         co = []
-        for t, v in zip(ts, vs): co += [float(f(t)), float(v)]
+        # 19本目 v7 のコメント「まるロボが小刻みに揺れてる」：印の場所を f()（コマの番号に丸める）で決めると、0.05 秒（1.2 コマ）ごとの印が
+        #   1 コマおき・2 コマおきにずれ、包みの進みが 1 コマ 0.03・0.06 m とでこぼこになって、上のまるロボが揺れて見えた → 丸めない（小数のコマ）
+        for t, v in zip(ts, vs): co += [(t - CLOCK["T0"]) * FPS, float(v)]
         fc.keyframe_points.foreach_set("co", co)
         fc.keyframe_points.foreach_set("interpolation", [1] * len(ts))         # 1 = LINEAR
         fc.update()
@@ -1021,8 +1023,10 @@ def b_wave(cl):
     for y0, y1 in WV["BRANCH_Y"].items():                                       # 横の道
         seg(road, (XF - 1.0, y0, 0.1), (XF, y0, 0.1)); curve(road_b, XF, y0, XF + 6.0, y1); seg(road_b, (XF + 6.0, y1, 0.1), (240, y1, 0.1))
     tb_, ts_ = wp("19-03", "こちら") - 0.1, wp("19-03", "あちら") - 0.1
-    for m_, t_ in ((road_b, tb_), (road_s, ts_)):
-        emit_key(m_, -100.0, 1.2); emit_key(m_, t_, 1.2); emit_key(m_, t_ + 0.3, 9.0); emit_key(m_, e("19-03") + 0.2, 9.0); emit_key(m_, e("19-03") + 0.8, 1.2)
+    # v7 のコメント「どっちがこちらで、どっちがあちらか分かるようにして」：2 本とも光ったままで分からなかった
+    #   → 「こちら」で横の道だけ光り、「あちら」で光がまっすぐの道へ移る（札「↑ こちら」「↓ あちら」は 2D の overlays19.py）
+    for m_, t_, t_off in ((road_b, tb_, ts_), (road_s, ts_, e("19-03") + 0.2)):
+        emit_key(m_, -100.0, 1.2); emit_key(m_, t_, 1.2); emit_key(m_, t_ + 0.3, 9.0); emit_key(m_, t_off, 9.0); emit_key(m_, t_off + 0.4, 1.2)
         # 道が光る「ぴっ」は 2D の音の表（overlays19.py）で鳴らす（v7 の点検：音の元を包みにしたら、包みが映らない真上のカットで鳴らなかった）
     # 道案内の機械（まっすぐの道の横。4章と同じ形）。送り出すたびにランプが光る
     cube(mat("wv_router", "#7D8691", rough=0.5, metal=0.3), (XR, -2.7, 0.7), (2.4, 2.0, 1.4), bevel=0.06)
@@ -1074,7 +1078,11 @@ def b_wave(cl):
     tl = P["teal"]
     pk, lid, tags = packet((0.0, 0, Z0)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
     for k_, (tg, tmm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
-    fast_loc(pk, P["ts"], tl["xs"], tl["ys"], [Z0] * len(P["ts"]))
+    # v8 の点検：6章の始まり（T0）より前の印がなく、I18 の頭の 1 コマで包みが止まり、まるロボだけ 6 cm 進んだ → 1 秒前から同じ速さで進める
+    t_pre = [P["T0"] - 1.0 + k * 0.05 for k in range(20)]
+    #   計画（wave19.py）のまっすぐの側の位置は、1 段（STEP＝0.05 秒）先の値で記録されているので、前の動きも 1 段先に合わせる（つなぎ目で 6 cm とんだ）
+    xpre = lambda t: WV["VT"] * (t - P["T0"] + WV["STEP"])
+    fast_loc(pk, t_pre + P["ts"], [xpre(t) for t in t_pre] + tl["xs"], [0.0] * 20 + tl["ys"], [Z0] * (20 + len(P["ts"])))
     lm_ = bpy.data.materials.get("pk_lid"); bl = lm_.node_tree.nodes["Principled BSDF"]       # 5章の 17-04 のくもり（ふたは白いまま）
     bl.inputs["Base Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Strength"].default_value = 0.6
     # まるロボ（包みの上。進む向き +x を向いて乗る）
@@ -1082,7 +1090,7 @@ def b_wave(cl):
     track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
     lt_ = bpy.data.lights.new("pk_light6", "POINT"); lt_.energy = 300; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light6", lt_); bpy.context.scene.collection.objects.link(lo_)
     lo_.parent = pk; lo_.location = (1.4, -1.4, 2.4)
-    M.carry(P["T0"] - 0.1, P["T1"], lambda t: (WV["pos"](P, tl, t)[0], WV["pos"](P, tl, t)[1], 0.0))
+    M.carry(P["T0"] - 1.0, P["T1"], lambda t: (xpre(t), 0.0, 0.0) if t < P["T0"] else (WV["pos"](P, tl, t)[0], WV["pos"](P, tl, t)[1], 0.0))
     ev(wp("18-01", "うしろ") - 0.2, "rumble", 0.5, "packet")              # 「ゴゴゴ」はだんだん大きくなる音（2 秒で大きく）。「うしろから」で鳴り始め、「ゴゴゴ」の言葉で聞こえる（v7 の点検：言葉の 0.3 秒前からではまだ小さかった）
     M.blink(wp("18-01", "ゴゴゴ") + 0.6)
     M.at(wp("18-02", "橙色"), face=-90.0)                                     # 「振り返ると」で振り返り、「橙色」で向き終わる（向き終わる時刻を書く）
@@ -1096,6 +1104,310 @@ def b_wave(cl):
     M.confused(s("19-06") + 0.4)
     return M
 
+
+# ---------------------------------------------------------------- 7章（S20〜S23）I 光の線の管 → J 友だちの町 → K 友だちのスマホの中
+FT = {}
+exec(open(os.path.join(KIT_HERE, "ft19.py"), encoding="utf-8").read(), FT)   # 動きの計画（2D の地図と同じ物）
+
+
+def b_ftube(cl):
+    """20-01：また光の線（ガラスの管）へ。青緑の包みと橙の包みが、かべではね返りながら進む。まるロボは体をのばして楽しむ"""
+    ZE = -1.0; X0 = 0.0; V = 6.0; A = 1.0; PER = 1.6; L_ = 90.0
+    world("#06121E", 1.0)
+    _hollow(mat("tube_glass", "#7FD9E8", rough=0.1, emit=0.25, alpha=0.3), (L_ / 2 - 10, 0, 0), TB_R, L_, rot=(0, R(90), 0), verts=64)
+    for m_ in bpy.data.materials:
+        if m_.name.startswith("tube_glass"):
+            try: m_.blend_method = "BLEND"
+            except Exception: pass
+    ringm = glow_mat("tube_ring", "#9FE6FF", 1.2)
+    for k in range(int(L_ / 3.0)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=TB_R - 0.03, minor_radius=0.025, location=(-10 + k * 3.0, 0, 0), rotation=(0, R(90), 0)); bpy.context.object.data.materials.append(ringm)
+    bpy.ops.object.light_add(type='SUN', rotation=(R(50), 0, R(-30))); bpy.context.object.data.energy = 3.0
+    for k in range(4):
+        bpy.ops.object.light_add(type='AREA', location=(k * 18.0, 0, 6.0)); l_ = bpy.context.object; l_.data.energy = 900; l_.data.size = 6; l_.data.color = (0.85, 0.95, 1.0)
+    t0 = s("20-01") - 0.9
+    tri = lambda u: 4 * abs(u - math.floor(u + 0.5)) - 1.0
+    def pos(t, ph=0.25, dx=0.0):
+        return Vector((X0 + dx + V * (t - t0), -A * tri((t - t0) / PER + ph), ZE))
+    pk, lid, tags = packet((0, 0, ZE)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    ts_ = [t0 - 0.5 + k / FPS for k in range(int((e("20-01") + 2.5 - t0) * FPS))]
+    fast_loc(pk, ts_, [pos(t).x for t in ts_], [pos(t).y for t in ts_], [ZE] * len(ts_))
+    # 前を行く橙の包み（写真の包みも一緒に）：同じはね返り（少しずらす）
+    om = mat("ft_orange", "#F29B38", rough=0.4); ol = mat("ft_orange_lid", "#DE8326", rough=0.4)
+    for j, (dx, ph) in enumerate(((6.0, 0.75), (11.0, 0.25), (16.0, 0.75))):
+        r_ = empty((0, 0, 0))
+        cube(om, (0, 0, PK_S / 2), (PK_S, PK_S, PK_S * 0.92), bevel=0.03, parent=r_); cube(ol, (0, 0, PK_S * 0.95), (PK_S + 0.03, PK_S + 0.03, 0.06), bevel=0.02, parent=r_)
+        fast_loc(r_, ts_, [pos(t, ph, dx).x for t in ts_], [pos(t, ph, dx).y for t in ts_], [ZE] * len(ts_))
+    # はね返りの光
+    flm = glow_mat("flash", "#FFFFFF", 8.0)
+    k = 0
+    while True:
+        tk = t0 + PER * (0.25 + 0.5 * k)
+        if tk > e("20-01") + 1.5: break
+        p_ = pos(tk); sd = 1 if p_.y > 0 else -1
+        fl = sphere(flm, (p_.x, sd * (TB_R - 0.05), 0.0), 0.3, seg=16)
+        hide_key(fl, -100.0, True); hide_key(fl, tk - 0.02, False); hide_key(fl, tk + 0.25, True)
+        if s("20-01") <= tk <= e("20-01"): ev(tk, "pi", 0.12, "packet")
+        k += 1
+    M = MaruR((0.0, 0, ZE + TOPZ + 0.025), face=90.0, s=BS)
+    lt_ = bpy.data.lights.new("pk_light7", "POINT"); lt_.energy = 400; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light7", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.6, -1.0, 2.2)
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    M.carry(t0 - 0.5, e("20-01") + 2.5, lambda t: (pos(t).x - X0, pos(t).y, 0.0))
+    M.at(s("20-01") + 0.1, look=22)                                          # 体をのばして上を見る（3章とちがい、慣れて楽しむ）
+    M.wobble(s("20-01") + 0.2, e("20-01") + 0.6, deg=9, period=PER)
+    return M
+
+
+def b_ftown(cl):
+    """20-02〜20-06：友だちの町。地面の光の線 → 携帯の会社の建物を通りぬける → 塔の中を上る → 台 → 電波で友だちの家の窓へ"""
+    TT = FT["town"](s, e, wp); P_ = lambda t: FT["town_pos"](TT, t)
+    sky_day()
+    BLD, half, cols, rnd = town_grid(7, 60.0, seed=23)
+    for (p, bw, bd, bh) in BLD:
+        if abs(p[1]) < 22 and -170 < p[0] < 60: continue                              # 光の線と建物・塔のまわりはあける
+        if math.hypot(p[0] - FT["FT_HOUSE"][0], p[1] - FT["FT_HOUSE"][1]) < 26 or math.hypot(p[0] - 80, p[1] - 17) < 22: continue   # 家と、塔から家へ飛ぶ道の下
+        cube(_m("ftb%d" % rnd.randint(0, 5), rnd.choice(cols), rough=0.85), (p[0], p[1], bh / 2), (bw, bd, bh))
+    road = glow_mat("ft_road", "#3FD9C8", 1.4)
+    cyl(road, (-60.0, 0, 0.12), 0.12, 200.0, verts=12).rotation_euler = (0, R(90), 0)
+    # 携帯の会社の建物（窓のない灰色の箱。光の線が入口から出口へ通る）
+    wm = mat("ft_bldg", "#8E98A4", rough=0.8); B0, B1 = FT["FT_B0"], FT["FT_B1"]; BY, BH, DW, DH = 10.0, 12.0, 1.8, 3.8
+    for xw in (B0, B1):
+        cube(wm, (xw, -(BY + DW) / 2, BH / 2), (0.6, BY - DW, BH)); cube(wm, (xw, (BY + DW) / 2, BH / 2), (0.6, BY - DW, BH))
+        cube(wm, (xw, 0, DH + (BH - DH) / 2), (0.6, 2 * DW, BH - DH))
+        cube(glow_mat("ft_door%d" % int(-xw), "#9FF5EA", 0.8), (xw, -0.0, DH + 0.06), (0.66, 2 * DW, 0.12))
+    cube(wm, ((B0 + B1) / 2, -BY, BH / 2), (B1 - B0, 0.6, BH)); cube(wm, ((B0 + B1) / 2, BY, BH / 2), (B1 - B0, 0.6, BH))
+    cube(mat("ft_roof", "#6E7884", rough=0.9), ((B0 + B1) / 2, 0, BH + 0.3), (B1 - B0 + 0.6, 2 * BY + 0.6, 0.6))
+    track("bldg", empty(((B0 + B1) / 2, 0, BH)), 0.0)
+    # 塔：中が透けた柱（光の線が柱の中を上る）と、上の台（まん中に包みが上がってくる口）・アンテナの板
+    TX, TY = FT["FT_T"]; H = FT["FT_H"]
+    _hollow(mat("ft_pole", "#BFE7F0", rough=0.1, emit=0.15, alpha=0.35), (TX, TY, (H - 0.3) / 2), 1.7, H - 0.3, verts=48)
+    for m_ in bpy.data.materials:
+        if m_.name.startswith("ft_pole"):
+            try: m_.blend_method = "BLEND"
+            except Exception: pass
+    for a in (0, 120, 240):
+        cyl(road, (TX + 1.5 * math.cos(R(a)), TY + 1.5 * math.sin(R(a)), (H - 0.3) / 2), 0.07, H - 0.3, verts=8)
+    pm = mat("ft_pad", "#8C939C", rough=0.6, metal=0.5); Z1 = H - 0.15
+    cube(pm, (37.0 + 0.6, 0, Z1), (1.2, 8.0, 0.3)); cube(pm, ((41.8 + 47.0) / 2, 0, Z1), (47.0 - 41.8, 8.0, 0.3))
+    cube(pm, (40.0, -2.9, Z1), (3.6, 2.2, 0.3)); cube(pm, (40.0, 2.9, Z1), (3.6, 2.2, 0.3))
+    cube(mat("ft_tower", "#B8C4CF", rough=0.8), (TX + 3.0, TY, (H - 0.3) / 2), (1.0, 1.0, H - 0.3))      # 台をささえる柱
+    mp = mat("ant_pole2", "#D5D9DE", rough=0.4, metal=0.6); cyl(mp, (46.0, 3.0, H + 4.0), 0.25, 8.0, verts=12)
+    for k in range(3):
+        a = R(120 * k + 30)
+        cube(mat("ant_panel2", "#EEF1F4", rough=0.5), (46.0 + 0.7 * math.cos(a), 3.0 + 0.7 * math.sin(a), H + 6.5), (0.3, 0.8, 2.4)).rotation_euler = (0, 0, a)
+    track("antenna", empty((46.0, 3.0, H + 6.0)), 0.0); track("pad", empty((FT["FT_PAD"][0], 0, H)), 0.0)
+    # 友だちの家（赤い屋根。−x の面に大きな窓。中はうす暗い）
+    hx, hy = FT["FT_HOUSE"]; hw = mat("ft_home", "#F2E6C8", rough=0.8); WX = hx - 4.0
+    cube(hw, (hx + 0.3, hy, 3.5), (7.4, 8.0, 7.0))                                    # 窓の面より奥の家
+    for (yy, zz, sy, sz) in ((hy - 2.65, 3.5, 2.7, 7.0), (hy + 2.65, 3.5, 2.7, 7.0), (hy, 0.7, 2.6, 1.4), (hy, 5.8, 2.6, 2.4)):
+        cube(hw, (WX, yy, zz), (0.4, sy, sz))
+    cube(mat("ft_home_roof", "#B8574A", rough=0.7), (hx, hy, 7.4), (8.6, 8.6, 0.8))
+    wg = glow_mat("ft_win", "#FFF2D0", 1.2); cube(wg, (WX + 0.6, hy, 3.0), (0.05, 2.6, 3.2))
+    emit_key(wg, -100.0, 1.2); emit_key(wg, TT["t_in"] - 0.3, 1.2); emit_key(wg, TT["t_in"], 14.0); emit_key(wg, TT["t_in"] + 0.8, 3.0)
+    ev(TT["t_in"], "shimmer", 0.3, "house"); track("house", empty((WX, hy, 3.0)), 0.0)
+    # 包み（まるロボが乗る）
+    pk, lid, tags = packet((-112.0, 0, 0.3)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    for k_, (tg, tmm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
+    t_a, t_b = TT["K"][0][0] - 0.5, TT["t_in"] + 3.0
+    ts_ = [t_a + k / FPS for k in range(int((t_b - t_a) * FPS))]
+    fast_loc(pk, ts_, [P_(t)[0] for t in ts_], [P_(t)[1] for t in ts_], [P_(t)[2] for t in ts_])
+    hide_key(pk, -100.0, False); hide_key(pk, TT["t_in"] + 0.4, True)
+    ev(TT["K"][3][0], "zoom", 0.25, "packet")                                         # 塔を上る
+    # 電波の輪（1章と同じ）
+    rm = glow_mat("wave2", "#9FE6FF", 2.0)
+    try: rm.blend_method = "BLEND"
+    except Exception: pass
+    for k in range(int((TT["tf1"] - TT["tf0"]) / 0.45)):
+        tk = TT["tf0"] + k * 0.45
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=P_(tk))
+        rg = bpy.context.object; rg.data.materials.append(rm); rg.rotation_euler = (R(90), 0, math.atan2(FT["FT_WIN"][1], FT["FT_WIN"][0] - FT["FT_PAD"][0]) + R(90))
+        hide_key(rg, -100.0, True); hide_key(rg, tk, False)
+        key(rg, "scale", tk, (0.6, 0.6, 0.6)); key(rg, "scale", tk + 0.9, (2.0, 2.0, 2.0)); hide_key(rg, tk + 0.9, True)
+    ev(TT["tf0"], "float", 0.4, "packet")
+    lt_ = bpy.data.lights.new("pk_light8", "POINT"); lt_.energy = 500; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light8", lt_); bpy.context.scene.collection.objects.link(lo_)
+    lo_.parent = pk; lo_.location = (1.4, -1.4, 2.4)
+    M = MaruR((-112.0, 0, 0.3 + TOPZ + 0.025), face=90.0, s=BS)
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    M.carry(t_a, TT["t_in"] + 0.4, lambda t: (P_(t)[0] + 112.0, P_(t)[1], P_(t)[2] - 0.3))
+    M.at(wp("20-02", "アンテナ") - 0.3, look=25); M.at(e("20-02") - 0.2, look=0)       # 塔を上るとき、上を見る
+    M.look_around(s("20-03") + 0.4)
+    hf = math.degrees(math.atan2(-(FT["FT_HOUSE"][0] - FT["FT_PAD"][0]), FT["FT_HOUSE"][1])) - 180.0   # 家の方の向き
+    M.at(s("20-04") + 1.0, face=hf)
+    M.surprise(TT["tf1"] - 0.6)                                                      # 窓が近づいて、目を大きく
+    return M
+
+
+def pcb_floor2():
+    """友だちのスマホの基板（1章と同じ形。色だけうすい紫）"""
+    m = bpy.data.materials.new("pcb2"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(TEX19, "pcb.png"))
+    mp = nt.nodes.new("ShaderNodeMapping"); tc = nt.nodes.new("ShaderNodeTexCoord"); mp.inputs["Scale"].default_value = (6, 6, 1)
+    mx = nt.nodes.new("ShaderNodeMixRGB"); mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0; mx.inputs[2].default_value = (0.86, 0.74, 1.0, 1)
+    nt.links.new(tc.outputs["UV"], mp.inputs[0]); nt.links.new(mp.outputs[0], t.inputs[0]); nt.links.new(t.outputs["Color"], mx.inputs[1]); nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.55; b.inputs["Metallic"].default_value = 0.1
+    plane(m, (0, 4, 0), (60, 60))
+
+
+def opacket(loc, tile_uv=None, tile_mat=None, name="op"):
+    """写真の包み（橙）。札 3 枚は青緑の包みと同じ絵（3 枚目＝番号）。上の面に写真のかけら（tile_uv＝(u0, v0, u1, v1)）"""
+    e_ = empty(loc); e_.name = name
+    cube(mat("op_body", "#F29B38", rough=0.4), (0, 0, PK_S / 2), (PK_S, PK_S, PK_S * 0.92), bevel=0.03, parent=e_)
+    for k in range(3):
+        tm = bpy.data.materials.get("op_tag%d" % k)
+        if tm is None:
+            tm = bpy.data.materials.new("op_tag%d" % k); tm.use_nodes = True; nt = tm.node_tree; bs = nt.nodes["Principled BSDF"]
+            tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(TEX19, ("tag_dest.png", "tag_from.png", "tag_num.png")[k]))
+            nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"]); bs.inputs["Roughness"].default_value = 0.6
+        cube(mat("op_tagw", "#F4F4F0", rough=0.6), ((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.006, PK_S * 0.5), (0.22 * PK_S, 0.012, 0.28 * PK_S), bevel=0.01, parent=e_)
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=((-0.3 + k * 0.3) * PK_S, -PK_S / 2 - 0.0135, PK_S * 0.5), rotation=(R(90), 0, 0))
+        pi_ = bpy.context.object; pi_.scale = (0.2 * PK_S, 0.255 * PK_S, 1); pi_.data.materials.append(tm); pi_.parent = e_
+    if tile_uv is not None:
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0, 0, PK_S * 0.96 + 0.004)); tl = bpy.context.object   # 箱の上の面は 0.96（まん中 0.5＋高さの半分 0.46）。試しの絵：0.92 では箱の中に入って見えなかった
+        tl.scale = (PK_S * 0.96, PK_S * 0.96, 1); tl.data.materials.append(tile_mat); tl.parent = e_
+        u0, v0, u1, v1 = tile_uv
+        for lp in tl.data.uv_layers.active.data: lp.uv = (u0 + (u1 - u0) * lp.uv[0], v0 + (v1 - v0) * lp.uv[1])
+    return e_
+
+
+def b_fphone(cl):
+    """21-01〜23-03：友だちのスマホの中。包みのふたが開く → 数字の列 → スタンプにもどる（0.200 秒）→ 写真の包みが番号の順に並ぶ（11 番はおくれる）→ 画面の内側から友だちを見上げる"""
+    world("#2A2246", 1.0)
+    bpy.ops.object.light_add(type='SUN', rotation=(R(35), 0, R(30))); sn = bpy.context.object; sn.data.energy = 2.2; sn.data.color = (0.92, 0.9, 1.0)
+    bpy.ops.object.light_add(type='AREA', location=(0, 3, 8)); ar = bpy.context.object; ar.data.energy = 1400; ar.data.size = 12
+    pcb_floor2()
+    for (x, y, w_, d_, h_) in ((-11.0, 4.0, 3.0, 2.4, 1.4), (11.5, 3.0, 2.6, 3.0, 1.1), (-10.0, 11.5, 3.4, 2.0, 1.2), (10.5, 12.0, 3.0, 2.6, 1.6),
+                               (-12.0, -4.0, 2.0, 2.0, 0.9), (12.0, -5.0, 2.2, 1.6, 0.8), (0.0, 14.5, 4.0, 2.4, 1.5)):
+        chip((x, y, 0), w_, d_, h_)
+    for (x, y, r, h, c) in ((-9.0, 0.0, 0.4, 1.2, "#2E5FA8"), (9.5, 8.0, 0.35, 1.0, "#8A4FC0"), (-8.5, 8.5, 0.35, 1.1, "#C08A2E"), (8.8, -1.5, 0.3, 0.9, "#2E5FA8")):
+        cap((x, y), r, h, c)
+    ex_ = cyl(glow_mat("ent", "#EAFBFF", 20.0), FT["ENT"], 2.0, 0.05, verts=48); track("ent", ex_, 0.0)
+    hide_key(ex_, -100.0, False); hide_key(ex_, s("23-01") - 1.0, True)            # 23：見上げた先の顔の手前に入るので、かくす（試しの絵：まん中に白い丸）
+    # 4×4 のますの線（床の上の白い細い線）
+    gl = glow_mat("grid_line", "#F4F0FF", 1.2); GX0, GY0, GS = FT["GX0"], FT["GY0"], FT["GS"]
+    for k in range(5):
+        cube(gl, (GX0 - GS / 2 + k * GS, GY0 - 1.5 * GS, 0.012), (0.04, 4 * GS, 0.02)); cube(gl, (GX0 + 1.5 * GS, GY0 + GS / 2 - k * GS, 0.012), (4 * GS, 0.04, 0.02))
+    track("grid", empty((GX0 + 1.5 * GS, GY0 - 1.5 * GS, 0.5)), 0.0)
+    # --- 21：青緑の包みが入口から降りてくる → ふたが開く → 粒の列 → スタンプにもどる
+    TPK = Vector(FT["TPK"]); ENT = Vector(FT["ENT"])
+    pk, lid, tags = packet(tuple(ENT)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
+    td0, td1 = s("21-01") - 0.9, s("21-01") + 0.9
+    def ppos(t):
+        u = max(0.0, min(1.0, (t - td0) / (td1 - td0))); us = u * u * (3 - 2 * u)
+        q = ENT.lerp(TPK, us); q.z = ENT.z + (TPK.z - ENT.z) * (u * u); return q
+    ts_ = [td0 - 0.5 + k / FPS for k in range(int((td1 + 1.0 - td0 + 0.5) * FPS))]
+    fast_loc(pk, ts_, [ppos(t).x for t in ts_], [ppos(t).y for t in ts_], [ppos(t).z for t in ts_])
+    ev(td1, "thud", 0.3, "packet")
+    t_lid = wp("21-01", "開きます") - 0.3
+    key(lid, "rotation_euler", -100.0, (0, 0, 0), "CONSTANT"); key(lid, "rotation_euler", t_lid, (0, 0, 0)); key(lid, "rotation_euler", t_lid + 0.45, (R(-110), 0, 0))
+    ev(t_lid + 0.1, "katan", 0.3, "packet")
+    N = 36; G6 = 6; PL = Vector(FT["PLATE2"]); cs = 1.3 / G6; DY, DZ = TPK.y - 1.0, 1.5
+    hi = glow_mat("dot_hi2", "#BFF8FF", 6.0); lo = glow_mat("dot_lo2", "#2A6F78", 1.2); rnd_ = random.Random(21)
+    pl, pb = tex_plane("stamp2", os.path.join(TEX19, "stamp_screw.png"), tuple(PL), 1.3)
+    t_st = wp("21-03", "ネジのスタンプ") - 0.25
+    key(pl, "scale", -100.0, (0.001, 0.001, 0.001), "CONSTANT"); key(pl, "scale", t_st - 0.05, (0.001, 0.001, 0.001), "CONSTANT"); key(pl, "scale", t_st, (1.3, 1.3, 1.0), "CONSTANT")
+    track("plate", pl, 0.0); ev(t_st, "shimmer", 0.3, "plate")
+    t_out0 = s("21-02") + 0.2; t_out1 = e("21-02") - 0.4
+    t_fl0 = s("21-03") + 0.3; t_fl1 = t_st - 0.1
+    for k in range(N):
+        x = TPK.x - 2.6 + 5.2 * k / (N - 1)
+        d_ = sphere(hi if rnd_.random() < 0.5 else lo, (TPK.x, TPK.y, 0.5), 0.055, seg=12)
+        tk = t_out0 + (t_out1 - t_out0) * abs(k - N / 2) / (N / 2)
+        key(d_, "scale", -100.0, (0.001, 0.001, 0.001), "CONSTANT"); key(d_, "scale", tk - 0.6, (0.001, 0.001, 0.001), "CONSTANT"); key(d_, "scale", tk - 0.55, (0.55, 0.55, 0.55))
+        key(d_, "location", tk - 0.55, (TPK.x - 0.3 + 0.6 * k / (N - 1), TPK.y, 0.5)); key(d_, "location", tk - 0.2, (TPK.x - 0.2 + 0.4 * k / (N - 1), TPK.y, 1.4)); key(d_, "location", tk, (x, DY, DZ))
+        key(d_, "scale", tk, (1, 1, 1))
+        # 21-03：粒が、スタンプの絵のかけらになって、板の場所へ集まる（04-02 の逆）
+        r_, c_ = k // G6, k % G6; i_, j_ = c_, G6 - 1 - r_
+        p1 = Vector((PL.x - 0.65 + (i_ + 0.5) * cs, PL.y, PL.z - 0.65 + (j_ + 0.5) * cs))
+        tf = t_fl0 + (t_fl1 - 0.5 - t_fl0) * k / (N - 1)
+        key(d_, "scale", tf - 0.05, (1, 1, 1)); key(d_, "scale", tf, (0.001, 0.001, 0.001), "CONSTANT")
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=(x, DY, DZ), rotation=(R(90), 0, 0)); tl = bpy.context.object
+        tl.scale = (0.001, 0.001, 0.001); tl.data.materials.append(pl.active_material)
+        for lp in tl.data.uv_layers.active.data: lp.uv = ((i_ + lp.uv[0]) / G6, (j_ + lp.uv[1]) / G6)
+        key(tl, "scale", -100.0, (0.001, 0.001, 0.001), "CONSTANT"); key(tl, "scale", tf - 0.05, (0.001, 0.001, 0.001), "CONSTANT"); key(tl, "scale", tf, (cs * 0.5, cs * 0.5, 1.0))
+        key(tl, "location", tf, (x, DY, DZ)); key(tl, "location", tf + 0.5, tuple(p1)); key(tl, "scale", tf + 0.5, (cs * 0.96, cs * 0.96, 1.0))
+        key(tl, "scale", t_st - 0.05, (cs * 0.96, cs * 0.96, 1.0)); key(tl, "scale", t_st, (0.001, 0.001, 0.001), "CONSTANT")
+    ev(t_out0 + 0.3, "shimmer", 0.25, "packet")
+    pm2 = pl.active_material                                                       # 21-04：スタンプが光る（tex_plane が返す 2 つ目は材質の中の部品なので、材質を使う）
+    emit_key(pm2, -100.0, 0.6); emit_key(pm2, s("21-04") + 0.2, 0.6); emit_key(pm2, s("21-04") + 0.6, 3.0); emit_key(pm2, e("21-04"), 0.6)
+    # --- 22：写真の包み 16 個（上の面に写真のかけら）
+    MP = FT["phone"](s, e, wp)
+    tmx = bpy.data.materials.new("photo_tiles"); tmx.use_nodes = True; nt = tmx.node_tree; bs = nt.nodes["Principled BSDF"]
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(TEX19, "photo_maru.png"))
+    nt.links.new(tx.outputs["Color"], bs.inputs["Base Color"]); nt.links.new(tx.outputs["Color"], bs.inputs["Emission Color"])
+    bs.inputs["Emission Strength"].default_value = 0.3; bs.inputs["Roughness"].default_value = 0.6
+    emit_key(tmx, -100.0, 0.3); emit_key(tmx, s("22-12") + 0.2, 0.3); emit_key(tmx, s("22-12") + 0.6, 1.6); emit_key(tmx, e("22-12") + 0.5, 0.6)
+    ev(s("22-12") + 0.3, "shimmer", 0.3, "grid")
+    for n in sorted(MP):
+        m = MP[n]; r_, c_ = divmod(n - 1, 4)
+        ob = opacket(tuple(m["K"][0][1:]), (c_ / 4, (3 - r_) / 4, (c_ + 1) / 4, (4 - r_) / 4), tmx, name="op%d" % n)
+        track("o%d" % n, ob, PK_S + 0.2)
+        ts_ = [m["t_show"] - 0.5 + k * 0.05 for k in range(int((e("23-03") + 2.0 - m["t_show"]) / 0.05))]
+        qs = [FT["phone_pos"](m, t) for t in ts_]
+        fast_loc(ob, ts_, [q[0] for q in qs], [q[1] for q in qs], [q[2] for q in qs])
+        hide_key(ob, -100.0, True); hide_key(ob, m["t_show"], False)
+        ev(m["arrive"], "thud", 0.12, "o%d" % n)
+        if n != 11 and m["place"] < e("22-05"): ev(m["place"] - 0.6, "slide", 0.1, "o%d" % n)
+    ev(MP[11]["place"], "click", 0.3, "o11")
+    # 11 番のすき間：赤い点線の枠（22-06 から、11 番がはまるまで）
+    sl = MP[11]["slot"]; rd = glow_mat("gap_red", "#FF4A4A", 4.0); fr_ = empty((sl[0], sl[1], 0.03))
+    for k in range(4):
+        for j in range(4):
+            u = -0.45 + 0.3 * j
+            for (xx, yy, sx, sy) in ((u, -0.55, 0.18, 0.05), (u, 0.55, 0.18, 0.05), (-0.55, u, 0.05, 0.18), (0.55, u, 0.05, 0.18)):
+                if k == 0: cube(rd, (xx, yy, 0), (sx, sy, 0.03), parent=fr_)
+    hide_key(fr_, -100.0, True); hide_key(fr_, wp("22-06", "すき間") - 0.2, False); hide_key(fr_, MP[11]["place"] + 0.3, True)
+    track("gap", fr_, 0.3)
+    # 22-09：「もう 1 回送って」の知らせ（字なしの光る矢印）が、すき間から入口へ上っていく
+    aw = glow_mat("nack", "#FFFFFF", 6.0); ar_ = empty((sl[0], sl[1], 0.6))
+    cyl(aw, (0, 0, 0), 0.08, 0.6, verts=8, ).parent = ar_
+    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.22, radius2=0.0, depth=0.35, location=(0, 0, 0.45)); cn = bpy.context.object; cn.data.materials.append(aw); cn.parent = ar_
+    t_n0, t_n1 = wp("22-09", "来た道") - 0.5, e("22-09") - 0.2
+    key(ar_, "location", -100.0, (sl[0], sl[1], 0.6), "CONSTANT"); key(ar_, "location", t_n0, (sl[0], sl[1], 0.6)); key(ar_, "location", t_n1, tuple(ENT))
+    hide_key(ar_, -100.0, True); hide_key(ar_, t_n0 - 0.4, False); hide_key(ar_, t_n1 + 0.05, True)
+    track("nack", ar_, 0.0); ev(t_n0, "zoom", 0.25, "nack")
+    # --- 23：天井は画面のガラス。その向こうに友だちの顔（にっこりに替わる）。指がスタンプをなでる
+    rx, ry = 0.6, 0.6
+    gz = 6.0; gm_ = mat("screen_glass", "#CFE8F5", rough=0.05, alpha=0.08)           # 試しの絵：0.18 では顔が白くかすんだ
+    try: gm_.blend_method = "BLEND"
+    except Exception: pass
+    gl_ = cube(gm_, (rx, ry + 4.0, gz), (14.0, 16.0, 0.06))
+    st2, _b2 = tex_plane("stamp_glass", os.path.join(TEX19, "stamp_screw.png"), (rx + 0.6, ry + 4.5, gz - 0.06), 2.2, rot=(R(180), 0, 0))
+    fn_, fs_ = [], []
+    for kind in ("n", "s"):
+        fp, fb = tex_plane("friend_" + kind, os.path.join(TEX19, "friend_%s.png" % kind), (rx, ry + 5.5, gz + 4.0), 10.0, rot=(R(180), 0, 0))   # 下から見上げる（試しの絵：Z も 180 回すと上下さかさま）
+        fb.inputs["Emission Strength"].default_value = 0.8
+        (fn_ if kind == "n" else fs_).append(fp)
+    t_sm = wp("23-02", "にっこり") - 0.2; t_c0 = s("23-01") - 1.0
+    for o in [gl_, st2] + fn_ + fs_: hide_key(o, -100.0, True)
+    for o in [gl_, st2] + fn_: hide_key(o, t_c0, False)
+    for o in fn_: hide_key(o, t_sm, True)
+    for o in fs_: hide_key(o, t_sm, False)
+    fg = cyl(mat("finger", "#F5CBA7", rough=0.6), (0, 0, 0), 0.45, 1.8, verts=24); fg.rotation_euler = (R(80), 0, 0)
+    tf0, tf1 = s("23-03") + 0.2, e("23-03") + 0.2
+    key(fg, "location", -100.0, (rx + 3.5, ry + 9.0, gz + 0.5), "CONSTANT"); key(fg, "location", tf0, (rx + 2.0, ry + 6.0, gz + 0.5))
+    key(fg, "location", tf0 + 1.2, (rx - 0.2, ry + 4.4, gz + 0.5)); key(fg, "location", tf0 + 2.4, (rx + 1.4, ry + 4.6, gz + 0.5)); key(fg, "location", tf1, (rx - 0.2, ry + 4.4, gz + 0.5))
+    hide_key(fg, -100.0, True); hide_key(fg, tf0 - 0.3, False)
+    track("friend", fn_[0], 0.0); track("glass_stamp", st2, 0.0)
+    # まるロボ：包みに乗って降りる → 横へ跳び降りる → スタンプを見上げる → ぴょん → 写真のそばへ歩く → すき間 → 見上げる → ほっと → 画面を見上げる
+    M = MaruR((ENT.x, ENT.y, ENT.z + TOPZ + 0.025), face=180.0, s=BS)
+    track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
+    M.carry(td0 - 0.5, td1 + 0.05, lambda t: (ppos(t).x - ENT.x, ppos(t).y - ENT.y, ppos(t).z - ENT.z))
+    M.jump(s("21-01") + 1.6, (TPK.x + 1.4, TPK.y - 1.1, 0.0))
+    M.at(s("21-02") + 1.4, face=-120.0); M.at(s("21-02") + 1.6, look=12)          # 跳び降りて着いてから向く（s+0.2 では 1.2 秒おくれた）
+    M.at(s("21-03") + 0.3, look=22); M.at(e("21-03") + 0.2, look=0)
+    M.hops(s("21-04") + 0.6, n=1, height=0.18)
+    M.walk(s("22-01") + 0.3, s("22-01") + 2.8, (-0.6, 1.0, 0.0))
+    M.at(s("22-01") + 4.0, face=90.0)                                              # 歩き終わってから向く（+3.0 では 0.9 秒おくれた）
+    M.look_around(s("22-02") + 0.3)
+    M.confused(wp("22-06", "すき間") + 0.1)
+    M.peer(s("22-07") + 0.9, dur=2.0)
+    M.at(s("22-08") + 0.2, look=28); M.at(e("22-09") + 0.2, look=0)
+    M.sigh(wp("22-12", "ほっと") - 0.3)
+    M.nod(s("22-13") + 1.1)
+    M.at(s("23-01") - 0.6, face=180.0); M.at(s("23-01") + 0.2, look=38)          # 画面の向こう（+y の上）を見上げる
+    M.nod(s("23-03") + 0.6)
+    return M
 
 CUTS = [
     # 冒頭（A まるロボの部屋）。スマホは (0.6, 0.6)。まるロボは画面の上で窓（+x）を向く。顔を写すカメラは +x の側。ベッド（x 1.25〜・y −0.35 まで）の上にカメラを置かない
@@ -1237,8 +1549,38 @@ CUTS = [
     ("J19c2", None, s("19-04"), C((WVX["XM"] + 9.0, -11.0, 15.0), (WVX["XF"] + 9.0, 2.5, 0.0), 26), "H"),   # 門のうしろの高い所から、2 本の道と分かれ道
     ("J19c3", None, s("19-05"), C((WVX["XM"] + 7.0, -9.0, 5.5), (WVX["XM"] - 5.0, 2.5, 0.8), 26), "H"),     # 門をくぐる所（行列の包みがあとから着く）
     ("J19d", None, s("19-06"), None, "H"),
+    # 7章（I 光の線の管 → J 友だちの町 → K 友だちのスマホの中）。1 つ目のカットの始まりは e("19-06") + 0.75：6章の最後のカット J19d の範囲を v8 と同じにするため
+    ("K20", None, e("19-06") + 0.75, None, "I"),
+    ("K20b", None, s("20-02"), None, "J"),
+    ("K20b2", None, wp("20-02", "アンテナ") - 0.8, C((FT["FT_T"][0] - 26.0, -40.0, 14.0), (FT["FT_T"][0] + 1.0, 0.0, 15.0), 24), "J"),   # 塔を上る所は、塔の根元から上まで入る引き（試しの絵：追うカメラでは柱が近すぎた）
+    ("K20c", None, s("20-03"), C((FT["FT_PAD"][0] - 6.5, -5.5, FT["FT_H"] + 3.2), (FT["FT_PAD"][0] + 6.0, 4.0, FT["FT_H"] + 0.8), 26), "J"),
+    ("K20d", None, s("20-04"), C((FT["FT_PAD"][0] + 1.0, -3.6, FT["FT_H"] + 2.2), (FT["FT_PAD"][0], 0.0, FT["FT_H"] + 1.3), 32), "J"),
+    ("K20e", None, s("20-05"), None, "J"),
+    ("K20f", None, s("20-06"), C((FT["FT_WIN"][0] - 12.0, FT["FT_WIN"][1] - 9.0, 5.0), (FT["FT_WIN"][0], FT["FT_WIN"][1], 3.0), 28), "J"),
+    ("L21", None, s("21-01"), C((FT["TPK"][0] + 3.0, FT["TPK"][1] - 5.5, 3.2), (FT["TPK"][0], FT["TPK"][1], 1.2), 28), "K"),
+    ("L21b", None, s("21-02"), C((FT["TPK"][0] + 1.5, FT["TPK"][1] - 6.5, 2.6), (FT["TPK"][0], FT["TPK"][1] - 0.5, 1.4), 28), "K"),
+    ("L21c", None, s("21-03"), C((FT["TPK"][0], FT["TPK"][1] - 5.0, 2.6), (FT["TPK"][0], FT["TPK"][1], 2.2), 30), "K"),
+    ("L21d", None, s("21-04"), C((FT["TPK"][0] + 3.6, FT["TPK"][1] - 4.6, 2.4), (FT["TPK"][0] + 0.8, FT["TPK"][1], 1.4), 26), "K"),
+    ("L21e", None, wp("21-04", "スタンプ") - 0.3, C((FT["TPK"][0] - 3.0, FT["TPK"][1] - 4.0, 3.4), (FT["TPK"][0], FT["TPK"][1], 2.0), 26), "K"),   # 8 秒をこえないように「スタンプの 0.2 秒の旅は」で分ける
+    ("M22", None, s("22-01"), C((-6.0, -6.0, 6.0), (2.5, 5.0, 2.0), 22), "K"),
+    ("M22a2", None, wp("22-01", "包みの数") - 0.3, C((7.0, -3.0, 4.5), (1.5, 6.5, 3.0), 24), "K"),   # 8 秒をこえないように分ける
+    ("M22b", None, s("22-02"), C((4.0, -2.5, 9.5), (4.0, 5.5, 0.0), 24), "K"),
+    ("M22c", None, s("22-03"), C((3.0, 2.6, 1.0), (3.0, 6.2, 0.5), 30, loc1=(4.2, -1.5, 6.5), tgt1=(4.0, 5.0, 0.3), lens1=24), "K"),
+    ("M22d", None, s("22-04"), C((2.9, 2.2, 11.0), (2.9, 2.3, 0.0), 24, loc1=(2.9, 1.6, 9.0), tgt1=(2.9, 1.7, 0.0)), "K"),   # 8 秒になるので、ゆっくり寄る
+    ("M22e", None, s("22-05"), C((-2.5, -4.0, 5.5), (2.9, 1.6, 0.4), 26), "K"),
+    ("M22f", None, s("22-06"), C((2.9, 1.1, 9.0), (2.9, 1.2, 0.0), 28), "K"),
+    ("M22g", None, s("22-07"), C((0.6, -4.2, 2.6), (1.4, 0.8, 0.7), 26), "K"),   # 試しの絵：まるロボが左で切れた
+    ("M22h", None, s("22-08"), C((-2.8, -1.8, 1.6), (-0.6, 1.0, 1.6), 30), "K"),
+    ("M22i", None, s("22-09"), C((-4.0, -6.5, 3.0), (2.0, 3.5, 5.0), 22), "K"),
+    ("M22j", None, s("22-10"), C((2.9, 2.2, 11.0), (2.9, 2.3, 0.0), 24), "K"),
+    ("M22k", None, s("22-11"), C((-2.5, -4.0, 5.5), (2.9, 1.6, 0.4), 26), "K"),
+    ("M22l", None, s("22-12"), C((-2.6, -2.6, 2.0), (0.8, 1.6, 0.8), 28), "K"),
+    ("M22m", None, s("22-13"), C((7.5, -4.5, 6.5), (2.4, 1.6, 0.0), 26), "K"),
+    ("N23", None, s("23-01"), C((-1.6, -2.4, 1.2), (0.8, 5.5, 5.0), 16), "K"),     # まるロボの頭が下、友だちの顔が上に入る見上げ（試しの絵：頭も顔も入らなかった → ガラス 6 m・顔 10 m に下げた（23 の 1 秒前まで隠す））
+    ("N23b", None, s("23-02"), C((-1.2, -1.2, 1.4), (0.7, 6.0, 9.0), 20), "K"),
+    ("N23c", None, s("23-03"), C((-2.0, -2.2, 1.0), (0.9, 5.0, 5.0), 18), "K"),
 ]
-STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave}
+STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave, "I": b_ftube, "J": b_ftown, "K": b_fphone}
 
 
 def _follow_pk(dx, dy, dz, lens=30, tx=0.0, ty=0.0, tz=0.3):
@@ -1298,8 +1640,8 @@ def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
         return cam((q.x + dx, q.y + dy, q.z + dz), (q.x + tdx, q.y + tdy, q.z + tdz), lens)
     return mk
 
-CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "H15": _follow_pk(-6.0, -9.0, 6.5, 26, tz=1.0), "H17": _follow_pk(4.0, -8.0, 3.0, 26, tz=1.0), "H17b": _follow_pk(1.2, -3.2, 1.6, 32, tz=1.4), "H17c": _follow_pk(0.8, -2.2, 3.0, 32, tz=1.0), "H17d": _follow_pk(0.6, -3.4, 1.7, 34, tz=1.5), "H17e": _follow_pk(4.0, -8.0, 6.0, 26, tz=1.0), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "I18": _follow_pk(4.5, -2.2, 1.8, 28, tz=1.2), "I18b": _follow_pk(2.4, -1.4, 2.5, 24, tz=1.0), "I18c": _follow_pk(2.0, -9.0, 3.5, 24, tz=0.8), "I18d": _follow_pk(-2.6, -2.0, 1.9, 32, tz=1.4), "I18e": _follow_pk(-6.0, -12.0, 9.0, 24, tz=0.5), "I18e2": _follow_pk(-3.5, -6.0, 2.2, 26, tz=0.8), "I18f": _follow_pk(-5.0, -4.2, 2.2, 26, tz=1.0), "I18g2": _follow_pk(-4.5, -3.0, 3.2, 26, tz=1.0), "I18g": _follow_pk(6.0, -5.0, 7.0, 22, tz=0.0), "I18h": _follow_pk(-1.0, -3.6, 3.0, 28, tz=1.6), "J19b": _follow_pk(3.0, -3.4, 2.2, 30, tz=1.4), "J19d": _follow_pk(2.6, -2.2, 1.9, 32, tz=1.4)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
-END_T = e("19-06") + 1.5
+CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "H15": _follow_pk(-6.0, -9.0, 6.5, 26, tz=1.0), "H17": _follow_pk(4.0, -8.0, 3.0, 26, tz=1.0), "H17b": _follow_pk(1.2, -3.2, 1.6, 32, tz=1.4), "H17c": _follow_pk(0.8, -2.2, 3.0, 32, tz=1.0), "H17d": _follow_pk(0.6, -3.4, 1.7, 34, tz=1.5), "H17e": _follow_pk(4.0, -8.0, 6.0, 26, tz=1.0), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "I18": _follow_pk(4.5, -2.2, 1.8, 28, tz=1.2), "I18b": _follow_pk(2.4, -1.4, 2.5, 24, tz=1.0), "I18c": _follow_pk(2.0, -9.0, 3.5, 24, tz=0.8), "I18d": _follow_pk(-2.6, -2.0, 1.9, 32, tz=1.4), "I18e": _follow_pk(-6.0, -12.0, 9.0, 24, tz=0.5), "I18e2": _follow_pk(-3.5, -6.0, 2.2, 26, tz=0.8), "I18f": _follow_pk(-5.0, -4.2, 2.2, 26, tz=1.0), "I18g2": _follow_pk(-4.5, -3.0, 3.2, 26, tz=1.0), "I18g": _follow_pk(6.0, -5.0, 7.0, 22, tz=0.0), "I18h": _follow_pk(-1.0, -3.6, 3.0, 28, tz=1.6), "J19b": _follow_pk(3.0, -3.4, 2.2, 30, tz=1.4), "J19d": _follow_pk(2.6, -2.2, 1.9, 32, tz=1.4), "K20": _follow_pk(-5.0, -3.5, 0.6, 22, tz=0.8), "K20b": _follow_pk(-14.0, -22.0, 14.0, 26, tz=2.0), "K20e": _follow_pk(-9.0, -8.0, 4.0, 26, tz=1.0)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
+END_T = e("23-03") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

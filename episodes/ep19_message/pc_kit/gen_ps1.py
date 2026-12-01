@@ -13,7 +13,7 @@ src = src[:a] + jobs + src[b:]
 head = ("# まるロボ 19本目「送ったメッセージに乗れたら」：PC の本番描画（3D の %d カット・合わせて %d コマ。承認ずみの章：本編 %.2f〜%.2f 秒）\n" % (len(cuts), sum(n for *_, n in cuts), t_beg, t_end))
 src = head + src[src.index("\n") + 1:]
 src = src.replace("ep17_card", "ep19_message").replace("marurobo_ep17", "marurobo_ep19").replace("render_log_ep17", "render_log_ep19")
-src = src.replace("render_ep17_v1", "render_" + ver).replace("ep17_v1", ver).replace("17本目", "19本目")
+src = re.sub(r"render_ep17_v\d+", "render_" + ver, src); src = re.sub(r"ep17_v\d+", ver, src).replace("17本目", "19本目")   # 写し元の版の番号が変わっても置きかえる（17本目が v2 になり、ep17_v2 が残った）
 src = src.replace('Join-Path $anim "scenes.py"', 'Join-Path $anim "scenes19.py"').replace("$anim\\scenes.py", "$anim\\scenes19.py")
 src = re.sub(r'\$env:MARU_REQUIRE_REAL = "1"\n\$env:TEX17 = [^\n]*', '$env:MARU_REQUIRE_REAL = "1"   # 本物のまるロボ（story.blend）がないときは止める（代わりの体で本番を描かない）\n$env:TEX19 = Join-Path $anim "tex19"   # スマホの画面・基板・札・スタンプ・機械の上の地図の絵', src)
 src = re.sub(r"19本目の 3D の中の絵（[^）]*）は anim/tex17 の PNG を", "19本目の 3D の中の絵（スマホの画面・基板・札・スタンプ・機械の上の地図）は anim/tex19 の PNG を", src)

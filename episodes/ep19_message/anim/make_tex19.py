@@ -203,7 +203,28 @@ def app_imgs():
     bg = Image.new("RGB", (256, 256), (255, 236, 240)); bg.paste(im, (28, 1)); bg.save(os.path.join(OUT, "drawer_friend.png"))
 
 
+def friend_imgs():
+    """23-01〜23-03：画面の内側から見上げた友だちの顔（ふつう・にっこり）。16-01 の小窓の友だちと同じ色（はだ・オレンジの服・こい紺）。字なし"""
+    for kind in ("n", "s"):
+        W_ = 1024 * SS; im = Image.new("RGB", (W_, W_), (232, 226, 214)); d = ImageDraw.Draw(im)
+        cx, cy, r = W_ / 2, W_ * 0.47, W_ * 0.30
+        d.rounded_rectangle((cx - r * 1.25, cy + r * 0.85, cx + r * 1.25, W_ + 40 * SS), radius=int(r * 0.5), fill=(230, 120, 90))   # 服（16-01 と同じ色）
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(250, 214, 180))                                                         # 顔
+        d.chord((cx - r * 1.04, cy - r * 1.08, cx + r * 1.04, cy + r * 0.55), 180, 360, fill=(70, 48, 40))                      # かみ
+        d.ellipse((cx - r * 1.02, cy - r * 0.45, cx - r * 0.82, cy + r * 0.05), fill=(70, 48, 40)); d.ellipse((cx + r * 0.82, cy - r * 0.45, cx + r * 1.02, cy + r * 0.05), fill=(70, 48, 40))
+        ex, ey = r * 0.38, cy + r * 0.08
+        if kind == "n":
+            for sx in (-1, 1): d.ellipse((cx + sx * ex - 22 * SS, ey - 26 * SS, cx + sx * ex + 22 * SS, ey + 26 * SS), fill=NAVY)
+            d.line((cx - 50 * SS, cy + r * 0.55, cx + 50 * SS, cy + r * 0.55), fill=(170, 80, 70), width=12 * SS)
+        else:
+            for sx in (-1, 1): d.arc((cx + sx * ex - 40 * SS, ey - 30 * SS, cx + sx * ex + 40 * SS, ey + 40 * SS), 200, 340, fill=NAVY, width=14 * SS)   # 目を細めて笑う
+            d.chord((cx - 120 * SS, cy + r * 0.25, cx + 120 * SS, cy + r * 0.78), 0, 180, fill=(190, 70, 70))
+            for sx in (-1, 1): d.ellipse((cx + sx * r * 0.62 - 50 * SS, cy + r * 0.32 - 28 * SS, cx + sx * r * 0.62 + 50 * SS, cy + r * 0.32 + 28 * SS), fill=(250, 170, 160))   # ほお
+        im.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "friend_%s.png" % kind))
+
+
 router_maps()
+friend_imgs()
 app_imgs()
 tag_imgs()
 stamp_img(); photo_img()

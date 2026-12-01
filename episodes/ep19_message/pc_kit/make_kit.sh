@@ -7,7 +7,7 @@
 set -e
 EP=$(cd "$(dirname "$0")/.." && pwd); REPO=$(cd "$EP/../.." && pwd); OUT=$(cd "${1:-.}" && pwd); MW=${2:-$MARU_WORK}
 python3 $REPO/skill/marurobo-video-production/scripts/ps_lint.py $EP/pc_kit/run_pc_render_ep19.ps1
-for f in scenes19 kit17 maru17 timing pc_out wave19; do python3 -m py_compile $EP/anim/$f.py; done
+for f in scenes19 kit17 maru17 timing pc_out wave19 ft19; do python3 -m py_compile $EP/anim/$f.py; done
 for f in scenes19 kit17 maru17 overlays19; do python3 $REPO/skill/marurobo-video-production/scripts/comment_code_check.py $EP/anim/$f.py | tail -1 | grep -q '：0 行' || { echo "説明書きの中に命令が入っています：$f.py"; exit 1; }; done
 test -f $MW/stage/tex19/router_map0.png || { echo "tex19 の絵がありません：$MW/stage/tex19"; exit 1; }
 E6=$REPO/episodes/ep06_haizen/anim; E5=$REPO/episodes/ep05_vacuum/anim
@@ -15,7 +15,7 @@ T=$(mktemp -d); K=$T/marurobo_ep19
 mkdir -p $K/pc_kit $K/episodes/ep19_message/anim/tex19 $K/episodes/ep19_message/voice $K/episodes/ep06_haizen/anim $K/episodes/ep05_vacuum/anim $K/episodes/ep03_ad/storyboard $K/skill/marurobo-video-production/scripts $K/episodes/ep01_earphone/stage/maru
 cp $EP/pc_kit/run_pc_render_ep19.ps1 $EP/pc_kit/README_PC.md $EP/pc_kit/はじめに.txt $K/pc_kit/
 cp $EP/pc_kit/はじめに.txt $EP/pc_kit/README_PC.md $K/
-for f in scenes19 kit17 maru17 timing pc_out wave19; do cp $EP/anim/$f.py $K/episodes/ep19_message/anim/; done
+for f in scenes19 kit17 maru17 timing pc_out wave19 ft19; do cp $EP/anim/$f.py $K/episodes/ep19_message/anim/; done
 cp $EP/anim/clips.json $K/episodes/ep19_message/anim/
 cp $MW/stage/tex19/*.png $K/episodes/ep19_message/anim/tex19/
 cp $EP/voice/placement.json $EP/voice/script_v1_0.json $EP/voice/phrase_t.json $K/episodes/ep19_message/voice/
