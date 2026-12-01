@@ -81,15 +81,15 @@ def ev_list():
     add(wp("08-04", "広さ") - 0.1, e("08-13") + 0.4, "memo", {})
     add(PL.T_CLS[0], s("08-06") - 0.05, "classes", {})
     add(wp("08-07", "約30トン") - 0.1, e("08-07") + 0.4, "elephants", {})
-    add(PL.T_HOT2 + 0.2, e("08-08") + 0.4, "bubble", dict(obj="maru_top", icon="sweat"))
+    add(PL.T_HOT2 + 0.2, e("08-08") + 0.4, "bubble", dict(obj="maru_top", icon="sweat", dx=150, side=True))   # tag_overlap_check：左上の表に重なった → 頭の右
     add(PL.T_HOT2, e("08-10") + 0.4, "heat", {})
     add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g", src=s("04-15") + 1.0, pos=(1040, 330), tag=("熱い", RED)))   # 確認役：04-16 の絵は筒が数ピクセルで「熱い筒」に見えなかった → 光る筒の寄り（04-15）
     add(PL.T_HOUSE0, e("08-12") + 0.4, "houses", {})
     add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=72, bg=YEL))   # 確認役：390px で小さめ → 72   # tag_overlap_check：左上の表にかかった → 右
     add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
-    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL)))   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
+    add(s("09-02") - 0.05, PL.T_190B - 0.05, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL), tsize=40))   # tag_overlap_check：わり算の図と重なった → 図が出るまで   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
     add(PL.T_190B, s("09-07") - 0.05, "divide", {})
-    add(PL.T_SURP, PL.T_SURP + 1.6, "bubble", dict(obj="maru_top", icon="!"))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
+    add(PL.T_SURP, PL.T_SURP + 1.6, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
     add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(260, 300), icon="?"))   # 確認役：まん中では機械の奥のはしに重なった → 左の空いた所
     return E
@@ -536,11 +536,14 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "bubble":
             q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None or not (-60 <= q[0] <= 1340): continue
+            q = (q[0] + p.get("dx", 0), q[1])
             spr, off = bubble_sprite(p["icon"])
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
             if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:      # 下書きの点検：頭の上が画面の外のとき、上のはしに押しこまれて顔にかかった → 頭の横（右）へ
                 cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
             if t >= s("06-03") - 0.05 and cx + spr.width / 2 > 720 and cy - spr.height / 2 < 170: cx = 720 - spr.width / 2
+            if p.get("side"):                     # 3章：頭の横（上は左上の表・右上の数の札があいていない所）
+                cx = min(q[0], 1270 - spr.width / 2); cy = min(max(q[1] + p.get("dy", 30), 175 + spr.height / 2), SUB_TOP - spr.height / 2)
             _paste(base, spr, cx, cy, k, a)
         elif kind == "onoff":                     # 01-10：「オン」「オフ」の小さな札（左右）
             for j, (tx, bg) in enumerate((("オン", YEL), ("オフ", LGREY))):
@@ -628,7 +631,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             card = Image.new("RGBA", (396, 228), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             _paste(base, card, p["pos"][0], p["pos"][1], k, a)
             if "tag" in p:
-                spr, off = tag_sprite(p["tag"][0], 52, p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
+                spr, off = tag_sprite(p["tag"][0], p.get("tsize", 52), p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
         elif kind == "houses":
             _paste(base, houses_sprite(t), 1020, 330, k * 0.7, a)   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
         elif kind == "divide":
