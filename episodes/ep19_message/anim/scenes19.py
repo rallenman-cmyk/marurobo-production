@@ -990,7 +990,9 @@ def fast_loc(ob, ts, xs, ys, zs):
     for i, vs in enumerate((xs, ys, zs)):
         fc = act.fcurves.new("location", index=i); fc.keyframe_points.add(len(ts))
         co = []
-        for t, v in zip(ts, vs): co += [float(f(t)), float(v)]
+        # 19本目 v7 のコメント「まるロボが小刻みに揺れてる」：印の場所を f()（コマの番号に丸める）で決めると、0.05 秒（1.2 コマ）ごとの印が
+        #   1 コマおき・2 コマおきにずれ、包みの進みが 1 コマ 0.03・0.06 m とでこぼこになって、上のまるロボが揺れて見えた → 丸めない（小数のコマ）
+        for t, v in zip(ts, vs): co += [(t - CLOCK["T0"]) * FPS, float(v)]
         fc.keyframe_points.foreach_set("co", co)
         fc.keyframe_points.foreach_set("interpolation", [1] * len(ts))         # 1 = LINEAR
         fc.update()
@@ -1021,8 +1023,10 @@ def b_wave(cl):
     for y0, y1 in WV["BRANCH_Y"].items():                                       # 横の道
         seg(road, (XF - 1.0, y0, 0.1), (XF, y0, 0.1)); curve(road_b, XF, y0, XF + 6.0, y1); seg(road_b, (XF + 6.0, y1, 0.1), (240, y1, 0.1))
     tb_, ts_ = wp("19-03", "こちら") - 0.1, wp("19-03", "あちら") - 0.1
-    for m_, t_ in ((road_b, tb_), (road_s, ts_)):
-        emit_key(m_, -100.0, 1.2); emit_key(m_, t_, 1.2); emit_key(m_, t_ + 0.3, 9.0); emit_key(m_, e("19-03") + 0.2, 9.0); emit_key(m_, e("19-03") + 0.8, 1.2)
+    # v7 のコメント「どっちがこちらで、どっちがあちらか分かるようにして」：2 本とも光ったままで分からなかった
+    #   → 「こちら」で横の道だけ光り、「あちら」で光がまっすぐの道へ移る（札「↑ こちら」「↓ あちら」は 2D の overlays19.py）
+    for m_, t_, t_off in ((road_b, tb_, ts_), (road_s, ts_, e("19-03") + 0.2)):
+        emit_key(m_, -100.0, 1.2); emit_key(m_, t_, 1.2); emit_key(m_, t_ + 0.3, 9.0); emit_key(m_, t_off, 9.0); emit_key(m_, t_off + 0.4, 1.2)
         # 道が光る「ぴっ」は 2D の音の表（overlays19.py）で鳴らす（v7 の点検：音の元を包みにしたら、包みが映らない真上のカットで鳴らなかった）
     # 道案内の機械（まっすぐの道の横。4章と同じ形）。送り出すたびにランプが光る
     cube(mat("wv_router", "#7D8691", rough=0.5, metal=0.3), (XR, -2.7, 0.7), (2.4, 2.0, 1.4), bevel=0.06)
@@ -1074,7 +1078,11 @@ def b_wave(cl):
     tl = P["teal"]
     pk, lid, tags = packet((0.0, 0, Z0)); PKO.append(pk); track("packet", pk, PK_S * 0.5)
     for k_, (tg, tmm) in enumerate(tags): track("tag%d" % k_, tg, 0.0)
-    fast_loc(pk, P["ts"], tl["xs"], tl["ys"], [Z0] * len(P["ts"]))
+    # v8 の点検：6章の始まり（T0）より前の印がなく、I18 の頭の 1 コマで包みが止まり、まるロボだけ 6 cm 進んだ → 1 秒前から同じ速さで進める
+    t_pre = [P["T0"] - 1.0 + k * 0.05 for k in range(20)]
+    #   計画（wave19.py）のまっすぐの側の位置は、1 段（STEP＝0.05 秒）先の値で記録されているので、前の動きも 1 段先に合わせる（つなぎ目で 6 cm とんだ）
+    xpre = lambda t: WV["VT"] * (t - P["T0"] + WV["STEP"])
+    fast_loc(pk, t_pre + P["ts"], [xpre(t) for t in t_pre] + tl["xs"], [0.0] * 20 + tl["ys"], [Z0] * (20 + len(P["ts"])))
     lm_ = bpy.data.materials.get("pk_lid"); bl = lm_.node_tree.nodes["Principled BSDF"]       # 5章の 17-04 のくもり（ふたは白いまま）
     bl.inputs["Base Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Color"].default_value = (0.86, 0.92, 0.96, 1); bl.inputs["Emission Strength"].default_value = 0.6
     # まるロボ（包みの上。進む向き +x を向いて乗る）
@@ -1082,7 +1090,7 @@ def b_wave(cl):
     track("maru", M.body, 0.5); track("maru_top", M.body, 0.75)
     lt_ = bpy.data.lights.new("pk_light6", "POINT"); lt_.energy = 300; lt_.shadow_soft_size = 0.6; lo_ = bpy.data.objects.new("pk_light6", lt_); bpy.context.scene.collection.objects.link(lo_)
     lo_.parent = pk; lo_.location = (1.4, -1.4, 2.4)
-    M.carry(P["T0"] - 0.1, P["T1"], lambda t: (WV["pos"](P, tl, t)[0], WV["pos"](P, tl, t)[1], 0.0))
+    M.carry(P["T0"] - 1.0, P["T1"], lambda t: (xpre(t), 0.0, 0.0) if t < P["T0"] else (WV["pos"](P, tl, t)[0], WV["pos"](P, tl, t)[1], 0.0))
     ev(wp("18-01", "うしろ") - 0.2, "rumble", 0.5, "packet")              # 「ゴゴゴ」はだんだん大きくなる音（2 秒で大きく）。「うしろから」で鳴り始め、「ゴゴゴ」の言葉で聞こえる（v7 の点検：言葉の 0.3 秒前からではまだ小さかった）
     M.blink(wp("18-01", "ゴゴゴ") + 0.6)
     M.at(wp("18-02", "橙色"), face=-90.0)                                     # 「振り返ると」で振り返り、「橙色」で向き終わる（向き終わる時刻を書く）

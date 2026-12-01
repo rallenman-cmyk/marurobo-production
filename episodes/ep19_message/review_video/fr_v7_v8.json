@@ -1,0 +1,48 @@
+{
+ "created_at": "2026-12-01T16:16:19Z",
+ "created_by": "ai",
+ "from_version": "MARU-MESSAGE-v7",
+ "to_version": "MARU-MESSAGE-v8",
+ "project_id": "MARU-MESSAGE",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx4ud4f32twspd1e",
+   "comment_rev": 1,
+   "explain": "揺れの元は、まるロボではなく、乗っている包みでした。包みの動きを 0.05 秒ごとに付けたとき、コマの番号に丸めていたため、包みの進みが 1 コマごとに 0.03 m・0.06 m とでこぼこになり、上のまるロボが揺れて見えていました。丸めずに付ける形に直し、6章の 16 カットを全部描き直しました（橙の包みのがたつきも、同じ直しで消えました）。",
+   "new_t": 800.4,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v8",
+   "original_t": 800.4,
+   "original_t_end": null,
+   "original_text": "まるロボが小刻みに揺れてる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4ue0eepuxd1jhd",
+   "comment_rev": 1,
+   "explain": "ひとつ前のコメントと同じ元でした（包みの進みのでこぼこ）。6章の全部のカットで、包みの 1 コマの進みがそろっていることを数で確かめました。",
+   "new_t": 848.5,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v8",
+   "original_t": 848.5,
+   "original_t_end": null,
+   "original_text": "ずっとまるロボが小刻みに揺れてる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4uecrn7y666b79",
+   "comment_rev": 1,
+   "explain": "2 本の道が両方とも光ったままだったのを直しました。「こちら」で上の横の道だけが光り、2 本の道の間に札「↑ こちら：空いている道」が出ます。「あちら」で光が下のまっすぐの道へ移り、札「↓ あちら：混んでいる道」が出ます。",
+   "new_t": 850.19,
+   "new_t_end": null,
+   "new_version_id": "MARU-MESSAGE-v8",
+   "original_t": 854.8,
+   "original_t_end": null,
+   "original_text": "どっちがこちらで、どっちがあちらか分かるようにして",
+   "reason": ""
+  }
+ ]
+}
