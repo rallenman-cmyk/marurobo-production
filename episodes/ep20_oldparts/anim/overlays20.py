@@ -83,14 +83,15 @@ def ev_list():
     add(wp("08-07", "約30トン") - 0.1, e("08-07") + 0.4, "elephants", {})
     add(PL.T_HOT2 + 0.2, e("08-08") + 0.4, "bubble", dict(obj="maru_top", icon="sweat"))
     add(PL.T_HOT2, e("08-10") + 0.4, "heat", {})
-    add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g2", src=wp("04-16", "熱く") + 0.6, pos=(1040, 330), tag=("熱い", RED)))
+    add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g", src=s("04-15") + 1.0, pos=(1040, 330), tag=("熱い", RED)))   # 確認役：04-16 の絵は筒が数ピクセルで「熱い筒」に見えなかった → 光る筒の寄り（04-15）
     add(PL.T_HOUSE0, e("08-12") + 0.4, "houses", {})
-    add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=60, bg=YEL))   # tag_overlap_check：左上の表にかかった → 右
+    add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=72, bg=YEL))   # 確認役：390px で小さめ → 72   # tag_overlap_check：左上の表にかかった → 右
     add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
-    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150)))   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
+    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL)))   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
     add(PL.T_190B, s("09-07") - 0.05, "divide", {})
+    add(PL.T_SURP, PL.T_SURP + 1.6, "bubble", dict(obj="maru_top", icon="!"))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
-    add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(640, 300), icon="?"))
+    add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(260, 300), icon="?"))   # 確認役：まん中では機械の奥のはしに重なった → 左の空いた所
     return E
 
 
@@ -114,7 +115,7 @@ def sfx_list():
     for t_ in PL.T_CLS: L.append((t_, "pop", 0.2))
     for k in range(5): L.append((PL.T_ELE0 + 0.25 * k, "pop", 0.16))
     L.append((PL.T_HOUSE0, "pop_many", 0.22)); L.append((PL.T_ONE, "pop", 0.25)); L.append((wp("09-01", "何台") - 0.1, "pop", 0.22))
-    L.append((PL.T_190B, "pop", 0.22)); L.append((PL.T_17KB, "pop", 0.22)); L.append((PL.T_EQ, "pi", 0.25)); L.append((PL.T_109, "jaan", 0.3))
+    L.append((PL.T_190B, "pop", 0.22)); L.append((PL.T_17KB, "pop", 0.22)); L.append((PL.T_EQ, "pi", 0.25)); L.append((PL.T_109, "jaan", 0.15))   # 確認役：数の頭に「ジャン」が重なり聞き取りにくい → 小さく
     L.append((wp("09-09", "あと109万台") - 0.1, "pop", 0.22)); L.append((PL.T_RISE_CAM0 + 0.2, "zoom_in", 0.2))
     return L
 
@@ -438,7 +439,7 @@ def elephants_sprite(t):
             D.ctext(d, (310 * ss, 100 * ss), "＝", D.font(64 * ss), NAVY)
             for k in range(n): elephant(d, (420 + k * 125) * ss, 92 * ss, 1.05 * ss, (120, 128, 140))
             if n == 5: D.ctext(d, (670 * ss, 180 * ss), "ゾウ 5 頭分", D.font(46 * ss), NAVY)
-        _cache[key] = D.card(1010, 215, draw=dr)[0]   # 試しの絵：930 では「約 30 トン」が左にはみ出した
+        _cache[key] = D.card(390 + 125 * max(n, 0) + (40 if n else 0), 215, draw=dr)[0]   # 試しの絵：930 では「約 30 トン」が左にはみ出した。確認役：空の右半分 → ゾウの数で幅をのばす
     return _cache[key]
 
 
@@ -615,7 +616,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 spr, off = tag_sprite("教室" if i < 2 else "半分", 46, WHITE); _paste(lay, spr, cx_, cy_, 1.0, a)
             base.alpha_composite(lay)
         elif kind == "elephants":
-            _paste(base, elephants_sprite(t), 820, 345, k * 0.8, a)   # cover_check：まん中では左のまるロボを隠した → 0.8 倍で右上
+            spe = elephants_sprite(t); _paste(base, spe, 416 + spe.width * 0.4, 345, k * 0.8, a)   # cover_check：まん中では左のまるロボを隠した → 0.8 倍で右上。確認役：ゾウが出る前の右半分が空 → 札の幅をゾウの数でのばす（左はしは同じ）
         elif kind == "heat":
             q = where("maru_c", t); qt = where("maru_top", t)
             av = (q[0], q[1], abs(q[1] - qt[1]) + 30) if (q is not None and qt is not None) else None
@@ -629,7 +630,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if "tag" in p:
                 spr, off = tag_sprite(p["tag"][0], 52, p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
         elif kind == "houses":
-            _paste(base, houses_sprite(t), 1000, 345, k * 0.8, a)   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
+            _paste(base, houses_sprite(t), 1020, 330, k * 0.7, a)   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
         elif kind == "divide":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
             parts = divide_parts(t); sprs = []
