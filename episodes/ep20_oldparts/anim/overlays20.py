@@ -73,7 +73,7 @@ def ev_list():
     add(wp("06-04", "机") - 0.1, e("06-06") + 0.5, "desk", {})
     add(wp("06-08", "約190億個") - 0.1, 1e9, "goal", {})
     add(s("07-01") - 0.05, PL.T_17K + 0.6, "ff", {})
-    add(wp("07-06", "有名な") - 0.2, e("07-06") + 0.4, "tag", dict(text="80 年前の有名なコンピューター 1 台", pos=(560, 190), size=46))
+    add(wp("07-06", "有名な") - 0.2, e("07-06") + 0.4, "tag", dict(text="80 年前の有名なコンピューター 1 台", pos=(420, 150), size=46))   # 2 回目の確認役：長くした機械の奥のはしにかかった → 左上
     add(s("07-07") - 0.05, e("07-07") + 0.5, "clocks", dict(t2=wp("07-07", "30秒") - 0.1))
     add(s("07-08") + 0.2, e("07-08") + 0.4, "bubble", dict(obj="maru_top", icon="note"))
     # ---- 3章（絵コンテ表 ../絵コンテ_3章.md）
@@ -83,13 +83,13 @@ def ev_list():
     add(wp("08-07", "約30トン") - 0.1, e("08-07") + 0.4, "elephants", {})
     add(PL.T_HOT2 + 0.2, e("08-08") + 0.4, "bubble", dict(obj="maru_top", icon="sweat", dx=150, side=True))   # tag_overlap_check：左上の表に重なった → 頭の右
     add(PL.T_HOT2, e("08-10") + 0.4, "heat", {})
-    add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g", src=s("04-15") + 1.0, pos=(1040, 330), tag=("熱い", RED)))   # 確認役：04-16 の絵は筒が数ピクセルで「熱い筒」に見えなかった → 光る筒の寄り（04-15）
+    add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g", src=s("04-15") + 1.0, pos=(1040, 330), tag=("熱い", RED), crop=(0.30, 0.36, 0.78, 0.98)))   # 2 回目の確認役：筒が小さく光って見えない → 筒の所を切り抜いて大きく   # 確認役：04-16 の絵は筒が数ピクセルで「熱い筒」に見えなかった → 光る筒の寄り（04-15）
     add(PL.T_HOUSE0, e("08-12") + 0.4, "houses", {})
     add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=72, bg=YEL))   # 確認役：390px で小さめ → 72   # tag_overlap_check：左上の表にかかった → 右
     add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
     add(s("09-02") - 0.05, PL.T_190B - 0.05, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL), tsize=40))   # tag_overlap_check：わり算の図と重なった → 図が出るまで   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
     add(PL.T_190B, s("09-07") - 0.05, "divide", {})
-    add(PL.T_SURP, PL.T_SURP + 1.6, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
+    add(PL.T_SURP, s("09-07") - 0.05, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
     add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(260, 300), icon="?"))   # 確認役：まん中では機械の奥のはしに重なった → 左の空いた所
     return E
@@ -627,13 +627,16 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "pip":                       # 前の場面の小窓（その場面の 3D の絵）
             fr = frame_of(p["clip"], p["src"]) if frame_of else None
             if fr is None: continue
-            im = fr.convert("RGBA").resize((384, 216), Image.LANCZOS)
-            card = Image.new("RGBA", (396, 228), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
+            if "crop" in p:
+                W0, H0 = fr.size; c0 = p["crop"]; fr = fr.crop((int(c0[0] * W0), int(c0[1] * H0), int(c0[2] * W0), int(c0[3] * H0)))
+            sc_ = min(384 / fr.size[0], 216 / fr.size[1]) if "crop" not in p else 300 / fr.size[1]
+            im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
+            card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             _paste(base, card, p["pos"][0], p["pos"][1], k, a)
             if "tag" in p:
-                spr, off = tag_sprite(p["tag"][0], p.get("tsize", 52), p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
+                spr, off = tag_sprite(p["tag"][0], p.get("tsize", 52), p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + card.height / 2 + 30, k, a)
         elif kind == "houses":
-            _paste(base, houses_sprite(t), 1020, 330, k * 0.7, a)   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
+            _paste(base, houses_sprite(t), 255, 428, k * 0.7, a)   # 2 回目の確認役：右では 1 台の棚を隠した → 表の下（機械は右へ）   # 文ごとの絵：まん中では左上の表に重なった。cover_check：右では歩くまるロボを隠した → 0.8 倍で右、カメラを右へ向けてまるロボを左へ
         elif kind == "divide":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
             parts = divide_parts(t); sprs = []
