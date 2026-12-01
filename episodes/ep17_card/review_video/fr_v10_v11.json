@@ -1,0 +1,48 @@
+{
+ "created_at": "2026-12-01T16:36:59+00:00",
+ "created_by": "ai",
+ "from_version": "MARU-CARD-v10",
+ "to_version": "MARU-CARD-v11",
+ "project_id": "MARU-CARD",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx3770gnvi47ou5u",
+   "comment_rev": 1,
+   "explain": "本物のまるロボの頭のてっぺんは胴の中心から 0.49 の高さで、カードを 0.47 に置いていたため、頭がカードのまん中を約 1 cm 突き抜けていました。カードを 0.495 に上げ、頭にのせている 3 か所（冒頭・オチ 2 か所）を全部直しました。頭から飛び立つ所と金庫の棚に着く所で、カードの場所が 1〜1.4 cm 跳ねていたのも、そろえて 0 にしました。カードの下の面を細かく調べる道具で、カードをのせた 12 カット全部の入りこみ 0 を確かめました。",
+   "new_t": 10.3,
+   "new_t_end": null,
+   "new_version_id": "MARU-CARD-v11",
+   "original_t": 10.3,
+   "original_t_end": null,
+   "original_text": "カードが頭貫通してる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx378ddt8nhjl9n5",
+   "comment_rev": 1,
+   "explain": "ゴミ箱の上は、中を暗く見せる円板の上の面が、円筒のふたとぴったり同じ高さで重なっていて、カメラが少し動くたびにどちらが前に描かれるかが入れ替わり、点滅していました。円板を 1.5 mm 上げました。いまは中の暗い円がどのコマでも同じに見えます。同じ種類の重なりを全部の舞台で探して直しました（ソファの行を見てください）。",
+   "new_t": 120.6,
+   "new_t_end": null,
+   "new_version_id": "MARU-CARD-v11",
+   "original_t": 120.6,
+   "original_t_end": null,
+   "original_text": "ゴミ箱の上が点滅してる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx3797eayavop34e",
+   "comment_rev": 1,
+   "explain": "ソファのひじかけの箱と座面の箱の横の面・前の面がぴったり重なっていて、点滅していました（この場面の前からも同じ）。ひじかけを 2 mm 大きく、背もたれを横へ 1 mm ずつ広くしました。ソファの横の明るさの段は 7 か所 → 0 か所です。同じ種類の重なりを数える道具で 21 の舞台を全部調べ、小さな金庫の板・床の段の縁・家のかべまわり（腰板・窓わく）・お店の門・塔の部屋・数字のタイルのふちにもあったので、止まっている物は舞台を組んだあと自動で 0.5 mm ずらし、動く物は手で直しました（見た目は変わりません）。全部の舞台で重なり 0 にしてから、202 カットを描き直しました。",
+   "new_t": 171.9,
+   "new_t_end": null,
+   "new_version_id": "MARU-CARD-v11",
+   "original_t": 171.9,
+   "original_t_end": null,
+   "original_text": "ソファの横側が点滅してるの気になる、このシーンの前からも同じで",
+   "reason": ""
+  }
+ ]
+}
