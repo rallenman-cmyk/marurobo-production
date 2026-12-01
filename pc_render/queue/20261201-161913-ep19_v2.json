@@ -1,0 +1,17 @@
+{
+ "id": "20261201-161913-ep19_v2",
+ "name": "ep19_v2",
+ "kit_branch": "pc-kit/20261201-161913-ep19_v2",
+ "zip": "marurobo_ep19.zip",
+ "ps1": "run_pc_render_ep19.ps1",
+ "only": "",
+ "kind": "full",
+ "order": 19,
+ "frames": 2880,
+ "fresh": false,
+ "out": "render_ep19_v2",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1619\u30e1\u30c3\u30bb\u30fc\u30b8\u306e\u65c5",
+ "created": "2026-12-01T16:19:13Z"
+}
