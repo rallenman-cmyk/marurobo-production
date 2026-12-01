@@ -983,7 +983,7 @@ def ch4(M, gl, cab, ph):
         o = bpy.data.objects.new("m4_%s_%d_%d" % (grp, j, k), me); col.objects.link(o)
         o.location = (x, y, 0.0); o.rotation_euler = (0, 0, math.pi if flip else 0.0)
         if grp == "far":
-            vis(o, PL.T_109M, None)
+            vis(o, PL.T_DOWN1 - 1.2, None)          # 地上へ戻る直前から（試しの絵：空からは細い黒い帯に見えた）
         else:
             tr = PL.c4_rise_t(x, y, grp)
             key(o, ("location", 2), -100.0, -2.7, "CONSTANT"); key(o, ("location", 2), tr, -2.7); key(o, ("location", 2), tr + 0.8, 0.0)
@@ -1080,11 +1080,12 @@ def cam_sky(t):
         u = (t - t8)
         return (bx + 0.0, by - 360.0 - u * 4.0, 430.0 + u * 12.0), (bx - 4.75, by + 10.0, 0.0)
     h = _logh([(PL.T_RISE_SKY, 430.0 + (PL.T_RISE_SKY - t8) * 12.0), (PL.T_1M + 0.3, 2900.0), (PL.T_10M + 0.8, 9000.0), (s("11-05"), 11500.0),
-               (PL.T_109M - 1.6, 13000.0), (PL.T_109M + 0.4, 29000.0), (e("11-06") + 1.5, 30000.0)], t)
+               (PL.T_109M - 1.6, 13000.0), (PL.T_109M + 0.4, 33000.0), (e("11-06") + 1.5, 34000.0)], t)
     b = _ss(PL.T_RISE_SKY, PL.T_RISE_SKY + 2.5, t)
     dy0 = 360.0 + (PL.T_RISE_SKY - t8) * 4.0
     dy = dy0 * (1 - b) + 0.03 * h * b
-    return (bx, by - dy, h), (bx - 4.75 * (1 - b), by + 10.0 * (1 - b), 0.0)
+    k = _ss(9000.0, 30000.0, h)                       # 高い所では四角を画面の上寄りに（下のはしが字幕の帯に入らない）
+    return (bx, by - dy - 1100.0 * k, h), (bx - 4.75 * (1 - b), by + 10.0 * (1 - b) - 1100.0 * k, 0.0)
 
 
 def cam_down(t):
@@ -1102,15 +1103,15 @@ def cam_down(t):
 
 def cam_d12a(t):
     a = math.radians(-10.0 + 1.2 * (t - s("12-01")))
-    return (PL.SQ_C[0] + 9000.0 * math.sin(a), PL.SQ_C[1] - 9000.0 * math.cos(a), 27000.0 - 150.0 * (t - s("12-01"))), (PL.SQ_C[0], PL.SQ_C[1], 0.0)
+    return (PL.SQ_C[0] + 9000.0 * math.sin(a), PL.SQ_C[1] - 1000.0 - 9000.0 * math.cos(a), 34000.0 - 150.0 * (t - s("12-01"))), (PL.SQ_C[0], PL.SQ_C[1] - 1000.0, 0.0)
 
 
 def cam_d12b(t):
-    return (PL.SQ_C[0], PL.SQ_C[1] - 800.0, 27500.0 - 120.0 * (t - s("12-03"))), (PL.SQ_C[0], PL.SQ_C[1], 0.0)
+    return (PL.SQ_C[0], PL.SQ_C[1] - 1900.0, 34500.0 - 100.0 * (t - s("12-03"))), (PL.SQ_C[0], PL.SQ_C[1] - 1100.0, 0.0)
 
 
 def cam_d12c(t):
-    return (PL.SQ_C[0] - 300.0, PL.SQ_C[1] - 700.0, 24500.0 - 100.0 * (t - s("12-06"))), (PL.SQ_C[0] - 300.0, PL.SQ_C[1], 0.0)
+    return (PL.SQ_C[0] - 300.0, PL.SQ_C[1] - 1800.0, 33000.0 - 100.0 * (t - s("12-06"))), (PL.SQ_C[0] - 300.0, PL.SQ_C[1] - 1100.0, 0.0)
 
 
 def cam_d12d(t):
