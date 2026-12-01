@@ -88,8 +88,9 @@ def ev_list():
     add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dx=170, dy=-30, size=72, bg=YEL))   # 確認役：390px で小さめ → 72   # tag_overlap_check：左上の表にかかった → 右
     add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
     add(s("09-02") - 0.05, PL.T_190B - 0.05, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL), tsize=40))   # tag_overlap_check：わり算の図と重なった → 図が出るまで   # 文ごとの絵：01-13 の引いた絵は点が細かすぎて、何か分からなかった → 光の点が大きく見える 01-09 の終わり（点が出る前の絵にならないよう）
-    add(PL.T_190B, s("09-07") - 0.05, "divide", {})
+    add(PL.T_190B, s("09-07") - 0.3, "divide", {})   # 3 回目の確認役：消えかけの図が倒れる絵に残った → 切りかえの前に消し終わる
     add(PL.T_SURP, s("09-07") - 0.05, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))   # 確認役：驚く動きが目の暗くなる所だけで、驚いたと伝わらない → 「！」
+    add(s("09-03") + 0.05, e("09-03") + 0.3, "ring", dict(obj="maru_c", r=46, col=(226, 58, 48)))   # 3 回目の確認役：1 台の全体の中でまるロボが 20px の点 → 赤い輪（白い床に白は見えない）
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
     add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(260, 300), icon="?"))   # 確認役：まん中では機械の奥のはしに重なった → 左の空いた所
     return E
@@ -532,7 +533,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = where(p["obj"], t)
             if q is None: continue
             d = ImageDraw.Draw(base); r = p["r"]
-            d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=(255, 255, 255, int(235 * a)), width=7)
+            c_ = p.get("col", (255, 255, 255)); d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=c_ + (int(235 * a),), width=7)
         elif kind == "bubble":
             q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None or not (-60 <= q[0] <= 1340): continue
