@@ -300,7 +300,7 @@ class MaruR:
 
     def bake(self, T0, T1):
         p = self.plan(T1 + 1.0)
-        frames = mm.simulate(p, fps=FPS, t_end=T1 + 1.0, t_start=getattr(self, "sim0", None) if getattr(self, "sim0", None) is not None else max(0.0, T0 - 2.0))   # 12本目 v7 のコメント：カットの 2 秒前から計算すると、向きを替える足踏みの位置がカットごとに 0.3 m ちがい、替わり目でまるロボが跳んだ → sim0 があれば、舞台の頭からそろえて計算
+        frames = mm.simulate(p, fps=FPS, t_end=T1 + 1.0, t_start=getattr(self, "sim0", None) if getattr(self, "sim0", None) is not None else max(0.0, T0 - 2.0), ant_lim=1.45)   # 12本目 v7 のコメント：カットの 2 秒前から計算すると、向きを替える足踏みの位置がカットごとに 0.3 m ちがい、替わり目でまるロボが跳んだ → sim0 があれば、舞台の頭からそろえて計算
         self.h.bake(frames, f0=f(frames[0]["t"]))
         par = self.h.parent
         z_base = par.location.z                              # 運ばれる前の高さ（運ぶキーを打つと location が最後の値に変わるので、先に取っておく）

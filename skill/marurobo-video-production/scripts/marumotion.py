@@ -1347,7 +1347,7 @@ class Cargo2D:
         self.x = self.x + self.v * h; self.th += self.w * h
 
 
-def simulate(plan, fps=FPS, sub=10, t_end=None, seed=11, ant_f=2.5, ant_z=0.20, cargo_f=2.2, cargo_z=0.35, t_start=0.0):
+def simulate(plan, fps=FPS, sub=10, t_end=None, seed=11, ant_f=2.5, ant_z=0.20, cargo_f=2.2, cargo_z=0.35, t_start=0.0, ant_lim=0.6):   # ant_lim：アンテナが倒れる角度の上限（ラジアン）。12本目 v7：車の中で跳ねる間は大きく倒すため、回ごとに広げられるように
     """毎コマの姿勢。アンテナ（2.5Hz・減衰0.2）と荷物（2.2Hz・減衰0.35）は、根元の加速度で揺れるバネとして積分する
     t_start：この時刻のコマから計算する（長い予定の途中だけ描くとき。7本目で足した）。返す最初のコマは t_start×fps コマ目。
     アンテナのばねは t_start で止まった所から始まるので、描く所より 1 秒以上前から計算する"""
@@ -1375,7 +1375,7 @@ def simulate(plan, fps=FPS, sub=10, t_end=None, seed=11, ant_f=2.5, ant_z=0.20, 
         fy = -f[1] / ANT_LEN; fx = -f[0] / ANT_LEN
         vy += (-w * w * (ay - bias) - 2 * ant_z * w * vy + fy) * h; ay += vy * h
         vx += (-w * w * ax - 2 * ant_z * w * vx + fx) * h; ax += vx * h
-        ay = clamp(ay, -0.6, 0.6); ax = clamp(ax, -0.6, 0.6)
+        ay = clamp(ay, -max(0.6, ant_lim), max(0.6, ant_lim)) if abs(bias) > 0.6 else clamp(ay, -0.6, 0.6); ax = clamp(ax, -0.6, 0.6)   # 上限を広げるのは、わざと大きく倒すとき（bias が 34 度をこえるとき）だけ
         e_ = k["ant_ext"]; ant.append((ay * e_, ax * e_))
     # ---- 荷物：運ぶ間は荷台の上を前後にわずかに滑る（ベルトのばね ±7cm）。降ろすときは Cargo2D
     Pc = np.array([k["cargo_pt"] for k in ks]); accc = np.zeros_like(Pc); accc[1:-1] = (Pc[2:] - 2 * Pc[1:-1] + Pc[:-2]) / (h * h)
