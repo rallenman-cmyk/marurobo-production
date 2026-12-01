@@ -119,9 +119,10 @@ def _wheel(m, loc, parent):
     return w_
 
 
-def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, name="car", roof_dz=0.0):
+def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, name="car", roof_dz=None):
     """車（前＝+x）。interior=True はおじさんの車（窓に穴・座席・前の台・ハンドル・スマホの台）。brake＝赤いブレーキの光"""
     root = empty(loc, R(face)); root.name = name
+    if roof_dz is None: roof_dz = 0.12 if interior else 0.0   # 12本目 v7 のコメント（ユーザー「全部直す」）：まるロボのアンテナが屋根を突き抜けた → おじさんの車は全部の章で屋根を 12 cm 高く
     body = _m("cb_" + col, col, rough=0.28, coat=0.6)
     dark = _m("car_dark", "#22262C", rough=0.5); tire = _m("tire", "#1B1C1F", rough=0.8)
     glass = mat("glass", "#9CC4D8", rough=0.05, alpha=0.18) if interior else _m("glass_d", "#3B4D5C", rough=0.08, metal=0.3)

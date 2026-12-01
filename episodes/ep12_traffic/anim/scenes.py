@@ -21,7 +21,7 @@ exec(open(os.path.join(KIT_HERE, "..", "..", "ep06_haizen", "anim", "core.py"), 
     'VO = os.path.join(KIT_HERE, "..", "voice")', 'VO = os.path.join(_K7, "..", "voice")'))
 sys.path.insert(0, _K7)
 _hide_key0 = hide_key
-FLOAT_KEYS = [False]
+FLOAT_KEYS = [True]   # 12本目 v7 のコメント（ユーザー「全部直す」）：全部の章で、キーをコマに丸めない
 _key0 = key
 
 
@@ -205,6 +205,7 @@ def b_drive(par):
     lp = (PASS[0] + 0.02, PASS[1], BOOST)
     p0 = car_point(T_BEG, lp)
     M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.sim0 = T_BEG - 1.0   # v7：カットごとに計算の始まりがちがうと、車の中の位置がずれた
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(car_point(t, lp), p0)))
     # 01-04：画面に顔を近づける → 窓と見比べる
     # v1 の確認役：「夢中」が絵に出ていない → スマホへ向いて顔を近づけ、窓とスマホを見比べてまたスマホへ
@@ -428,6 +429,7 @@ def b_jam(par):
         u = min(1.0, max(0.0, (t - t_win) / 1.0)); return 0.46 * (u * u * (3 - 2 * u))   # v3 の確認役：0.34 では屋根の下のままで「顔を出して」に見えなかった → 体のまん中を車の横のはし（0.86）まで
     p0 = cpt(T_BEG)
     M = MaruR(p0, face=MFACE(90.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.sim0 = T_BEG - 1.0   # v7：カットごとに計算の始まりがちがうと、車の中の位置がずれた
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cpt(t, win_ext(t)), p0)))
     M.at(s("11-02") + 0.3, face=MFACE(90.0 - 20.0))                  # スマホの方を見る
     M.at(t_win, face=MFACE(180.0)); M.at(t_win + 0.9, look=28)       # 左の窓の外へ向き、見上げる
@@ -1075,6 +1077,7 @@ def b_side(par):
         ex = win6(t); return side_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
     p0 = cpt6(T_BEG)
     M = MaruR(p0, face=MFACE(90.0 - 20.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.sim0 = T_BEG - 1.0   # v7：カットごとに計算の始まりがちがうと、車の中の位置がずれた
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cpt6(t), p0)))
     M.peer(s("22-01") + 0.3, 1.2)          # 自分の点検：1.6 秒だと「見つけ」の驚きが 0.21 秒遅れた
     M.surprise(wp("22-01", "見つけ") - 0.2); ev(wp("22-01", "見つけ"), "beep_question", 0.35, "maru")
@@ -1266,6 +1269,7 @@ def b_park(par):
         ex = win_p(t); return park_point(t, (lp[0] + ex * 0.75, lp[1] + ex, lp[2]))
     p0 = cptp(T_BEG)
     M = MaruR(p0, face=MFACE(0.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.sim0 = T_BEG - 1.0
     M.carry(T_BEG, T_END, lambda t, p0=p0: tuple(a - b for a, b in zip(cptp(t), p0)))
     M.at(T0 + 1.4, face=MFACE(90.0)); M.at(t_win, face=MFACE(180.0))
     # v6 の確認役 2 回目：夕方の光で、まるロボの白い体が茶色く見えた → 23-04 と同じ、窓の外の弱い白い光（25-04 のカットから）
@@ -1339,7 +1343,6 @@ def night_point(t, lp):
 
 
 def b_night(par):
-    FLOAT_KEYS[0] = True   # 速く走る車と、乗っているまるロボのキーを丸めない（v7 のコメント）
     T_BEG = s("26-03") - 3.0; T_END = e("27-05") + 3.0
     G = night_geo(); XC = G["xc"]
     world("#1A2A4A", 0.45)   # 試しの絵：暗すぎて山も道も見えなかった → 空と月を明るく
@@ -1435,7 +1438,7 @@ def b_night(par):
     key(nt, "scale", wp("27-05", "ここで") - 0.2, (2.4, 2.4, 2.4)); key(nt, "scale", wp("27-05", "ここで") + 0.1, (0.001, 0.001, 0.001), "CONSTANT")
     track("notice", nt, 0.0); ev(t_n, "swish", 0.25, "")
     # おじさんの車（前の明かり：道を照らす 2 つのスポット）
-    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar", roof_dz=0.12); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
+    cr = car((0, 0, 0), 0.0, "#7CC6E8", interior=True, name="ojicar"); STAGE["car"] = cr; track("owncar", cr, 1.6); track("car", cr, 1.0)
     t = T_BEG
     while t <= T_END:
         x, y, h = night_state(t); key(cr, "location", t, (x, y, 0.0), "LINEAR"); key(cr, "rotation_euler", t, (0, 0, R(h)), "LINEAR"); t += 1.0 / 8
