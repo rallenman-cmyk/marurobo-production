@@ -7,6 +7,7 @@
 #   G（光の線の中・建物）：S10〜S11 光になって管の中をはね返りながら走る → 機械の棚の間を通りぬける。速い、きらきら
 #   A（アプリの会社の建物）：S15〜S17 窓のない大きな建物で、包みが友だちあての箱に入り、札を付けかえて送り出される・中は見えない。落ち着いた、ていねい、少し秘密めいた（こわくない）
 #   W（写真の包みの大行列）：S18〜S19 うしろから橙の包みの大群が追いぬいていく・もみくちゃ・分かれ道で 2 本の道に分かれ、行列と空いた道。にぎやか、少しあわただしい、楽しい
+#   T（友だちの町・友だちのスマホ）：S20〜S23 友だちの町の携帯の会社の塔から電波で家へ → 友だちのスマホの中でスタンプが開く・写真の包みが番号の順にそろう。着いた、ほっとする、あたたかい、少しわくわく
 #   R（分かれ道の機械）：S12〜S14 光の道の分かれ道で、箱の機械が札を読んで道を選ぶ・となりへ渡していく・行列で待つ。考える、とことこ、少しじれったい
 import os, sys, json, base64, time, urllib.request
 
@@ -36,6 +37,10 @@ PROMPTS = {
     "W": COMMON + "A huge cheerful crowd of orange parcels rushes past a little robot on glowing night roads, jostling it around, then splits at a fork into a busy lane "
                   "and an empty lane; bustling and busy but playful; bouncy pizzicato strings, quick marimba, soft brass stabs kept quiet, light shuffling percussion, "
                   "warm bass, major key, about 116 BPM, lively and a little hurried, comic, never tense or scary.",
+    "T": COMMON + "Arriving in a friend's town: a little robot's parcel climbs a tall antenna tower, flies on a radio wave into a cozy house, and opens inside the friend's "
+                  "smartphone as a cute sticker; then photo pieces arrive one by one and click into place in numbered order; warm and relieved, gently happy; "
+                  "soft electric piano, light glockenspiel, plucked strings, gentle claps and light drums, warm round bass, major key, about 100 BPM, "
+                  "homecoming and satisfying, a little sparkly, never tense or scary.",
 }
 
 

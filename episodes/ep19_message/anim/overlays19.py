@@ -12,10 +12,13 @@ import design as D
 import timing as T
 s, e, w, wp = T.s, T.e, T.w, T.wp
 import wave19 as WV
+import ft19 as FTM
 _wvp = lambda: WV.plan(s, e, wp)                 # 6章の包みの動き（3D と同じ計画）
 # 18-07：写真に線が入る時刻（2 → 4 → 8 → 16 のます目。文の頭から「細かく」まで）と、ます目が橙の包みになる時刻（「運ぶ」）
 SLICE_TS = [s("18-07") + 0.4 + k * (wp("18-07", "細かく") - s("18-07") - 0.4) / 3 for k in range(4)]
 SLICE_BOX = wp("18-07", "運ぶ") - 0.2
+FTT = FTM.town(s, e, wp)                          # 7章の青緑の包みの道すじ（3D と同じ計画）
+FTP = FTM.phone(s, e, wp)                         # 7章の写真の包み 16 個（3D と同じ計画）
 # 17-01 の小窓の 4 つの物が出る時刻（音も同じ時刻）。声の間に置く：「ところで、」のあと（「旅」の前）に 3 つ、「途中には、」のあと（「たくさん」の前）に 1 つ
 MACH_TS = [wp("17-01", "旅") - 0.82, wp("17-01", "旅") - 0.50, wp("17-01", "旅") - 0.18, wp("17-01", "たくさん") - 0.30]
 YEL = (255, 201, 40); NAVY = D.NAVY; WHITE = (255, 255, 255); RED = (226, 58, 48)
@@ -40,7 +43,10 @@ def clock_keys():
          # 5章：乗りついで建物まで（→0.090）→ 説明は止める → 札を付けかえて送り出す（→0.095）→ 16・17 は止める（たとえ・のぞく）
          (s("15-01") + 0.2, 0.080), (e("15-01"), 0.090), (s("15-07"), 0.090), (e("15-08"), 0.095),
          # 6章：うしろから追いつかれる（→0.100）→ 写真の大きさの説明は止める → もみくちゃ（→0.105）→ 分かれ道・行列・門（→0.120）→ 順番の説明は止める
-         (s("18-01") + 0.2, 0.095), (e("18-02"), 0.100), (s("18-10"), 0.100), (e("18-10"), 0.105), (s("19-01"), 0.105), (e("19-04"), 0.120)]
+         (s("18-01") + 0.2, 0.095), (e("18-02"), 0.100), (s("18-10"), 0.100), (e("18-10"), 0.105), (s("19-01"), 0.105), (e("19-04"), 0.120),
+         # 7章：光の線 → 友だちの町の建物 → 塔（→0.150）→ 場所の説明は止める → 電波で窓へ（→0.185）→ スマホの中でスタンプにもどる（→0.200）→ 止める
+         (s("20-01") + 0.2, 0.120), (e("20-02"), 0.150), (s("20-05") + 0.2, 0.150), (FTT["t_in"], 0.185),
+         (s("21-01"), 0.185), (wp("21-03", "ネジのスタンプ") - 0.25, 0.200)]
     return K
 
 
@@ -180,6 +186,22 @@ def ev_list():
     add(s("19-05") + 0.2, e("19-05") + 0.4, "tag", dict(text="送った順 → 着いた順", pos=(308, 380), size=48))
     add(s("19-06") - 0.05, e("19-06") + 0.4, "pip", dict(f="kakeraq", t0=s("19-06")))
     # 19-06 の「？」は小窓の中だけ（v7 の 390px の点検：まるロボの「？」の吹き出しが小窓のはしに重なった）
+    # 7章（S20〜S23）
+    add(s("20-03") - 0.05, e("20-03") + 0.4, "pip", dict(f="ftants", t_hl=wp("20-03", "どのアンテナ") - 0.1))
+    add(s("20-04") - 0.05, e("20-04") + 0.4, "pip", dict(f="ftsig", t0=s("20-04") + 0.5, t_ph=wp("20-04", "知らせて") - 0.4))
+    add(FTT["tf1"] - 0.6, FTT["tf1"] + 1.0, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("20-06") - 0.05, e("20-06") + 0.3, "clockbig", {})
+    add(s("21-04") - 0.05, e("21-04") + 0.3, "clockbig", {})
+    add(s("22-01") + 1.0, e("22-01") + 0.4, "tag", dict(text="※ 2,000 個を、16 個にして見せています", pos=(640, 470), size=44))
+    for n in range(1, 17):
+        if n == 11: continue
+        add(wp("22-03", "番号") - 0.1, e("22-05") + 0.4, "tag", dict(obj="o%d" % n, text=str(n), size=48, dy=-30))
+    add(wp("22-06", "すき間") + 0.3, wp("22-06", "すき間") + 1.9, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("22-07", "とんでいる") - 0.1, e("22-07") + 0.4, "tag", dict(text="10 → □ → 12", pos=(640, 470), size=56, bg=YEL))
+    add(wp("22-09", "そんな知らせ") - 0.1, e("22-09") + 0.4, "tag", dict(text="11 番を、もう 1 回", pos=(640, 470), size=52, bg=YEL))
+    add(s("22-10") + 0.2, e("22-10") + 0.4, "tag", dict(obj="o11", text="11", size=48, dy=-30))
+    add(wp("22-11", "0.03秒") - 0.1, e("22-11") + 0.4, "tag", dict(text="おくれ：約 0.03 秒", pos=(640, 470), size=52, bg=YEL))
+    add(s("22-13") - 0.05, e("22-13") + 0.4, "pip", dict(f="kakeranum", t0=s("22-13"), t_go=wp("22-13", "元どおり") - 0.2))
     return E
 
 
@@ -223,6 +245,10 @@ def sfx_list():
     for t_ in SLICE_TS: L.append((t_, "slide", 0.15))
     L.append((wp("18-08", "2,000個") - 0.1, "pop", 0.25)); L.append((wp("18-09", "この包み") - 0.1, "shimmer", 0.25))
     L.append((wp("19-03", "こちら") - 0.1, "pi", 0.2)); L.append((wp("19-03", "あちら") - 0.1, "pi", 0.2))     # 道が光る（3D）
+    L.append((s("20-03"), "pop", 0.25)); L.append((wp("20-03", "どのアンテナ") - 0.1, "pi", 0.2))
+    for k in range(2): L.append((s("20-04") + 0.5 + k * 1.4 + 0.9, "pop", 0.18))
+    L.append((wp("22-07", "とんでいる") - 0.1, "pop", 0.25)); L.append((wp("22-09", "そんな知らせ") - 0.1, "pop", 0.25)); L.append((wp("22-11", "0.03秒") - 0.1, "pop", 0.25))
+    L.append((s("22-13"), "pop", 0.25)); L.append((wp("22-03", "番号") - 0.1, "pi", 0.2))
     L.append((s("19-05"), "pop", 0.25)); L.append((wp("19-05", "入れかわる") - 0.1, "pi", 0.25)); L.append((s("19-06"), "pop", 0.25))
     return L
 
@@ -637,7 +663,16 @@ def _route_dot(v):
 
 def minimap_sprite(t):
     """右上の時計の下の、小さな「いまここ」の地図（09-02 から出したまま。4章からは、建物から先の「機械が並ぶ道」の地図）"""
-    net = t >= s("12-01") - 0.05; app = t >= e("14-16") + 0.75; wv = t >= e("17-07") + 0.75
+    net = t >= s("12-01") - 0.05; app = t >= e("14-16") + 0.75; wv = t >= e("17-07") + 0.75; ft = t >= e("19-06") + 0.75
+    if ft:
+        if t < FTT["K"][0][0]: v = (-170.0, 0.0)
+        elif t >= FTT["t_in"]: v = (FTM.FT_HOUSE[0], FTM.FT_HOUSE[1])
+        else: q = FTM.town_pos(FTT, t); v = (round(q[0] * 2) / 2, round(q[1], 1))
+        key = ("mini", "ft", v)
+        if key not in _cache:
+            im = Image.new("RGB", (1088, 612)); d = ImageDraw.Draw(im); _ftmap(d, v)
+            sm = im.resize((300, 169), Image.LANCZOS); fr = Image.new("RGBA", (308, 177), (255, 255, 255, 255)); fr.paste(sm, (4, 4)); _cache[key] = fr
+        return _cache[key]
     if wv:
         xy_ = WV.pos(_wvp(), _wvp()["teal"], t); v = (round(xy_[0] * 2) / 2, round(xy_[1], 1))
     else: v = round(app_x(t) * 2) / 2 if app else (round(net_x(t) * 2) / 2 if net else round(clock_val(t), 3))
@@ -1103,7 +1138,7 @@ def _obox(d, x, y, w_, col=ORG, num=None, hi=False):
     if num is None:
         for k in range(3): d.rectangle((x - w_ * 0.36 + k * w_ * 0.26, y + w_ * 0.08, x - w_ * 0.18 + k * w_ * 0.26, y + w_ * 0.32), fill=(246, 246, 240))
     else:
-        D.ctext(d, (x, y), str(num), D.font(int(w_ * 0.62)), WHITE)
+        D.ctext(d, (x, y), str(num), D.font(int(w_ * 0.8)), WHITE)
 
 
 def _photo_at(im, x, y, sz):
@@ -1191,7 +1226,7 @@ def pip_kakera(t, p):
 def pip_order(t, p):
     """19-05：送った順に 1・2・3・4（左）→ 2 本の道 → 着いた順は 1・3・2・4（右）。入れかわった 2 と 3 を光らせる"""
     im, d = _cv((236, 244, 250))
-    for k in range(4): _obox(d, 150, 120 + k * 125, 96, num=k + 1)
+    for k in range(4): _obox(d, 150, 100 + k * 137, 124, num=k + 1)                 # 数は仕上がりで 48px 以上（v8 までは 30px で、表と合っていなかった）
     d.line((240, 306, 360, 306), fill=(63, 217, 200), width=14)
     d.line((360, 306, 460, 150), fill=(63, 217, 200), width=14); d.line((460, 150, 640, 150), fill=(63, 217, 200), width=14); d.line((640, 150, 740, 306), fill=(63, 217, 200), width=14)
     d.line((360, 306, 740, 306), fill=(63, 217, 200), width=14); d.line((740, 306, 830, 306), fill=(63, 217, 200), width=14)
@@ -1200,7 +1235,7 @@ def pip_order(t, p):
     n = int(max(0.0, t - p["t0"] - 0.6) / 0.5) + (1 if t >= p["t0"] + 0.6 else 0)
     for k in range(min(4, n)):
         hi = t >= p["t_sw"] and arr[k] in (2, 3)
-        _obox(d, 940, 120 + k * 125, 96, num=arr[k], hi=hi)
+        _obox(d, 940, 100 + k * 137, 124, num=arr[k], hi=hi)
     return _done(im)
 
 
@@ -1231,5 +1266,83 @@ def _wavemap(d, v):
     px_ = X(x); py_ = Y(y); d.ellipse((px_ - 28, py_ - 28, px_ + 28, py_ + 28), fill=RED, outline=WHITE, width=8)
 
 
-PIPS = dict(photosent=pip_photosent, size3m=pip_size3m, pk480=pip_pk480, slice=pip_slice, kakera=pip_kakera, order=pip_order, kakeraq=pip_kakeraq, tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
+# ---------------------------------------------------------------- 7章（S20〜S23）
+def _antenna_icon(d, x, y, hi=False):
+    """アンテナの絵（こい色・大きめ。試しの絵：うすい灰色で小さく、地図の上で見えなかった）"""
+    d.line((x, y + 70, x, y - 70), fill=NAVY, width=16)
+    for dx in (-30, 0, 30): d.rectangle((x + dx - 11, y - 95, x + dx + 11, y - 45), fill=(90, 110, 140), outline=NAVY, width=4)
+    if hi:
+        for r in (95, 130): d.ellipse((x - r, y - r - 10, x + r, y + r - 10), outline=(255, 201, 40), width=12)
+
+
+FT_ANTS = [(170, 190), (520, 160), (880, 200), (230, 460), (600, 450), (930, 470)]   # 町の地図のアンテナ（4 つ目の近くに友だち）
+
+
+def _ftmap_base(d):
+    d.rectangle((0, 0, 1088, 612), fill=(222, 232, 214))
+    for k in range(0, 1088, 136): d.line((k, 0, k, 612), fill=(250, 250, 250), width=8)
+    for k in range(0, 612, 136): d.line((0, k, 1088, k), fill=(250, 250, 250), width=8)
+    for k, (x, y) in enumerate(FT_ANTS): _antenna_icon(d, x, y)
+
+
+def pip_ftants(t, p):
+    """20-03：友だちの町の地図。アンテナ 6 本。友だちのスマホ（ハート）は 4 つ目の近く。「どのアンテナ」でそのアンテナが光る"""
+    im, d = _cv((222, 232, 214)); _ftmap_base(d)
+    fx, fy = 360, 520; _phone(d, fx, fy, 130)
+    r = 22; d.ellipse((fx - 2 * r + 4, fy - r - 8, fx + 4, fy + r - 8), fill=(230, 70, 110)); d.ellipse((fx - 4, fy - r - 8, fx + 2 * r - 4, fy + r - 8), fill=(230, 70, 110))
+    if t >= p["t_hl"]: _antenna_icon(d, FT_ANTS[3][0], FT_ANTS[3][1], hi=True)
+    return _done(im)
+
+
+def pip_ftsig(t, p):
+    """20-04：スマホから小さな輪が出て、近くのアンテナへ届く（2 回）→ アンテナが光る（場所を知らせている）"""
+    im, d = _cv((222, 232, 214)); _ftmap_base(d)
+    fx, fy = 360, 520; _phone(d, fx, fy, 130)
+    ax, ay = FT_ANTS[3]
+    lit = False
+    for k in range(2):
+        u = (t - p["t0"] - k * 1.4) / 0.9
+        if 0 <= u <= 1:
+            cx, cy = fx + (ax - fx) * u, fy + (ay - fy) * u
+            for rr in (28, 50): d.arc((cx - rr, cy - rr, cx + rr, cy + rr), 200, 340, fill=(40, 140, 220), width=10)
+        if 1 < u < 1.6: lit = True
+    _antenna_icon(d, ax, ay, hi=lit or t >= p["t_ph"])
+    return _done(im)
+
+
+def pip_kakeranum(t, p):
+    """22-13：冒頭 02-05 のかけら（ここでは 4×4）に番号。番号の順に並んで、写真にもどる"""
+    im, d = _cv((236, 244, 250))
+    cs = 130; ph = _img("photo_maru.png").convert("RGB").resize((4 * cs, 4 * cs))
+    import random
+    rnd = random.Random(13)
+    u = 0.0 if t < p["t_go"] else min(1.0, (t - p["t_go"]) / 1.6); us = u * u * (3 - 2 * u)
+    f = D.font(92)
+    sl = [(i, j) for j in range(3) for i in range(6)]; rnd.shuffle(sl)                # ばらばらの場所：6×3 のます（重ならない。試しの絵：重なってごちゃごちゃした）
+    for n in range(1, 17):
+        r, c = divmod(n - 1, 4)
+        x1, y1 = 544 - 2 * cs + c * cs, 306 - 2 * cs + r * cs                          # 元どおりの場所
+        i_, j_ = sl[n - 1]; x0, y0 = 40 + i_ * 172 + rnd.uniform(-12, 12), 30 + j_ * 190 + rnd.uniform(-12, 12)
+        x, y = x0 + (x1 - x0) * us, y0 + (y1 - y0) * us
+        im.paste(ph.crop((c * cs, r * cs, (c + 1) * cs, (r + 1) * cs)), (int(x), int(y)))
+        d.rectangle((x, y, x + cs - 1, y + cs - 1), outline=ORG, width=5)          # 番号はそろったあとも出す（「この番号でした」で番号を見せる）
+        D.ctext(d, (x + cs / 2, y + cs / 2), str(n), f, NAVY)
+    return _done(im)
+
+
+def _ftmap(d, v):
+    """「いまここ」の地図（7章）：光の線 → 携帯の会社の建物 → 塔 → 友だちの家。赤い点＝青緑の包み"""
+    x, y = v
+    d.rectangle((0, 0, 1088, 612), fill=(222, 232, 214))
+    X = lambda wx: 60 + (wx + 170) / 300 * 960
+    Y = lambda wy: 420 - wy * 6
+    d.line((0, Y(0), X(40), Y(0)), fill=(63, 217, 200), width=24)
+    d.rectangle((X(FTM.FT_B0), Y(10), X(FTM.FT_B1), Y(-10)), fill=(150, 160, 178), outline=(90, 100, 118), width=6)
+    tx = X(FTM.FT_T[0]); d.line((tx, Y(0) - 70, tx, Y(0)), fill=(120, 128, 140), width=12); d.ellipse((tx - 20, Y(0) - 90, tx + 20, Y(0) - 50), fill=(220, 224, 230))
+    hx, hy = X(FTM.FT_HOUSE[0]), Y(FTM.FT_HOUSE[1])
+    d.polygon([(hx - 50, hy - 10), (hx, hy - 60), (hx + 50, hy - 10)], fill=(184, 87, 74)); d.rectangle((hx - 40, hy - 10, hx + 40, hy + 50), fill=(242, 230, 200))
+    px_, py_ = X(x), Y(y); d.ellipse((px_ - 28, py_ - 28, px_ + 28, py_ + 28), fill=RED, outline=WHITE, width=8)
+
+
+PIPS = dict(ftants=pip_ftants, ftsig=pip_ftsig, kakeranum=pip_kakeranum, photosent=pip_photosent, size3m=pip_size3m, pk480=pip_pk480, slice=pip_slice, kakera=pip_kakera, order=pip_order, kakeraq=pip_kakeraq, tagdest=pip_tagdest, approute=pip_approute, subway=pip_subway, machines=pip_machines, readtag=pip_readtag, lockpaths=pip_lockpaths, nearonly=pip_nearonly, wifi=pip_wifi, fade=pip_fade, fiber=pip_fiber, phonewave=pip_phonewave, route=pip_route, tir=pip_tir, earth=pip_earth, summary=pip_summary,
             sign=pip_sign, wifibox=pip_wifibox, maps3=pip_maps3, nextarrow=pip_nextarrow, bucket=pip_bucket, japan=pip_japan, train=pip_train)
