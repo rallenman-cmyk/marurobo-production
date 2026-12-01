@@ -688,14 +688,14 @@ def b_floor(cl):
     for k, p in enumerate(pts): M.walk(ta + k * dt, ta + (k + 1) * dt - 0.1, (p[0], p[1], 0.0))
     RUN_RANGES.append((ta, tb_))
     # 棚（U の字。奥と左右）が床から組み上がる。棚の前の面に、昔のスイッチがずらり（光る）
-    MC = ((PL.ROW_ORIGIN[0] + gx1) / 2, -3.51)        # 機械（U の字）。口（y 0.49）の前にまるロボ（列は −y へ並ぶので、機械も −y 側）
+    MC = (PL.MC_X, PL.MC_Y)        # 機械（U の字）。口（y 0.49）の前にまるロボ（列は −y へ並ぶので、機械も −y 側）。3章：奥を 8 m → 17.5 m（教室 2 つ半。ユーザーの選択）
     cab = empty((MC[0], MC[1], 0.0)); cab.name = "cabinets"
     cm_ = _m("cab", "#2A2E35", rough=0.5, metal=0.5)
     sh_m = _m("cab_shelf", "#4A505A", rough=0.45, metal=0.6)
     gl = bpy.data.materials.new("cab_glow"); gl.use_nodes = True; bb = gl.node_tree.nodes["Principled BSDF"]
     bb.inputs["Base Color"].default_value = srgb("#C9D3DC"); bb.inputs["Emission Color"].default_value = srgb("#FF9A3C"); bb.inputs["Emission Strength"].default_value = 0.0
     emit_key(gl, -100.0, 0.0)
-    L_ = 9.0; W_ = 8.0; H_ = 2.4; Dp = 0.5
+    L_ = PL.M_L; W_ = PL.M_W; H_ = PL.M_H; Dp = PL.M_DP
     walls = [((0, -W_ / 2, H_ / 2), (L_, Dp, H_), 0.0, (0, 1)), ((-L_ / 2, 0, H_ / 2), (Dp, W_, H_), 90.0, (1, 0)), ((L_ / 2, 0, H_ / 2), (Dp, W_, H_), -90.0, (-1, 0))]
     for (c_, sz, rz, nv) in walls:
         cube(cm_, c_, sz, parent=cab)
@@ -712,19 +712,105 @@ def b_floor(cl):
             else:
                 tt.location = (c_[0] + nv[0] * (Dp / 2 + 0.04), c_[1] - ln / 2 + 0.1, z + 0.006)
                 ar_ = tt.modifiers.new("a", "ARRAY"); ar_.use_relative_offset = False; ar_.use_constant_offset = True; ar_.constant_offset_displace = (0, 0.11, 0); ar_.count = int((ln - 0.2) / 0.11)
-    # 線のたば（棚の上を渡る）
-    for k in range(6):
-        cyl(_m("cable", "#30343B", rough=0.6), (-L_ / 2 + 1.0 + k * 1.4, 0.0, H_ + 0.25), 0.05, W_, rot=(R(90), 0, 0), parent=cab, verts=10)
+    # 線のたば：棚の上から立ち上がり（たて）、高さ 3.3 m の格子（天井）を渡る。3章 08-03「線のたばが、天井まで」・08-11 で黄色い光が流れる
+    cab_m = bpy.data.materials.new("cable"); cab_m.use_nodes = True; bb2 = cab_m.node_tree.nodes["Principled BSDF"]
+    bb2.inputs["Base Color"].default_value = srgb("#30343B"); bb2.inputs["Roughness"].default_value = 0.6
+    bb2.inputs["Emission Color"].default_value = srgb("#FFD23A"); bb2.inputs["Emission Strength"].default_value = 0.0
+    emit_key(cab_m, -100.0, 0.0)
+    TZ = PL.TRAY_Z - 0.0
+    for k in range(6):                                              # 奥へ渡るたば（6 本）
+        cyl(cab_m, (-L_ / 2 + 1.0 + k * 1.4, 0.0, TZ), 0.035, W_, rot=(R(90), 0, 0), parent=cab, verts=10)
+    ny = int(W_ / 3.5)                                              # 試しの絵：1.75 m おきでは黒い格子がかごのように目立ち、上から中が見えなかった → 3.5 m おき・細く
+    for j in range(ny + 1):                                         # 左右へ渡るたばと、左右の棚の上から立ち上がるたば
+        y_ = -W_ / 2 + j * (W_ / ny)
+        cyl(cab_m, (0.0, y_, TZ + 0.06), 0.035, L_, rot=(0, R(90), 0), parent=cab, verts=10)
+        for sx in (-1, 1):
+            for dx_ in (-0.08, 0.08):
+                cyl(cab_m, (sx * L_ / 2 + dx_, y_, (H_ + TZ) / 2), 0.045, TZ - H_ + 0.1, parent=cab, verts=10)
+    for k in range(6):                                              # 奥の棚の上から立ち上がるたば
+        cyl(cab_m, (-L_ / 2 + 1.0 + k * 1.4, -W_ / 2, (H_ + TZ) / 2), 0.05, TZ - H_ + 0.1, parent=cab, verts=10)
+    track("cable_v", empty((MC[0] - L_ / 2, MC[1] + W_ / 2 - 1 * (W_ / ny), (H_ + TZ) / 2 + 0.2)), 0.0)   # 08-03「線のたば」の矢印の先（左の棚の上、手前から 2 本目のたば）
     key(cab, ("location", 2), -100.0, -2.6, "CONSTANT"); key(cab, ("location", 2), PL.T_RISE_M0, -2.6); key(cab, ("location", 2), PL.T_RISE_M1, 0.0)
     vis(cab, PL.T_RISE_M0 - 0.05, None)
     emit_set(gl, PL.T_DONE, 0.0); emit_set(gl, PL.T_DONE + 0.6, 1.8)
     ev(PL.T_RISE_M0 + 0.2, "rise", 0.35, ""); ev(PL.T_RISE_M1, "gashan", 0.4, ""); ev(PL.T_DONE, "jaan", 0.35, "")
-    track("machine", empty((MC[0], MC[1] - 2.0, 1.2)), 0.0)
+    track("machine", empty((MC[0], MC[1], 1.2)), 0.0); track("machine_top", empty((MC[0], MC[1], PL.TRAY_Z + 0.2)), 0.0)
     # 07-05〜07-08：まるロボは U の字の口（手前）に立って、機械を見る → 大喜び
     M.at(s("07-05") + 0.2, face=0.0)
     M.at(PL.T_DONE + 0.2, look=14); M.at(e("07-06") - 0.5, look=0)
     M.hops(PL.T_JOY, n=3, height=0.12)
+    ch3(M, gl, cab_m)
     return M
+
+# 16本目 scenes_ch4.py の dim_lens を写した（SKILL §6：目の光が下がるは、レンズの光の強さを直接動かす。marumotion の light はアンテナだけ）
+def dim_lens(M, t0, d=1.6, k=0.25):
+    """目（レンズ）の光を t0 から d 秒で k 倍に下げる。marumotion の light はアンテナの光だけなので、レンズの光る色（青緑）の強さを直接動かす
+    （試しの絵：24-08「目の光が下がって」で、目が明るいままだった）。本物のまるロボも、光る青緑の材質を同じ形で探す"""
+    done = {}
+    for o in [M.torso] + list(M.torso.children_recursive):
+        for sl in getattr(o, "material_slots", []):
+            m = sl.material
+            if not m or not m.use_nodes or "light" in m.name.lower(): continue
+            for n in m.node_tree.nodes:
+                if n.type == "BSDF_PRINCIPLED": es, ec = n.inputs["Emission Strength"], n.inputs["Emission Color"]
+                elif n.type == "EMISSION": es, ec = n.inputs["Strength"], n.inputs["Color"]
+                else: continue
+                c = ec.default_value
+                if es.default_value > 0.5 and c[2] > c[0] * 1.3:
+                    if m.name not in done:
+                        m2 = m.copy(); m2.name = m.name + " dim"; done[m.name] = m2
+                    sl.material = done[m.name]
+    for m2 in done.values():
+        for n in m2.node_tree.nodes:
+            es = n.inputs.get("Emission Strength") if n.type == "BSDF_PRINCIPLED" else (n.inputs.get("Strength") if n.type == "EMISSION" else None)
+            if es is None or es.default_value <= 0.5: continue
+            base = es.default_value
+            for t_, v_ in ((-100.0, base), (t0, base), (t0 + d, base * k)):
+                es.default_value = v_; es.keyframe_insert("default_value", frame=f(t_))
+            if n.type == "BSDF_PRINCIPLED":         # 色も暗い灰色の青へ（確認役：光を下げると、色が濃くなって明るく見えた）
+                bc = n.inputs["Base Color"]; c0 = tuple(bc.default_value)
+                for t_, v_ in ((-100.0, c0), (t0, c0), (t0 + d, (0.05, 0.09, 0.11, 1.0))):
+                    bc.default_value = v_; bc.keyframe_insert("default_value", frame=f(t_))
+                ec = n.inputs["Emission Color"]; e0 = tuple(ec.default_value)
+                for t_, v_ in ((-100.0, e0), (t0, e0), (t0 + d, (0.10, 0.22, 0.26, 1.0))):
+                    ec.default_value = v_; ec.keyframe_insert("default_value", frame=f(t_))
+    return len(done)
+
+
+def ch3(M, gl, cab_m):
+    """3章（S08〜S09）：昔のコンピューター 1 台の中を歩く → 広さ・重さ・暑い・電気 → 口の外へ → あと何台？ → ばたん。絵コンテ表：../絵コンテ_3章.md"""
+    # ---- 08-01〜08-03：口から中へ歩いて入る → 左右を見る → 上（線のたば）を見る
+    M.walk(PL.T_IN0, PL.T_IN1, PL.P_IN1)
+    M.look_around(PL.T_LOOKAR)
+    M.at(PL.T_LOOKUP, look=14); M.at(e("08-03") + 0.2, look=0)
+    # ---- 08-04〜08-07：奥へ歩く（上からの絵・重さの絵のあいだ）
+    M.walk(s("08-04") + 0.1, e("08-05") - 0.3, PL.P_IN2)
+    M.walk(s("08-06") + 0.1, e("08-07") - 0.6, PL.P_IN3)
+    # ---- 08-08：暑い（筒の光が強くなる・しおれる）
+    M.gakkuri(PL.T_HOT2, e("08-08") + 0.6)
+    ev(PL.T_HOT2 + 0.35, "tired", 0.3, "maru_c")
+    emit_set(gl, PL.T_HOT2, 1.8); emit_set(gl, PL.T_HOT2 + 0.8, 3.2)
+    # ---- 08-11：電気。線のたばに黄色い光が流れる・見上げる
+    M.at(PL.T_ELEC - 0.3, look=14); M.at(e("08-11") + 0.1, look=0)
+    t = PL.T_ELEC; on = True
+    while t < e("08-11") + 0.6:
+        emit_set(cab_m, t, 2.5 if on else 0.5); on = not on; t += 0.35
+    emit_set(cab_m, e("08-11") + 0.7, 0.0)
+    ev(PL.T_ELEC + 0.05, "buzz", 0.15, "")
+    # ---- 08-12〜09-01：口の外へ歩いて戻る（向きを変えて）→ こちらを向いて上を見る
+    M.walk(PL.T_BACK0, PL.T_BACK1, PL.P_OUT)
+    M.at(wp("09-01", "何台") - 0.3, look=10); M.at(e("09-01") + 0.3, look=0)
+    # ---- 09-06：驚く → 09-07：ばたん（うしろへひっくり返る。声の「ばたん」で床に着く）→ 目の光が弱くなる
+    M.surprise(PL.T_109 + 0.1)
+    M.flip(PL.T_FLIP)
+    M.glow(s("09-08") + 0.2, 0.25)
+    dim_lens(M, s("09-08") + 0.2, d=1.2, k=0.25)          # 試しの絵：glow（アンテナだけ）では目が明るいままだった
+    ev(PL.T_BATAN + 0.1, "thump", 0.45, "")              # 声がまねする「ばたん」：物を付けず、必ず鳴らす（SKILL §6）
+    ev(PL.T_BATAN + 0.45, "power_down", 0.3, "")
+    # ---- 2D の札の目じるし
+    for i, y in enumerate(PL.CLASS_Y):                    # 08-05：教室の点線（上から見た床の角）
+        for j, x in enumerate(PL.CLASS_X): track("cls%d_%d" % (i, j), empty((x, y, 0.0)), 0.0)
+    track("shelf_l", empty((PL.MC_X - PL.M_L / 2 + 0.3, -4.5, 1.2)), 0.0)
 
 
 RUN_RANGES = []
@@ -796,12 +882,33 @@ CUTS = [
     ("B06f", b_floor, s("06-09"), CA(s("06-09"), e("06-09") + 0.5, (0.2, 3.59, 1.6), (0.0, 0.99, 0.0), 26, (0.6, 7.79, 6.0), (0.0, -0.21, 0.0), 26), "B"),
     ("B07", b_floor, s("07-01"), CA(s("07-01"), PL.T_17K, (1.0, 5.29, 3.0), (2.5, -0.71, 0.0), 26, (2.0, 10.79, 9.0), (4.5, -3.71, 0.0), 26), "B"),
     ("B07a", b_floor, s("07-03"), CA(s("07-03"), PL.T_17K + 0.5, (-2.5, 5.79, 5.0), (4.0, -2.21, 0.0), 24, (-3.5, 7.79, 8.0), (4.5, -3.71, 0.0), 24), "B"),
-    ("B07b", b_floor, s("07-05") - 0.3, CA(s("07-05"), e("07-06"), (4.5, 7.79, 4.5), (4.97, -3.51, 1.0), 26, (11.0, 3.79, 5.0), (4.97, -3.51, 1.0), 26), "B"),
-    ("B07c", b_floor, s("07-07"), C((4.97, 4.19, 1.0), (4.97, -3.51, 1.3), 24, (4.97, 3.99, 1.0)), "B"),
-    ("B07d", b_floor, s("07-08"), C((6.55, 0.85, 0.5), (5.05, 1.49, 0.36), 30), "B"),   # cover_check：跳ねた頭が数の札にかかった → 上を向けて少し引く   # v1 の確認役：足が画面の外で、跳ねているのが分かりにくい → 引いて足もとまで
+    ("B07b", b_floor, s("07-05") - 0.3, CA(s("07-05"), e("07-06"), (4.5, 9.5, 6.5), (4.97, -8.26, 0.5), 26, (14.0, 5.0, 8.0), (4.97, -8.26, 0.5), 26), "B"),   # 3章：機械を奥 17.5 m にしたので、引いてまん中を見る
+    ("B07c", b_floor, s("07-07"), C((4.97, 4.19, 1.0), (4.97, -6.0, 1.3), 24, (4.97, 3.99, 1.0)), "B"),
+    ("B07d", b_floor, s("07-08"), C((6.55, 0.85, 0.5), (5.05, 1.49, 0.36), 30), "B"),
+    # ---- 3章 C：昔のコンピューター 1 台の中（絵コンテ表 ../絵コンテ_3章.md）。まるロボの近さ 0.9 m 以上・顔の見える側・8 秒以上同じ絵にしない
+    ("C08a", b_floor, s("08-01"), C((5.3, 4.2, 1.1), (4.97, -6.0, 0.9), 26, (5.25, 3.8, 1.05)), "B"),          # 試しの絵：中から口を見ると、両側の棚が映らず、まるロボが遠かった → うしろの少し上から、口の中の棚へ歩いて入る
+    ("C08b", b_floor, s("08-02"), C((5.25, 1.6, 0.6), (4.97, -12.0, 1.0), 22, (5.2, 1.5, 0.6)), "B"),            # うしろ・目の高さ：左右の棚が奥へ
+    ("C08c", b_floor, s("08-03"), C((5.8, 0.5, 0.3), (2.0, -3.5, 2.6), 20, (5.75, 0.45, 0.31)), "B"),           # 肩ごしに見上げる：左の棚の上から立ち上がるたばと上の格子。試しの絵：まん中を見上げると格子だけで、まるロボの頭が下で切れた
+    ("C08d", b_floor, s("08-04"), C((20.47, -8.26, 19.0), (4.97, -8.26, 0.0), 34, (20.2, -8.0, 19.0)), "B"),      # 横の高い所から見下ろす（長い方が横）
+    ("C08d2", b_floor, wp("08-05", "学校の教室") - 0.05, C((19.0, -2.0, 21.0), (4.97, -8.26, 0.0), 34, (18.8, -2.3, 21.0)), "B"),   # 8 秒をこえるので、教室の点線が出る所で少し角度を変える
+    ("C08e", b_floor, s("08-06"), C((1.6, 0.3, 0.7), (4.2, -7.5, 0.6), 24, (1.65, 0.1, 0.7)), "B"),             # 左の棚のそば、低く奥を見る。試しの絵：奥を見ると、まるロボが画面の外だった → まるロボの方へ向ける
+    ("C08f", b_floor, s("08-08"), C((5.35, -5.4, 0.5), (4.97, -4.2, 0.3), 32), "B"),                              # 暑い：顔の寄り
+    ("C08g", b_floor, s("08-09"), C((1.9, -3.6, 1.0), (0.74, -4.6, 0.95), 32, (1.85, -3.7, 1.0)), "B"),           # 棚の筒の寄り
+    ("C08h", b_floor, s("08-10"), C((9.0, 0.2, 3.0), (3.5, -10.0, 0.4), 22, (8.9, 0.0, 3.0)), "B"),              # 高い角から：全部の筒が光る
+    ("C08i", b_floor, s("08-11"), C((5.5, -2.6, 0.3), (4.97, -6.5, 2.0), 20, (5.45, -2.65, 0.31)), "B"),         # 下から線のたばを見上げる。試しの絵：上を向けすぎて、まるロボがアンテナの先しか映らなかった
+    ("C08j", b_floor, s("08-12"), C((13.5, 7.5, 7.0), (4.97, -7.5, 0.5), 28, (13.2, 7.2, 7.0)), "B"),            # 外の高い所から（家 50 軒の図）
+    ("C08k", b_floor, s("08-13"), C((20.47, -8.26, 19.0), (4.97, -8.26, 0.0), 34, (20.2, -8.5, 19.0)), "B"),      # 上から（08-04 と同じ）：口へ歩いて戻る
+    ("C09a", b_floor, s("09-01"), C((5.45, 3.2, 0.7), (4.97, 0.3, 0.6), 28, (5.4, 3.1, 0.7)), "B"),              # 外の正面：機械を背に
+    ("C09b", b_floor, s("09-02"), C((5.38, 2.25, 0.8), (4.97, 0.95, 0.45), 38, (5.36, 2.2, 0.8)), "B"),          # 頭の上のスマホの寄り（camdist：画面の 63% → 少し引く）
+    ("C09c", b_floor, s("09-03"), C((9.5, 6.0, 3.0), (4.97, -6.0, 0.6), 24, (9.3, 5.8, 3.0)), "B"),              # 機械とまるロボの引き
+    ("C09d", b_floor, s("09-05"), C((5.25, 2.1, 0.45), (4.97, 0.95, 0.32), 34), "B"),                             # まるロボの正面の寄り
+    ("C09e", b_floor, s("09-07"), C((6.6, 0.75, 0.42), (4.97, 0.75, 0.22), 30), "B"),                       # 横から全身：うしろへ倒れる
+    ("C09e2", b_floor, s("09-08"), C((5.2, 0.0, 1.3), (4.97, 0.7, 0.15), 34), "B"),                              # 倒れて上を向いた目（光が弱くなる）が見える上から。試しの絵：横からでは目が見えなかった
+    ("C09f", b_floor, s("09-09"), C((5.9, 2.6, 0.85), (4.97, -1.0, 0.4), 26, (5.85, 2.5, 0.85)), "B"),            # 倒れたまるロボとうしろの機械
+    ("C09g", b_floor, s("09-10"), CA(PL.T_RISE_CAM0, PL.T_RISE_CAM1, (5.9, 2.5, 0.85), (4.97, -1.0, 0.4), 26, (14.0, 16.0, 24.0), (4.97, -7.0, 0.0), 26), "B"),   # 高く上がる   # cover_check：跳ねた頭が数の札にかかった → 上を向けて少し引く   # v1 の確認役：足が画面の外で、跳ねているのが分かりにくい → 引いて足もとまで
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("07-08") + 2.5
+END_T = e("09-10") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

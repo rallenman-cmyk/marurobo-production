@@ -76,6 +76,21 @@ def ev_list():
     add(wp("07-06", "有名な") - 0.2, e("07-06") + 0.4, "tag", dict(text="80 年前の有名なコンピューター 1 台", pos=(560, 190), size=46))
     add(s("07-07") - 0.05, e("07-07") + 0.5, "clocks", dict(t2=wp("07-07", "30秒") - 0.1))
     add(s("07-08") + 0.2, e("07-08") + 0.4, "bubble", dict(obj="maru_top", icon="note"))
+    # ---- 3章（絵コンテ表 ../絵コンテ_3章.md）
+    add(wp("08-03", "線のたば") - 0.1, e("08-03") + 0.4, "arrowtag2", dict(text="線のたば", obj="cable_v", pos=(1000, 330), size=52, bg=NAVY))
+    add(wp("08-04", "広さ") - 0.1, e("08-13") + 0.4, "memo", {})
+    add(PL.T_CLS[0], s("08-06") - 0.05, "classes", {})
+    add(wp("08-07", "約30トン") - 0.1, e("08-07") + 0.4, "elephants", {})
+    add(PL.T_HOT2 + 0.2, e("08-08") + 0.4, "bubble", dict(obj="maru_top", icon="sweat"))
+    add(PL.T_HOT2, e("08-10") + 0.4, "heat", {})
+    add(s("08-09") - 0.05, e("08-09") + 0.4, "pip", dict(clip="B04g2", src=wp("04-16", "熱く") + 0.6, pos=(1040, 330), tag=("熱い", RED)))
+    add(PL.T_HOUSE0, e("08-12") + 0.4, "houses", {})
+    add(PL.T_ONE, e("08-13") + 0.4, "tag", dict(text="1 台", obj="machine_top", dy=-60, size=60, bg=YEL))
+    add(wp("09-01", "何台") - 0.1, e("09-01") + 0.4, "tag", dict(text="何台？", pos=(300, 200), size=60, bg=YEL))
+    add(s("09-02") - 0.05, e("09-02") + 0.4, "pip", dict(clip="N01g", src=PL.T_190 + 1.0, pos=(210, 150)))
+    add(PL.T_190B, s("09-07") - 0.05, "divide", {})
+    add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(640, 220), size=60, bg=YEL))
+    add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(640, 300), icon="?"))
     return E
 
 
@@ -93,6 +108,14 @@ def sfx_list():
     L.append((s("06-03") - 0.05, "pop", 0.25)); L.append((wp("06-08", "約190億個") - 0.1, "pi", 0.25))
     L.append((wp("07-06", "有名な") - 0.2, "pop", 0.25)); L.append((s("07-07") - 0.05, "pop", 0.22)); L.append((s("07-07") + 0.45, "tick", 0.16)); L.append((s("07-07") + 0.95, "tick", 0.13)); L.append((s("07-07") + 1.45, "tick", 0.16))   # 表：時計の「チクタク」（v1 の確認役：鳴っていなかった）
     L.append((wp("07-07", "30秒") - 0.1, "pi", 0.25))
+    # 3章
+    L.append((wp("08-03", "線のたば") - 0.1, "pop", 0.22))
+    for t_ in (wp("08-04", "広さ") - 0.1, wp("08-06", "重さ") - 0.1, wp("08-11", "電気") - 0.1): L.append((t_, "pop", 0.22))
+    for t_ in PL.T_CLS: L.append((t_, "pop", 0.2))
+    for k in range(5): L.append((PL.T_ELE0 + 0.25 * k, "pop", 0.16))
+    L.append((PL.T_HOUSE0, "pop_many", 0.22)); L.append((PL.T_ONE, "pop", 0.25)); L.append((wp("09-01", "何台") - 0.1, "pop", 0.22))
+    L.append((PL.T_190B, "pop", 0.22)); L.append((PL.T_17KB, "pop", 0.22)); L.append((PL.T_EQ, "pi", 0.25)); L.append((PL.T_109, "jaan", 0.3))
+    L.append((wp("09-09", "あと109万台") - 0.1, "pop", 0.22)); L.append((PL.T_RISE_CAM0 + 0.2, "zoom_in", 0.2))
     return L
 
 
@@ -123,6 +146,11 @@ def bubble_sprite(kind):
         def dr(d, cx, cy, ss, img):
             f = D.font(80 * ss)
             if kind in ("?", "!"): D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+            elif kind == "sweat":                          # 暑い（汗のしずく 2 つ）
+                for ox, oy, r_ in ((-14, 4, 16), (20, -8, 11)):
+                    x_, y_ = cx + ox * ss, cy + oy * ss
+                    d.polygon([(x_, y_ - 2.2 * r_ * ss), (x_ - r_ * ss * 0.9, y_ - 0.2 * r_ * ss), (x_ + r_ * ss * 0.9, y_ - 0.2 * r_ * ss)], fill=(70, 150, 230))
+                    d.ellipse((x_ - r_ * ss, y_ - r_ * ss, x_ + r_ * ss, y_ + r_ * ss), fill=(70, 150, 230))
             elif kind == "note":                           # うれしい（音符 2 つ）
                 for ox, oy in ((-20, 6), (22, -6)):
                     d.ellipse((cx + (ox - 12) * ss, cy + (oy + 8) * ss, cx + (ox + 8) * ss, cy + (oy + 24) * ss), fill=D.ORANGE)
@@ -365,6 +393,98 @@ def ff_sprite():
     return _cache[key]
 
 
+def memo_sprite(t):
+    """3章：左上の表「広さ／重さ／電気」。言う時に 1 行ずつ足し、08-13 では言う順に行を黄色にする"""
+    rows = [("広さ", wp("08-04", "広さ") - 0.1, "教室 2 つ半", PL.T_CLS[1]),
+            ("重さ", wp("08-06", "重さ") - 0.1, "約 30 トン", wp("08-07", "約30トン") - 0.1),
+            ("電気", wp("08-11", "電気") - 0.1, "150 キロワット", PL.T_ELEC)]
+    st = tuple((t >= a, t >= b, PL.T_BIG[k] <= t < (PL.T_BIG[k + 1] if k < 2 else PL.T_ONE)) for k, (_, a, _, b) in enumerate(rows))
+    key = ("memo", st)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(44 * ss); fv = D.font(48 * ss)
+            for k, (lab, _, val, _) in enumerate(rows):
+                sh, sv, hi = st[k]
+                if not sh: continue
+                y = (52 + k * 74) * ss
+                if hi: d.rounded_rectangle((10 * ss, y - 34 * ss, W_ - 10 * ss, y + 34 * ss), 18 * ss, fill=YEL)
+                d.text((28 * ss, y), lab, font=f, fill=NAVY, anchor="lm")
+                if sv: d.text((140 * ss, y), val, font=fv, fill=(200, 90, 0) if not hi else NAVY, anchor="lm")
+        _cache[key] = D.card(560, 30 + 74 * sum(1 for x in st if x[0]), draw=dr)[0]   # 試しの絵：470 では「150 キロワット」がはみ出した・空の行が大きい
+    return _cache[key]
+
+
+def elephant(d, cx, cy, sc, col):
+    """ゾウの形（横向き）：体・頭・耳・鼻・足 4 本"""
+    E_ = lambda x0, y0, x1, y1: d.ellipse((cx + x0 * sc, cy + y0 * sc, cx + x1 * sc, cy + y1 * sc), fill=col)
+    E_(-44, -30, 30, 22)                                         # 体
+    for x in (-38, -20, 4, 20): d.rounded_rectangle((cx + x * sc, cy + 6 * sc, cx + (x + 13) * sc, cy + 44 * sc), 4 * sc, fill=col)   # 足
+    E_(18, -40, 56, -2)                                          # 頭
+    d.line((cx + 50 * sc, cy - 14 * sc, cx + 60 * sc, cy + 10 * sc, cx + 54 * sc, cy + 30 * sc), fill=col, width=int(9 * sc), joint="curve")   # 鼻
+    E_(10, -36, 34, -2)                                          # 耳（体の色より少し明るく見えるよう、ふちだけ白い線）
+    d.arc((cx + 10 * sc, cy - 36 * sc, cx + 34 * sc, cy - 2 * sc), 0, 360, fill=(255, 255, 255), width=max(1, int(2 * sc)))
+    d.ellipse((cx + 40 * sc, cy - 28 * sc, cx + 45 * sc, cy - 23 * sc), fill=(255, 255, 255))   # 目
+    d.line((cx - 44 * sc, cy - 8 * sc, cx - 54 * sc, cy + 8 * sc), fill=col, width=int(4 * sc))   # しっぽ
+
+
+def elephants_sprite(t):
+    """08-07：「約 30 トン」＝ ゾウ 5 頭（1 頭ずつ足す）"""
+    n = sum(1 for k in range(5) if t >= PL.T_ELE0 + 0.25 * k)
+    key = ("ele", n)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            D.ctext(d, (150 * ss, 80 * ss), "約 30 トン", D.font(50 * ss), (200, 90, 0))
+            D.ctext(d, (150 * ss, 150 * ss), "この機械", D.font(36 * ss), NAVY)
+            D.ctext(d, (310 * ss, 100 * ss), "＝", D.font(64 * ss), NAVY)
+            for k in range(n): elephant(d, (420 + k * 125) * ss, 92 * ss, 1.05 * ss, (120, 128, 140))
+            if n == 5: D.ctext(d, (670 * ss, 178 * ss), "ゾウ 5 頭分", D.font(40 * ss), NAVY)
+        _cache[key] = D.card(1010, 215, draw=dr)[0]   # 試しの絵：930 では「約 30 トン」が左にはみ出した
+    return _cache[key]
+
+
+def house(d, cx, cy, sc):
+    d.polygon([(cx - 20 * sc, cy - 4 * sc), (cx, cy - 22 * sc), (cx + 20 * sc, cy - 4 * sc)], fill=(200, 70, 60))   # 屋根
+    d.rectangle((cx - 15 * sc, cy - 4 * sc, cx + 15 * sc, cy + 18 * sc), fill=(235, 226, 210))
+    d.rectangle((cx - 6 * sc, cy + 1 * sc, cx + 5 * sc, cy + 10 * sc), fill=YEL)                                     # 明かりのついた窓
+
+
+def houses_sprite(t):
+    """08-12：家 50 軒（10 × 5）。1.2 秒で左上から順に"""
+    n = min(50, int(max(0.0, t - PL.T_HOUSE0) / 1.2 * 50) + 1)
+    key = ("house", n)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            for k in range(n):
+                i, j = k % 10, k // 10
+                house(d, (60 + i * 58) * ss, (52 + j * 48) * ss, 1.0 * ss)
+            if n == 50: D.ctext(d, (330 * ss, 300 * ss), "家 約 50 軒分", D.font(50 * ss), NAVY)
+        _cache[key] = D.card(660, 350, draw=dr)[0]
+    return _cache[key]
+
+
+def divide_parts(t):
+    """09-02〜09-06：わり算の図（約 190 億個 ÷ 約 1 万 7 千本 ＝ ？ → 約 109 万台）。答えは言う時まで出さない"""
+    out = []
+    if t >= PL.T_190B: out.append(tag_sprite("約 190 億個", 54, YEL))
+    if t >= PL.T_17KB: out.append(("÷",)); out.append(tag_sprite("約 1 万 7 千本", 54, ORANGE, WHITE))
+    if t >= PL.T_EQ:
+        out.append(("＝",)); out.append(tag_sprite("約 109 万台", 60, RED, WHITE) if t >= PL.T_109 else tag_sprite("？", 60, WHITE))
+    return out
+
+
+def heat_layer(t, size, avoid):
+    """08-08〜08-10：暑さのゆらゆら（橙のうすい波線が上へのぼる）。まるロボの体と、左上の表・右上の札にはかけない"""
+    lay = Image.new("RGBA", size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for k in range(7):
+        x0 = 520 + k * 110; ph = (t * 0.6 + k * 0.37) % 1.0
+        y0 = 520 - ph * 300; a = int(150 * math.sin(math.pi * ph))
+        pts = [(x0 + 12 * math.sin((y0 - yy) / 18.0 + k), yy) for yy in range(int(y0), int(y0) - 120, -6)]
+        if avoid and any(math.hypot(px - avoid[0], py - avoid[1]) < avoid[2] for px, py in pts): continue
+        if any(py < 175 for px, py in pts): continue
+        d.line(pts, fill=(255, 140, 40, a), width=7, joint="curve")
+    return lay
+
+
 def _dashed(d, pts, col, w_=5, dash=16, gap=10):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
         L = math.hypot(x1 - x0, y1 - y0); n = max(1, int(L / (dash + gap)))
@@ -480,4 +600,47 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, ff_sprite(), 170, 60, 1.0, a)   # v1 の cover_check：走るまるロボが右下の札の下を通った → 左上（右上は数の札）
         elif kind == "clocks":
             _paste(base, clocks_sprite(t, p), 640, 330, k, a)
+        # ---- 3章
+        elif kind == "memo":
+            spm = memo_sprite(t); _paste(base, spm, 10 + spm.width / 2, 20 + spm.height / 2, k, a)   # 試しの絵：まん中を決めて置くと、左のはしが画面の外に出た
+        elif kind == "classes":                   # 08-05：上から見た機械の床に、教室の点線（1 つ・2 つ・半分）
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+            for i in range(3):
+                if t < PL.T_CLS[i]: continue
+                qs = [where("cls%d_%d" % (r, c), t) for r, c in ((i, 0), (i, 1), (i + 1, 1), (i + 1, 0))]
+                if any(q is None for q in qs): continue
+                col = (255, 255, 255, int(255 * a))
+                _dashed(dd, [(q[0], q[1]) for q in qs], col, 7, 22, 12)
+                cx_, cy_ = sum(q[0] for q in qs) / 4, sum(q[1] for q in qs) / 4
+                spr, off = tag_sprite("教室" if i < 2 else "半分", 46, WHITE); _paste(lay, spr, cx_, cy_, 1.0, a)
+            base.alpha_composite(lay)
+        elif kind == "elephants":
+            _paste(base, elephants_sprite(t), 640, 430, k, a)
+        elif kind == "heat":
+            q = where("maru_c", t); qt = where("maru_top", t)
+            av = (q[0], q[1], abs(q[1] - qt[1]) + 30) if (q is not None and qt is not None) else None
+            base.alpha_composite(heat_layer(t, base.size, av))
+        elif kind == "pip":                       # 前の場面の小窓（その場面の 3D の絵）
+            fr = frame_of(p["clip"], p["src"]) if frame_of else None
+            if fr is None: continue
+            im = fr.convert("RGBA").resize((384, 216), Image.LANCZOS)
+            card = Image.new("RGBA", (396, 228), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
+            _paste(base, card, p["pos"][0], p["pos"][1], k, a)
+            if "tag" in p:
+                spr, off = tag_sprite(p["tag"][0], 52, p["tag"][1], WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 150, k, a)
+        elif kind == "houses":
+            _paste(base, houses_sprite(t), 640, 330, k, a)
+        elif kind == "divide":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(90 * a))))
+            parts = divide_parts(t); sprs = []
+            for pt in parts:
+                if isinstance(pt, tuple) and len(pt) == 1:
+                    im = Image.new("RGBA", (70, 90), (0, 0, 0, 0)); D.ctext(ImageDraw.Draw(im), (35, 45), pt[0], D.font(64), WHITE); sprs.append(im)
+                else: sprs.append(pt[0])
+            # 試しの絵：1 行では画面の左右からはみ出した → 1 行目「約 190 億個 ÷ 約 1 万 7 千本」、2 行目「＝ ？（約 109 万台）」
+            for row, yy in ((sprs[:3], 280), (sprs[3:], 410)):
+                if not row: continue
+                tot = sum(x.width for x in row) + 4 * (len(row) - 1); x = 640 - tot / 2
+                for im in row:
+                    _paste(base, im, x + im.width / 2, yy, 1.0, a); x += im.width + 4
     return base
