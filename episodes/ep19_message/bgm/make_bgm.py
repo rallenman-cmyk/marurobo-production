@@ -8,6 +8,7 @@
 #   A（アプリの会社の建物）：S15〜S17 窓のない大きな建物で、包みが友だちあての箱に入り、札を付けかえて送り出される・中は見えない。落ち着いた、ていねい、少し秘密めいた（こわくない）
 #   W（写真の包みの大行列）：S18〜S19 うしろから橙の包みの大群が追いぬいていく・もみくちゃ・分かれ道で 2 本の道に分かれ、行列と空いた道。にぎやか、少しあわただしい、楽しい
 #   T（友だちの町・友だちのスマホ）：S20〜S23 友だちの町の携帯の会社の塔から電波で家へ → 友だちのスマホの中でスタンプが開く・写真の包みが番号の順にそろう。着いた、ほっとする、あたたかい、少しわくわく
+#   Z（本当の速さ・道のりの地図・まとめ）：S24〜S25 朝の部屋でもう一度送ると一瞬で届く → カメラが高く上がり、日本の地図の上に長い道のりが光る → まとめ。あたたかい、ふり返る、少し感動、明るく終わる
 #   R（分かれ道の機械）：S12〜S14 光の道の分かれ道で、箱の機械が札を読んで道を選ぶ・となりへ渡していく・行列で待つ。考える、とことこ、少しじれったい
 import os, sys, json, base64, time, urllib.request
 
@@ -41,6 +42,10 @@ PROMPTS = {
                   "smartphone as a cute sticker; then photo pieces arrive one by one and click into place in numbered order; warm and relieved, gently happy; "
                   "soft electric piano, light glockenspiel, plucked strings, gentle claps and light drums, warm round bass, major key, about 100 BPM, "
                   "homecoming and satisfying, a little sparkly, never tense or scary.",
+    "Z": COMMON + "Ending of the story: a little robot sends a sticker again and it arrives in a blink; then the camera rises high above a map of Japan where the "
+                  "long glowing route of the message lights up; warm, reflective and gently moving, a sense of wonder at something invisible; "
+                  "soft piano, warm strings pad, light glockenspiel, gentle pulsing synth, soft light drums, warm bass, major key, about 92 BPM, "
+                  "uplifting and calm, bright ending, never sad or scary.",
 }
 
 

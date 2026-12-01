@@ -1409,6 +1409,119 @@ def b_fphone(cl):
     M.nod(s("23-03") + 0.6)
     return M
 
+# --- 8章（S24）：冒頭と同じ部屋で、本当の速さでもう一度送る
+def b_room2(cl):
+    """24-01〜24-04：冒頭 S01 と同じ部屋。まるロボは送信のボタンのとなり → 押す → 0.2 秒で既読 → きょとん。カメラは窓へ引く"""
+    room(window=True); door17(); town_view19()
+    hat_rack((0.12, 1.32, 0.0)); trash_can((1.95, 1.45, 0.0))
+    t_send = wp("24-02", "押して") + 0.1
+    states = [(0.0, os.path.join(TEX19, "ph_stamp.png")), (t_send + 0.02, os.path.join(TEX19, "ph_sent.png")), (t_send + 0.20, os.path.join(TEX19, "ph_read.png"))]
+    ph, sc_ = big_phone(states)
+    track("phone", ph, 0.05); track("send", empty(SEND), 0.0)
+    ev(t_send + 0.02, "slip", 0.35, "phone"); ev(t_send + 0.20, "pop", 0.3, "phone")
+    M = MaruR(scr(0.72, 0.86), face=90.0, s=HOUSE_S); track("maru", M.body, 0.25); track("maru_top", M.body, 0.32)
+    M.hopto(t_send - 0.05, SEND)
+    ev(t_send - 0.03, "tap", 0.4, "send")
+    M.confused(wp("24-03", "届きました") - 0.2)
+    return M
+
+
+# --- 8章（S24）・まとめ（S25）：日本の地図の上の道のり
+MP = {}
+exec(open(os.path.join(KIT_HERE, "map19.py"), encoding="utf-8").read(), MP)   # 道のりの計画（2D の札と同じ物）
+
+
+def _bez_line(name, pts, r, m, lift=0.0):
+    """点の並びを通る光る線（曲線）。lift＞0 なら、まん中を持ち上げた弧（電波＝空を飛ぶ所）"""
+    cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = r; cu.bevel_resolution = 3
+    sp = cu.splines.new("BEZIER")
+    if lift > 0:
+        (x0, y0, z0), (x1, y1, z1) = pts[0], pts[-1]
+        pts = [pts[0], ((x0 + x1) / 2, (y0 + y1) / 2, max(z0, z1) + lift), pts[-1]]
+    sp.bezier_points.add(len(pts) - 1)
+    for bp, q in zip(sp.bezier_points, pts):
+        bp.co = q; bp.handle_left_type = bp.handle_right_type = "AUTO"
+    ob = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(ob); ob.data.materials.append(m)
+    return ob
+
+
+def b_map(cl):
+    """24-04〜25-07：日本の地図の板の上に、通った道が光の線で描かれていく。電波の所は水色の弧、地面の下の光の線は白。
+    道案内の機械の点は 25-04 で 1 つずつともる。まるロボは地図のすみ（東京の東の海の上）に立つ"""
+    world("#B0D6EE", 0.45)                                                         # 試しの絵：0.9 では地図が白くかすんだ
+    bpy.ops.object.light_add(type='SUN', rotation=(R(40), 0, R(25))); bpy.context.object.data.energy = 3.0
+    plane(mat("sea_far", "#B0D6EE", rough=0.9), (0.0, 0.0, -0.05), (600.0, 600.0))   # 地図の板の外も海の色（試しの絵：板のはしが灰色に見えた）
+    cx = ((MP["LON_A"] + MP["LON_B"]) / 2 - MP["LON0"]) * MP["KX"]; cy = ((MP["LAT_A"] + MP["LAT_B"]) / 2 - MP["LAT0"]) * MP["KY"]
+    mp_, mb_ = tex_plane("jmap", os.path.join(TEX19, "japan_map.png"), (cx, cy, 0.0), 1.0, rot=(0, 0, 0))
+    mp_.scale = ((MP["LON_B"] - MP["LON_A"]) * MP["KX"], (MP["LAT_B"] - MP["LAT_A"]) * MP["KY"], 1); mb_.inputs["Emission Strength"].default_value = 0.12
+    P_ = MP["P"]; RV = MP["reveal"](s, e, wp)
+    skym = glow_mat("route_sky", "#3FB8FF", 2.5); grm = glow_mat("route_ground", "#FFFFFF", 2.5)
+    for m_, a_ in ((skym, 2.5), (grm, 2.5)): emit_key(m_, -100.0, a_)
+    # 25-03：「最初と最後」で水色の弧 →「地面の下」で白い線を強く。24-07・25-06 は全部を強く
+    t_f, t_g = wp("25-03", "最初と最後") - 0.1, wp("25-03", "地面の下") - 0.1
+    for m_, tt in ((skym, t_f), (grm, t_g)):
+        emit_key(m_, tt - 0.2, 2.5); emit_key(m_, tt + 0.3, 9.0); emit_key(m_, tt + 2.0, 9.0); emit_key(m_, tt + 2.6, 2.5)
+    for tt in (wp("24-07", "長い道のり") - 0.3, s("25-06") + 0.2):
+        for m_ in (skym, grm): emit_key(m_, tt - 0.3, 2.5); emit_key(m_, tt + 0.3, 7.0); emit_key(m_, tt + 1.8, 7.0); emit_key(m_, tt + 2.4, 2.5)
+    Z = 0.35
+    for a, b, kd in MP["SEGS"]:
+        (xa, ya), (xb, yb) = P_[a][1], P_[b][1]
+        ob = _bez_line("seg_%s_%s" % (a, b), [(xa, ya, Z + (1.2 if kd == "sky" else 0)), (xb, yb, Z + (1.2 if kd == "sky" else 0))],
+                       0.22 if kd == "sky" else 0.32, skym if kd == "sky" else grm, lift=(2.5 if kd == "sky" else 0.0))
+        t0, t1 = RV[(a, b)]
+        cu = ob.data; cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=f(-100.0))
+        cu.keyframe_insert("bevel_factor_end", frame=f(t0)); cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f(t1))
+        ev(t0, "swish", 0.12, "pt_" + b)
+    # 所の印（家・アンテナ・携帯の会社・道案内の機械・アプリの会社）。線がそこへ着いたら出る（はじめの家は、はじめから）
+    t_at = {MP["SEGS"][0][0]: -100.0}
+    for a, b, kd in MP["SEGS"]: t_at[b] = RV[(a, b)][1] - 0.05
+    rtm = []
+    for n_, (kd, (x, y)) in P_.items():
+        e_ = empty((x, y, 0.0)); obs = []
+        if kd == "home":
+            obs.append(cube(mat("mhome", "#F2E6CE", rough=0.7), (0, 0, 0.6), (1.4, 1.4, 1.2), parent=e_))
+            bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.15, depth=0.8, location=(0, 0, 1.6), rotation=(0, 0, R(45))); rf = bpy.context.object
+            rf.data.materials.append(mat("mroof", "#C4544A", rough=0.6)); rf.parent = e_; obs.append(rf)
+        elif kd == "ant":
+            obs.append(cyl(mat("mant", "#C9CED6", rough=0.4, metal=0.5), (0, 0, 2.0), 0.14, 4.0, parent=e_, verts=12))
+            obs.append(cube(mat("mantp", "#F4F6F8", rough=0.4), (0, 0, 4.1), (0.5, 0.5, 0.7), parent=e_))
+        elif kd == "tel":
+            obs.append(cube(mat("mtel", "#9AA6B4", rough=0.7), (0, 0, 1.2), (2.6, 2.6, 2.4), bevel=0.05, parent=e_))
+        elif kd == "app":
+            obs.append(cube(mat("mapp", "#5E6B7D", rough=0.7), (0, 0, 1.5), (3.8, 2.8, 3.0), bevel=0.05, parent=e_))
+        elif kd == "rt":
+            obs.append(cube(mat("mrt", "#2E3440", rough=0.5), (0, 0, 0.35), (1.4, 0.9, 0.7), bevel=0.04, parent=e_))
+            lm = glow_mat("rtlamp_" + n_, "#5DF2C8", 0.6); rtm.append((n_, lm))
+            obs.append(sphere(lm, (0, 0, 0.95), 0.32, parent=e_, seg=16))
+        for o in obs: hide_key(o, -100.0, True); hide_key(o, t_at[n_], False)
+        if t_at[n_] > 0: ev(t_at[n_], "pi", 0.15, "pt_" + n_)
+        track("pt_" + n_, e_, 2.0)
+    # 25-04：道案内の機械の点が、となりへ渡すように 1 つずつともる
+    t4 = wp("25-04", "となりへ") - 0.2
+    for k, (n_, lm) in enumerate(rtm):
+        tk = t4 + k * 0.55
+        emit_key(lm, -100.0, 0.6); emit_key(lm, tk, 0.6); emit_key(lm, tk + 0.15, 12.0); emit_key(lm, tk + 2.5, 12.0); emit_key(lm, tk + 3.2, 0.6)
+        ev(tk, "pi", 0.15, "pt_" + n_)
+    # 24-07：道のりのはしからはしまで光が走る。25-02：青緑の包みが道のりの上を走る
+    rp = MP["route_pts"]()
+    def run(ob, ta, tb):
+        ts_ = [ta + k * (tb - ta) / 40 for k in range(41)]
+        qs = [MP["along"](rp, (t - ta) / (tb - ta)) for t in ts_]
+        fast_loc(ob, ts_, [q[0] for q in qs], [q[1] for q in qs], [Z + 0.9] * len(ts_))
+        hide_key(ob, -100.0, True); hide_key(ob, ta, False); hide_key(ob, tb + 0.05, True)
+    fl = sphere(glow_mat("runlight", "#FFFFFF", 14.0), (0, 0, 0), 0.8, seg=16)
+    t7 = wp("24-07", "こんなに") - 0.1; run(fl, t7, t7 + 1.6); ev(t7, "shimmer", 0.3, "runlight"); track("runlight", fl, 0.0)
+    pk, lid, tags = packet((0, 0, 0)); pk.scale = (1.6, 1.6, 1.6)
+    t2 = wp("25-02", "包み") - 0.1; run(pk, t2, t2 + 2.4); ev(t2, "swish", 0.25, "packet"); PKO.append(pk); track("packet", pk, 0.8)
+    # まるロボ：地図のすみに立って、道のりを見る → 25-07 で足もとの線を見下ろして、うなずく
+    rx, ry = MP["ROBOT"]
+    M = MaruR((rx, ry, 0.0), face=0.0, s=2.0); track("maru", M.body, 1.2); track("maru_top", M.body, 1.6)       # 南（線の方）を向く
+    M.at(s("25-01") + 0.4, look=12); M.at(e("25-06"), look=0)
+    M.at(wp("25-07", "足もと") - 0.2, look=-28)
+    M.nod(wp("25-07", "思い出して") + 0.2)
+    return M
+
+
 CUTS = [
     # 冒頭（A まるロボの部屋）。スマホは (0.6, 0.6)。まるロボは画面の上で窓（+x）を向く。顔を写すカメラは +x の側。ベッド（x 1.25〜・y −0.35 まで）の上にカメラを置かない
     ("A01", b_room, s("01-01") - 0.5, C((-0.8, -1.4, 1.4), (0.8, 0.6, 0.2), 24, (-0.7, -1.3, 1.35)), "A"),
@@ -1580,8 +1693,25 @@ CUTS = [
     ("N23", None, s("23-01"), C((-2.0, -5.0, 1.0), (0.0, 5.0, 5.3), 14), "K"),     # まるロボの頭が下、友だちの顔が上に入る見上げ（試しの絵：頭も顔も入らなかった → ガラス 6 m・顔 10 m に下げた（23 の 1 秒前まで隠す））
     ("N23b", None, s("23-02"), C((-1.2, -1.2, 1.4), (0.7, 6.0, 9.0), 20), "K"),
     ("N23c", None, s("23-03"), C((-2.8, -4.6, 0.8), (0.2, 5.0, 4.8), 15), "K"),   # v9 の点検：まるロボがうなずく所が画面の外だった → 一歩引いて、まるロボと友だちの顔を一緒に
+    # 8章：冒頭と同じ部屋・同じカメラ → 送って一瞬で既読 → 窓へ引いて、地図の上へ上がる
+    ("O24", None, e("23-03") + 0.75, C((-0.8, -1.4, 1.4), (0.8, 0.6, 0.2), 24, (-0.7, -1.3, 1.35)), "L"),
+    ("O24b", None, s("24-02"), C((1.8, 0.4, 1.15), (0.72, 0.45, 0.05), 26), "L"),
+    ("O24c", None, s("24-04"), CA(s("24-04"), s("24-04") + 1.5, (0.2, -0.9, 1.4), (3.0, -0.2, 1.5), 26, (2.9, -0.2, 1.5), (8.0, -0.2, 2.0)), "L"),
+    ("P24", None, s("24-04") + 1.2, CA(s("24-04") + 1.2, s("24-05") + 0.4, (24.3, -1.8, 4.0), (24.3, 2.8, 0.5), 24, (21.0, -30.0, 46.0), (15.0, -6.0, 0.0)), "M"),
+    ("P24b", None, s("24-05"), C((21.0, -30.0, 46.0), (15.0, -6.0, 0.0), 24, loc1=(18.0, -36.0, 44.0), tgt1=(12.0, -9.0, 0.0)), "M"),
+    ("P24c", None, s("24-06"), C((12.0, -50.0, 38.0), (7.5, -12.0, 0.0), 24), "M"),
+    ("P24d", None, s("24-07"), C((8.0, -48.0, 42.0), (7.5, -9.0, 0.0), 24, loc1=(2.0, -46.0, 44.0)), "M"),
+    # まとめ：地図の道のりを、文ごとに向きを変えて見る（8 秒をこえない）→ 最後はまるロボへ寄る
+    ("P25", None, s("25-01"), C((-22.0, -48.0, 40.0), (7.0, -9.0, 0.0), 24, loc1=(-12.0, -52.0, 42.0)), "M"),   # 試しの絵：低いと、地図の板のはしの海の境目が見えた
+    ("P25b", None, s("25-02"), C((35.0, -40.0, 26.0), (7.0, -9.0, 0.0), 24, loc1=(40.0, -30.0, 28.0)), "M"),
+    ("P25c", None, s("25-03"), C((8.0, -48.0, 42.0), (7.5, -9.0, 0.0), 24), "M"),
+    ("P25d", None, s("25-04"), C((30.0, -35.0, 24.0), (12.0, -12.0, 0.0), 26, loc1=(25.0, -40.0, 26.0)), "M"),
+    ("P25d2", None, wp("25-04", "それでも") - 0.3, C((26.0, -10.0, 30.0), (12.0, -12.0, 0.0), 26, loc1=(28.0, -16.0, 30.0)), "M"),   # 8 秒をこえないように「それでも」で分ける（機械の点が 1 つずつともる所は、横から）
+    ("P25e", None, s("25-05"), C((-18.0, -52.0, 40.0), (5.0, -12.0, 0.0), 24), "M"),
+    ("P25f", None, s("25-06"), C((8.0, -48.0, 42.0), (7.5, -9.0, 0.0), 24, loc1=(8.0, -44.0, 38.0)), "M"),
+    ("P25g", None, s("25-07"), CA(s("25-07"), s("25-07") + 3.0, (8.0, -40.0, 25.0), (7.3, -14.4, 0.0), 24, (9.0, -23.0, 6.5), (7.3, -14.4, 1.0)), "M"),   # まるロボの前（南）から寄る
 ]
-STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave, "I": b_ftube, "J": b_ftown, "K": b_fphone}
+STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave, "I": b_ftube, "J": b_ftown, "K": b_fphone, "L": b_room2, "M": b_map}
 
 
 def _follow_pk(dx, dy, dz, lens=30, tx=0.0, ty=0.0, tz=0.3):
@@ -1642,7 +1772,7 @@ def _e_stop(dx, dy, dz, tdx, tdy, tdz, lens):
     return mk
 
 CUTS = [(n, STAGE[p], t, {"A03c": _cam_dive, "B08": _cam_up, "C08": _cam_fly, "C08a": _cam_side, "C08b": _cam_brace, "D09": _follow_pk(2.3, -2.2, 0.3, 18, tz=1.3), "E10": _follow_x(-5.5, 1.7), "E10b": _follow_pk(3.0, -0.9, 1.0, 24, tz=1.3), "E10c": _e_stop(3.2, -1.4, 1.5, 0.0, 0.0, 1.3, 28), "E10d": _e_stop(-1.6, -1.9, 2.0, 6.0, 0.9, 0.6, 24), "F11c": _follow_pk(-4.5, -2.3, 1.6, 26, tz=0.8), "G13c": _follow_pk(-3.0, -6.5, 3.2, 26, tz=1.0), "G13f": _follow_pk(-5.0, -9.0, 4.5, 26, tz=1.0), "G14c": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "H15": _follow_pk(-6.0, -9.0, 6.5, 26, tz=1.0), "H17": _follow_pk(4.0, -8.0, 3.0, 26, tz=1.0), "H17b": _follow_pk(1.2, -3.2, 1.6, 32, tz=1.4), "H17c": _follow_pk(0.8, -2.2, 3.0, 32, tz=1.0), "H17d": _follow_pk(0.6, -3.4, 1.7, 34, tz=1.5), "H17e": _follow_pk(4.0, -8.0, 6.0, 26, tz=1.0), "G14e": _follow_pk(-2.5, -4.6, 1.0, 28, tz=1.5), "I18": _follow_pk(4.5, -2.2, 1.8, 28, tz=1.2), "I18b": _follow_pk(2.4, -1.4, 2.5, 24, tz=1.0), "I18c": _follow_pk(2.0, -9.0, 3.5, 24, tz=0.8), "I18d": _follow_pk(-2.6, -2.0, 1.9, 32, tz=1.4), "I18e": _follow_pk(-6.0, -12.0, 9.0, 24, tz=0.5), "I18e2": _follow_pk(-3.5, -6.0, 2.2, 26, tz=0.8), "I18f": _follow_pk(-5.0, -4.2, 2.2, 26, tz=1.0), "I18g2": _follow_pk(-4.5, -3.0, 3.2, 26, tz=1.0), "I18g": _follow_pk(6.0, -5.0, 7.0, 22, tz=0.0), "I18h": _follow_pk(-1.0, -3.6, 3.0, 28, tz=1.6), "J19b": _follow_pk(3.0, -3.4, 2.2, 30, tz=1.4), "J19d": _follow_pk(2.6, -2.2, 1.9, 32, tz=1.4), "K20": _follow_x(-5.5, 0.9, 22, 4.0, -0.6), "K20b": _follow_pk(-9.0, -13.0, 6.0, 26, tz=1.5), "K20e": _follow_pk(-9.0, -8.0, 4.0, 26, tz=1.0)}.get(n, cm), p) for (n, _f, t, cm, p) in CUTS]
-END_T = e("23-03") + 1.5
+END_T = e("25-07") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):

@@ -46,6 +46,16 @@ def number(im, c, px=150, txt="3528 0471 ···"):
     return im
 
 
+def flat_arrow(im, x0, x1, y, w=110, col=None):
+    """まっすぐ右向きの太い矢印（白いふち・影）。線の太さが大きいと PIL の線がギザギザになるので、多角形で描く"""
+    col = col or K.RED2; hl = w * 1.6; hw = w * 1.15
+    P = [(x0, y - w / 2), (x1 - hl, y - w / 2), (x1 - hl, y - hw), (x1, y), (x1 - hl, y + hw), (x1 - hl, y + w / 2), (x0, y + w / 2)]
+    sh = Image.new("RGBA", (W, H)); ImageDraw.Draw(sh).polygon([(x + 10, y_ + 14) for x, y_ in P], fill=(0, 0, 0, 120))
+    lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
+    d.polygon(P, fill=(255, 255, 255, 255), outline=(255, 255, 255, 255), width=18); d.polygon(P, fill=col + (255,))
+    return Image.alpha_composite(Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(8))), lay)
+
+
 def red_circle(im, c, rx, ry):
     cx, cy = c; lay = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(lay)
     d.ellipse((cx - rx - 8, cy - ry - 8, cx + rx + 8, cy + ry + 8), outline=(255, 255, 255, 255), width=40)
@@ -70,7 +80,7 @@ def make(k):
         R = Image.open(os.path.join(FR, "A02h_0083.jpg")).convert("RGB").crop((520, 60, 1440, 980)).resize((1280, 1280))
         im = Image.new("RGBA", (W, H)); im.paste(L, (0, H - 1280)); im.paste(R, (1280, H - 1280))
         im = K.grade(im)
-        im = T.arrow(im, (1080, 1000), (1500, 1000), bend=0.0, w=100, col=K.RED2)
+        im = flat_arrow(im, 1060, 1500, 1000)
         im = notice(im, (1940, 560))
         return K.band_text(im, BAND[k])
     else:          # アップ：カードを大きく正面。番号の列に赤い丸。後ろに探偵のまるロボ
