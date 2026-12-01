@@ -100,7 +100,7 @@ class MaruR:
         self.cmds.append((t, "hop", dict(sound=sound)))
 
     def lean(self, t0, t1, deg): self.cmds.append((t0, "lean", dict(t1=t1, deg=deg)))
-    def relief(self, t): self.cmds.append((t, "relief", {}))   # 12本目 v4：ほっとする（大きく）。息を吸って、吐いて体が沈み、アンテナが垂れ、目線が下がる
+    def relief(self, t, sink=0.28): self.cmds.append((t, "relief", dict(sink=sink)))   # 12本目 v4：ほっとする（大きく）。息を吸って、吐いて体が沈み、アンテナが垂れ、目線が下がる
     def lookup(self, t0, t1, deg=-16.0, gaze=24.0): self.cmds.append((t0, "lookup", dict(t1=t1, deg=deg, gaze=gaze)))   # 12本目 v3：すばやく体ごとそらして見上げ、t1 まで止める
     def tilt(self, t, deg, d=0.3): self.cmds.append((t, "roll", dict(deg=deg, d=d)))
     def glow(self, t, g, d=0.3, g0=None): self.cmds.append((t, "light", dict(v=g, d=d)))
@@ -112,9 +112,11 @@ class MaruR:
     def wobble(self, t0, t1, deg=10, period=0.5): self.cmds.append((t0, "wobble", dict(t1=t1, deg=deg, period=period)))
     def nod(self, t, n=2): self.cmds.append((t, "nod", dict(n=n)))
     def nodbig(self, t, n=2): self.cmds.append((t, "nodbig", dict(n=n)))      # 12本目 v6：うんうん（ライブラリの nod は画面の 0.7% しか動かなかった）。体ごと前へ 2 回
-    def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))  # 12本目 v6：がっくり（droop は 2% しか動かなかった）。0.45 秒で大きく沈んで前へ倒れ、t1 まで止める
+    def gakkuri(self, t0, t1, lift=-0.30, pitch=26.0): self.cmds.append((t0, "gakkuri", dict(t1=t1, lift=lift, pitch=pitch)))  # 12本目 v6：がっくり（droop は 2% しか動かなかった）。0.45 秒で大きく沈んで前へ倒れ、t1 まで止める
     def shake(self, t): self.cmds.append((t, "shake", {}))
     def surprise(self, t): self.cmds.append((t, "surprise", {}))
+    def surprise_s(self, t): self.cmds.append((t, "surprise_s", {}))   # 12本目 v7 のコメント：車の中で跳ぶと屋根・座席に入った → 跳ばずに、のけぞって目を見開く（光と音は同じ）
+    def antlean(self, t0, t1, deg=40.0): self.cmds.append((t0, "antlean", dict(t1=t1, deg=deg)))   # 12本目 v7 のコメント：車の中でアンテナが屋根を突き抜けた → その間ずっと後ろへ倒す
     def confused(self, t): self.cmds.append((t, "confused", {}))
     def sigh(self, t): self.cmds.append((t, "sigh", {}))
     def peer(self, t, dur=1.6): self.cmds.append((t, "peer", dict(dur=dur)))
@@ -202,9 +204,18 @@ class MaruR:
                 t0_ = t
                 up_ = lambda u, t0_=t0_: mm.env(u, t0_, 0.45, 0.0, 0.35)
                 dn_ = lambda u, t0_=t0_: mm.env(u, t0_ + 0.45, 0.9, 0.7, 0.9)
-                p.layer(t0_, t0_ + 3.2, lambda u, up_=up_, dn_=dn_: {"lift": 0.06 * up_(u) - 0.28 * dn_(u), "pitch": -6.0 * up_(u) + 16.0 * dn_(u),
+                sk_ = a.get("sink", 0.28)
+                p.layer(t0_, t0_ + 3.2, lambda u, up_=up_, dn_=dn_, sk_=sk_: {"lift": 0.06 * up_(u) - sk_ * dn_(u), "pitch": -6.0 * up_(u) + 16.0 * dn_(u),
                                                                        "ant": 22.0 * dn_(u), "gaze_pitch": -14.0 * dn_(u), "iris": -0.25 * dn_(u), "light": 0.35 * dn_(u)})   # 試しの絵：沈み 4 cm では目が 10 画素しか動かなかった → 9 cm
                 p.no_blink.append((t0_ - 0.3, t0_ + 3.3))
+            elif kind == "surprise_s":
+                tr_ = t + 0.2; p.blinks.append(tr_); p.no_blink.append((tr_ - 0.5, tr_ + 2.0))
+                p.layer(tr_, tr_ + 2.4, lambda u, tr_=tr_: {"pitch": -16.0 * mm.env(u, tr_, 0.10, 0.9, 0.6), "iris": 0.30 * mm.env(u, tr_ + 0.05, 0.06, 1.5, 0.8),
+                                                             "ant": -12.0 * mm.env(u, tr_, 0.08, 0.6, 0.5), "light": 3.0 * mm.env(u, tr_, 0.03, 0.10, 0.12)})
+                p.event(tr_, "beep_surprise", 1.0)
+            elif kind == "antlean":
+                t0_, t1_, dg_ = t, a["t1"], a["deg"]
+                p.layer(t0_, t1_, lambda u, t0_=t0_, t1_=t1_, dg_=dg_: {"ant": dg_ * mm.env(u, t0_, 0.4, max(0.01, t1_ - t0_ - 0.8), 0.4)})
             elif kind == "lookup":                         # 12本目 v3 の点検：lean は t0〜t1 の全部をかけて傾くので、長い区間では動いて見えなかった → 0.6 秒でそらして止め、目も上へ
                 t0_, t1_, dg_, gz_ = t, a["t1"], a["deg"], a["gaze"]; h_ = max(0.1, t1_ - t0_ - 0.6)
                 p.layer(t0_, t1_ + 0.6, lambda u, t0_=t0_, h_=h_, dg_=dg_, gz_=gz_: {"pitch": dg_ * mm.env(u, t0_, 0.6, h_, 0.5), "gaze_pitch": gz_ * mm.env(u, t0_, 0.4, h_ + 0.2, 0.5)})
@@ -244,8 +255,9 @@ class MaruR:
                     mm.env(u, t0_, 0.6, max(0.01, t1_ - t0_ - 0.6), 0.7)))
             elif kind == "gakkuri":                        # 12本目 v6 の確認役：droop（前へ 16°・沈み 3）では、がっくりが見えなかった → relief と同じ大きさの沈み＋前へ 26°
                 t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
-                p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {
-                    "pitch": 26.0 * k, "lift": -0.30 * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
+                lf_, pt_ = a.get("lift", -0.30), a.get("pitch", 26.0)
+                p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_, lf_=lf_, pt_=pt_: (lambda k: {
+                    "pitch": pt_ * k, "lift": lf_ * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
                     mm.env(u, t0_, 0.7, max(0.01, t1_ - t0_ - 0.7), 0.7)))   # v6 の確認役 2 回目：0.45 秒では沈むのが速く、脚がいっぺんに消えた → 0.7 秒
             elif kind == "nodbig":                         # 12本目 v6 の確認役：ライブラリの nod では上下が見えなかった → 体ごと前へ 22°・少し沈む を 2 回（1 回 0.5 秒）
                 t0_, n_ = t, a["n"]; p.no_blink.append((t0_ - 0.2, t0_ + 0.5 * n_ + 0.3))
@@ -288,7 +300,7 @@ class MaruR:
 
     def bake(self, T0, T1):
         p = self.plan(T1 + 1.0)
-        frames = mm.simulate(p, fps=FPS, t_end=T1 + 1.0, t_start=max(0.0, T0 - 2.0))
+        frames = mm.simulate(p, fps=FPS, t_end=T1 + 1.0, t_start=getattr(self, "sim0", None) if getattr(self, "sim0", None) is not None else max(0.0, T0 - 2.0))   # 12本目 v7 のコメント：カットの 2 秒前から計算すると、向きを替える足踏みの位置がカットごとに 0.3 m ちがい、替わり目でまるロボが跳んだ → sim0 があれば、舞台の頭からそろえて計算
         self.h.bake(frames, f0=f(frames[0]["t"]))
         par = self.h.parent
         z_base = par.location.z                              # 運ばれる前の高さ（運ぶキーを打つと location が最後の値に変わるので、先に取っておく）
