@@ -212,12 +212,14 @@ def ev_list():
     # 8章：本当の速さ → 地図の上の道のり。所の名前の札は、線がそこへ着いたら出す（24-06 の終わりまで）
     add(T8_SEND + 0.25, e("24-03") + 0.4, "clockbig", {})
     add(wp("24-03", "届きました") + 0.1, e("24-03") + 0.5, "bubble", dict(obj="maru_top", icon="?"))
-    for nm, tx in (("home_a", "まるロボの家"), ("ant_a", "アンテナ"), ("tel_a", "携帯の会社"), ("rt2", "道案内の機械"), ("app", "アプリの会社"), ("home_b", "友だちの家")):
+    # 仙台の 3 つは近いので、札を右・上・左に分ける（v10 の点検：3 枚が重なった）
+    for nm, tx, dx, dy in (("home_a", "まるロボの家", 120, 10), ("ant_a", "アンテナ", 0, -70), ("tel_a", "携帯の会社", -120, 10), ("rt2", "道案内の機械", 0, -55),
+                           ("app", "アプリの会社", 0, -55), ("home_b", "友だちの家", 0, -55)):
         t_ = MPR[nm] if nm in MPR else s("24-05")
-        add(max(t_, s("24-05") - 0.05), e("24-06") + 0.4, "tag", dict(obj="pt_" + nm, text=tx, size=40, dy=-55, strict=True))
+        add(max(t_, s("24-05") - 0.05), e("24-06") + 0.4, "tag", dict(obj="pt_" + nm, text=tx, size=40, dx=dx, dy=dy, strict=True))
     add(wp("25-03", "最初と最後") - 0.1, e("25-03") + 0.3, "tag", dict(obj="pt_ant_a", text="空：電波", size=44, dy=-60, bg=SKYB, strict=True))
     add(wp("25-03", "最初と最後") - 0.1, e("25-03") + 0.3, "tag", dict(obj="pt_ant_b", text="空：電波", size=44, dy=-60, bg=SKYB, strict=True))
-    add(wp("25-03", "地面の下") - 0.1, e("25-03") + 0.3, "tag", dict(obj="pt_rt4", text="地面の下：光の線", size=44, dy=-60, strict=True))
+    add(wp("25-03", "地面の下") - 0.1, e("25-03") + 0.3, "tag", dict(obj="pt_rt2", text="地面の下：光の線", size=44, dy=-60, strict=True))   # 東京〜名古屋の線では、大阪の「空：電波」に重なった
     add(wp("25-04", "道案内の機械") - 0.1, e("25-04") + 0.3, "tag", dict(obj="pt_rt2", text="道案内の機械", size=44, dy=-60, strict=True))
     add(s("25-05") - 0.05, e("25-05") + 0.4, "pip", dict(f="kakeranum", t0=s("25-05"), t_go=wp("25-05", "元どおり") - 0.6))
     add(s("25-06") - 0.05, e("25-07") + 0.6, "tag", dict(text="一瞬の裏に、長い旅", pos=(640, 96), size=64, bg=YEL))

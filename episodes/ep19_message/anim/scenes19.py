@@ -1471,7 +1471,7 @@ def b_map(cl):
         t0, t1 = RV[(a, b)]
         cu = ob.data; cu.bevel_factor_end = 0.0; cu.keyframe_insert("bevel_factor_end", frame=f(-100.0))
         cu.keyframe_insert("bevel_factor_end", frame=f(t0)); cu.bevel_factor_end = 1.0; cu.keyframe_insert("bevel_factor_end", frame=f(t1))
-        ev(t0, "swish", 0.12, "pt_" + b)
+        if (a, b) in ((MP["SEGS"][0][0], MP["SEGS"][0][1]), (MP["SEGS"][6][0], MP["SEGS"][6][1])): ev(t0, "swish", 0.15, "pt_" + b)   # 線がのびる音は、24-05・24-06 の始まりだけ（v10 の点検：短い線ごとに鳴らすと重なった）
     # 所の印（家・アンテナ・携帯の会社・道案内の機械・アプリの会社）。線がそこへ着いたら出る（はじめの家は、はじめから）
     t_at = {MP["SEGS"][0][0]: -100.0}
     for a, b, kd in MP["SEGS"]: t_at[b] = RV[(a, b)][1] - 0.05
@@ -1494,7 +1494,7 @@ def b_map(cl):
             lm = glow_mat("rtlamp_" + n_, "#5DF2C8", 0.6); rtm.append((n_, lm))
             obs.append(sphere(lm, (0, 0, 0.95), 0.32, parent=e_, seg=16))
         for o in obs: hide_key(o, -100.0, True); hide_key(o, t_at[n_], False)
-        if t_at[n_] > 0: ev(t_at[n_], "pi", 0.15, "pt_" + n_)
+        if t_at[n_] > 0 and kd in ("tel", "app", "home"): ev(t_at[n_], "pi", 0.15, "pt_" + n_)   # 「ぴっ」は建物と家だけ（大阪の近くで 0.3 秒に 4 つ重なった）
         track("pt_" + n_, e_, 2.0)
     # 25-04：道案内の機械の点が、となりへ渡すように 1 つずつともる
     t4 = wp("25-04", "となりへ") - 0.2
@@ -1511,7 +1511,7 @@ def b_map(cl):
         hide_key(ob, -100.0, True); hide_key(ob, ta, False); hide_key(ob, tb + 0.05, True)
     fl = sphere(glow_mat("runlight", "#FFFFFF", 14.0), (0, 0, 0), 0.8, seg=16)
     t7 = wp("24-07", "こんなに") - 0.1; run(fl, t7, t7 + 1.6); ev(t7, "shimmer", 0.3, "runlight"); track("runlight", fl, 0.0)
-    pk, lid, tags = packet((0, 0, 0)); pk.scale = (1.6, 1.6, 1.6)
+    pk, lid, tags = packet((0, 0, 0)); pk.scale = (3.2, 3.2, 3.2)   # v10 の点検：1.6 倍では引きの地図で見えなかった
     t2 = wp("25-02", "包み") - 0.1; run(pk, t2, t2 + 2.4); ev(t2, "swish", 0.25, "packet"); PKO.append(pk); track("packet", pk, 0.8)
     # まるロボ：地図のすみに立って、道のりを見る → 25-07 で足もとの線を見下ろして、うなずく
     rx, ry = MP["ROBOT"]
@@ -1709,7 +1709,7 @@ CUTS = [
     ("P25d2", None, wp("25-04", "それでも") - 0.3, C((26.0, -10.0, 30.0), (12.0, -12.0, 0.0), 26, loc1=(28.0, -16.0, 30.0)), "M"),   # 8 秒をこえないように「それでも」で分ける（機械の点が 1 つずつともる所は、横から）
     ("P25e", None, s("25-05"), C((-18.0, -52.0, 40.0), (5.0, -12.0, 0.0), 24), "M"),
     ("P25f", None, s("25-06"), C((8.0, -48.0, 42.0), (7.5, -9.0, 0.0), 24, loc1=(8.0, -44.0, 38.0)), "M"),
-    ("P25g", None, s("25-07"), CA(s("25-07"), s("25-07") + 3.0, (8.0, -40.0, 25.0), (7.3, -14.4, 0.0), 24, (9.0, -23.0, 6.5), (7.3, -14.4, 1.0)), "M"),   # まるロボの前（南）から寄る
+    ("P25g", None, s("25-07"), CA(s("25-07"), s("25-07") + 3.0, (8.0, -40.0, 25.0), (7.3, -14.4, 0.0), 24, (8.6, -26.0, 9.5), (7.3, -16.8, 0.4)), "M"),   # 足もとの線（手前）と、その向こうのまるロボを一緒に（v10 の点検：線が画面の下のはしだった）   # まるロボの前（南）から寄る
 ]
 STAGE = {"A": b_room, "B": b_inside, "C": b_sky, "D": b_down, "E": b_glass, "F": b_route, "G": b_app, "H": b_wave, "I": b_ftube, "J": b_ftown, "K": b_fphone, "L": b_room2, "M": b_map}
 
