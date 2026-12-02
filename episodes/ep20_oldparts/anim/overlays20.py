@@ -94,10 +94,10 @@ def ev_list():
     add(wp("09-09", "あと109万台") - 0.1, e("09-09") + 0.4, "tag", dict(text="あと 約 109 万台", pos=(320, 330), size=60, bg=YEL))   # cover_check：倒れたまるロボを上から写したので、まん中ではまるロボにかかった → 左
     add(wp("09-10", "どれくらい") - 0.1, e("09-10") + 0.6, "bubble", dict(pos=(260, 300), icon="?"))   # 確認役：まん中では機械の奥のはしに重なった → 左の空いた所
     # ---- 4章（絵コンテ表 ../絵コンテ_4章.md）
-    add(PL.T_10 - 0.05, e("12-08") + 0.4, "machines", {})                       # 左上「昔の機械 ○ 台」（言った時に替わる）
-    add(PL.T_GYM, e("10-04") + 0.4, "gyms", dict(t2=wp("10-04", "2つ分") - 0.05))
     add(PL.T_DOME, e("10-09") + 0.4, "domestrips", dict(t_half=wp("10-08", "3つ半") - 0.05))   # 確認役：左上の小さなドームの絵では、1,000 台の四角とくらべられなかった → 四角を東京ドーム 1 つ分ずつに分けて見せる
     add(PL.T_109M + 0.6, e("12-08") + 0.4, "sqedge", {})
+    add(PL.T_10 - 0.05, e("12-08") + 0.4, "machines", {})                       # 左上「昔の機械 ○ 台」（言った時に替わる）。tag_overlap_check：線の図（ドームの帯・四角のふち）より後に描く
+    add(PL.T_GYM, e("10-04") + 0.4, "gyms", dict(t2=wp("10-04", "2つ分") - 0.05))
     add(wp("10-09", "約1,000分の1") - 0.1, e("10-09") + 0.4, "tag", dict(text="109 万台の 約 1,000 分の 1", pos=(900, 236), size=46, bg=YEL))
     add(wp("11-03", "それでも") - 0.1, e("11-03") + 0.4, "tag", dict(text="全体の 10 分の 1 より少ない", pos=(900, 236), size=46, bg=WHITE))
     add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=64, col=(255, 70, 50), w=10))   # 確認役：輪が 390px で 5px、色が弱い → 大きく太く
@@ -108,7 +108,7 @@ def ev_list():
     add(wp("12-05", "約180平方キロメートル") - 0.1, e("12-05") + 0.4, "tag", dict(text="約 180 平方 km", obj="sq_c", dy=-70, size=56, bg=YEL))   # 下書きの一覧：右下の小窓の札に重なった → 上
     add(PL.T_YAMA + 0.2, wp("12-06", "約3倍") - 0.15, "tag", dict(text="山手線", obj="yama_n", dy=-50, size=48, bg=(139, 210, 58), fg=NAVY))
     add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="山手線の内側の", pos=(230, 300), size=44, bg=WHITE))   # 確認役：輪のまん中をかくした → 四角の外（左）
-    add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="約 3 倍", pos=(230, 372), size=64, bg=YEL))
+    add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="約 3 倍", pos=(230, 384), size=64, bg=YEL))
     add(wp("12-07", "約2,900万トン") - 0.1, e("12-08") + 0.4, "tag", dict(text="重さ 約 2,900 万トン", pos=(270, 150), size=52, bg=WHITE))
     add(wp("12-08", "スカイツリー") - 0.1, e("12-08") + 0.4, "skytree", dict(t_x=wp("12-08", "約800倍") - 0.05))
     add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="スマホ 1 台", obj="phone", pos=(1120, 330), size=48, bg=TEAL))   # tag_overlap_check：「スイッチの数は 同じ」に重なった
@@ -619,7 +619,7 @@ def _arrow2(d, a, b, col, w_=6):
 def draw(t, base, where, frame_of=None, fontdir=None):
     global EVENTS
     if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
-    if EVENTS is None: EVENTS = ev_list()
+    if EVENTS is None: EVENTS = sorted(ev_list(), key=lambda e_: e_[2] not in ("domestrips", "sqedge", "gyms"))   # 4章：線の図（ドームの帯・四角のふち・体育館の点線）を先に、札をその上に描く（右上の数の札は 2章で足したので、並べ替えないと線が札の上に乗った）
     for t0, t1, kind, p in EVENTS:
         if not (t0 <= t < t1): continue
         k, a = _pop(t, t0, t1)
