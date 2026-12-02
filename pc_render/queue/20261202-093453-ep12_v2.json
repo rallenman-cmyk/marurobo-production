@@ -1,0 +1,17 @@
+{
+ "id": "20261202-093453-ep12_v2",
+ "name": "ep12_v2",
+ "kit_branch": "pc-kit/20261202-093453-ep12_v2",
+ "zip": "marurobo_ep12.zip",
+ "ps1": "run_pc_render_ep12.ps1",
+ "only": "",
+ "kind": "full",
+ "order": 12,
+ "frames": 15670,
+ "fresh": false,
+ "out": "render_ep12_v2",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1612\u6e0b\u6ede",
+ "created": "2026-12-02T09:34:53Z"
+}
