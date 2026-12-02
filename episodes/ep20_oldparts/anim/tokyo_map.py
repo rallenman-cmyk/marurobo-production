@@ -108,16 +108,30 @@ def yamanote(F):
 CELL = (9.5, 17.6)      # 機械 1 台の区画（9 m × 17.5 m ＋ すき間）。scenes20.py の C4_DX・C4_DY と同じ
 
 
+def roof(d, x0, y0, x1, y1, k):
+    """機械のふた（上から見た形）：濃い金属の板に、昔のスイッチの頭（すりガラスの丸）が 0.5 m おきに並ぶ。ふちは少し明るい"""
+    d.rectangle((x0, y0, x1, y1), fill=(58, 62, 70)); d.rectangle((x0, y0, x1, y1), outline=(96, 102, 112), width=max(2, int(0.15 * k)))
+    r = 0.09 * k; step = 0.5 * k
+    y = y0 + step / 2
+    while y < y1 - step / 3:
+        x = x0 + step / 2
+        while x < x1 - step / 3:
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(150, 158, 168)); x += step
+        y += step
+
+
 def machines_top():
-    """機械を上から見た模様（1 枚＝区画 1 つ。くり返して貼る）：黒い U の字の棚（口は +y＝絵の上）・中の床・すき間の白い床"""
+    """機械を上から見た模様（1 枚＝区画 1 つ。くり返して貼る）：ふた（scenes20.py の機械のふたと同じ絵）と、まわりのすき間の白い床。
+    確認役（v4 の前）：空の四角が、上から見た 1,000 台（ふたなしの枠）と色も形もちがい、まん中が穴に見えた → 機械にふたを付け、模様も同じふたに"""
     k = 24; W_, H_ = int(CELL[0] * k), int(CELL[1] * k)
-    im = Image.new("RGB", (W_, H_), (150, 156, 164)); d = ImageDraw.Draw(im)   # すき間（下書きの一覧：模様が本物の機械の並びより明るく、1,000 台の所とちがって見えた → 暗く）
-    x0, x1 = 0.25 * k, (0.25 + 9.0) * k; yb, yt = H_ - 0.05 * k, H_ - (0.05 + 17.5) * k   # 口が上（+y）
-    d.rectangle((x0, yt, x1, yb), fill=(104, 110, 118))                                     # 中の床（棚の影で暗い。試しの絵：うすいと機械に見えなかった）
-    wall = 0.5 * k; c = (42, 46, 53)
-    d.rectangle((x0, yt, x0 + wall, yb), fill=c); d.rectangle((x1 - wall, yt, x1, yb), fill=c); d.rectangle((x0, yb - wall, x1, yb), fill=c)
-    for j in range(5): d.line((x0, yt + (j + 0.5) * 3.5 * k, x1, yt + (j + 0.5) * 3.5 * k), fill=(36, 50, 79), width=2)   # 上を渡る線のたば
+    im = Image.new("RGB", (W_, H_), (214, 218, 224)); d = ImageDraw.Draw(im)
+    roof(d, 0.25 * k, H_ - (0.05 + 17.5) * k, (0.25 + 9.0) * k, H_ - 0.05 * k, k)
     im.save(os.path.join(OUT, "machines_top.png"))
+    import numpy as np
+    m = np.asarray(im).reshape(-1, 3).mean(0)
+    json.dump(dict(mean=[int(x) for x in m]), open(os.path.join(OUT, "machines_top.json"), "w"))
+    im2 = Image.new("RGB", (int(9.0 * 40), int(17.5 * 40))); roof(ImageDraw.Draw(im2), 0, 0, im2.width - 1, im2.height - 1, 40)
+    im2.save(os.path.join(OUT, "roof.png"))
 
 
 def rack():

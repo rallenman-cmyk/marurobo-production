@@ -96,23 +96,25 @@ def ev_list():
     # ---- 4章（絵コンテ表 ../絵コンテ_4章.md）
     add(PL.T_10 - 0.05, e("12-08") + 0.4, "machines", {})                       # 左上「昔の機械 ○ 台」（言った時に替わる）
     add(PL.T_GYM, e("10-04") + 0.4, "gyms", dict(t2=wp("10-04", "2つ分") - 0.05))
-    add(PL.T_DOME, e("10-09") + 0.4, "domes", dict(t_half=wp("10-08", "3つ半") - 0.05))
+    add(PL.T_DOME, e("10-09") + 0.4, "domestrips", dict(t_half=wp("10-08", "3つ半") - 0.05))   # 確認役：左上の小さなドームの絵では、1,000 台の四角とくらべられなかった → 四角を東京ドーム 1 つ分ずつに分けて見せる
+    add(PL.T_109M + 0.6, e("12-08") + 0.4, "sqedge", {})
     add(wp("10-09", "約1,000分の1") - 0.1, e("10-09") + 0.4, "tag", dict(text="109 万台の 約 1,000 分の 1", pos=(900, 236), size=46, bg=YEL))
     add(wp("11-03", "それでも") - 0.1, e("11-03") + 0.4, "tag", dict(text="全体の 10 分の 1 より少ない", pos=(900, 236), size=46, bg=WHITE))
-    add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=40, col=(226, 58, 48)))
+    add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=64, col=(255, 70, 50), w=10))   # 確認役：輪が 390px で 5px、色が弱い → 大きく太く
     add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "arrowtag2", dict(text="まるロボ", obj="maru4", pos=(330, 430), size=46, bg=NAVY))
     add(wp("11-05", "右下") - 0.1, e("12-08") + 0.4, "livepip", dict(clip="P11m"))
     add(wp("12-03", "約13.5キロメートル") - 0.1, e("12-03") + 0.4, "sqdims", {})   # 下書きの一覧：12-04 の時計の札と重なった → 12-03 だけ
     add(s("12-04") + 0.1, e("12-04") + 0.4, "walker", dict(t0=s("12-04") + 0.2, t1=e("12-04") - 0.3, t_clock=wp("12-04", "3時間近く") - 0.1))
     add(wp("12-05", "約180平方キロメートル") - 0.1, e("12-05") + 0.4, "tag", dict(text="約 180 平方 km", obj="sq_c", dy=-70, size=56, bg=YEL))   # 下書きの一覧：右下の小窓の札に重なった → 上
     add(PL.T_YAMA + 0.2, wp("12-06", "約3倍") - 0.15, "tag", dict(text="山手線", obj="yama_n", dy=-50, size=48, bg=(139, 210, 58), fg=NAVY))
-    add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="山手線の内側の 約 3 倍", pos=(640, 236), size=50, bg=YEL))
+    add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="山手線の内側の", pos=(230, 300), size=44, bg=WHITE))   # 確認役：輪のまん中をかくした → 四角の外（左）
+    add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="約 3 倍", pos=(230, 372), size=64, bg=YEL))
     add(wp("12-07", "約2,900万トン") - 0.1, e("12-08") + 0.4, "tag", dict(text="重さ 約 2,900 万トン", pos=(270, 150), size=52, bg=WHITE))
     add(wp("12-08", "スカイツリー") - 0.1, e("12-08") + 0.4, "skytree", dict(t_x=wp("12-08", "約800倍") - 0.05))
     add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="スマホ 1 台", obj="phone", pos=(1120, 330), size=48, bg=TEAL))   # tag_overlap_check：「スイッチの数は 同じ」に重なった
-    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(250, 150), size=48, bg=ORANGE))   # 下書きの一覧：「スイッチの数は 同じ」に重なった
+    add(s("13-04") + 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(250, 150), size=48, bg=ORANGE))   # 下書きの一覧：「スイッチの数は 同じ」に重なった
     add(wp("13-04", "同じ数") - 0.1, e("13-04") + 0.4, "tag", dict(text="スイッチの数は 同じ", pos=(640, 300), size=52, bg=YEL))   # 2 つの矢印のあいだ（スマホは右下・列は左上）
-    add(s("13-05") + 0.5, e("13-05") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("13-05") + 0.5, e("13-05") + 0.4, "bubble", dict(obj="maru_top", icon="?", dx=150, side=True))   # 確認役：頭のスマホをかくした → 頭の横
     return E
 
 
@@ -568,14 +570,14 @@ def skytree(d, cx, by, h, col=(70, 90, 120)):
 
 
 def skytree_sprite(t, p):
+    """12-08：左にスカイツリーの絵、右に「スカイツリーの鉄」と「× 約 800」（確認役：字の並ぶ順が分かりにくく、塔の名前が小さかった → 1 行で読める順に）"""
     key = ("sky", t >= p["t_x"])
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            skytree(d, 120 * ss, 215 * ss, 190 * ss)
-            D.ctext(d, (120 * ss, 245 * ss), "スカイツリー", D.font(34 * ss), NAVY)      # 下書きの一覧：左で字が切れた → 塔と字を右へ
-            D.ctext(d, (300 * ss, 90 * ss), "の鉄", D.font(46 * ss), NAVY)
-            if key[1]: D.ctext(d, (300 * ss, 170 * ss), "× 約 800", D.font(60 * ss), D.ORANGE)
-        _cache[key] = D.card(430, 270, draw=dr)[0]
+            skytree(d, 60 * ss, 215 * ss, 190 * ss)
+            d.text((120 * ss, 80 * ss), "スカイツリーの鉄", font=D.font(44 * ss), fill=NAVY, anchor="lm")
+            if key[1]: d.text((120 * ss, 160 * ss), "× 約 800", font=D.font(64 * ss), fill=D.ORANGE, anchor="lm")
+        _cache[key] = D.card(520, 240, draw=dr)[0]
     return _cache[key]
 
 
@@ -587,7 +589,8 @@ def walker_layer(t, p, size, where):
     u = min(1.0, max(0.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"])))
     x, y = q0[0] + (q1[0] - q0[0]) * u, q0[1] + (q1[1] - q0[1]) * u
     d.line((q0[0], q0[1], x, y), fill=(255, 201, 40, 255), width=8)
-    d.ellipse((x - 13, y - 13, x + 13, y + 13), fill=(226, 58, 48, 255), outline=(255, 255, 255, 255), width=4)
+    d.ellipse((x - 20, y - 20, x + 20, y + 20), fill=(226, 58, 48, 255), outline=(255, 255, 255, 255), width=5)   # 確認役：390px で 4px → 大きく
+    d.ellipse((x - 6, y - 15, x + 6, y - 3), fill=(255, 255, 255, 255)); d.line((x, y - 3, x, y + 9), fill=(255, 255, 255, 255), width=4)   # 人の形（頭と体）
     return lay
 
 
@@ -650,7 +653,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = where(p["obj"], t)
             if q is None: continue
             d = ImageDraw.Draw(base); r = p["r"]
-            c_ = p.get("col", (255, 255, 255)); d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=c_ + (int(235 * a),), width=7)
+            c_ = p.get("col", (255, 255, 255)); d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=c_ + (int(235 * a),), width=p.get("w", 7))
         elif kind == "bubble":
             q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None or not (-60 <= q[0] <= 1340): continue
@@ -787,14 +790,33 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             base.alpha_composite(lay)
         elif kind == "domes":
             spr = domes_sprite(t, p); _paste(base, spr, 20 + spr.width / 2, 120 + spr.height / 2, k, a)
+        elif kind == "domestrips":                # 10-08：1,000 台の四角を、東京ドーム 1 つ分ずつに分けた帯（3 つ半）
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+            for kk in range(4):
+                if t < t0 + 0.3 * kk: continue
+                qs = [where("dm%d_0" % kk, t), where("dm%d_0" % (kk + 1), t), where("dm%d_1" % (kk + 1), t), where("dm%d_1" % kk, t)]
+                if any(q is None for q in qs): continue
+                pts = [(q[0], q[1]) for q in qs]
+                dd.polygon(pts, fill=(255, 255, 255, int(70 * a))); _dashed(dd, pts, (255, 255, 255, int(255 * a)), 6, 20, 10)
+                cx_, cy_ = sum(q[0] for q in pts) / 4, sum(q[1] for q in pts) / 4
+                ic = Image.new("RGBA", (90, 60), (0, 0, 0, 0)); dome(ImageDraw.Draw(ic), 45, 34, 40 if kk < 3 else 40, col=(255, 255, 255), half=(kk == 3))
+                _paste(lay, ic, cx_, cy_, 1.0, a)
+            base.alpha_composite(lay)
+            if t >= p["t_half"]:
+                spr, off = tag_sprite("東京ドーム 3 つ半", 52, YEL); _paste(base, spr, 20 + spr.width / 2, 130, *_pop(t, p["t_half"], t1))
+        elif kind == "sqedge":                    # 11-06〜12-08：機械でうまった四角のふち（地図と分ける）
+            qs = [where("sq%d" % i, t) for i in range(4)]
+            if any(q is None for q in qs): continue
+            dd = ImageDraw.Draw(base); pts = [(q[0], q[1]) for q in qs]
+            dd.line(pts + pts[:1], fill=(255, 201, 40, int(230 * a)), width=4)
         elif kind == "livepip":                   # 右下の小窓：地上のまるロボ（そのときの絵）
             fr = frame_of(p["clip"], t) if frame_of else None
             if fr is None: continue
             W0, H0 = fr.size; fr = fr.crop((int(W0 * 0.2), 0, int(W0 * 0.8), H0))
-            sc_ = 170 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
+            sc_ = 200 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)   # 確認役：小さい・札の字が 390px で読めない → 大きく
             card = Image.new("RGBA", (im.width + 10, im.height + 10), (255, 255, 255, 255)); card.alpha_composite(im, (5, 5))
             _paste(base, card, 1270 - card.width / 2, SUB_TOP - 12 - card.height / 2, k, a)
-            spr, off = tag_sprite("まるロボ（もとの大きさ）", 34, NAVY, WHITE); _paste(base, spr, min(1270 - card.width / 2, 1265 - spr.width / 2), SUB_TOP - 12 - card.height - 26, k, a)   # 下書きの一覧：札が画面の右で切れた
+            spr, off = tag_sprite("もとの大きさ", 44, NAVY, WHITE); _paste(base, spr, min(1270 - card.width / 2, 1265 - spr.width / 2), SUB_TOP - 12 - card.height - 30, k, a)
         elif kind == "sqdims":                    # 12-03：四角の上の辺・左の辺に寸法の矢印と「約 13.5 km」
             qs = [where("sq%d" % i, t) for i in range(4)]
             if any(q is None for q in qs): continue
@@ -806,7 +828,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, spr, max(spr.width / 2 + 10, (qs[0][0] + qs[3][0]) / 2 - o - spr.width / 2 - 6), (qs[0][1] + qs[3][1]) / 2, k, a)
         elif kind == "walker":
             base.alpha_composite(walker_layer(t, p, base.size, where))
-            spc = clock_sprite(t >= p["t_clock"]); _paste(base, spc, 20 + spc.width / 2, 170, k, a)   # 下書きの一覧：左の「約 13.5 km」に重なった → 上
+            if t >= p["t_clock"]:                 # 確認役：はじめ「歩いて」だけの白い札だった → 言う時に全部の字で出す
+                spc = clock_sprite(True); _paste(base, spc, 20 + spc.width / 2, 170, *_pop(t, p["t_clock"], t1))   # 下書きの一覧：左の「約 13.5 km」に重なった → 上
         elif kind == "skytree":
             spr = skytree_sprite(t, p); _paste(base, spr, 20 + spr.width / 2, 390, k, a)   # 下書きの一覧：字幕の帯にかかった → 上
     return base
