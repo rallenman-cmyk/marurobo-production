@@ -105,13 +105,13 @@ def ev_list():
     add(wp("12-03", "約13.5キロメートル") - 0.1, e("12-03") + 0.4, "sqdims", {})   # 下書きの一覧：12-04 の時計の札と重なった → 12-03 だけ
     add(s("12-04") + 0.1, e("12-04") + 0.4, "walker", dict(t0=s("12-04") + 0.2, t1=e("12-04") - 0.3, t_clock=wp("12-04", "3時間近く") - 0.1))
     add(wp("12-05", "約180平方キロメートル") - 0.1, e("12-05") + 0.4, "tag", dict(text="約 180 平方 km", obj="sq_c", dy=-70, size=56, bg=YEL))   # 下書きの一覧：右下の小窓の札に重なった → 上
-    add(PL.T_YAMA + 0.2, e("12-06") + 0.4, "tag", dict(text="山手線", obj="yama_n", dy=-50, size=48, bg=(139, 210, 58), fg=NAVY))
+    add(PL.T_YAMA + 0.2, wp("12-06", "約3倍") - 0.15, "tag", dict(text="山手線", obj="yama_n", dy=-50, size=48, bg=(139, 210, 58), fg=NAVY))
     add(wp("12-06", "約3倍") - 0.1, e("12-06") + 0.4, "tag", dict(text="山手線の内側の 約 3 倍", pos=(640, 236), size=50, bg=YEL))
     add(wp("12-07", "約2,900万トン") - 0.1, e("12-08") + 0.4, "tag", dict(text="重さ 約 2,900 万トン", pos=(270, 150), size=52, bg=WHITE))
     add(wp("12-08", "スカイツリー") - 0.1, e("12-08") + 0.4, "skytree", dict(t_x=wp("12-08", "約800倍") - 0.05))
-    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="スマホ 1 台", obj="phone", pos=(250, 150), size=48, bg=TEAL))
-    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(1010, 330), size=48, bg=ORANGE))   # 下書きの一覧：「スイッチの数は 同じ」に重なった
-    add(wp("13-04", "同じ数") - 0.1, e("13-04") + 0.4, "tag", dict(text="スイッチの数は 同じ", pos=(640, 236), size=52, bg=YEL))
+    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="スマホ 1 台", obj="phone", pos=(1120, 330), size=48, bg=TEAL))   # tag_overlap_check：「スイッチの数は 同じ」に重なった
+    add(wp("13-04", "スマホ1台") - 0.1, e("13-04") + 0.4, "arrowtag2", dict(text="機械 約 109 万台", obj="row_far", pos=(250, 150), size=48, bg=ORANGE))   # 下書きの一覧：「スイッチの数は 同じ」に重なった
+    add(wp("13-04", "同じ数") - 0.1, e("13-04") + 0.4, "tag", dict(text="スイッチの数は 同じ", pos=(640, 300), size=52, bg=YEL))   # 2 つの矢印のあいだ（スマホは右下・列は左上）
     add(s("13-05") + 0.5, e("13-05") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     return E
 
