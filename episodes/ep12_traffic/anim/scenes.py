@@ -861,7 +861,7 @@ def b_nav(par):
     for sg, sd in ((+1, 41), (-1, 42)): city_side(-200.0, 200.0, ROAD_W / 2 + SIDEWALK + 0.3, sg, seed=sd)
     for x_, y_, c_ in ((14.0, 0.0, "#C8312B"), (26.0, LANE, "#3F6FB5"), (40.0, 0.0, "#E8E8E8")): car_fast((x_, y_, 0.0), 0.0, c_, name="ahead")
     area((0.4, 0.6, 1.6), (0.95, 0, 1.0), 120, 2.0)
-    cr = car((0, 0, 0), 0.0, "#B9C3CF", interior=True, name="navcar"); STAGE["car"] = cr
+    cr = car((0, 0, 0), 0.0, "#B9C3CF", interior=True, name="navcar", roof_dz=0.0); STAGE["car"] = cr   # v7 のコメントの直し：まるロボが乗らないナビの車は、屋根もガラスも v7 のまま（屋根を上げるとガラスが白い幕になった）
     ph, _ = phone_on_holder(cr, [(0.0, os.path.join(TEX, "nav_green.png")), (wp("09-04", "渋滞") - 0.2, os.path.join(TEX, "nav_red.png")),
                                  (s("10-01"), os.path.join(TEX, "nav_grey.png"))], glow=0.9); track("phone", ph, 0.0)   # v1 の確認役：「ぽん」で何も出なかった → 赤い線が言葉の時刻に出る
     ev(wp("09-04", "渋滞") - 0.2, "pop_ui", 0.3, "")

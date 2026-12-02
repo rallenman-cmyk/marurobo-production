@@ -122,14 +122,10 @@ def _wheel(m, loc, parent):
 def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, name="car", roof_dz=None):
     """車（前＝+x）。interior=True はおじさんの車（窓に穴・座席・前の台・ハンドル・スマホの台）。brake＝赤いブレーキの光"""
     root = empty(loc, R(face)); root.name = name
-    if roof_dz is None: roof_dz = (float(__import__("os").environ.get("ROOF_DZ", "0.18")) if interior else 0.0)   # 12本目 v7 のコメント（ユーザー「全部直す」）：まるロボのアンテナが屋根を突き抜けた → おじさんの車は全部の章で屋根を 18 cm 高く（Ⅰ〜Ⅵ章で、まだアンテナの先が 1 cm 当たったので 12→18）
+    if roof_dz is None: roof_dz = 0.18 if interior else 0.0   # 12本目 v7 のコメント（ユーザー「全部直す」）：まるロボのアンテナが屋根を突き抜けた → おじさんの車は全部の章で屋根を 18 cm 高く（Ⅰ〜Ⅵ章で、まだアンテナの先が 1 cm 当たったので 12→18）
     body = _m("cb_" + col, col, rough=0.28, coat=0.6)
     dark = _m("car_dark", "#22262C", rough=0.5); tire = _m("tire", "#1B1C1F", rough=0.8)
-    glass = mat("glass", "#9CC4D8", rough=0.05, alpha=float(os.environ.get("GLASS_A", "0.06"))) if interior else _m("glass_d", "#3B4D5C", rough=0.08, metal=0.3)
-    if interior:   # 12本目 v7 の直し：屋根を上げて車の中が明るくなり、前のガラスに映りこむ光で、車の中から前を写すと全体が白くかすんだ → ガラスは光を映さない（色だけうすく）
-        _bs = glass.node_tree.nodes.get("Principled BSDF") if glass.node_tree else None
-        for _k in ("Specular IOR Level", "Specular", "Coat Weight"):
-            if _bs is not None and _k in _bs.inputs: _bs.inputs[_k].default_value = 0.0
+    glass = mat("glass", "#9CC4D8", rough=0.05, alpha=0.18) if interior else _m("glass_d", "#3B4D5C", rough=0.08, metal=0.3)
     # 下の胴（丸い箱）
     cube(body, (0, 0, 0.58), (CAR_L, CAR_W, 0.56), bevel=0.18, parent=root)          # 窓のふち（上の面）は 0.86
     # 上の箱（屋根と柱）
@@ -138,9 +134,16 @@ def car(loc=(0, 0, 0), face=0.0, col="#7CC6E8", interior=False, brake=False, nam
         for (px, w_) in ((0.98, 0.07), (0.02, 0.07), (-1.08, 0.12)):                                     # 前・まん中・後ろの柱（細く）
             for sg in (-1, 1):
                 cube(body, (px, sg * (CAR_W / 2 - 0.06), 1.15 + roof_dz / 2), (w_, 0.06, 0.62 + roof_dz), parent=root)
+        if roof_dz > 0:   # 12本目 v7 の直し：屋根を上げると窓が縦に広がり、車の中が 15〜37 明るくなった（承認ずみの章の見た目が変わる）→ 横と前の窓の上に、上げた分の板を足し、窓の大きさは v7 のまま（中の高さだけ高く）
+            for sg in (-1, 1):
+                cube(body, (-0.05, sg * (CAR_W / 2 - 0.06), 1.43 + roof_dz / 2), (2.1, 0.06, roof_dz), parent=root)
+            cube(body, (0.98, 0, 1.43 + roof_dz / 2), (0.07, CAR_W - 0.06, roof_dz), parent=root)
+            if True:   # 光だけをさえぎる板（カメラには写らない）を v7 の屋根の高さに置く：屋根を上げても車の中の光の当たり方は v7 のまま（上げると前の台が白っぽく 15〜37 明るくなった）
+                _lb = cube(body, (-0.05, 0, 1.47), (2.1, CAR_W - 0.06, 0.08), bevel=0.04, parent=root); _lb.name = "lightblock_" + name
+                _lb.visible_camera = False
         cube(body, (1.05, 0, 0.97), (0.12, CAR_W - 0.06, 0.12), parent=root)                              # 前の窓の下のふち
         cube(body, (-1.13, 0, 1.17 + roof_dz / 2), (0.1, CAR_W - 0.1, 0.58 + roof_dz), parent=root)                               # 後ろ（ガラスのかわりに暗い）
-        plane(glass, (1.02 + roof_dz * 0.266, 0, 1.2 + roof_dz * 0.5), (0.6 + roof_dz * 1.13, CAR_W - 0.12), rot=(0, R(-62), 0), parent=root)               # 前のガラス（うすい）。12本目 v7 の直し：屋根を上げたとき、下のはし（0.88, 0.935）は動かさず上へだけのばす（下のはしが後ろへずれ、車の中のカメラと前の台の間に入って白くかすんだ）
+        plane(glass, (1.02, 0, 1.2), (0.6, CAR_W - 0.12), rot=(0, R(-62), 0), parent=root)               # 前のガラス（うすい）。屋根を上げても v7 と同じ形・こさ（光だけをさえぎる板で、車の中の光は v7 のまま）
         # 中
         seatm = _m("seat", "#3A3F47", rough=0.8)
         for (sx, sy) in (PASS, DRIVE):

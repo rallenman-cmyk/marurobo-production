@@ -40,7 +40,7 @@ statics = [o for o in sc.objects if o.type == "MESH" and o not in moving and not
 if AGAINST:
     statics = []
     for nm in AGAINST:
-        if nm in TR: statics += [o for o in [TR[nm][0]] + list(TR[nm][0].children_recursive) if o.type == "MESH" and max(o.dimensions) > 0.015]
+        if nm in TR: statics += [o for o in [TR[nm][0]] + list(TR[nm][0].children_recursive) if o.type == "MESH" and max(o.dimensions) > 0.015 and not o.name.startswith("lightblock")]   # 光だけをさえぎる板（カメラに写らない）は数えない
 bad = 0; seen = set()
 for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 10)):
     sc.frame_set(k)
