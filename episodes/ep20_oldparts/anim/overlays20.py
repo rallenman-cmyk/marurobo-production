@@ -121,14 +121,15 @@ def ev_list():
     add(wp("14-06", "家50軒分") - 0.1, e("14-06") + 0.4, "houses5", dict(t0=wp("14-06", "家50軒分") - 0.1))
     add(wp("14-07", "109万台") - 0.1, e("14-07") + 0.4, "jparrow", dict(text="昔の機械 109 万台", pos=(330, 200), size=52, bg=ORANGE))
     add(wp("14-08", "一度に使う電気") - 0.1, s("14-10") - 0.05, "tag", dict(text="一度に使う電気", pos=(640, 205), size=48, bg=WHITE))
-    add(wp("14-08", "約1億6千万キロワット") - 0.1, s("14-10") - 0.05, "tag", dict(text="約 1 億 6 千万 キロワット", pos=(640, 325), size=66, bg=YEL))   # 試しの絵：上の札と重なった → 離す
-    add(wp("14-09", "どれくらい") - 0.1, e("14-09") + 0.4, "bubble", dict(pos=(230, 540), icon="?"))
+    add(wp("14-08", "約1億6千万キロワット") - 0.1, s("14-10") - 0.05, "tag", dict(text="約 1 億 6 千万 キロワット", pos=(640, 350), size=66, bg=YEL))   # 試しの絵・文ごとの一覧：上の札（右上の数の札をよけて下がる）と重なった → 離す
+    add(wp("14-09", "どれくらい") - 0.1, e("14-09") + 0.4, "bubble", dict(pos=(1150, 570), icon="?"))   # 文ごとの一覧：左では数の札の左はしにかかった → 右下
     add(wp("14-10", "2025年") - 0.1, e("14-10") + 0.4, "cal", dict(t_day=wp("14-10", "8月5日") - 0.1, t_sun=wp("14-10", "暑かった") - 0.1, pos=(400, 330)))
     add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "clock5", dict(pos=(880, 330), sector=True))
     add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "tag", dict(text="午後 2 時〜3 時", pos=(880, 510), size=48, bg=YEL))
-    for k_, (w_, nms) in enumerate((("家", ("東京", "大阪", "札幌")), ("会社", ("名古屋", "福岡", "仙台")), ("工場", ("広島", "浜松", "新潟")))):
-        add(wp("14-11", w_) - 0.1, e("14-11") + 0.4, "icons5", dict(kind=("house", "bldg", "factory")[k_], cities=nms))
-    add(s("14-12") + 0.05, e("14-12") + 0.4, "compare", dict(t2=wp("14-12", "日本中で") - 0.1, t_eq=wp("14-12", "ほぼ同じ") - 0.1, pos=(560, 345)))   # 試しの絵：上では右上の札に重なった → 下・左
+    for k_, (w_, nms) in enumerate((("家", ("東京", "福岡")), ("会社", ("大阪", "仙台")), ("工場", ("広島", "鹿児島")))):
+        add(wp("14-11", w_) - 0.1, e("14-11") + 0.4, "icons5", dict(kind=("house", "bldg", "factory")[k_], cities=nms))   # tag_overlap_check：3 つずつでは近い町どうし（名古屋・大阪・浜松）で重なり、札幌は右上の数の札にかかった → 離れた町を 2 つずつ
+    add(s("14-12") + 0.05, e("14-12") + 0.4, "compare", dict(t2=wp("14-12", "日本中で") - 0.1, t_eq=wp("14-12", "ほぼ同じ") - 0.1, pos=(530, 350)))   # 試しの絵：上では右上の札に重なった → 下・左
+    add(wp("14-13", "その量") - 0.1, e("14-13") + 0.4, "tag", dict(text="約 1 億 6 千万 キロワット", pos=(330, 180), size=52, bg=YEL))   # 1 秒ごとの一覧：14-13 の頭 3 秒が暗い地図だけだった → 「その量を」で数をもう一度（右上の数の札にかからない左）
     add(wp("14-13", "1日中") - 0.1, e("14-13") + 0.4, "spin", dict(t_cal=wp("14-13", "毎日") - 0.1))
     add(s("14-14") + 0.05, e("14-14") + 0.4, "phone5", dict(pos=(210, 300)))
     add(wp("14-14", "足りなく") - 0.1, e("14-14") + 0.4, "tag", dict(text="電気が 足りない", pos=(1030, 450), size=56, bg=RED, fg=WHITE))
@@ -182,6 +183,7 @@ def sfx_list():
     L.append((wp("14-10", "2025年") - 0.1, "pop", 0.2)); L.append((wp("14-10", "8月5日") - 0.1, "pop", 0.2)); L.append((wp("14-10", "午後2時") - 0.1, "pi", 0.22))
     for w_ in ("家", "会社", "工場"): L.append((wp("14-11", w_) - 0.1, "pop_many", 0.18))
     L.append((s("14-12") + 0.05, "pop", 0.2)); L.append((wp("14-12", "日本中で") - 0.1, "pop", 0.2)); L.append((wp("14-12", "ほぼ同じ") - 0.1, "pi", 0.22))
+    L.append((wp("14-13", "その量") - 0.1, "pop", 0.18))
     t_ = wp("14-13", "1日中") - 0.05
     while t_ < wp("14-13", "1日中") + 1.6: L.append((t_, "tick", 0.1)); t_ += 0.2     # 針がぐるぐる（チクタク、速く）
     for k in range(4): L.append((wp("14-13", "毎日") - 0.05 + 0.45 * k, "paper", 0.18))   # 日めくりがめくれる
@@ -727,14 +729,14 @@ def compare_sprite(n_rows, eq):
     key = ("cmp5", n_rows, eq)
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            f1 = D.font(38 * ss); f2 = D.font(44 * ss); L = 700 * ss; x0 = 40 * ss
-            rows = [("昔の機械 109 万台", "約 1 億 6 千万 キロワット", ORANGE, 1.60), ("2025 年 8 月 5 日 午後 2〜3 時の 日本中", "1 億 6,260 万 キロワット", YEL, 1.626)]
+            f1 = D.font(44 * ss); f2 = D.font(46 * ss); L = 800 * ss; x0 = 40 * ss   # 文ごとの一覧：見出しの字 38 は小さい（決まりは 44 以上）
+            rows = [("昔の機械 109 万台", "約 1 億 6 千万 キロワット", ORANGE, 1.60), ("2025 年 8 月 5 日 午後 2〜3 時の日本中", "1 億 6,260 万 キロワット", YEL, 1.626)]
             for i, (lab, val, col, v) in enumerate(rows[:n_rows]):
-                y = (36 + i * 150) * ss
+                y = (30 + i * 160) * ss
                 d.text((x0, y), lab, font=f1, fill=NAVY)
-                d.rounded_rectangle((x0, y + 52 * ss, x0 + L * v / 1.626, y + 112 * ss), 14 * ss, fill=col)
-                d.text((x0 + 20 * ss, y + 82 * ss), val, font=f2, fill=NAVY, anchor="lm")
-        _cache[key] = D.card(780, 330, draw=dr)[0]
+                d.rounded_rectangle((x0, y + 60 * ss, x0 + L * v / 1.626, y + 124 * ss), 14 * ss, fill=col)
+                d.text((x0 + 20 * ss, y + 92 * ss), val, font=f2, fill=NAVY, anchor="lm")
+        _cache[key] = D.card(880, 345, draw=dr)[0]
     return _cache[key]
 
 
@@ -932,12 +934,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "compare":
             spr = compare_sprite(2 if t >= p["t2"] else 1, t >= p["t_eq"]); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
             if t >= p["t_eq"]:
-                sp2, off = tag_sprite("ほぼ 同じ", 56, YEL); _paste(base, sp2, 1105, 345, _pop(t, p["t_eq"], t1)[0], a)   # 試しの絵：「≒」の字がフォントになく四角になった → 字だけ。帯の右
+                sp2, off = tag_sprite("ほぼ 同じ", 56, YEL); _paste(base, sp2, 1120, 350, _pop(t, p["t_eq"], t1)[0], a)   # 試しの絵：「≒」の字がフォントになく四角になった → 字だけ。帯の右
         elif kind == "spin":                      # 14-13：時計の針がぐるぐる（1 日中）・日めくりがめくれる（毎日）
             u = max(0.0, t - t0); hh = 60.0 + u * 360.0 / 1.2; mm_ = (u * 360.0 * 6.0) % 360.0
-            _paste(base, clock5_sprite(hh % 360, mm_, False), 400, 320, k, a)
+            _paste(base, clock5_sprite(hh % 360, mm_, False), 420, 405, k * 0.8, a)   # 上の数の札（右上の札をよけて y 250 まで下がる）の下。tag_overlap_check で重なった → 0.8 倍で下へ
             dd_ = 5 + max(0, int((t - p["t_cal"]) / 0.45) + 1) if t >= p["t_cal"] else 5
-            _paste(base, cal_sprite(True, "8 月 %d 日" % min(dd_, 31), False), 880, 320, k, a)
+            _paste(base, cal_sprite(True, "8 月 %d 日" % min(dd_, 31), False), 860, 405, k * 0.8, a)
         elif kind == "phone5":
             _paste(base, phone5_sprite(), p["pos"][0], p["pos"][1], k, a)
             spr, off = tag_sprite("スマホ 1 台", 46, TEAL, WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 175, k, a)
