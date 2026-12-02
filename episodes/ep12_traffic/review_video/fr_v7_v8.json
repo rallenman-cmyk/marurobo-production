@@ -1,0 +1,48 @@
+{
+ "created_at": "2026-12-02T09:18:41Z",
+ "created_by": "ai",
+ "from_version": "MARU-TRAFFIC-v7",
+ "to_version": "MARU-TRAFFIC-v8",
+ "project_id": "MARU-TRAFFIC",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u13ds1cjo3pst",
+   "comment_rev": 1,
+   "explain": "夜の虫の声（ずっと流していた音）を消しました。ずっと流れる音は、ほかの所にも入れていません。",
+   "new_t": 676.6,
+   "new_t_end": null,
+   "new_version_id": "MARU-TRAFFIC-v8",
+   "original_t": 676.6,
+   "original_t_end": null,
+   "original_text": "キラキラみたいな流れ続けてるseいらない",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u1pgkgwgp88im",
+   "comment_rev": 1,
+   "explain": "窓のまん中の柱に顔が入らないよう、まるロボの位置を直しました。車の柱・屋根・ドアも相手にして測るようにし、夜の山道の全部の場面で当たり 0 を確かめました。",
+   "new_t": 681.1,
+   "new_t_end": null,
+   "new_version_id": "MARU-TRAFFIC-v8",
+   "original_t": 681.1,
+   "original_t_end": null,
+   "original_text": "まるロボの顔貫通してる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx4u261entazhjl4",
+   "comment_rev": 1,
+   "explain": "車の中で沈む・跳ぶ動きでドアや屋根に入っていたので、沈みを小さくし、屋根を高くしました。同じ車が出る 1〜6章も全部測り直し、跳ねる所はアンテナを後ろへ倒して、車の場面 66 か所すべてで当たり 0 にしました。",
+   "new_t": 698.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-TRAFFIC-v8",
+   "original_t": 698.8,
+   "original_t_end": null,
+   "original_text": "まるロボ貫通してる",
+   "reason": ""
+  }
+ ]
+}

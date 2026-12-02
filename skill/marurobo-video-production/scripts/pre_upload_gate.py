@@ -7,7 +7,7 @@
 #   ③ 字幕と声のずれ（2026-11-21 7本目 ユーザー「なんでテロップのタイミングまだ治ってないの」）：scripts/subs_sync_check.py が作る <字幕.ass>.sync.json が、
 #      この字幕のもので、「声の途中で切り替わる」0 枚・「聞き取りが読みと合わない」0 枚（聞き取りを渡していないときも不合格）
 #   合格なら <通し.mp4>.gate.json（動画の sha256・字幕の数・時刻）を作る。vr_version.py build は、この印がないと止まる
-import os, re, sys, json, hashlib, statistics, datetime
+import subprocess, os, re, sys, json, hashlib, statistics, datetime
 
 MIN_DUR, MAX_CPS, MAX_LEN = 2.0, 8.0, 25
 NG = ("まだ", "未", "あとで", "後で", "確かめていない", "見ていない", "していない")
@@ -75,6 +75,15 @@ def main():
         if sy.get("heard_bad") is not None and sy.get("heard_edge_bad") is None: miss.append("字幕の頭・終わりのずれを数えていない（新しい subs_sync_check.py で測り直す。2026-11-29 19本目 v1）")
         elif sy.get("heard_edge_bad"): miss.append("頭・終わりにとなりの字幕の言葉が入る・抜ける字幕が %d 枚ある（切り替わりが早い・遅い）" % sy["heard_edge_bad"])
         else: print("字幕と声：声の途中で切り替わる 0 枚・聞き取りで読みと合わない 0 枚（%d 枚を聞いた）" % sy.get("heard", 0))
+    # ④ 説明書き（# のあと）の中に入った命令（2026-12-02 12本目 v8：「; M.glow(…)」「; ev(…beep_happy…)」が v6 から # の中に入り、目の光とうれしい電子音が出ていなかった。キットを作るときにしか数えていなかった）
+    an = os.path.join(ep, "anim")
+    if os.path.isdir(an):
+        cc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "comment_code_check.py")
+        for f in sorted(os.listdir(an)):
+            if not f.endswith(".py"): continue
+            out = subprocess.run([sys.executable, cc, os.path.join(an, f)], capture_output=True, text=True).stdout.strip().split("\n")
+            last = out[-1] if out else ""
+            if last and "：0 行" not in last: miss.append("説明書きの中に命令が入っている（動かない）：anim/%s → %s" % (f, last))
     for x in miss: print("  " + x)
     if bad or miss:
         print("不合格：上の所を直してから、もう一度通す（動画レビューには上げられない）"); sys.exit(1)
