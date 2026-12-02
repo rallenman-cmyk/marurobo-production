@@ -44,6 +44,36 @@ def red_frame(im, box, r=40):
     return Image.alpha_composite(im, lay)
 
 
+def is_kanji(ch): return 0x4E00 <= ord(ch) <= 0x9FFF
+
+
+KANJI_BOLD = float(os.environ.get("KBOLD", "0.004"))   # 2026-12-02 ユーザー「漢字が潰れてる」：同じ太さ（0.022）だと「番号・届」がつぶれた。漢字だけ細くする
+
+
+def band_text(im, runs):
+    """thumbs07 の band_text と同じ。ふちの太さだけ、漢字とそれ以外で分ける"""
+    bh = round(H * K.BAND_H); d = ImageDraw.Draw(im); d.rectangle((0, 0, W, bh), fill=(0, 0, 0, 255))
+    want = K.BAND_GLYPH * H
+    for _ in range(40):
+        f0 = T.F(100); b = f0.getbbox("なぜロボット見抜ける？"); px = int(100 * want / (b[3] - b[1]))
+        f = T.F(px)
+        chars = [(ch, K.BAND_COL[c]) for t, c in runs for ch in t]
+        sws = [max(1, round(px * (KANJI_BOLD if is_kanji(ch) else K.BAND_BOLD))) for ch, _ in chars]; smax = max(sws)
+        widths = [f.getlength(ch) + px * K.BAND_TRACK for ch, _ in chars]; tw = int(sum(widths) - px * K.BAND_TRACK + 2 * smax + 4)
+        lay = Image.new("RGBA", (tw, bh)); dl = ImageDraw.Draw(lay)
+        bb = f.getbbox("な"); y = (bh - (bb[3] - bb[1])) / 2 - bb[1]; x = smax + 2
+        for (ch, col), w_, sw in zip(chars, widths, sws):
+            dl.text((x, y), ch, font=f, fill=col + (255,), stroke_width=sw, stroke_fill=col + (255,)); x += w_
+        sq = min(1.0, K.BAND_MAXW * W / tw)
+        if sq >= K.SQUEEZE_MIN: break
+        want *= 0.97
+    bx = lay.getbbox(); lay = lay.crop((bx[0], 0, bx[2], bh))
+    lay = lay.resize((max(1, int(lay.width * sq)), bh), Image.LANCZOS)
+    im.alpha_composite(lay, ((W - lay.width) // 2, 0))
+    print("帯の字", "".join(ch for ch, _ in chars), "横の詰め %.2f" % sq)
+    return im
+
+
 BAND = {
  "N": [("この", "W"), ("カード番号", "Y"), ("、", "W"), ("なぜ", "W"), ("バレる", "R"), ("？", "W")],
  "P": [("使ってないのに", "W"), ("、", "W"), ("なぜ", "W"), ("届いた", "R"), ("？", "W")],   # 11 字では帯の字の幅が 82% で足りず（決まり 92〜97%）、13 字にした
@@ -67,7 +97,7 @@ def make(k):
     if k == "N":   # grade は鮮やかさを 0.7 倍までしか下げないので、もう一段下げる
         from PIL import ImageEnhance
         a = im.getchannel("A"); im = ImageEnhance.Color(im.convert("RGB")).enhance(0.72).convert("RGBA"); im.putalpha(a)
-    return K.band_text(im, BAND[k])
+    return band_text(im, BAND[k])
 
 
 if __name__ == "__main__":
