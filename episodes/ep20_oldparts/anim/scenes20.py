@@ -983,15 +983,19 @@ def ch4(M, gl, cab, ph):
     ev(PL.T_10 - 0.3, "stop", 0.25, "")
     # ---- 10-03〜10-07：機械がせり上がる（言った数の時に、まるロボの近くから外へ）
     me = lite_machine_mesh(); col = bpy.context.scene.collection
+    T_BACK = PL.T_DOWN0 + 1.1                            # 地上へ下りる途中（約 500 m）で、四角の色 → 本物の機械に替える
+    T_HIDE = PL.T_1M if CLIPNAME != "P11m" else 1e6       # 空から見る間は本物の機械を隠す（右下の小窓 P11m は地上を写すので隠さない）
+    hide_key(cab, T_HIDE, True); hide_key(cab, T_BACK, False)
+    roof1 = plane(me.materials[3], (PL.MC_X, PL.MC_Y, PL.M_H + 0.01), (PL.M_L, PL.M_W)); vis(roof1, PL.T_10 - 0.1, T_HIDE); hide_key(roof1, T_BACK, False)   # 2 回目の確認役：3章の 1 台だけふたがなく、穴に見えた → 10 台が並ぶ時から、ふた
     for (x, y, flip, grp, j, k) in PL.c4_slots():
         o = bpy.data.objects.new("m4_%s_%d_%d" % (grp, j, k), me); col.objects.link(o)
         o.location = (x, y, 0.0); o.rotation_euler = (0, 0, math.pi if flip else 0.0)
         if grp == "far":
-            vis(o, PL.T_DOWN1 - 1.2, None)          # 地上へ戻る直前から（試しの絵：空からは細い黒い帯に見えた）
+            vis(o, T_BACK, None)          # 地上へ戻る途中から（試しの絵：空からは細い黒い帯に見えた）
         else:
             tr = PL.c4_rise_t(x, y, grp)
             key(o, ("location", 2), -100.0, -2.7, "CONSTANT"); key(o, ("location", 2), tr, -2.7); key(o, ("location", 2), tr + 0.8, 0.0)
-            vis(o, tr - 0.02, None)
+            vis(o, tr - 0.02, None); hide_key(o, T_HIDE, True); hide_key(o, T_BACK, False)   # 2 回目の確認役：空の四角のまん中に 1,000 台の所が窓に見えた → 空では四角の色だけ
     for tt, g_ in ((PL.T_10, 0.35), (PL.T_100, 0.4), (PL.T_1000, 0.45)):
         ev(tt - 0.1, "rise", g_, ""); ev(tt + 0.75, "gashan", g_ * 0.8, "")
     M.at(PL.T_10 + 0.2, look=12); M.at(e("10-04") - 0.2, look=0)
@@ -1007,7 +1011,7 @@ def ch4(M, gl, cab, ph):
     S1, S2, S3 = PL.SQ_SIDE["1m"], PL.SQ_SIDE["10m"], PL.SQ_SIDE["109m"]
     for t_, sd in ((-100.0, 480.0), (PL.T_1M - 0.05, 480.0), (PL.T_1M + 0.55, S1), (PL.T_10M - 0.05, S1), (PL.T_10M + 0.55, S2), (PL.T_109M - 0.05, S2), (PL.T_109M + 0.55, S3)):
         key(field, "scale", t_, (sd / 2, sd / 2, 1.0))     # plane() は大きさ÷2 を scale にする（試しの絵：四角が 2 倍の大きさだった）
-    vis(field, PL.T_1M - 0.06, PL.T_DOWN1 - 1.0)
+    vis(field, PL.T_1M - 0.06, T_BACK + 0.08)
     ev(PL.T_1M, "swish", 0.3, ""); ev(PL.T_10M, "swish", 0.3, "")
     # ---- 12-06：山手線の輪（黄緑の光る線でなぞる）と、輪の中をうすく塗る
     Y = json.load(open(os.path.join(TEX20, "yamanote.json")))["pts"]
@@ -1103,12 +1107,15 @@ def cam_sky(t):
 def cam_down(t):
     """13-01：真上から、まるロボの所へ下りる（高さの対数で。最後はゆっくり着く）。下りきると、まるロボの斜め前・目の高さ"""
     bx, by = PL.SQ_C
-    h = _logh([(PL.T_DOWN0, 26000.0), (PL.T_DOWN0 + 1.4, 300.0), (PL.T_DOWN1, 0.42)], t)   # 確認役：1.5 秒で着き急すぎた → 300 m まで速く、そこから 1.5 秒かけて着く
+    h = _logh([(PL.T_DOWN0, 26000.0), (PL.T_DOWN0 + 1.4, 300.0), (PL.T_DOWN1, 0.75)], t)   # 確認役：1.5 秒で着き急すぎた → 300 m まで速く、そこから 1.5 秒かけて着く
     b = 1.0 - min(1.0, max(0.0, (math.log(h) - math.log(1.0)) / (math.log(60.0) - math.log(1.0))))   # 60 m より下で、横向きへ
     b = b * b * (3 - 2 * b)
-    end_l = (PL.P_AISLE[0] + 1.2, PL.P_AISLE[1] + 1.25, 0.5); end_g = (PL.P_AISLE[0], PL.P_AISLE[1], 0.3)   # 下りきると D13b と同じ
-    k_ = _ss(60.0, 400.0, h)                             # 確認役：低い所でも手前へずらしていて、1 台目の上の格子の中を通った → 低い所では通りの真上
-    top_l = (bx, PL.P_AISLE[1] + 1.0 + (by - 0.03 * h - PL.P_AISLE[1] - 1.0) * k_, h); top_g = (bx, PL.P_AISLE[1] + 1.0 + (by - PL.P_AISLE[1] - 1.0) * k_, 0.0)
+    # 2 回目の確認役：南から見下ろして、最後に西を向いたので、絵が 45° 回った・最後に機械のない床が映った
+    #   → 東から見下ろし（絵の上＝西＝最後に見る向き）、通りのまん中（両側に機械）を同じ向きのまま下りる。最後は目の高さより上で止まる
+    AY = PL.AISLE_Y
+    end_l = (PL.MC_X + 2.2, AY, 0.75); end_g = (PL.P_AISLE[0], PL.P_AISLE[1], 0.35)   # 下りきると D13b と同じ
+    k_ = _ss(60.0, 400.0, h)
+    top_l = (bx + 0.03 * h * k_ + 2.2 * (1 - k_), AY + (by - AY) * k_, h); top_g = (bx, AY + (by - AY) * k_, 0.0)
     l = tuple(top_l[i] * (1 - b) + end_l[i] * b for i in range(2)) + (max(h, end_l[2]),)
     g = tuple(top_g[i] * (1 - b) + end_g[i] * b for i in range(3))
     return l, g
@@ -1130,12 +1137,12 @@ def cam_d12b(t):
 
 
 def cam_d12c(t):
-    return (PL.SQ_C[0] - 600.0, PL.SQ_C[1] - 2200.0, 29500.0 - 100.0 * (t - s("12-06"))), (PL.SQ_C[0] - 600.0, PL.SQ_C[1] - 1400.0, 0.0)   # 一覧：寄ると四角の下が字幕の帯に入った → 少し引いて上寄りに   # 確認役：輪に寄る（四角はまだ全部入る）
+    return (PL.SQ_C[0] - 600.0, PL.SQ_C[1] - 2200.0, 31500.0 - 100.0 * (t - s("12-06"))), (PL.SQ_C[0] - 600.0, PL.SQ_C[1] - 1400.0, 0.0)   # 一覧：寄ると四角の下が字幕の帯に入った → 少し引いて上寄りに   # 確認役：輪に寄る（四角はまだ全部入る）
 
 
 def cam_d12d(t):
     a = math.radians(0.8 * (t - s("12-07")) - 4.0)
-    return (PL.SQ_C[0] + 17000.0 * math.sin(a), PL.SQ_C[1] - 17000.0 * math.cos(a), 15000.0), (PL.SQ_C[0], PL.SQ_C[1] - 6500.0, 0.0)   # 2 回目の一覧：まだ字幕の帯に入った → もっと手前。下書きの一覧：四角の手前が字幕の帯に入った → 見る点を手前に
+    return (PL.SQ_C[0] + 17000.0 * math.sin(a), PL.SQ_C[1] - 17000.0 * math.cos(a), 20000.0), (PL.SQ_C[0], PL.SQ_C[1] - 4000.0, 0.0)   # 2 回目の確認役：四角の上が画面の外で台形に見えた → 高く   # 2 回目の一覧：まだ字幕の帯に入った → もっと手前。下書きの一覧：四角の手前が字幕の帯に入った → 見る点を手前に
 
 
 RUN_RANGES = []
@@ -1247,10 +1254,10 @@ CUTS = [
     ("D12c", b_floor, s("12-06"), CF(cam_d12c, lambda t: 30.0), "B"),   # 真上（輪に寄る）：山手線の輪
     ("D12d", b_floor, s("12-07"), CF(cam_d12d, lambda t: 30.0), "B"),   # 斜めから：重さ・スカイツリー
     ("D13a", b_floor, s("13-01"), CF(cam_down, lambda t: 30.0, dt=0.05), "B"),                                                 # 地上へ下りる（切らない）
-    ("D13b", b_floor, s("13-02"), C((PL.MC_X + 1.2, PL.P_AISLE[1] + 1.25, 0.5), (PL.MC_X, PL.P_AISLE[1], 0.3), 30, (PL.MC_X + 1.15, PL.P_AISLE[1] + 1.2, 0.5)), "B"),   # 斜め前（45°）：スマホを見上げ・列の方を向く。地上へ下りたカメラと同じ所から
-    ("D13c", b_floor, s("13-03"), C((PL.MC_X - 0.6, PL.P_AISLE[1] + 1.3, 0.28), (PL.MC_X + 20.0, PL.P_AISLE[1] - 18.0, 2.6), 18, (PL.MC_X - 0.45, PL.P_AISLE[1] + 1.35, 0.28), (PL.MC_X + 20.0, PL.P_AISLE[1] - 17.0, 2.6), None, 4.0), "B"),   # サムネの絵：斜め横の低い所から、見上げる顔の横と列。確認役：背中だけ → 横へ。一覧：右のはしで切れた → 見る向きを右へ
-    ("D13d", b_floor, s("13-04"), C((PL.MC_X - 1.5, PL.P_AISLE[1] + 1.0, 0.95), (PL.MC_X + 5.0, PL.P_AISLE[1] - 1.0, -0.6), 22, (PL.MC_X - 1.45, PL.P_AISLE[1] + 1.05, 0.95)), "B"),   # 斜めうしろ上：全身と頭のスマホ・通りの先の列。確認役：体が字幕の下に切れ、スマホが宙に浮いて見えた
-    ("D13e", b_floor, s("13-05"), C((PL.MC_X + 0.9, PL.P_AISLE[1] + 1.5, 0.5), (PL.MC_X, PL.P_AISLE[1], 0.32), 28, (PL.MC_X + 0.88, PL.P_AISLE[1] + 1.45, 0.5)), "B"),   # 斜め前（60°）：首をかしげる・うなずく。確認役：前 → うしろ → 前と 180° ひっくり返った
+    ("D13b", b_floor, s("13-02"), C((PL.MC_X + 2.2, PL.AISLE_Y, 0.75), (PL.MC_X, PL.P_AISLE[1], 0.35), 30, (PL.MC_X + 2.0, PL.AISLE_Y + 0.05, 0.72)), "B"),   # 前（通りの上）：スマホを見上げ・列の方を向く。2 回目の確認役：片側だけの列・低くてスマホが板に見えた → 通りのまん中・少し高く
+    ("D13c", b_floor, s("13-03"), C((PL.MC_X + 1.6, PL.P_AISLE[1] + 0.6, 0.22), (PL.MC_X - 20.0, PL.P_AISLE[1] + 0.8, 2.2), 22, (PL.MC_X + 1.5, PL.P_AISLE[1] + 0.75, 0.22), None, None, 4.0), "B"),   # サムネの絵：前の低い所から、見上げる顔と、うしろへ両側に続く列。2 回目の確認役：背中しか見えなかった
+    ("D13d", b_floor, s("13-04"), C((PL.MC_X - 0.9, PL.P_AISLE[1] + 1.5, 0.95), (PL.MC_X + 5.0, PL.P_AISLE[1] - 1.0, -0.6), 22, (PL.MC_X - 0.85, PL.P_AISLE[1] + 1.55, 0.95)), "B"),   # 斜めうしろ上：全身と頭のスマホ・通りの先の列
+    ("D13e", b_floor, s("13-05"), C((PL.MC_X + 1.5, PL.P_AISLE[1] + 0.3, 0.45), (PL.MC_X, PL.P_AISLE[1], 0.33), 30, (PL.MC_X + 1.45, PL.P_AISLE[1] + 0.3, 0.45)), "B"),   # 正面：首をかしげる・うなずく。2 回目の確認役：真横では動きが見えなかった
     ("P11m", b_floor, s("11-05") - 0.3, C((PL.MC_X + 1.2, PL.P_AISLE[1] + 0.15, 0.38), (PL.MC_X, PL.P_AISLE[1], 0.34), 32), "B"),   # 小窓だけ（右下のまるロボ。11-05〜12-08）
 ]
 CUTS = [c for c in CUTS if c[3] is not None]

@@ -98,9 +98,9 @@ def ev_list():
     add(PL.T_109M + 0.6, e("12-08") + 0.4, "sqedge", {})
     add(PL.T_10 - 0.05, e("12-08") + 0.4, "machines", {})                       # 左上「昔の機械 ○ 台」（言った時に替わる）。tag_overlap_check：線の図（ドームの帯・四角のふち）より後に描く
     add(PL.T_GYM, e("10-04") + 0.4, "gyms", dict(t2=wp("10-04", "2つ分") - 0.05))
-    add(wp("10-09", "約1,000分の1") - 0.1, e("10-09") + 0.4, "tag", dict(text="109 万台の 約 1,000 分の 1", pos=(900, 236), size=46, bg=YEL))
+    add(wp("10-09", "109万台") - 0.1, e("10-09") + 0.4, "tag", dict(text="109 万台の 約 1,000 分の 1", pos=(760, 250), size=46, bg=YEL))   # 2 回目の確認役：声の「109万台」より 0.9 秒おそく、右から左へ跳んだ
     add(wp("11-03", "それでも") - 0.1, e("11-03") + 0.4, "tag", dict(text="全体の 10 分の 1 より少ない", pos=(900, 236), size=46, bg=WHITE))
-    add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=64, col=(255, 70, 50), w=10))   # 確認役：輪が 390px で 5px、色が弱い → 大きく太く
+    add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=64, col=(255, 70, 50), w=10, dot=True))   # 2 回目の確認役：輪の中に「点」がない → 点を描く   # 確認役：輪が 390px で 5px、色が弱い → 大きく太く
     add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "arrowtag2", dict(text="まるロボ", obj="maru4", pos=(330, 430), size=46, bg=NAVY))
     add(wp("11-05", "右下") - 0.1, e("12-08") + 0.4, "livepip", dict(clip="P11m"))
     add(wp("12-03", "約13.5キロメートル") - 0.1, e("12-03") + 0.4, "sqdims", {})   # 下書きの一覧：12-04 の時計の札と重なった → 12-03 だけ
@@ -654,6 +654,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if q is None: continue
             d = ImageDraw.Draw(base); r = p["r"]
             c_ = p.get("col", (255, 255, 255)); d.ellipse((q[0] - r, q[1] - r * 0.55, q[0] + r, q[1] + r * 0.55), outline=c_ + (int(235 * a),), width=p.get("w", 7))
+            if p.get("dot"): d.ellipse((q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7), fill=(255, 255, 255, int(255 * a)), outline=(47, 200, 186, int(255 * a)), width=3)
         elif kind == "bubble":
             q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None or not (-60 <= q[0] <= 1340): continue
