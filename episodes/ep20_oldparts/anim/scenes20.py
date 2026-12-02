@@ -1220,9 +1220,12 @@ def ch6(M, gl):
     # ---- 空から見る四角：橙に光る（18-04 で赤く）
     fb = G4["field_b"]
     fb.inputs["Emission Color"].default_value = srgb("#FF9A3C")
-    for t_, v_ in ((-100.0, 0.0), (PL.T_LIT6 - 0.3, 0.0), (PL.T_LIT6 + 0.2, 0.9), (PL.T_RED6 - 0.05, 0.9), (PL.T_RED6 + 0.6, 1.6)):
+    for n_ in G4["field"].material_slots[0].material.node_tree.nodes:   # 試しの絵：地の色（明るい灰）に光を足すと白っぽい桃色 → 地を暗くして、光の色が出るように
+        if n_.type == "MIX" and n_.data_type == "RGBA": n_.inputs[7].default_value = (*srgb("#3A2A22")[:3], 1.0)
+    # 試しの絵：0.9 では、うすい桃色の平らな四角で、光る機械に見えなかった → 強く
+    for t_, v_ in ((-100.0, 0.0), (PL.T_LIT6 - 0.3, 0.0), (PL.T_LIT6 + 0.2, 3.2), (PL.T_RED6 - 0.05, 3.2), (PL.T_RED6 + 0.6, 4.0)):
         fb.inputs["Emission Strength"].default_value = v_; fb.inputs["Emission Strength"].keyframe_insert("default_value", frame=f(t_))
-    for t_, c_ in ((-100.0, "#FF9A3C"), (PL.T_RED6 - 0.05, "#FF9A3C"), (PL.T_RED6 + 0.6, "#FF3B1F")):
+    for t_, c_ in ((-100.0, "#FF9A3C"), (PL.T_RED6 - 0.05, "#FF9A3C"), (PL.T_RED6 + 0.6, "#FF2A10")):
         fb.inputs["Emission Color"].default_value = srgb(c_); fb.inputs["Emission Color"].keyframe_insert("default_value", frame=f(t_))
     # ---- カットごとの舞台：空のカットは本物の機械を隠して四角と地図。地上・白い床のカットは 4章の終わりと同じ（四角は隠れ、地図なし）
     if CLIPNAME in PL.SKY6:
@@ -1251,12 +1254,10 @@ def ch6(M, gl):
     M.tilt(PL.T_FIX2 - 0.4, 30, d=0.4); M.tilt(PL.T_FIX2 + 0.35, 0, d=0.4)
     ev(PL.T_FIX2, "click", 0.35, "dead_T2")
     # うしろの棚（まるロボより口に近い側）で切れる：右の棚の上の段・左の棚
-    spots = [(PL.XA6, PL.tube_y6(150), PL.tube_z6(2), -1), (PL.XA6, PL.tube_y6(141), PL.tube_z6(4), -1), (PL.XA6 - 7.976, 4.6, PL.tube_z6(1), 1),
-             (PL.XA6, PL.tube_y6(144), PL.tube_z6(1), -1), (PL.XA6 - 7.976, 5.4, PL.tube_z6(3), 1), (PL.XA6, PL.tube_y6(139), PL.tube_z6(3), -1),
-             (PL.XA6, PL.tube_y6(146), PL.tube_z6(5), -1)]
-    for k, (t_, (x_, y_, z_, sx_)) in enumerate(zip(PL.T_BRK_MANY, spots)):
-        if sx_ > 0: y_ = PL.C4_YF - PL.M_W / 2 + (round((y_ - (PL.C4_YF - PL.M_W / 2)) / 0.11 - 0.5) + 0.5) * 0.11   # 左の棚の面の筒の場所にそろえる
-        dead_tube("dead_%d" % k, x_, y_, z_, t_, None, sx_)
+    # 下書きの試しの絵：まるロボより口に近い側では、奥から撮ると小さくて見えなかった → 16-09 の 5 本はカメラとまるロボのあいだ（右の棚の、まるロボより奥）、16-10 の 2 本はまるロボの向こう
+    spots = [(133, 2), (126, 4), (129, 1), (121, 3), (124, 5), (141, 5), (146, 3)]
+    for k, (t_, (i_, row_)) in enumerate(zip(PL.T_BRK_MANY, spots)):
+        dead_tube("dead_%d" % k, PL.XA6, PL.tube_y6(i_), PL.tube_z6(row_), t_, None, -1)
         ev(t_, "putsu", 0.2 - 0.015 * k, "dead_%d" % k)
     M.surprise(PL.T_BRK_MANY[0] + 0.25)
     # ---- 16-10：目の光が下がって、がっくり
@@ -1284,7 +1285,7 @@ def ch6(M, gl):
         cyl(wm, ((a_ + b_) / 2, py, 0.012), 0.009, b_ - a_, rot=(0, R(90), 0), verts=10)
     dm = glow_obj_mat("demo_sig", "#FFC828", 6.0)
     def sig_dot(nm, pts):
-        o = sphere(dm, (pts[0][1], py, 0.035), 0.035, seg=16); o.name = nm
+        o = sphere(dm, (pts[0][1], py, 0.05), 0.05, seg=16); o.name = nm   # 試しの絵：小さくて点に見えない → 大きく
         for t_, x_ in pts: key(o, ("location", 0), t_, x_, "LINEAR")
         vis(o, pts[0][0] - 0.01, pts[-1][0] + 0.02); track(nm, o, 0.0)
     L0, L1 = xs[0] + PL.BTN_R + 0.02, xs[1] - PL.BTN_R - 0.02
@@ -1533,7 +1534,7 @@ CUTS = [
     ("G15a", b_floor, s("15-01") - 0.08, CF(cam_orbit6(s("15-01"), -35.0, 1.2, 26000.0, 14000.0), lambda t: 28.0), "B"),   # 空：南西の斜め上から、光る四角
     ("G15b", b_floor, s("15-03") - 0.05, C((PL.MC_X + 2.55, 6.3, 0.55), (PL.MX6, PL.P6_1[1], 0.3), 30, (PL.MC_X + 2.75, 5.9, 0.5)), "B"),   # 地上：機械の中、まるロボの前（奥）から。首をふる
     ("G16a", b_floor, s("16-01") - 0.05, C((PL.MC_X + 2.85, PL.P6_1[1] + 1.3, 0.5), (PL.MX6 + 0.12, PL.P6_1[1], 0.33), 30, (PL.MC_X + 2.75, PL.P6_1[1] + 1.5, 0.52)), "B"),   # T1 が切れる
-    ("G16b", b_floor, s("16-03") - 0.05, C((PL.MC_X + 0.3, 1.2, 1.5), (PL.MC_X + 2.0, 9.0, 0.6), 28, (PL.MC_X + 0.45, 1.5, 1.45)), "B"),   # 通りから 1 台の口の中を見る（光る棚の中の 1 本）
+    ("G16b", b_floor, s("16-03") - 0.05, C((PL.MC_X + 0.9, 1.3, 1.3), (PL.MC_X + 3.3, 6.5, 0.45), 28, (PL.MC_X + 1.0, 1.55, 1.25)), "B"),   # 試しの絵：まるロボが画面の外 → 右の棚へ向ける   # 通りから 1 台の口の中を見る（光る棚の中の 1 本）
     ("G16c", b_floor, s("16-04") - 0.05, C((PL.MC_X + 2.95, PL.P6_1[1] + 1.0, 0.55), (PL.MX6 + 0.1, PL.P6_1[1], 0.34), 30), "B"),   # 頭で押しこむ
     ("G16d", b_floor, s("16-05") - 0.05, CA3([s("16-05"), s("16-05") + 0.9, s("16-06") + 0.4], [(PL.MC_X + 1.5, PL.AISLE_Y, 1.3), (PL.MC_X + 1.0, PL.AISLE_Y, 5.0), (PL.MC_X - 15.0, PL.AISLE_Y, 30.0)],
                                               [(PL.MC_X + 60.0, PL.AISLE_Y, 0.5), (PL.MC_X + 60.0, PL.AISLE_Y, 0.0), (PL.MC_X + 120.0, PL.AISLE_Y, 0.0)], 26, 26), "B"),   # 通りの上へ上がる（光る列）
@@ -1541,11 +1542,11 @@ CUTS = [
     ("G16f", b_floor, s("16-08") - 0.05, C((PL.MC_X + 2.65, 8.7, 0.75), (PL.MC_X + 3.35, 4.6, 0.3), 28, (PL.MC_X + 2.7, 8.5, 0.72)), "B"),   # 機械の奥から口の方：走ってきて押しこむ。うしろで切れる
     ("G16g", b_floor, s("16-10") - 0.05, C((PL.MC_X + 2.95, PL.P6_2[1] + 1.3, 0.55), (PL.MX6 + 0.05, PL.P6_2[1], 0.3), 30, (PL.MC_X + 2.7, PL.P6_2[1] + 2.3, 0.85), None, None, 6.0), "B"),   # がっくり（ゆっくり引く）
     ("G17a", b_floor, s("17-01") - 0.05, CF(cam_orbit6(s("17-01"), 5.0, 1.0, 22000.0, 27000.0, -3000.0), lambda t: 30.0), "B"),   # 空：南の斜め上から四角の全体
-    ("G17b", b_floor, s("17-02") - 0.05, C((PL.P_DEMO[0], PL.P_DEMO[1] - 2.6, 0.9), (PL.P_DEMO[0], PL.P_DEMO[1], 0.05), 30, (PL.P_DEMO[0] + 0.1, PL.P_DEMO[1] - 2.4, 0.85)), "B"),   # 白い床：ボタン 3 つ
-    ("G17c", b_floor, s("17-04") - 0.05, C((PL.P_DEMO[0] + 0.55, PL.P_DEMO[1] - 1.8, 0.65), (PL.P_DEMO[0] + 0.45, PL.P_DEMO[1], 0.05), 30, (PL.P_DEMO[0] + 0.6, PL.P_DEMO[1] - 1.7, 0.62)), "B"),   # まん中と右の寄り
+    ("G17b", b_floor, s("17-02") - 0.05, C((PL.P_DEMO[0], PL.P_DEMO[1] - 2.0, 0.85), (PL.P_DEMO[0], PL.P_DEMO[1], 0.0), 30, (PL.P_DEMO[0] + 0.1, PL.P_DEMO[1] - 1.85, 0.8)), "B"),   # 白い床：ボタン 3 つ
+    ("G17c", b_floor, s("17-04") - 0.05, C((PL.P_DEMO[0] + 0.45, PL.P_DEMO[1] - 1.9, 0.75), (PL.P_DEMO[0] + 0.45, PL.P_DEMO[1], 0.0), 30, (PL.P_DEMO[0] + 0.5, PL.P_DEMO[1] - 1.8, 0.72)), "B"),   # まん中と右の寄り
     ("G17d", b_floor, s("17-05") - 0.05, CF(cam_to_top6(s("17-05"), e("17-05")), lambda t: 30.0), "B"),   # 空：斜め上 → 真上
     ("G17e", b_floor, s("17-09") - 0.05, CF(cam_top6(s("17-09"), 33000.0, 80.0), lambda t: 30.0), "B"),   # 空：真上（少し寄る）
-    ("G17g", b_floor, s("17-11") - 0.05, C((PL.P_DEMO[0], PL.P_DEMO[1] - 3.0, 1.1), (PL.P_DEMO[0], PL.P_DEMO[1], 0.0), 30, (PL.P_DEMO[0], PL.P_DEMO[1] - 2.7, 1.0)), "B"),   # 白い床：待っている
+    ("G17g", b_floor, s("17-11") - 0.05, C((PL.P_DEMO[0], PL.P_DEMO[1] - 2.2, 0.9), (PL.P_DEMO[0], PL.P_DEMO[1], 0.0), 30, (PL.P_DEMO[0], PL.P_DEMO[1] - 2.0, 0.85)), "B"),   # 白い床：待っている
     ("G18a", b_floor, s("18-01") - 0.05, C((PL.MC_X + 2.75, PL.P6_2[1] + 1.75, 0.55), (PL.MX6 + 0.05, PL.P6_2[1], 0.32), 30, (PL.MC_X + 2.85, PL.P6_2[1] + 1.45, 0.52)), "B"),   # 地上：T2 の前のまるロボ（暑い）
     ("G18b", b_floor, s("18-03") - 0.05, CF(cam_orbit6(s("18-03"), 30.0, 1.0, 26000.0, 14000.0), lambda t: 28.0), "B"),   # 空：南東の斜め上。空気がゆらぐ
     ("G18c", b_floor, s("18-04") - 0.05, CF(cam_orbit6(s("18-04"), -10.0, 0.8, 24000.0, 24000.0, -2500.0), lambda t: 30.0), "B"),   # 空：引いて、赤くなる四角とストーブ

@@ -909,10 +909,9 @@ def cmp17_sprite(t, p, t0):
     """17-10：左「大きなスマホ」（合図 1 回：角から角へ点が 1 回）・右「今のスマホ」（光の点がちかちか、数が上がる）"""
     W_, H_ = 1000, 330
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
-    for j in range(2):
-        cx = 250 + j * 500
-        c, _ = D.card(440, 320, draw=None); im.alpha_composite(c, (int(cx - c.width / 2), 0))
     d = ImageDraw.Draw(im); f = D.font(42); f2 = D.font(52)
+    for j in range(2):                                           # 試しの絵：D.card は影のふちの分だけ下にずれ、見出しが白い札の外に出た → じかに角の丸い四角
+        cx = 250 + j * 500; d.rounded_rectangle((cx - 220, 0, cx + 220, 322), 26, fill=WHITE)
     D.ctext(d, (250, 44), "大きなスマホ", f, NAVY)
     x0, y0, x1, y1 = 165, 80, 335, 250
     d.rectangle((x0, y0, x1, y1), fill=(255, 154, 60), outline=NAVY, width=4)
