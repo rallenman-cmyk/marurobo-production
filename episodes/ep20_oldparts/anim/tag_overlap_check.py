@@ -15,7 +15,8 @@ R3, FONTS = sys.argv[1], sys.argv[2]
 T_A = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
 T_B = float(sys.argv[4]) if len(sys.argv) > 4 else 1e9
 CL = json.load(open(os.path.join(HERE, "clips.json")))
-ORDER = sorted(CL, key=lambda k: CL[k][2])
+import plan20 as _PL
+ORDER = sorted([k for k in CL if k not in _PL.PIP_ONLY], key=lambda k: CL[k][2])   # 5章：小窓だけのカット（P14m）を、映っているカットとして数えていた
 LOG = {}
 for nm in CL:
     p = os.path.join(R3, nm, nm + "_log.json")

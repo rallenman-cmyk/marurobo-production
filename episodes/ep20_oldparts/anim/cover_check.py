@@ -10,7 +10,8 @@ import overlays20 as OV
 
 R3, FONTS = sys.argv[1], sys.argv[2]
 CL = json.load(open(os.path.join(HERE, "clips.json")))
-ORDER = sorted(CL, key=lambda k: CL[k][2])
+import plan20 as _PL
+ORDER = sorted([k for k in CL if k not in _PL.PIP_ONLY], key=lambda k: CL[k][2])   # 5章：小窓だけのカット（P14m）を、映っているカットとして数えていた
 LOG = {}
 for nm in CL:
     p = os.path.join(R3, nm, nm + "_log.json")
