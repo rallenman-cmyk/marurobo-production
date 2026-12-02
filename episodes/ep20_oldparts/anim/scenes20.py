@@ -1116,7 +1116,7 @@ def cam_down(t):
 
 def cam_d12a(t):
     a = math.radians(-10.0 + 1.2 * (t - s("12-01")))
-    return (PL.SQ_C[0] + 9000.0 * math.sin(a), PL.SQ_C[1] - 1000.0 - 9000.0 * math.cos(a), 34000.0 - 150.0 * (t - s("12-01"))), (PL.SQ_C[0], PL.SQ_C[1] - 1000.0, 0.0)
+    return (PL.SQ_C[0] + 9000.0 * math.sin(a), PL.SQ_C[1] - 1600.0 - 9000.0 * math.cos(a), 34500.0 - 150.0 * (t - s("12-01"))), (PL.SQ_C[0], PL.SQ_C[1] - 1600.0, 0.0)   # 一覧：角が字幕の帯に 6 px 入った → 上寄りに
 
 
 def cam_d12a2(t):
