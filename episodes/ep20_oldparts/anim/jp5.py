@@ -137,7 +137,15 @@ def frame(t):
     im_ = imag(t)                                        # 確認役：本物の夜の写真に見え、どこまでが「もしも」か分からない → もしもの間だけ紫に寄せ、ふちを濃く
     if im_ > 0: out = out * (1 - 0.3 * im_) + np.array((70, 30, 120), np.float32) * 0.3 * im_
     vg = 1 - (1 - J["vig"]) * (1 + 0.8 * im_)
-    out = out * vg * (1 - dim(t))                     # 地図を小さくしたので、外側も同じように暗くする（地図の中だけ暗くすると四角が見えた）
+    dm_ = dim(t)
+    if dm_ > 0:                                          # 2 回目の確認役：暗くすると東京の四角まで茶色くくすんだ → 四角のにじみの所は暗くしない
+        a_, g_ = J["sq"]; mk = Image.fromarray(np.clip((a_ + g_ * 0.6) * 255, 0, 255).astype(np.uint8))
+        if abs(z - 1.0) > 1e-3 or abs(c[0] - 640) > 0.5 or abs(c[1] - 360) > 0.5:
+            w_, h_ = 1280 / z, 720 / z
+            mk = mk.transform((1280, 720), Image.EXTENT, (c[0] - w_ / 2, c[1] - h_ / 2, c[0] + w_ / 2, c[1] + h_ / 2), Image.BILINEAR)
+        m_ = np.clip(np.asarray(mk, np.float32)[..., None] / 255.0, 0, 1)
+        out = out * (1 - dm_ * (1 - m_))
+    out = out * vg                                       # 地図を小さくしたので、外側も同じように暗くする（地図の中だけ暗くすると四角が見えた）
     rg = ring(t)
     if rg > 0:                                           # 東京の四角のまわりに、光る輪（14-05・14-07・14-13）
         q = to_screen(t, J["tokyo"]); pim = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(pim, "RGBA")
