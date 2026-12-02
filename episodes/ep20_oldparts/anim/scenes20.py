@@ -1000,7 +1000,7 @@ def ch4(M, gl, cab, ph):
     # ---- 11：空から見る機械の四角（上から見た模様。1 万台・10 万台・109 万台で広がる）
     fm, ftx, fnt, fb = _img_mat("c4_field", "machines_top.png", rough=0.6, coords=origin,
                                 scale=(1 / PL.C4_DX, 1 / PL.C4_DY, 1), loc=(-(PL.MC_X - PL.C4_DX / 2) / PL.C4_DX, -(PL.MOUTH_Y + 0.05 - PL.C4_DY) / PL.C4_DY, 0))
-    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#%02X%02X%02X" % tuple(json.load(open(os.path.join(TEX20, "machines_top.json")))["mean"]))[:3], 1.0)   # 模様の平均の色（tokyo_map.py が書く）   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
+    mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#%02X%02X%02X" % tuple(int(v * 0.8) for v in json.load(open(os.path.join(TEX20, "machines_top.json")))["mean"]))[:3], 1.0)   # 模様の平均の色（tokyo_map.py が書く）の 0.8 倍。下書きの一覧：本物の 1,000 台（影がある）がまわりより暗く、穴に見えた（測ると 85 と 101）   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
     fnt.links.new(ftx.outputs["Color"], mxf.inputs[6]); fnt.links.new(mxf.outputs[2], fb.inputs["Base Color"])
     fac_keys(mxf.inputs["Factor"], [(-100.0, 1.0)])   # いつも平らな色（ふたの絵の平均）。下書きの一覧：1 万台の高さでも、ふたの細かい点がちらついて砂あらしに見えた   # 下書きの一覧：10 万台で広がる時、細かい模様がちらついて曲がった線が見えた → 広がる前に平らな色へ
     field = plane(fm, (PL.SQ_C[0], PL.SQ_C[1], 0.03), (1.0, 1.0))
