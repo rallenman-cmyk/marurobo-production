@@ -115,26 +115,29 @@ def ev_list():
     add(wp("13-04", "同じ数") - 0.1, e("13-04") + 0.4, "tag", dict(text="スイッチの数は 同じ", pos=(640, 300), size=52, bg=YEL))   # 2 つの矢印のあいだ（スマホは右下・列は左上）
     add(s("13-05") + 0.5, e("13-05") + 0.4, "bubble", dict(obj="maru_top", icon="?", dx=150, side=True))   # 確認役：頭のスマホをかくした → 頭の横
     # ---- 5章（絵コンテ表 ../絵コンテ_5章.md）。14-04〜14-14 は想像の場面（日本の夜の地図。jp5.py）の上に置く
-    add(PL.T_EI + 0.05, e("14-01") + 0.4, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))
-    add(wp("14-05", "何が") - 0.1, e("14-05") + 0.4, "bubble", dict(pos=(230, 520), icon="?"))   # 試しの絵：右では右上の数の札をよけて地図のまん中へ動いた（吹き出しの絵は大きい）→ 左下の海
+    add(PL.T_EI + 0.05, PL.T_JOY5 - 0.4, "tag", dict(text="オン", obj="maru_top", dy=-70, size=60, bg=YEL))   # 確認役：0.4 秒で消え、ちかっと光ったように見えた → 光が走る間も出しておく
+    add(wp("14-05", "何が") - 0.1, e("14-05") + 0.4, "bubble", dict(pos=(880, 470), icon="?"))   # 試しの絵：上では右上の数の札をよけて動いた（吹き出しの絵は大きい）→ 確認役の直しで日本を左へ寄せたので、右の海
     add(s("14-06") + 0.05, e("14-06") + 0.4, "pip", dict(clip="C08j", src=s("08-12") + 1.5, pos=(250, 230), tag=("昔の機械 1 台", ORANGE), tsize=44))
     add(wp("14-06", "家50軒分") - 0.1, e("14-06") + 0.4, "houses5", dict(t0=wp("14-06", "家50軒分") - 0.1))
-    add(wp("14-07", "109万台") - 0.1, e("14-07") + 0.4, "jparrow", dict(text="昔の機械 109 万台", pos=(330, 200), size=52, bg=ORANGE))
+    add(wp("14-07", "109万台") + 0.1, e("14-07") + 0.4, "jparrow", dict(text="昔の機械 109 万台", pos=(330, 200), size=52, bg=ORANGE))
     add(wp("14-08", "一度に使う電気") - 0.1, s("14-10") - 0.05, "tag", dict(text="一度に使う電気", pos=(640, 205), size=48, bg=WHITE))
     add(wp("14-08", "約1億6千万キロワット") - 0.1, s("14-10") - 0.05, "tag", dict(text="約 1 億 6 千万 キロワット", pos=(640, 350), size=66, bg=YEL))   # 試しの絵・文ごとの一覧：上の札（右上の数の札をよけて下がる）と重なった → 離す
-    add(wp("14-09", "どれくらい") - 0.1, e("14-09") + 0.4, "bubble", dict(pos=(1150, 570), icon="?"))   # 文ごとの一覧：左では数の札の左はしにかかった → 右下
-    add(wp("14-10", "2025年") - 0.1, e("14-10") + 0.4, "cal", dict(t_day=wp("14-10", "8月5日") - 0.1, t_sun=wp("14-10", "暑かった") - 0.1, pos=(400, 330)))
-    add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "clock5", dict(pos=(880, 330), sector=True))
-    add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "tag", dict(text="午後 2 時〜3 時", pos=(880, 510), size=48, bg=YEL))
-    for k_, (w_, nms) in enumerate((("家", ("東京", "福岡")), ("会社", ("大阪", "仙台")), ("工場", ("広島", "鹿児島")))):
+    add(wp("14-09", "どれくらい") - 0.1, e("14-09") + 0.4, "bubble", dict(pos=(840, 525), icon="?"))   # 文ごとの一覧：数の札にかからない下。右下は小窓（まるロボ）
+    add(wp("14-10", "2025年") - 0.1, e("14-10") + 0.4, "cal", dict(t_natsu=wp("14-10", "夏") - 0.1, t_day=wp("14-10", "8月5日") - 0.1, t_sun=wp("14-10", "暑かった") - 0.1, pos=(420, 340)))
+    add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "clock5", dict(pos=(800, 300), sector=True))   # 右下は小窓（まるロボ）
+    add(wp("14-10", "午後2時") - 0.1, e("14-10") + 0.4, "tag", dict(text="午後 2 時〜3 時", pos=(800, 480), size=48, bg=YEL))
+    for k_, (w_, nms) in enumerate((("家", ("札幌", "福岡")), ("会社", ("大阪", "仙台")), ("工場", ("広島", "鹿児島")))):
         add(wp("14-11", w_) - 0.1, e("14-11") + 0.4, "icons5", dict(kind=("house", "bldg", "factory")[k_], cities=nms))   # tag_overlap_check：3 つずつでは近い町どうし（名古屋・大阪・浜松）で重なり、札幌は右上の数の札にかかった → 離れた町を 2 つずつ
     add(s("14-12") + 0.05, e("14-12") + 0.4, "compare", dict(t2=wp("14-12", "日本中で") - 0.1, t_eq=wp("14-12", "ほぼ同じ") - 0.1, pos=(530, 350)))   # 試しの絵：上では右上の札に重なった → 下・左
+    add(s("14-13") + 0.05, wp("14-13", "1日中") - 0.1, "jparrow", dict(text="昔の機械 109 万台", pos=(820, 470), size=48, bg=ORANGE))   # 確認役：「この機械は」の 2 秒、指す物がなかった
+    add(wp("14-14", "スマホ1台") + 0.8, e("14-14") + 0.4, "jparrow", dict(text="昔の機械 109 万台", pos=(560, 210), size=46, bg=ORANGE))   # 確認役：スマホ 1 台と 109 万台のつながりが画面にない → 東京の四角を指す
+    add(s("14-04") + 0.3, e("14-14") + 0.3, "pip", dict(clip="P14m", live=True, pos=(1118, 468), w=288))   # 確認役：60 秒まるロボが出ない → 右下の小窓に、スイッチの上で反応するまるロボ
     add(wp("14-13", "その量") - 0.1, e("14-13") + 0.4, "tag", dict(text="約 1 億 6 千万 キロワット", pos=(330, 180), size=52, bg=YEL))   # 1 秒ごとの一覧：14-13 の頭 3 秒が暗い地図だけだった → 「その量を」で数をもう一度（右上の数の札にかからない左）
     add(wp("14-13", "1日中") - 0.1, e("14-13") + 0.4, "spin", dict(t_cal=wp("14-13", "毎日") - 0.1))
-    add(s("14-14") + 0.05, e("14-14") + 0.4, "phone5", dict(pos=(210, 300)))
-    add(wp("14-14", "足りなく") - 0.1, e("14-14") + 0.4, "tag", dict(text="電気が 足りない", pos=(1030, 450), size=56, bg=RED, fg=WHITE))
+    add(s("14-14") + 0.05, e("14-14") + 0.4, "phone5", dict(pos=(860, 290)))   # 確認役：沖縄の枠に重なった → 右の海
+    add(wp("14-14", "足りなく") - 0.1, e("14-14") + 0.4, "tag", dict(text="電気が 足りない", pos=(380, 515), size=56, bg=RED, fg=WHITE))   # 「スマホ 1 台」の札にかけない
     add(PL.T_SURP5 + 0.25, PL.T_OFF5 - 0.2, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))
-    add(PL.T_BACK5 - 0.05, e("14-16") + 0.5, "jppip", dict(pos=(215, 165)))
+    add(PL.T_BACK5 - 0.05, e("14-16") + 0.5, "jppip", dict(pos=(235, 195)))
     return E
 
 
@@ -174,7 +177,9 @@ def sfx_list():
     L.append((PL.T_DOWN0 + 0.1, "sink", 0.25))
     L.append((wp("13-04", "スマホ1台") - 0.1, "pop", 0.22)); L.append((wp("13-04", "同じ数") - 0.1, "pi", 0.22))
     # 5章
-    for k in range(9): L.append((PL.T_DARK0 + 0.1 + k * 0.36, "putsu", 0.16 - 0.008 * k))      # 明かりが次々に消える（ぷつっ。だんだん小さく）
+    for k in range(8): L.append((PL.T_DARK0 + 0.05 + k * 0.24, "putsu", 0.16 - 0.008 * k))      # 明かりが次々に消える（ぷつっ。だんだん小さく。2 秒で消え終わる）
+    L.append((PL.T_UP5 + 0.1, "zoom_in", 0.2))                                               # 14-03：上へ上がる（すうっ。確認役：表にある音がなかった）
+    L.append((wp("14-14", "スマホ1台") + 0.8, "pop", 0.18))
     L.append((wp("14-05", "何が") - 0.1, "pop", 0.16))
     L.append((s("14-06") + 0.05, "pop", 0.2)); L.append((wp("14-06", "家50軒分") - 0.1, "pop_many", 0.2))
     L.append((wp("14-07", "109万台") - 0.1, "jaan", 0.15))
@@ -187,7 +192,7 @@ def sfx_list():
     t_ = wp("14-13", "1日中") - 0.05
     while t_ < wp("14-13", "1日中") + 1.6: L.append((t_, "tick", 0.1)); t_ += 0.2     # 針がぐるぐる（チクタク、速く）
     for k in range(4): L.append((wp("14-13", "毎日") - 0.05 + 0.45 * k, "paper", 0.18))   # 日めくりがめくれる
-    L.append((s("14-14") + 0.05, "pop", 0.2)); L.append((wp("14-14", "日本中の電気が") + 0.7, "putsu", 0.16)); L.append((wp("14-14", "足りなく") - 0.1, "warn", 0.16))
+    L.append((s("14-14") + 0.05, "pop", 0.2)); L.append((wp("14-14", "足りなく") - 0.1, "warn", 0.16))
     L.append((PL.T_BACK5, "twinkle", 0.2))
     return L
 
@@ -697,9 +702,9 @@ def cal_sprite(year, day, sun):
         def dr(d, W_, H_, ss, img):
             d.rectangle((0, 0, W_, 80 * ss), fill=RED)
             if year: D.ctext(d, (W_ / 2, 40 * ss), "2025 年", D.font(48 * ss), WHITE)
-            if day: D.ctext(d, (W_ / 2, 175 * ss), day, D.font(70 * ss), NAVY)
+            if day: D.ctext(d, (W_ / 2, 175 * ss), day, D.font((110 if day == "夏" else 70) * ss), NAVY)
             if sun:
-                cx, cy, r = W_ - 30 * ss, 30 * ss, 22 * ss
+                cx, cy, r = W_ - 44 * ss, 40 * ss, 30 * ss   # 確認役：太陽が小さい → 大きく
                 for k in range(8):
                     a_ = k * math.pi / 4; d.line((cx + 1.3 * r * math.cos(a_), cy + 1.3 * r * math.sin(a_), cx + 1.8 * r * math.cos(a_), cy + 1.8 * r * math.sin(a_)), fill=YEL, width=5 * ss)
                 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=YEL)
@@ -725,18 +730,24 @@ def clock5_sprite(h_ang, m_ang, sector):
 
 
 def compare_sprite(n_rows, eq):
-    """14-12：2 本の帯でくらべる（上：昔の機械 109 万台・下：2025 年 8 月 5 日の日本中）。長さは 1.6 と 1.626"""
+    """14-12：2 本の帯でくらべる（上：昔の機械 109 万台・下：2025 年 8 月 5 日の日本中）。長さは 1.6 と 1.626。
+    確認役：帯が両方とも札の幅いっぱいで「同じくらい」が図にならない・下半分が 1 秒空の札 → 帯は札の 7 割、終わりに点線。札は帯の数だけの高さ"""
     key = ("cmp5", n_rows, eq)
     if key not in _cache:
         def dr(d, W_, H_, ss, img):
-            f1 = D.font(44 * ss); f2 = D.font(46 * ss); L = 800 * ss; x0 = 40 * ss   # 文ごとの一覧：見出しの字 38 は小さい（決まりは 44 以上）
+            f1 = D.font(44 * ss); f2 = D.font(46 * ss); L = 600 * ss; x0 = 40 * ss
             rows = [("昔の機械 109 万台", "約 1 億 6 千万 キロワット", ORANGE, 1.60), ("2025 年 8 月 5 日 午後 2〜3 時の日本中", "1 億 6,260 万 キロワット", YEL, 1.626)]
             for i, (lab, val, col, v) in enumerate(rows[:n_rows]):
                 y = (30 + i * 160) * ss
                 d.text((x0, y), lab, font=f1, fill=NAVY)
                 d.rounded_rectangle((x0, y + 60 * ss, x0 + L * v / 1.626, y + 124 * ss), 14 * ss, fill=col)
                 d.text((x0 + 20 * ss, y + 92 * ss), val, font=f2, fill=NAVY, anchor="lm")
-        _cache[key] = D.card(880, 345, draw=dr)[0]
+            if n_rows == 2:
+                xe = x0 + L
+                for i in range(2):                                   # 帯の終わりの所だけに点線（見出しの字にかけない）
+                    yy = (30 + i * 160 + 52) * ss
+                    while yy < (30 + i * 160 + 132) * ss: d.line((xe + 8 * ss, yy, xe + 8 * ss, yy + 12 * ss), fill=RED, width=5 * ss); yy += 22 * ss
+        _cache[key] = D.card(880, 345 if n_rows == 2 else 185, draw=dr)[0]
     return _cache[key]
 
 
@@ -882,11 +893,11 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             av = (q[0], q[1], abs(q[1] - qt[1]) + 30) if (q is not None and qt is not None) else None
             base.alpha_composite(heat_layer(t, base.size, av))
         elif kind == "pip":                       # 前の場面の小窓（その場面の 3D の絵）
-            fr = frame_of(p["clip"], p["src"]) if frame_of else None
+            fr = frame_of(p["clip"], t if p.get("live") else p["src"]) if frame_of else None
             if fr is None: continue
             if "crop" in p:
                 W0, H0 = fr.size; c0 = p["crop"]; fr = fr.crop((int(c0[0] * W0), int(c0[1] * H0), int(c0[2] * W0), int(c0[3] * H0)))
-            sc_ = min(384 / fr.size[0], 216 / fr.size[1]) if "crop" not in p else 300 / fr.size[1]
+            sc_ = min(p.get("w", 384) / fr.size[0], p.get("w", 384) * 9 / 16 / fr.size[1]) if "crop" not in p else 300 / fr.size[1]
             im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             _paste(base, card, p["pos"][0], p["pos"][1], k, a)
@@ -915,7 +926,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         # ---- 5章
         elif kind == "houses5":
             n_ = min(50, int(max(0.0, t - p["t0"]) / 1.2 * 50) + 1)
-            spr = houses_sprite(t, n_); _paste(base, spr, 900, 300, k * 0.62, a)
+            spr = houses_sprite(t, n_); _paste(base, spr, 690, 300, k * 0.85, a)   # 確認役：「家 約 50 軒分」の字が 25px ほどで小さい → 0.85 倍（字 49px）
         elif kind == "jparrow":                   # 地図の東京（寄っているので画面の場所は動く）を、札から矢印で指す
             q = J5.to_screen(t, J5._load()["tokyo"]); (x0, y0) = p["pos"]
             d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 34 * math.cos(ang), q[1] - 34 * math.sin(ang)
@@ -924,28 +935,28 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", ORANGE), WHITE)
             _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
         elif kind == "cal":
-            day = "8 月 5 日" if t >= p["t_day"] else None
+            day = "8 月 5 日" if t >= p["t_day"] else ("夏" if t >= p["t_natsu"] else None)   # 確認役：下が白いまま 3 秒 → 「夏」で夏
             _paste(base, cal_sprite(True, day, t >= p["t_sun"]), p["pos"][0], p["pos"][1], k, a)
         elif kind == "clock5":
             _paste(base, clock5_sprite(60.0 + 0.0, 0.0, p.get("sector")), p["pos"][0], p["pos"][1], k, a)
         elif kind == "icons5":
             for nm in p["cities"]:
-                q = J5.to_screen(t, jp_city(nm)); _paste(base, icon_sprite(p["kind"]), q[0], q[1] - 30, k * 0.5, a)
+                q = J5.to_screen(t, jp_city(nm)); _paste(base, icon_sprite(p["kind"]), q[0], q[1] - 26, k * 0.42, a)   # 確認役：東京の家の絵が橙の四角を隠した → 東京に置かず、小さく
         elif kind == "compare":
-            spr = compare_sprite(2 if t >= p["t2"] else 1, t >= p["t_eq"]); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
+            n_ = 2 if t >= p["t2"] else 1; spr = compare_sprite(n_, t >= p["t_eq"]); _paste(base, spr, p["pos"][0], p["pos"][1] - (0 if n_ == 2 else 80), k, a)   # 1 本の間は上の半分の所
             if t >= p["t_eq"]:
-                sp2, off = tag_sprite("ほぼ 同じ", 56, YEL); _paste(base, sp2, 1120, 350, _pop(t, p["t_eq"], t1)[0], a)   # 試しの絵：「≒」の字がフォントになく四角になった → 字だけ。帯の右
+                sp2, off = tag_sprite("ほぼ 同じ", 56, YEL); _paste(base, sp2, 1110, 290, _pop(t, p["t_eq"], t1)[0], a)   # 試しの絵：「≒」の字がフォントになく四角になった → 字だけ。帯の右
         elif kind == "spin":                      # 14-13：時計の針がぐるぐる（1 日中）・日めくりがめくれる（毎日）
             u = max(0.0, t - t0); hh = 60.0 + u * 360.0 / 1.2; mm_ = (u * 360.0 * 6.0) % 360.0
-            _paste(base, clock5_sprite(hh % 360, mm_, False), 420, 405, k * 0.8, a)   # 上の数の札（右上の札をよけて y 250 まで下がる）の下。tag_overlap_check で重なった → 0.8 倍で下へ
+            _paste(base, clock5_sprite(hh % 360, mm_, False), 560, 420, k * 0.8, a)   # 上の数の札（右上の札をよけて y 250 まで下がる）の下。tag_overlap_check で重なった → 0.8 倍で下へ
             dd_ = 5 + max(0, int((t - p["t_cal"]) / 0.45) + 1) if t >= p["t_cal"] else 5
-            _paste(base, cal_sprite(True, "8 月 %d 日" % min(dd_, 31), False), 860, 405, k * 0.8, a)
+            _paste(base, cal_sprite(True, "8 月 %d 日" % min(dd_, 31), False), 810, 420, k * 0.8, a)   # 上の数の札（右上の札をよけて y 250 に下がる）にかけない
         elif kind == "phone5":
             _paste(base, phone5_sprite(), p["pos"][0], p["pos"][1], k, a)
             spr, off = tag_sprite("スマホ 1 台", 46, TEAL, WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 175, k, a)
         elif kind == "jppip":                     # 14-16：日本の夜の地図の小窓（明かりがもどる）
-            im = J5.pip(t).convert("RGBA"); sc_ = 250 / im.size[1]
-            im = im.resize((int(im.size[0] * sc_), 250), Image.LANCZOS)
+            im = J5.pip(t).convert("RGBA"); sc_ = 300 / im.size[1]   # 確認役：390px で明かりの広がりがやっと → 大きく
+            im = im.resize((int(im.size[0] * sc_), 300), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             _paste(base, card, p["pos"][0], p["pos"][1], k, a)
             spr, off = tag_sprite("日本中の町", 44, NAVY, WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + card.height / 2 + 30, k, a)

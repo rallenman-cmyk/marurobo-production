@@ -40,36 +40,31 @@ def _load():
     yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32)
     r = np.sqrt(((xx - 640) / 700) ** 2 + ((yy - 360) / 420) ** 2)
     _J["vig"] = (1.0 - 0.55 * np.clip((r - 0.55) / 0.6, 0, 1) ** 1.5)[..., None]   # 想像の場面：ふちを暗く
-    _J["sq"] = _tokyo_sq()
+    _J["sq"] = _tokyo_sq(); _J["oki"] = J["oki_box"]
     return _J
 
 
 def _tokyo_sq():
-    """東京の真ん中の機械（109 万台）：橙に光る小さな四角（本当の大きさ 13.5 km は地図で約 4 px。見えるように 9 px と光のにじみ）"""
+    """東京の真ん中の機械（109 万台）：橙に光る小さな四角（本当の大きさ 13.5 km は地図で約 4 px。見えるように 14 px と光のにじみ）"""
     im = Image.new("L", (1280, 720), 0); d = ImageDraw.Draw(im); x, y = _J["tokyo"]
-    d.rectangle((x - 4.5, y - 4.5, x + 4.5, y + 4.5), fill=255)
-    a = np.asarray(im, np.float32) / 255.0; g = np.asarray(im.filter(ImageFilter.GaussianBlur(7)), np.float32) / 255.0
+    d.rectangle((x - 7, y - 7, x + 7, y + 7), fill=255)                  # 確認役：9 px では 390px で 2〜3px の点 → 14 px と、広いにじみ
+    a = np.asarray(im, np.float32) / 255.0; g = np.asarray(im.filter(ImageFilter.GaussianBlur(12)), np.float32) / 255.0 * 2.2
     return a, g
 
 
 # ---------------------------------------------------------------- 時刻ごとの決まり
 def lights_level(t):
     """組ごとの明るさ（0〜1）。14-04「次々に」で日本のはし（組 0）から東京（組 47）へ消える。
-    14-14「日本中の電気が」で一度全部つき、すぐまた消える。14-16 の小窓では、東京から外へもどる"""
+    14-16 の小窓では、東京から外へもどる"""
     k = np.arange(NB, dtype=np.float32) / (NB - 1)
     if t < PL.T_DARK0: return np.ones(NB, np.float32)
     toff = PL.T_DARK0 + k * (PL.T_DARK1 - PL.T_DARK0)
-    lv = np.clip(1.0 - (t - toff) / 0.25, 0, 1)
-    t_fl = wp("14-14", "日本中の電気が") - 0.05
-    if t >= t_fl - 0.3:                                  # 一度ついて、また消える（はしから 0.8 秒で）
-        on = _ss(t_fl - 0.3, t_fl, t); off2 = t_fl + 0.7 + k * 0.8
-        lv = np.maximum(lv, on * np.clip(1.0 - (t - off2) / 0.25, 0, 1))
-    return lv
+    return np.clip(1.0 - (t - toff) / 0.25, 0, 1)   # 確認役：14-14 で一度つけ直すと「なぜ今ついた？」になる → 消えたまま
 
 
 def land_glow(t):
     """14-11：日本の陸が黄色くうすく光る（この夏いちばん電気を使っていた時間）"""
-    return 0.28 * _ss(wp("14-11", "日本中") - 0.1, wp("14-11", "日本中") + 0.5, t) * (1 - _ss(s("14-12") + 0.2, s("14-12") + 0.8, t))
+    return 0.6 * _ss(wp("14-11", "日本中") - 0.1, wp("14-11", "日本中") + 0.5, t) * (1 - _ss(s("14-12") + 0.2, s("14-12") + 0.8, t))
 
 
 def dim(t):
@@ -96,9 +91,10 @@ def view(t):
     """ゆっくり寄る：(倍率, 画面のまん中にする地図の場所)。日本全体 → 14-05 で東京へ → 14-08 から日本全体へもどる"""
     global VIEW
     if VIEW is None:
-        tk = _load()["tokyo"]; c0 = (640.0, 330.0); ck = (tk[0], tk[1] - 20)
-        VIEW = [(PL.T_E0, 1.0, c0), (s("14-05"), 1.06, c0), (e("14-05") + 0.3, 1.5, ck), (e("14-07") + 0.3, 1.6, ck),
-                (s("14-08") + 1.5, 1.0, c0), (s("14-10"), 1.03, c0), (s("14-13"), 1.07, c0), (s("14-14"), 1.08, c0), (PL.T_E1 + 0.7, 1.0, c0)]
+        # 確認役：右上の数の札が北海道を隠した → 0.85 倍で、日本を左へ（北海道の東のはしが x 700 より左・上下は字幕の帯の上）
+        tk = _load()["tokyo"]; c0 = (904.0, 380.0); ck = (tk[0], tk[1] - 20); Z0 = 0.85
+        VIEW = [(PL.T_E0, Z0, c0), (s("14-05"), Z0 * 1.04, c0), (e("14-05") + 0.3, 1.5, ck), (e("14-07") + 0.3, 1.6, ck),
+                (s("14-08") + 1.5, Z0, c0), (s("14-10"), Z0 * 1.02, c0), (s("14-13"), Z0 * 1.05, c0), (s("14-14"), Z0 * 1.06, c0), (PL.T_E1 + 0.7, Z0, c0)]
     for (ta, za, ca), (tb, zb, cb) in zip(VIEW, VIEW[1:]):
         if t < tb:
             u = _ss(ta, tb, t); return za + (zb - za) * u, (ca[0] + (cb[0] - ca[0]) * u, ca[1] + (cb[1] - ca[1]) * u)
@@ -115,7 +111,8 @@ def compose(t, lv=None, tg=None, lg=0.0, dm=0.0):
     J = _load()
     lv = lights_level(t) if lv is None else lv
     li = np.minimum(1.3, np.tensordot(lv, J["bins"], axes=1))[..., None]
-    img = J["base"] + li * LIGHT + J["land"] * lg * np.array((255, 205, 70), np.float32)
+    img = J["base"] + li * LIGHT
+    img = img * (1 - J["land"] * lg) + J["land"] * lg * np.array((255, 214, 90), np.float32)   # 確認役：足すと青と混ざって泥の色になった → 陸を黄色に置きかえる
     a, g = J["sq"]; tg = tokyo_glow(t) if tg is None else tg
     img = img + (a[..., None] * np.array((255, 150, 50), np.float32) + g[..., None] * np.array((255, 120, 30), np.float32) * 1.6) * tg
     img = img * (1 - dm)
@@ -125,14 +122,44 @@ def compose(t, lv=None, tg=None, lg=0.0, dm=0.0):
 def frame(t):
     """E14 の 1 枚：地図＋町の明かり＋東京の四角。ゆっくり寄る。ふちを暗く（想像の場面）"""
     J = _load()
-    img = np.clip(compose(t, lg=land_glow(t), dm=dim(t)), 0, 255).astype(np.uint8)
-    im = Image.fromarray(img)
+    img = compose(t, lg=land_glow(t))
     z, c = view(t)
+    ko = 1.0 - _ss(0.95, 1.15, z)                        # 確認役：寄ると、沖縄の枠の角だけが L の字の線で見えた → 寄る間は枠ごと消す
+    if ko < 1.0:
+        bx, by, bw, bh = J["oki"]
+        x0, y0, x1, y1 = int(bx - 4), int(by - 4), int(bx + bw + 5), int(by + bh + 5)
+        img[y0:y1, x0:x1] = img[y0:y1, x0:x1] * ko + np.array((8, 14, 34), np.float32) * (1 - ko)
+    im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
     if abs(z - 1.0) > 1e-3 or abs(c[0] - 640) > 0.5 or abs(c[1] - 360) > 0.5:
         w_, h_ = 1280 / z, 720 / z
         im = im.transform((1280, 720), Image.EXTENT, (c[0] - w_ / 2, c[1] - h_ / 2, c[0] + w_ / 2, c[1] + h_ / 2), Image.BICUBIC, fillcolor=(8, 14, 34))
-    out = np.asarray(im, np.float32) * J["vig"]
+    out = np.asarray(im, np.float32)
+    im_ = imag(t)                                        # 確認役：本物の夜の写真に見え、どこまでが「もしも」か分からない → もしもの間だけ紫に寄せ、ふちを濃く
+    if im_ > 0: out = out * (1 - 0.3 * im_) + np.array((70, 30, 120), np.float32) * 0.3 * im_
+    vg = 1 - (1 - J["vig"]) * (1 + 0.8 * im_)
+    out = out * vg * (1 - dim(t))                     # 地図を小さくしたので、外側も同じように暗くする（地図の中だけ暗くすると四角が見えた）
+    rg = ring(t)
+    if rg > 0:                                           # 東京の四角のまわりに、光る輪（14-05・14-07・14-13）
+        q = to_screen(t, J["tokyo"]); pim = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(pim, "RGBA")
+        r = 26 + 6 * math.sin(t * 2 * math.pi / 1.2)
+        d.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), outline=(255, 150, 50, int(230 * rg)), width=5)
+        return pim
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+def imag(t):
+    """もしもの場面（明かりが消える・足りなくなる）の強さ。本当の数字（14-06〜14-13）の間は 0"""
+    a_ = _ss(PL.T_E0, PL.T_E0 + 0.6, t) * (1 - _ss(s("14-06") - 0.3, s("14-06") + 0.3, t))
+    b_ = _ss(s("14-14") - 0.3, s("14-14") + 0.3, t)
+    return max(a_, b_)
+
+
+def ring(t):
+    """東京の四角の輪：言う時に出す"""
+    r = 0.0
+    for a_, b_ in ((s("14-05") + 0.3, e("14-05") + 0.3), (wp("14-07", "109万台"), e("14-07") + 0.3), (s("14-13"), wp("14-13", "1日中") - 0.1), (wp("14-14", "スマホ1台") + 0.8, e("14-14") + 0.3)):
+        r = max(r, _ss(a_, a_ + 0.3, t) * (1 - _ss(b_ - 0.2, b_, t)))
+    return r
 
 
 def pip(t):
