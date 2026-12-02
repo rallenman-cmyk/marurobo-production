@@ -3,6 +3,9 @@ Lovart の画像生成を呼ぶ最小のプログラム（公式 lovartai/lovart
 
 使い方:
   python3 tools/lovart.py mode                       … いまの生成モードと使えるモデル（料金はかからない）
+  python3 tools/lovart.py setmode unlimited|fast      … 使い放題（無料・順番待ちあり）／速い（クレジットを使う）に切り替える
+                                                       （アカウントに残る設定。2026-12-02：無料の一覧にあるモデルでも、
+                                                        速いのままだと 17〜19 クレジットの確認が出た）
   python3 tools/lovart.py upload 画像.png             … 見本画像を上げて URL を出す
   python3 tools/lovart.py gen 出力フォルダ プロンプト.txt [--ref URL ...] [--model generate_image_gpt_image_2] [--auto-confirm]
   python3 tools/lovart.py project URL ...             … 見本を登録したプロジェクトを作って ID を出す
@@ -181,6 +184,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "mode":
         print(json.dumps(call("POST", "/mode/query", {}), ensure_ascii=False, indent=1))
+    elif a[0] == "setmode":
+        print(json.dumps(call("POST", "/mode/set", {"unlimited": a[1] == "unlimited"}), ensure_ascii=False, indent=1))
     elif a[0] == "upload":
         print(upload(a[1]))
     elif a[0] == "gen":
