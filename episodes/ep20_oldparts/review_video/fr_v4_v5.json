@@ -1,0 +1,35 @@
+{
+ "created_at": "2026-12-02T16:00:00Z",
+ "created_by": "ai",
+ "from_version": "MARU-OLDPARTS-v4",
+ "to_version": "MARU-OLDPARTS-v5",
+ "project_id": "MARU-OLDPARTS",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmx65nfn1rv0vgwss",
+   "comment_rev": 1,
+   "explain": "4章の曲を 3 dB 下げました。全体の大きさは 3章の曲と同じでしたが、高い音が多く大きく聞こえたためです（2章の同じ曲は承認ずみなので変えていません）。",
+   "new_t": 12.6,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v5",
+   "original_t": 12.6,
+   "original_t_end": null,
+   "original_text": "bgmの音量少し大きい",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmx65oncznspqthlo",
+   "comment_rev": 1,
+   "explain": "選んでいただいたとおり、右下の「もとの大きさのまるロボ」の小窓と、11-05「右下には、もとの大きさのまるロボを出しておきますね。」の文を消しました（台本 v1.1）。11-04「小さな点に」から 11-06「そして……109万台」へ続きます。そのあとの時刻は v4 より 4.7 秒早くなっています。",
+   "new_t": 76.4,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v5",
+   "original_t": 81.1,
+   "original_t_end": null,
+   "original_text": "下の大きさのまるロボいるのはいいけど、これ何のために？大きさの比較にも何ないし意味わかんないかも",
+   "reason": ""
+  }
+ ]
+}
