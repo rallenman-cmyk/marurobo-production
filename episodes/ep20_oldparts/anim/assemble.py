@@ -27,7 +27,7 @@ FROM = float(sys.argv[sys.argv.index("--from") + 1]) if "--from" in sys.argv els
 TO = float(sys.argv[sys.argv.index("--to") + 1]) if "--to" in sys.argv else T.END
 FPS, SR, WV, HV = 24, 48000, 1280, 720
 CL = json.load(open(os.path.join(HERE, "clips.json")))
-PIP_ONLY = {"P11m"}   # 小窓だけに使うクリップ（4章 11-05〜12-08：右下の地上のまるロボ）
+PIP_ONLY = set()      # 小窓だけに使うクリップ（v4 のコメントで右下のまるロボの小窓 P11m を消した）
 ORDER = sorted([k for k in CL if k not in PIP_ONLY], key=lambda k: CL[k][2])
 CHAPTER = {"N01", "A02", "N02", "A02c", "B03", "D10a"}   # 4章の頭（空から見た 1 台 → 地上で起き上がる）も溶かす   # 舞台が変わる所（スマホの外 ↔ 中・暗い所 → 白い床）。3章の頭（C08a）は、同じまるロボが 2 体に透けたので、すぱっと切りかえる（2 回目の確認役。決まり：同じまるロボの別の向きは溶かさない）：0.6 秒で溶かす（SKILL J）
 SEPIA = set()

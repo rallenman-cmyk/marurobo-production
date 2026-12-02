@@ -102,7 +102,6 @@ def ev_list():
     add(wp("11-03", "それでも") - 0.1, e("11-03") + 0.4, "tag", dict(text="全体の 10 分の 1 より少ない", pos=(900, 236), size=46, bg=WHITE))
     add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "ring", dict(obj="maru4", r=64, col=(255, 70, 50), w=10, dot=True))   # 2 回目の確認役：輪の中に「点」がない → 点を描く   # 確認役：輪が 390px で 5px、色が弱い → 大きく太く
     add(wp("11-04", "小さな点") - 0.1, e("11-04") + 0.4, "arrowtag2", dict(text="まるロボ", obj="maru4", pos=(330, 430), size=46, bg=NAVY))
-    add(wp("11-05", "右下") - 0.1, e("12-08") + 0.4, "livepip", dict(clip="P11m"))
     add(wp("12-03", "約13.5キロメートル") - 0.1, e("12-03") + 0.4, "sqdims", {})   # 下書きの一覧：12-04 の時計の札と重なった → 12-03 だけ
     add(s("12-04") + 0.1, e("12-04") + 0.4, "walker", dict(t0=s("12-04") + 0.2, t1=e("12-04") - 0.3, t_clock=wp("12-04", "3時間近く") - 0.1))
     add(wp("12-05", "約180平方キロメートル") - 0.1, e("12-05") + 0.4, "tag", dict(text="約 180 平方 km", obj="sq_c", dy=-70, size=56, bg=YEL))   # 下書きの一覧：右下の小窓の札に重なった → 上
@@ -144,7 +143,7 @@ def sfx_list():
     L.append((PL.T_GYM, "pop", 0.2)); L.append((wp("10-04", "2つ分") - 0.05, "pop", 0.2))
     for k in range(4): L.append((PL.T_DOME + 0.2 * k, "pop", 0.16))
     L.append((wp("10-09", "約1,000分の1") - 0.1, "pop", 0.22)); L.append((wp("11-03", "それでも") - 0.1, "pop", 0.2))
-    L.append((PL.T_RISE_SKY + 0.1, "zoom_in", 0.2)); L.append((wp("11-04", "小さな点") - 0.1, "pop", 0.2)); L.append((wp("11-05", "右下") - 0.1, "pop", 0.22))
+    L.append((PL.T_RISE_SKY + 0.1, "zoom_in", 0.2)); L.append((wp("11-04", "小さな点") - 0.1, "pop", 0.2));
     L.append((PL.T_109M, "jaan", 0.2))
     L.append((wp("12-03", "約13.5キロメートル") - 0.1, "pi", 0.22))
     t_ = s("12-04") + 0.4

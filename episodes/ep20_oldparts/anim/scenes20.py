@@ -984,7 +984,7 @@ def ch4(M, gl, cab, ph):
     # ---- 10-03〜10-07：機械がせり上がる（言った数の時に、まるロボの近くから外へ）
     me = lite_machine_mesh(); col = bpy.context.scene.collection
     T_BACK = PL.T_DOWN0 + 1.1                            # 地上へ下りる途中（約 500 m）で、四角の色 → 本物の機械に替える
-    T_HIDE = PL.T_1M if CLIPNAME != "P11m" else 1e6       # 空から見る間は本物の機械を隠す（右下の小窓 P11m は地上を写すので隠さない）
+    T_HIDE = PL.T_1M                                      # 空から見る間は本物の機械を隠す
     hide_key(cab, T_HIDE, True); hide_key(cab, T_BACK, False)
     roof1 = plane(me.materials[3], (PL.MC_X, PL.MC_Y, PL.M_H + 0.01), (PL.M_L, PL.M_W)); vis(roof1, PL.T_10 - 0.1, T_HIDE); hide_key(roof1, T_BACK, False)   # 2 回目の確認役：3章の 1 台だけふたがなく、穴に見えた → 10 台が並ぶ時から、ふた
     for (x, y, flip, grp, j, k) in PL.c4_slots():
@@ -1095,7 +1095,7 @@ def cam_sky(t):
     if t < PL.T_RISE_SKY:
         u = (t - t8)
         return (bx + 0.0, by - 360.0 - u * 4.0, 430.0 + u * 12.0), (bx - 4.75, by + 10.0, 0.0)
-    h = _logh([(PL.T_RISE_SKY, 430.0 + (PL.T_RISE_SKY - t8) * 12.0), (PL.T_1M + 0.3, 2900.0), (PL.T_10M + 0.8, 9000.0), (s("11-05"), 11500.0),
+    h = _logh([(PL.T_RISE_SKY, 430.0 + (PL.T_RISE_SKY - t8) * 12.0), (PL.T_1M + 0.3, 2900.0), (PL.T_10M + 0.8, 9000.0),
                (PL.T_109M - 1.6, 13000.0), (PL.T_109M + 0.4, 33000.0), (e("11-06") + 1.5, 34000.0)], t)
     b = _ss(PL.T_RISE_SKY, PL.T_RISE_SKY + 2.5, t)
     dy0 = 360.0 + (PL.T_RISE_SKY - t8) * 4.0
@@ -1258,13 +1258,12 @@ CUTS = [
     ("D13c", b_floor, s("13-03"), C((PL.MC_X + 1.6, PL.P_AISLE[1] + 0.6, 0.22), (PL.MC_X - 20.0, PL.P_AISLE[1] + 0.8, 2.2), 22, (PL.MC_X + 1.5, PL.P_AISLE[1] + 0.75, 0.22), None, None, 4.0), "B"),   # サムネの絵：前の低い所から、見上げる顔と、うしろへ両側に続く列。2 回目の確認役：背中しか見えなかった
     ("D13d", b_floor, s("13-04"), C((PL.MC_X - 0.9, PL.P_AISLE[1] + 1.5, 0.95), (PL.MC_X + 5.0, PL.P_AISLE[1] - 3.5, -0.6), 22, (PL.MC_X - 0.85, PL.P_AISLE[1] + 1.55, 0.95)), "B"),   # 一覧：まるロボが右のはしで切れた → 見る向きを右へ。斜めうしろ上：全身と頭のスマホ・通りの先の列
     ("D13e", b_floor, s("13-05"), C((PL.MC_X + 1.5, PL.P_AISLE[1] + 0.3, 0.45), (PL.MC_X, PL.P_AISLE[1], 0.33), 30, (PL.MC_X + 1.45, PL.P_AISLE[1] + 0.3, 0.45)), "B"),   # 正面：首をかしげる・うなずく。2 回目の確認役：真横では動きが見えなかった
-    ("P11m", b_floor, s("11-05") - 0.3, C((PL.MC_X + 1.2, PL.P_AISLE[1] + 0.15, 0.38), (PL.MC_X, PL.P_AISLE[1], 0.34), 32), "B"),   # 小窓だけ（右下のまるロボ。11-05〜12-08）
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
 END_T = e("13-06") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
-PIP_CUTS = {"P11m": e("12-08") + 0.8}          # 小窓だけに使うカット：終わりの時刻（つなぎの順には入れない）
+PIP_CUTS = {}          # 小窓だけに使うカット：終わりの時刻（つなぎの順には入れない）。v4 のコメント：右下のまるロボの小窓（P11m）は 11-05 の文と一緒に消した
 _MAIN = [c for c in CUTS if c[0] not in PIP_CUTS]
 for i, (nm, fn, tc, cm, par) in enumerate(_MAIN):
     t0 = max(0.0, tc - 0.1)

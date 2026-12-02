@@ -9,6 +9,7 @@ B3 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B3)
 
 PLAN = [("D", "S01"), ("W", "S03"), ("M", "S07"), ("W", "S08"), ("M", "S10")]   # 4章（機械を並べる → 空へ → 東京）：早送り・組み上げの曲 M   # 3章（機械の中を歩く・数をくらべる）：白い床の実験の曲 W にもどす
 OFFSET = {("D", "S01"): 16.5, ("W", "S03"): 14.0, ("M", "S07"): 16.5, ("W", "S08"): 60.0, ("M", "S10"): 60.0}   # 下書きの点検（BGM のへこみを道具で数えた）：D・M は出だし約 16 秒が音の少ない前奏で、早送りの所で 0.3〜0.7 秒ずつ 8 回途切れた → 前奏を飛ばす
+SECTION_DB = {"S10": -3.0}   # 場面ごとの曲の下げ（dB）。この場面から後ろを下げる
 RMS = 0.0054   # 19本目と同じ大きさ（19本目 v4 のコメント「bgm もう少し音量下げて」→ 0.0076 から −3 dB（曲ごとでなく全体を下げ、章の間の大きさはそろえたまま）
 _RMS_OLD = 0.0076   # 7本目と同じ（声 -24 dB に合わせた大きさ）   # 7本目 v6：声を 4 dB 下げたので、曲も 4 dB 下げて差をそのままに（v5 まで 0.012）   # SKILL：新しい回は最初から 0.012（声より約 23 dB 下）
 _load0 = B3.load
@@ -29,4 +30,12 @@ def make(END, SCST, sr, work):
     B3.SRC = os.path.join(work, "stage", "bgm")
     B3.PLAN, B3.OFFSET, B3.RMS = PLAN, OFFSET, RMS
     B3.load = _looped
-    return B3.make(END, SCST, sr)
+    y = B3.make(END, SCST, sr)
+    # v4 のコメント（10-03「bgmの音量少し大きい」）：曲 M は全体の大きさ（RMS）は W と同じでも、高い音が約 5 dB 多く大きく聞こえた
+    #   → 4章（S10 から）だけ 3 dB 下げる（2章の M は承認ずみなので変えない）。曲の替わり目の 2 秒前から 1.5 秒かけて下げる
+    for sc, db in SECTION_DB.items():
+        if sc not in SCST: continue
+        a = int(max(0.0, SCST[sc] - 2.0) * sr); b = a + int(1.5 * sr); g = 10 ** (db / 20.0)
+        env = np.ones(len(y)); env[a:b] = np.linspace(1.0, g, max(0, min(b, len(y)) - a)); env[b:] = g
+        y = y * (env[:, None] if np.ndim(y) > 1 else env)
+    return y
