@@ -57,6 +57,11 @@ class MaruR:
         p1 = tuple(p1) + ((0.0,) if len(p1) < 3 else ())
         self.cmds.append((t1, "go", dict(p=p1, cut=False, t0=t0))); self._last["loc"] = (t1, p1)
 
+    def run(self, t0, t1, p1):
+        """走って移る（20本目 6章「取りかえに走ります」）。着く時刻 t1 に間に合うように走り出す"""
+        p1 = tuple(p1) + ((0.0,) if len(p1) < 3 else ())
+        self.cmds.append((t1, "go", dict(p=p1, cut=False, t0=t0, run=True))); self._last["loc"] = (t1, p1)
+
     def jump(self, t_land, loc, apex=None):
         """1 回跳んで移る（t_land に着く）。高さがちがう所へも。見る → 向く → しゃがむ → 跳ぶ（marumotion の jump_to）"""
         loc = tuple(loc) + ((0.0,) if len(loc) < 3 else ())
@@ -167,10 +172,11 @@ class MaruR:
                 if abs(z1 - p._ground()) > 0.1:            # 高さが変わる → 跳ぶ（見る → 向く → しゃがむ → 跳ぶ）
                     self._jump(p, tgt, z1, t, nm); continue
                 if math.hypot(tgt[0] - p._p[0], tgt[1] - p._p[1]) < 0.06: continue
-                for v in (1.0, 1.3, 1.6):                  # ふつう → 急ぎ → もっと急ぎ
-                    q = copy.deepcopy(p); q.walk_to(tgt, speed=v); d = q.t - p.t
+                run_ = a.get("run")                        # 20本目 6章：「走ります」は走る（run_to。2.0〜2.4m/s）
+                for v in ((2.0, 2.2, 2.4) if run_ else (1.0, 1.3, 1.6)):   # ふつう → 急ぎ → もっと急ぎ
+                    q = copy.deepcopy(p); (q.run_to if run_ else q.walk_to)(tgt, speed=v); d = q.t - p.t
                     if t - d >= p.t - 1e-6: break
-                self._wait_to(p, t - d, nm); p.walk_to(tgt, speed=v)
+                self._wait_to(p, t - d, nm); (p.run_to if run_ else p.walk_to)(tgt, speed=v)
             elif kind == "path":
                 pts = [(*self._pp(q, t), self._pz(q[2], t)) for q in a["pts"]]
                 self._path(p, pts, a["ts"], nm, a["silent"])

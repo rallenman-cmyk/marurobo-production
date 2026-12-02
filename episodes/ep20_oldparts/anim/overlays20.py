@@ -3,7 +3,7 @@
 #   決まり：札の答えは、その言葉を言う瞬間に出す。字幕の帯（y 560 より下）に置かない。下の字幕と同じことを上に書かない（単語・数字・ラベルだけ）
 #   字の大きさ：数字は 56 以上、ほかは 44〜48（1280×720）。3D の中に字を書かないので、字は全部ここ
 #   色（最後まで同じ）：昔のスイッチ＝橙／今のスイッチ＝青緑／オン＝黄／「熱い」＝赤／「切れる」＝灰。右上の札は紺の地に白い字、数字は黄色
-import os, sys, math
+import os, sys, math, random
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -138,6 +138,42 @@ def ev_list():
     add(wp("14-14", "足りなく") - 0.1, e("14-14") + 0.4, "tag", dict(text="電気が 足りない", pos=(340, 515), size=56, bg=RED, fg=WHITE))   # 「スマホ 1 台」の札にかけない
     add(PL.T_SURP5 + 0.25, PL.T_OFF5 - 0.2, "bubble", dict(obj="maru_top", icon="!", dx=150, side=True))
     add(PL.T_BACK5 - 0.05, e("14-16") + 0.5, "jppip", dict(pos=(235, 195)))
+    # ---- 6章（絵コンテ表 ../絵コンテ_6章.md）
+    F6 = (PL.T_BRK1, wp("17-01", "遠すぎる") - 0.1, wp("18-01", "熱く") - 0.1)
+    add(wp("15-02", "ちゃんと動く") - 0.1, e("15-02") + 0.4, "bubble", dict(pos=(980, 420), icon="?"))
+    add(wp("15-04", "3つ") - 0.1, e("15-04") + 0.4, "reasons", dict(fills=F6, hi=None))
+    add(wp("16-01", "1つ目") - 0.1, e("16-01") + 0.4, "reasons", dict(fills=F6, hi=0))
+    add(PL.T_BRK1 + 0.1, s("16-02") - 0.05, "ring", dict(obj="dead_T1", r=40, col=(226, 58, 48), w=6))
+    add(s("16-02") + 0.05, e("16-02") + 0.4, "pip", dict(clip="B04g3", play=PL.T_CUT - 0.9, play_end=251.7, pos=(1060, 320), w=330, tag=("切れる", GREY), tsize=48))
+    add(s("16-03") + 0.05, e("16-03") + 0.4, "ring", dict(obj="dead_T1", r=34, col=(226, 58, 48), w=6))
+    add(wp("16-03", "1〜2日に1本") - 0.1, e("16-03") + 0.4, "tag", dict(text="1 台で 1〜2 日に 1 本", pos=(400, 150), size=52, bg=YEL))
+    add(s("16-04") + 0.05, PL.T_FIX1 - 0.05, "ring", dict(obj="dead_T1", r=40, col=(226, 58, 48), w=6))
+    add(PL.T_DOTS6, PL.T_DOTS6_END, "skydots", dict(t0=PL.T_DOTS6, rate=PL.DOTS6_RATE))
+    add(wp("16-06", "1秒に") - 0.1, e("16-06") + 0.4, "tag", dict(text="1 秒に 6〜13 本", pos=(330, 150), size=60, bg=YEL))
+    add(s("16-07") + 0.05, e("16-07") + 0.4, "clock6", dict(pos=(170, 200), t_tick=PL.T_TICK6))
+    add(s("16-06") + 0.15, e("16-07") + 0.3, "pip", dict(clip="P16m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
+    add(s("16-08") + 0.05, PL.T_FIX2 - 0.05, "ring", dict(obj="dead_T2", r=40, col=(226, 58, 48), w=6))
+    for k_, t_ in enumerate(PL.T_BRK_MANY):
+        add(t_ + 0.05, t_ + 0.9, "ring", dict(obj="dead_%d" % k_, r=30, col=(226, 58, 48), w=5))
+    add(wp("17-01", "2つ目") - 0.1, e("17-01") + 0.4, "reasons", dict(fills=F6, hi=1))
+    add(wp("17-01", "はしからはしまで") - 0.1, e("17-01") + 0.4, "diag", dict(dot=None))
+    add(wp("17-03", "合図") - 0.1, PL.T_SIG_B - 0.1, "arrowtag2", dict(text="合図", obj="sig_a", pos=(330, 160), size=52, bg=YEL))
+    add(s("17-04") + 0.05, PL.T_SIG_C - 0.05, "bubble", dict(obj="demo2", icon="…", dy=-40))
+    add(PL.T_DIAG6, e("17-10") + 0.4, "diag", dict(dot=(PL.T_DOT7_0, PL.T_DOT7_1)))
+    add(wp("17-06", "約19キロメートル") - 0.1, e("17-08") + 0.4, "tag", dict(text="ななめに 約 19 km", pos=(340, 230), size=56, bg=YEL))
+    add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(340, 330), size=60, bg=WHITE))
+    add(s("17-05") + 0.15, s("17-11") - 0.1, "pip", dict(clip="P17m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
+    add(wp("17-09", "それだけ") - 0.1, e("17-09") + 0.4, "bubble", dict(pos=(1115, 300), icon="?"))
+    add(s("17-10") + 0.05, e("17-10") + 0.4, "cmp17", dict(t_n=wp("17-10", "何十万回") - 0.1))
+    add(s("17-11") + 0.05, e("17-11") + 0.4, "bubble", dict(obj="demo2", icon="…", dy=-40))
+    add(wp("18-01", "3つ目") - 0.1, e("18-01") + 0.4, "reasons", dict(fills=F6, hi=2))
+    add(wp("18-01", "熱く") - 0.1, e("18-02") + 0.4, "bubble", dict(obj="maru_top", icon="sweat", dx=150, side=True))
+    add(s("18-02") + 0.05, e("18-02") + 0.4, "pip", dict(clip="B04f", play=PL.T_ACHI - 0.9, play_end=236.3, pos=(1060, 320), w=330, tag=("熱い", RED), tsize=48))
+    add(PL.T_HEAT6, e("18-04") + 0.4, "heat6", {})
+    add(s("18-03") + 0.15, e("18-04") + 0.3, "pip", dict(clip="P17m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
+    add(wp("18-04", "使った電気") - 0.1, e("18-04") + 0.4, "tag", dict(text="使った電気 → ほとんど 熱に", pos=(420, 150), size=52, bg=WHITE))
+    add(wp("18-04", "ストーブ") - 0.1, e("18-04") + 0.4, "stove", dict(pos=(260, 400)))
+    add(s("18-05") - 0.05, e("18-05") + 0.5, "big3", dict(ts=(wp("18-05", "切れる") - 0.05, wp("18-05", "遠い") - 0.05, wp("18-05", "熱い") - 0.05), t_end=wp("18-05", "作れても") - 0.1))
     return E
 
 
@@ -194,6 +230,23 @@ def sfx_list():
     for k in range(4): L.append((wp("14-13", "毎日") - 0.05 + 0.45 * k, "paper", 0.18))   # 日めくりがめくれる
     L.append((s("14-14") + 0.05, "pop", 0.2)); L.append((wp("14-14", "足りなく") - 0.1, "warn", 0.16))
     L.append((PL.T_BACK5, "twinkle", 0.2))
+    # 6章
+    L.append((wp("15-04", "3つ") - 0.1, "pop", 0.2))
+    for i_, w_ in enumerate(("1つ目", "2つ目", "3つ目")): L.append((wp(("16-01", "17-01", "18-01")[i_], w_) - 0.1, "pop", 0.2))
+    L.append((s("16-02") + 0.05, "pop", 0.18)); L.append((wp("16-03", "1〜2日に1本") - 0.1, "pop", 0.2))
+    import random as _r; _rr = _r.Random(6); t_ = PL.T_DOTS6
+    while t_ < PL.T_DOTS6_END:                                   # 空から：切れるのは 1 秒に 9.5 か所（音は 1 秒に 3 つほどに減らして、小さく）
+        L.append((t_, "putsu", 0.07 + 0.03 * _rr.random())); t_ += 0.28 + 0.12 * _rr.random()
+    L.append((wp("16-06", "1秒に") - 0.1, "pop", 0.2)); L.append((s("16-07") + 0.05, "pop", 0.16)); L.append((PL.T_TICK6, "tick", 0.2))
+    L.append((wp("17-01", "はしからはしまで") - 0.1, "pop", 0.18))
+    L.append((wp("17-03", "合図") - 0.1, "pop", 0.16))
+    L.append((PL.T_DIAG6, "pi", 0.2)); L.append((wp("17-06", "約19キロメートル") - 0.1, "pop", 0.2))
+    L.append((PL.T_DOT7_0, "zoom", 0.16)); L.append((PL.T_DOT7_1, "pi", 0.2)); L.append((wp("17-08", "約0.00006秒") - 0.1, "pop", 0.2))
+    L.append((s("17-10") + 0.05, "pop", 0.2)); L.append((wp("17-10", "何十万回") - 0.1, "pi", 0.22))
+    L.append((s("18-02") + 0.05, "pop", 0.18)); L.append((PL.T_HEAT6, "swish", 0.15))
+    L.append((wp("18-04", "使った電気") - 0.1, "pop", 0.2)); L.append((wp("18-04", "ストーブ") - 0.1, "pop", 0.2))
+    for w_ in ("切れる", "遠い", "熱い"): L.append((wp("18-05", w_) - 0.05, "pop", 0.22))
+    L.append((wp("18-05", "作れても") - 0.1, "pi", 0.2))
     return L
 
 
@@ -224,6 +277,8 @@ def bubble_sprite(kind):
         def dr(d, cx, cy, ss, img):
             f = D.font(80 * ss)
             if kind in ("?", "!"): D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+            elif kind == "…":                              # 6章：待っている（点 3 つ）
+                for ox in (-26, 0, 26): d.ellipse((cx + (ox - 8) * ss, cy - 8 * ss, cx + (ox + 8) * ss, cy + 8 * ss), fill=NAVY)
             elif kind == "sweat":                          # 暑い（汗のしずく 2 つ）
                 for ox, oy, r_ in ((-14, 4, 16), (20, -8, 11)):
                     x_, y_ = cx + ox * ss, cy + oy * ss
@@ -764,6 +819,117 @@ def phone5_sprite():
     return _cache[key]
 
 
+# ---------------------------------------------------------------- 6章の部品（絵コンテ表 ../絵コンテ_6章.md）
+BLUE6 = (60, 120, 230)                                           # 「遠い」（新しい色。熱い＝赤・切れる＝灰）
+R6 = (("切れる", GREY), ("遠い", BLUE6), ("熱い", RED))
+def reasons_sprite(n, hi):
+    """左の「わけ」の札：見出しと ①②③。n 行まで言葉が入る（ほかは「？」）。hi＝いま言っている行（光らせる）"""
+    key = ("reasons", n, hi)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            D.ctext(d, (W_ / 2, 46 * ss), "わけ", D.font(46 * ss), NAVY)
+            for i in range(3):
+                y = (118 + i * 84) * ss
+                d.ellipse((26 * ss, y - 28 * ss, 82 * ss, y + 28 * ss), fill=NAVY); D.ctext(d, (54 * ss, y), str(i + 1), D.font(38 * ss), WHITE)
+                if i < n:
+                    tx, col = R6[i]
+                    if hi == i: d.rounded_rectangle((96 * ss, y - 36 * ss, 300 * ss, y + 36 * ss), 18 * ss, fill=YEL)
+                    d.rounded_rectangle((104 * ss, y - 30 * ss, 292 * ss, y + 30 * ss), 15 * ss, fill=col)
+                    D.ctext(d, (198 * ss, y), tx, D.font(44 * ss), WHITE)
+                else:
+                    D.ctext(d, (198 * ss, y), "？", D.font(44 * ss), (150, 158, 170))
+        _cache[key] = D.card(320, 350, draw=dr)[0]
+    return _cache[key]
+
+
+def _homog(src, dst):
+    """4 点の対応から射影の行列（3×3）。src・dst は [(x, y)] × 4"""
+    import numpy as np
+    A = []
+    for (x, y), (u, v) in zip(src, dst):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y, -u]); A.append([0, 0, 0, x, y, 1, -v * x, -v * y, -v])
+    _, _, Vt = np.linalg.svd(np.array(A, float)); H = Vt[-1].reshape(3, 3)
+    return H / H[2, 2]
+
+
+def _sq_map(where, t):
+    """四角の (u, v)（0〜1。u＝左→右、v＝下→上）を画面の場所へ。四角の角 sq0（左下）・sq1（右下）・sq2（右上）・sq3（左上）"""
+    qs = [where("sq%d" % i, t) for i in range(4)]
+    if any(q is None for q in qs): return None
+    H = _homog([(0, 0), (1, 0), (1, 1), (0, 1)], [(q[0], q[1]) for q in qs])
+    def fn(u, v):
+        x, y, w_ = H[0, 0] * u + H[0, 1] * v + H[0, 2], H[1, 0] * u + H[1, 1] * v + H[1, 2], H[2, 0] * u + H[2, 1] * v + H[2, 2]
+        return x / w_, y / w_
+    return fn
+
+
+def sky_dots(t0, rate, seed=16):
+    """16-06〜：切れる所の一覧 [(時刻, u, v)]（でたらめな場所・でたらめな間。平均 rate か所／秒）"""
+    key = ("skydots", t0, rate)
+    if key not in _cache:
+        rr = random.Random(seed); L = []; t_ = t0
+        while t_ < t0 + 20.0:
+            L.append((t_, 0.04 + 0.92 * rr.random(), 0.04 + 0.92 * rr.random())); t_ += rr.expovariate(rate)
+        _cache[key] = L
+    return _cache[key]
+
+
+def clock6_sprite(ang):
+    """16-07：秒の針のある時計（目もり 60）"""
+    key = ("clk6", round(ang, 1))
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            cx, cy, r = W_ / 2, H_ / 2, 88 * ss
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=WHITE, outline=NAVY, width=7 * ss)
+            for k in range(60):
+                a_ = math.radians(k * 6); r0 = r * (0.80 if k % 5 == 0 else 0.88)
+                d.line((cx + r0 * math.sin(a_), cy - r0 * math.cos(a_), cx + r * 0.95 * math.sin(a_), cy - r * 0.95 * math.cos(a_)), fill=NAVY, width=(5 if k % 5 == 0 else 2) * ss)
+            a_ = math.radians(ang)
+            d.line((cx, cy, cx + r * 0.78 * math.sin(a_), cy - r * 0.78 * math.cos(a_)), fill=RED, width=6 * ss)
+            d.ellipse((cx - 9 * ss, cy - 9 * ss, cx + 9 * ss, cy + 9 * ss), fill=RED)
+        _cache[key] = D.card(220, 220, draw=dr)[0]
+    return _cache[key]
+
+
+def stove_sprite():
+    """18-04：ストーブ（字なし）。赤く光る筒と、上の熱"""
+    key = ("stove",)
+    if key not in _cache:
+        im = Image.new("RGBA", (200, 230), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((40, 60, 160, 215), 16, fill=(70, 76, 88)); d.rectangle((30, 205, 170, 222), fill=(50, 54, 62))
+        for k in range(3): d.rounded_rectangle((58, 82 + k * 40, 142, 110 + k * 40), 8, fill=(255, 90 - 20 * k, 40))
+        for k in range(3):
+            pts = [(70 + k * 30 + 8 * math.sin(yy / 9.0 + k), yy) for yy in range(52, 6, -4)]
+            d.line(pts, fill=(255, 140, 40), width=6, joint="curve")
+        _cache[key] = im
+    return _cache[key]
+
+
+def cmp17_sprite(t, p, t0):
+    """17-10：左「大きなスマホ」（合図 1 回：角から角へ点が 1 回）・右「今のスマホ」（光の点がちかちか、数が上がる）"""
+    W_, H_ = 1000, 330
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+    for j in range(2):
+        cx = 250 + j * 500
+        c, _ = D.card(440, 320, draw=None); im.alpha_composite(c, (int(cx - c.width / 2), 0))
+    d = ImageDraw.Draw(im); f = D.font(42); f2 = D.font(52)
+    D.ctext(d, (250, 44), "大きなスマホ", f, NAVY)
+    x0, y0, x1, y1 = 165, 80, 335, 250
+    d.rectangle((x0, y0, x1, y1), fill=(255, 154, 60), outline=NAVY, width=4)
+    u = min(1.0, max(0.0, (t - t0) / 5.5)); _dashed(d, [(x0, y1), (x1, y0)], NAVY, 4, 12, 8)
+    px, py = x0 + (x1 - x0) * u, y1 + (y0 - y1) * u; d.ellipse((px - 13, py - 13, px + 13, py + 13), fill=YEL, outline=NAVY, width=3)
+    D.ctext(d, (250, 288), "合図 1 回", f2, NAVY)
+    D.ctext(d, (750, 44), "今のスマホ", f, NAVY)
+    ph = phone5_sprite().resize((96, 166)); im.alpha_composite(ph, (750 - 48, 78))
+    rr = random.Random(int(t * 24))
+    for k in range(9):
+        qx, qy = 750 - 32 + rr.random() * 64, 100 + rr.random() * 110
+        d.ellipse((qx - 6, qy - 6, qx + 6, qy + 6), fill=YEL)
+    if t >= p["t_n"]: D.ctext(d, (750, 288), "何十万 回", f2, RED)
+    else: D.ctext(d, (750, 288), "{:,} 回".format(int(min(1.0, (t - t0) / max(0.1, p["t_n"] - t0)) ** 2 * 280000)), f2, NAVY)
+    return im
+
+
 # ---------------------------------------------------------------- 描く
 def draw(t, base, where, frame_of=None, fontdir=None):
     global EVENTS
@@ -897,7 +1063,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             av = (q[0], q[1], abs(q[1] - qt[1]) + 30) if (q is not None and qt is not None) else None
             base.alpha_composite(heat_layer(t, base.size, av))
         elif kind == "pip":                       # 前の場面の小窓（その場面の 3D の絵）
-            fr = frame_of(p["clip"], t if p.get("live") else p["src"]) if frame_of else None
+            src_ = t if p.get("live") else (min(p["play_end"], p["play"] + (t - t0)) if "play" in p else p["src"])   # 6章：前の場面を小窓で動かす（play から）
+            fr = frame_of(p["clip"], src_) if frame_of else None
             if fr is None and not frame_of: fr = Image.new("RGB", (480, 270), (90, 90, 90))   # 3 回目の確認役：点検の道具（絵なし）が小窓を数えず、札との重なりを見落とした → 灰色の板で数える
             if fr is None: continue
             if "crop" in p or "zoom" in p:
@@ -999,6 +1166,71 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if any(q is None for q in qs): continue
             dd = ImageDraw.Draw(base); pts = [(q[0], q[1]) for q in qs]
             dd.line(pts + pts[:1], fill=(255, 201, 40, int(230 * a)), width=4)
+        # ---- 6章
+        elif kind == "reasons":
+            n_ = sum(1 for x in p["fills"] if t >= x); spr = reasons_sprite(n_, p["hi"] if (p["hi"] is not None and p["hi"] < n_) else None)
+            _paste(base, spr, p.get("pos", (190, 240))[0], p.get("pos", (190, 240))[1], k, a)
+        elif kind == "skydots":
+            fn = _sq_map(where, t)
+            if fn is None: continue
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+            for (tt, u, v) in sky_dots(p["t0"], p["rate"]):
+                if tt > t: break
+                x, y = fn(u, v)
+                if y > SUB_TOP + 20: continue
+                age = t - tt
+                if age < 0.35:                    # 切れる瞬間：白い光がぱっと広がる
+                    r_ = 8 + 30 * age / 0.35; al = int(255 * (1 - age / 0.35))
+                    dd.ellipse((x - r_, y - r_, x + r_, y + r_), outline=(255, 255, 255, al), width=5)
+                    dd.ellipse((x - 9, y - 9, x + 9, y + 9), fill=(255, 250, 230, al))
+                dd.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(20, 22, 28, int(235 * a)))
+            base.alpha_composite(lay)
+        elif kind == "clock6":
+            ang = 0.0 if t < p["t_tick"] else 6.0
+            _paste(base, clock6_sprite(ang), p["pos"][0], p["pos"][1], k, a)
+            spr, off = tag_sprite("1 秒", 46, WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 140, k, a)
+        elif kind == "diag":                      # 四角の角から角へ（左下 → 右上）の点線と、光の点
+            fn = _sq_map(where, t)
+            if fn is None: continue
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+            A_, B_ = fn(0, 0), fn(1, 1)
+            n_ = 40
+            for i in range(0, n_, 2):
+                pa, pb = fn(i / n_, i / n_), fn((i + 1) / n_, (i + 1) / n_)
+                dd.line((pa[0], pa[1], pb[0], pb[1]), fill=(255, 255, 255, int(255 * a)), width=6)
+            for q in (A_, B_): dd.ellipse((q[0] - 10, q[1] - 10, q[0] + 10, q[1] + 10), fill=(255, 255, 255, int(255 * a)))
+            if p.get("dot") and t >= p["dot"][0]:
+                u = min(1.0, (t - p["dot"][0]) / (p["dot"][1] - p["dot"][0])); u = u * u * (3 - 2 * u)
+                x, y = fn(u, u)
+                dd.ellipse((x - 26, y - 26, x + 26, y + 26), fill=(255, 220, 60, int(90 * a)))
+                dd.ellipse((x - 15, y - 15, x + 15, y + 15), fill=(255, 214, 40, int(255 * a)), outline=(22, 38, 74, int(255 * a)), width=3)
+            dd.rectangle((0, SUB_TOP + 30, base.size[0], base.size[1]), fill=(0, 0, 0, 0))
+            base.alpha_composite(lay)
+        elif kind == "cmp17":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
+            _paste(base, cmp17_sprite(t, p, t0), 560, 340, k, a)
+        elif kind == "heat6":                     # 18-03〜18-04：光る四角の上で空気がゆらぐ（橙のうすい波線が上へのぼる）
+            fn = _sq_map(where, t)
+            if fn is None: continue
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+            for kk in range(14):
+                u0, v0 = (kk * 0.37) % 1.0, (kk * 0.61) % 1.0
+                x0, y0 = fn(0.1 + 0.8 * u0, 0.1 + 0.8 * v0)
+                ph = (t * 0.55 + kk * 0.23) % 1.0; yb = y0 - ph * 160; al = int(170 * math.sin(math.pi * ph) * a)
+                pts = [(x0 + 11 * math.sin((yb - yy) / 16.0 + kk), yy) for yy in range(int(yb), int(yb) - 110, -6)]
+                if any(py < 175 or py > SUB_TOP for px, py in pts): continue
+                dd.line(pts, fill=(255, 120, 40, al), width=7, joint="curve")
+            base.alpha_composite(lay)
+        elif kind == "stove":
+            _paste(base, stove_sprite(), p["pos"][0], p["pos"][1], k, a)
+            spr, off = tag_sprite("大きなストーブ", 46, RED, WHITE); _paste(base, spr, p["pos"][0], p["pos"][1] + 140, k, a)
+        elif kind == "big3":                      # 18-05：「切れる」「遠い」「熱い」を 1 つずつ大きく → 「作れても 使えない」
+            for i, tt in enumerate(p["ts"]):
+                if t < tt: continue
+                kk, _ = _pop(t, tt, t1)
+                spr, off = tag_sprite(R6[i][0], 72, R6[i][1], WHITE); _paste(base, spr, 250 + i * 0, 150 + i * 120, kk, a)
+            if t >= p["t_end"]:
+                spr, off = tag_sprite("作れても 使えない", 60, YEL); _paste(base, spr, 640, 500, _pop(t, p["t_end"], t1)[0], a)
         elif kind == "livepip":                   # 右下の小窓：地上のまるロボ（そのときの絵）
             fr = frame_of(p["clip"], t) if frame_of else None
             if fr is None: continue
