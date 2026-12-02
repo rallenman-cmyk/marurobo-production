@@ -1002,7 +1002,7 @@ def ch4(M, gl, cab, ph):
                                 scale=(1 / PL.C4_DX, 1 / PL.C4_DY, 1), loc=(-(PL.MC_X - PL.C4_DX / 2) / PL.C4_DX, -(PL.MOUTH_Y + 0.05 - PL.C4_DY) / PL.C4_DY, 0))
     mxf = fnt.nodes.new("ShaderNodeMix"); mxf.data_type = "RGBA"; mxf.inputs[7].default_value = (*srgb("#%02X%02X%02X" % tuple(json.load(open(os.path.join(TEX20, "machines_top.json")))["mean"]))[:3], 1.0)   # 模様の平均の色（tokyo_map.py が書く）   # 試しの絵：うすい灰色で機械に見えなかった → 本物の機械の並び（上から 146,154,161）に近い濃さ。遠くでは模様の平均の色（細かい模様がちらつかないよう）
     fnt.links.new(ftx.outputs["Color"], mxf.inputs[6]); fnt.links.new(mxf.outputs[2], fb.inputs["Base Color"])
-    fac_keys(mxf.inputs["Factor"], [(-100.0, 0.0), (PL.T_10M - 0.15, 0.0), (PL.T_10M + 0.35, 1.0)])   # 下書きの一覧：10 万台で広がる時、細かい模様がちらついて曲がった線が見えた → 広がる前に平らな色へ
+    fac_keys(mxf.inputs["Factor"], [(-100.0, 1.0)])   # いつも平らな色（ふたの絵の平均）。下書きの一覧：1 万台の高さでも、ふたの細かい点がちらついて砂あらしに見えた   # 下書きの一覧：10 万台で広がる時、細かい模様がちらついて曲がった線が見えた → 広がる前に平らな色へ
     field = plane(fm, (PL.SQ_C[0], PL.SQ_C[1], 0.03), (1.0, 1.0))
     S1, S2, S3 = PL.SQ_SIDE["1m"], PL.SQ_SIDE["10m"], PL.SQ_SIDE["109m"]
     for t_, sd in ((-100.0, 480.0), (PL.T_1M - 0.05, 480.0), (PL.T_1M + 0.55, S1), (PL.T_10M - 0.05, S1), (PL.T_10M + 0.55, S2), (PL.T_109M - 0.05, S2), (PL.T_109M + 0.55, S3)):
@@ -1248,7 +1248,7 @@ CUTS = [
     ("D12d", b_floor, s("12-07"), CF(cam_d12d, lambda t: 30.0), "B"),   # 斜めから：重さ・スカイツリー
     ("D13a", b_floor, s("13-01"), CF(cam_down, lambda t: 30.0, dt=0.05), "B"),                                                 # 地上へ下りる（切らない）
     ("D13b", b_floor, s("13-02"), C((PL.MC_X + 1.2, PL.P_AISLE[1] + 1.25, 0.5), (PL.MC_X, PL.P_AISLE[1], 0.3), 30, (PL.MC_X + 1.15, PL.P_AISLE[1] + 1.2, 0.5)), "B"),   # 斜め前（45°）：スマホを見上げ・列の方を向く。地上へ下りたカメラと同じ所から
-    ("D13c", b_floor, s("13-03"), C((PL.MC_X - 0.6, PL.P_AISLE[1] + 1.3, 0.28), (PL.MC_X + 20.0, PL.P_AISLE[1] - 10.0, 2.6), 18, (PL.MC_X - 0.45, PL.P_AISLE[1] + 1.35, 0.28), None, None, 4.0), "B"),   # サムネの絵：斜め横の低い所から、見上げる顔の横と列。確認役：背中だけで見上げていなかった（試しの絵：まうしろでも背中だけ → 横へ）
+    ("D13c", b_floor, s("13-03"), C((PL.MC_X - 0.6, PL.P_AISLE[1] + 1.3, 0.28), (PL.MC_X + 20.0, PL.P_AISLE[1] - 18.0, 2.6), 18, (PL.MC_X - 0.45, PL.P_AISLE[1] + 1.35, 0.28), (PL.MC_X + 20.0, PL.P_AISLE[1] - 17.0, 2.6), None, 4.0), "B"),   # サムネの絵：斜め横の低い所から、見上げる顔の横と列。確認役：背中だけ → 横へ。一覧：右のはしで切れた → 見る向きを右へ
     ("D13d", b_floor, s("13-04"), C((PL.MC_X - 1.5, PL.P_AISLE[1] + 1.0, 0.95), (PL.MC_X + 5.0, PL.P_AISLE[1] - 1.0, -0.6), 22, (PL.MC_X - 1.45, PL.P_AISLE[1] + 1.05, 0.95)), "B"),   # 斜めうしろ上：全身と頭のスマホ・通りの先の列。確認役：体が字幕の下に切れ、スマホが宙に浮いて見えた
     ("D13e", b_floor, s("13-05"), C((PL.MC_X + 0.9, PL.P_AISLE[1] + 1.5, 0.5), (PL.MC_X, PL.P_AISLE[1], 0.32), 28, (PL.MC_X + 0.88, PL.P_AISLE[1] + 1.45, 0.5)), "B"),   # 斜め前（60°）：首をかしげる・うなずく。確認役：前 → うしろ → 前と 180° ひっくり返った
     ("P11m", b_floor, s("11-05") - 0.3, C((PL.MC_X + 1.2, PL.P_AISLE[1] + 0.15, 0.38), (PL.MC_X, PL.P_AISLE[1], 0.34), 32), "B"),   # 小窓だけ（右下のまるロボ。11-05〜12-08）
