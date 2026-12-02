@@ -758,6 +758,7 @@ def b_floor(cl):
     M.hops(PL.T_JOY, n=3, height=0.12)
     ch3(M, gl, cab_m, ph)
     if CLOCK["T1"] > s("10-01") - 1.0: ch4(M, gl, cab, ph)    # 4章の物は 4章のカットでだけ作る（3章までのカットの絵を変えない）
+    if CLOCK["T1"] > s("14-01") - 1.0: ch5(M, gl)             # 5章の物も 5章のカット（と、つなぐ 13-05 のカット）でだけ作る
     return M
 
 # 16本目 scenes_ch4.py の dim_lens を写した（SKILL §6：目の光が下がるは、レンズの光の強さを直接動かす。marumotion の light はアンテナだけ）
@@ -1061,6 +1062,74 @@ def ch4(M, gl, cab, ph):
     track("maru4", _empty_fast(PL.P_AISLE), 0.0)
 
 
+# ======================================================================== 5章（S14）：電気を入れる → （想像の場面は 2D） → 降りて、明かりが消える。絵コンテ表：../絵コンテ_5章.md
+def _wave_glow(m, gain=2.6, base=0.0):
+    """4章の機械の材質（棚の面・ふたの絵）に、昔のスイッチの橙の光を足す。光るのは絵の明るい所（筒）だけ。
+    まるロボの所から外へ、波のように光る（物の場所＝Object Info のまん中からの距離を、走る光の先と比べる）。降りると消える"""
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tx = next(n for n in nt.nodes if n.type == "TEX_IMAGE")
+    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(tx.outputs["Color"], bw.inputs[0])
+    mk = nt.nodes.new("ShaderNodeMapRange"); mk.inputs["From Min"].default_value = 0.10; mk.inputs["From Max"].default_value = 0.30   # 絵の色は線形の値（0.62 の明るさは 0.34）。試しの絵：0.45〜0.62 ではふたの筒の頭が光らなかった
+    nt.links.new(bw.outputs[0], mk.inputs["Value"])
+    ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"; ad.inputs[1].default_value = base; nt.links.new(mk.outputs["Result"], ad.inputs[0])   # ふたは全体もうすく光らせる（上から見て明かりの海に）
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    dv = nt.nodes.new("ShaderNodeVectorMath"); dv.operation = "DISTANCE"; dv.inputs[1].default_value = (PL.P_BIG[0], PL.AISLE_Y, 0.0)
+    nt.links.new(oi.outputs["Location"], dv.inputs[0])
+    fr = nt.nodes.new("ShaderNodeValue"); fr.name = "wave_front"
+    sb = nt.nodes.new("ShaderNodeMath"); sb.operation = "SUBTRACT"; nt.links.new(fr.outputs[0], sb.inputs[0]); nt.links.new(dv.outputs["Value"], sb.inputs[1])
+    mw = nt.nodes.new("ShaderNodeMapRange"); mw.inputs["From Min"].default_value = 0.0; mw.inputs["From Max"].default_value = 12.0
+    nt.links.new(sb.outputs[0], mw.inputs["Value"])
+    on = nt.nodes.new("ShaderNodeValue"); on.name = "wave_on"
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; nt.links.new(ad.outputs[0], m1.inputs[0]); nt.links.new(mw.outputs["Result"], m1.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; nt.links.new(m1.outputs[0], m2.inputs[0]); nt.links.new(on.outputs[0], m2.inputs[1])
+    m3 = nt.nodes.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; m3.inputs[1].default_value = gain; nt.links.new(m2.outputs[0], m3.inputs[0])
+    b.inputs["Emission Color"].default_value = srgb("#FF9A3C"); nt.links.new(m3.outputs[0], b.inputs["Emission Strength"])
+    far = 1500.0
+    fac_keys(fr.outputs[0], [(-100.0, -20.0), (PL.T_LIGHT, -20.0)])
+    fr.outputs[0].default_value = far; fr.outputs[0].keyframe_insert("default_value", frame=f(PL.T_LIGHT + far / PL.LIGHT_V))
+    for fc in nt.animation_data.action.fcurves:
+        if "wave_front" in fc.data_path:
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+    fac_keys(on.outputs[0], [(-100.0, 1.0), (PL.T_OFF5 - 0.05, 1.0), (PL.T_OFF5 + 0.5, 0.0)])
+
+
+NO_SOUND = []   # (音の種類, 始め, 終わり)：この間はその音を鳴らさない
+
+
+def ch5(M, gl):
+    """5章（S14）。4章の物（機械の列・まるロボ・地面）の上に、大きなスイッチと、機械の光を足す"""
+    # ---- 14-01：大きなスイッチが床からせり上がる（1章のボタンを 1.6 倍）。「えいっ」で跳び乗る → カチッ・黄色
+    root, gm, top = button((PL.P_BIG[0], PL.P_BIG[1]), "big_sw")
+    k_ = PL.BIG_R / PL.BTN_R; root.scale = (k_, k_, k_)
+    key(root, ("location", 2), -100.0, -PL.BIG_H - 0.03, "CONSTANT"); key(root, ("location", 2), PL.T_BIG_UP0, -PL.BIG_H - 0.03); key(root, ("location", 2), PL.T_BIG_UP1, 0.0)
+    for o in [root] + list(root.children_recursive): vis(o, PL.T_BIG_UP0 - 0.05, None)
+    ev(PL.T_BIG_UP0 + 0.05, "rise", 0.25, "big_sw"); ev(PL.T_BIG_UP1, "pop", 0.2, "big_sw")
+    track("big_sw", _empty_fast((PL.P_BIG[0], PL.P_BIG[1], PL.BIG_H + 0.05)), 0.0)
+    UP_, DN_ = PL.BTN_H / 2 + 0.004, PL.BTN_H / 2 - 0.008          # 1章のボタンと同じ（大きさは root で 1.6 倍）。乗っている間ずっと沈む
+    z_on = k_ * (DN_ + (PL.BTN_H - 0.008) / 2)                       # 沈んだ上の面の高さ（足を置く高さ）
+    M.jump(PL.T_EI, (PL.P_BIG[0], PL.P_BIG[1], z_on))
+    T_LEAVE5 = PL.T_OFF5 - 0.4                                      # うしろへ跳び降りる時の、足が離れるころ
+    for t_, v_ in ((-100.0, UP_), (PL.T_EI - 0.05, UP_), (PL.T_EI, DN_), (T_LEAVE5, DN_), (T_LEAVE5 + 0.12, UP_)):
+        key(top, ("location", 2), t_, v_)
+    ev(PL.T_EI, "click", 0.45, "big_sw"); btn_set(gm, PL.T_EI, True)
+    # ---- 14-02：機械の列に、明かりがずらっと走る（まるロボの所から外へ）。3章の 1 台も光る。言い終えて、喜んで跳ねる
+    for nm in ("c4_rack", "c4_roof"):
+        m_ = bpy.data.materials.get(nm)
+        if m_: _wave_glow(m_, 2.6 if nm == "c4_rack" else 2.0, 0.0 if nm == "c4_rack" else 0.3)
+    emit_set(gl, PL.T_LIGHT, 0.0); emit_set(gl, PL.T_LIGHT + 0.3, 1.8); emit_set(gl, PL.T_OFF5 - 0.05, 1.8); emit_set(gl, PL.T_OFF5 + 0.4, 0.0)
+    ev(PL.T_LIGHT, "pipo", 0.25, ""); ev(PL.T_LIGHT + 0.1, "twinkle", 0.22, "")
+    M.at(PL.T_LIGHT + 0.3, look=10); M.glow(PL.T_LIGHT + 0.2, 1.3)
+    M.hops(PL.T_JOY5, n=2, height=0.08)
+    # ---- 14-15：あわてて、うしろへ跳び降りる（向きは変えない）→ スイッチが灰色・機械の明かりが消える
+    M.at(PL.T_SURP5 - 0.1, look=0); M.glow(PL.T_SURP5, 0.9)
+    M.surprise(PL.T_SURP5)
+    M.hopto(PL.T_OFF5, (PL.P_AISLE[0], PL.P_AISLE[1], 0.0))
+    ev(T_LEAVE5 + 0.05, "click", 0.35, "big_sw"); btn_set(gm, PL.T_OFF5, False)
+    ev(PL.T_OFF5 + 0.05, "stop", 0.25, "")
+    # ---- 14-16：ふう（ため息）
+    M.sigh(PL.T_FUU); NO_SOUND.append(("sigh", PL.T_FUU - 0.3, PL.T_FUU + 2.5))   # 声の「ふう」と同じ所なので、ため息の電子音は鳴らさない（16本目の決まり）
+
+
 def CF(fn, lens_fn=None, dt=0.1):
     """関数で動くカメラ：fn(t) → (場所, 見る点)。lens_fn(t) → レンズ。0.1 秒ごとに印（なめらかな関数を細かく打つ）"""
     def mk(t0):
@@ -1258,9 +1327,15 @@ CUTS = [
     ("D13c", b_floor, s("13-03"), C((PL.MC_X + 1.6, PL.P_AISLE[1] + 0.6, 0.22), (PL.MC_X - 20.0, PL.P_AISLE[1] + 0.8, 2.2), 22, (PL.MC_X + 1.5, PL.P_AISLE[1] + 0.75, 0.22), None, None, 4.0), "B"),   # サムネの絵：前の低い所から、見上げる顔と、うしろへ両側に続く列。2 回目の確認役：背中しか見えなかった
     ("D13d", b_floor, s("13-04"), C((PL.MC_X - 0.9, PL.P_AISLE[1] + 1.5, 0.95), (PL.MC_X + 5.0, PL.P_AISLE[1] - 3.5, -0.6), 22, (PL.MC_X - 0.85, PL.P_AISLE[1] + 1.55, 0.95)), "B"),   # 一覧：まるロボが右のはしで切れた → 見る向きを右へ。斜めうしろ上：全身と頭のスマホ・通りの先の列
     ("D13e", b_floor, s("13-05"), C((PL.MC_X + 1.5, PL.P_AISLE[1] + 0.3, 0.45), (PL.MC_X, PL.P_AISLE[1], 0.33), 30, (PL.MC_X + 1.45, PL.P_AISLE[1] + 0.3, 0.45)), "B"),   # 正面：首をかしげる・うなずく。2 回目の確認役：真横では動きが見えなかった
+    # ---- 5章（絵コンテ表 ../絵コンテ_5章.md）。E14 は想像の場面（日本の夜の地図）で、3D を描かない（組み立ての道具が 2D で描く）
+    ("F14a", b_floor, s("14-01"), C((PL.MC_X + 2.7, PL.P_AISLE[1] + 1.7, 0.65), (PL.MC_X + 0.5, PL.P_AISLE[1], 0.3), 28, (PL.MC_X + 2.6, PL.P_AISLE[1] + 1.6, 0.64)), "B"),   # 斜め前の低い所：まるロボ・せり上がるスイッチ・うしろの列
+    ("F14b", b_floor, s("14-02"), C((PL.MC_X - 1.8, PL.P_AISLE[1] + 1.0, 0.8), (PL.MC_X + 60.0, PL.P_AISLE[1] + 0.5, -3.0), 24, (PL.MC_X - 1.65, PL.P_AISLE[1] + 1.0, 0.8)), "B"),   # まるロボの肩ごし：通りの先へ光が走る。--track：近いと、まるロボの体が字幕の帯（y 560 より下）に入った → 離して下を向ける（proj で足もと y 540・頭 352）
+    ("F14c", b_floor, s("14-03"), CA(s("14-03"), PL.T_E0 + 0.6, (PL.MC_X - 3.0, PL.AISLE_Y, 4.0), (PL.MC_X + 40.0, PL.AISLE_Y, 0.0), 26, (PL.MC_X - 40.0, PL.AISLE_Y, 45.0), (PL.MC_X + 220.0, PL.AISLE_Y, 0.0), 26), "B"),   # 光った列の上へ上がる（通りの上。機械の外）。試しの絵：160 m では 1,000 台と遠くの列が T の字に見えた → 45 m まで
+    ("E14", b_floor, PL.T_E0, C((0.0, 0.0, 50.0), (0.0, 0.0, 0.0), 30), "E"),   # 想像の場面（2D。描かない）
+    ("F15a", b_floor, PL.T_E1, C((PL.MC_X + 2.4, PL.P_AISLE[1] + 1.5, 0.6), (PL.MC_X + 0.4, PL.P_AISLE[1], 0.28), 28, (PL.MC_X + 2.1, PL.P_AISLE[1] + 1.3, 0.56), None, None, 7.0), "B"),   # 斜め前：あわてて降りる → ふう
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("13-06") + 1.5
+END_T = e("14-16") + 1.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 PIP_CUTS = {}          # 小窓だけに使うカット：終わりの時刻（つなぎの順には入れない）。v4 のコメント：右下のまるロボの小窓（P11m）は 11-05 の文と一緒に消した
@@ -1283,9 +1358,12 @@ if __name__ == "__main__" or True:
         if os.environ.get("MARU_PLANONLY"):
             for m_ in MARU_ALL:
                 m_.plan(END_T)
-            print("MARU_LATE", json.dumps(MARU_LATE, ensure_ascii=False)); sys.exit(0)
+            print("MARU_LATE", json.dumps(MARU_LATE, ensure_ascii=False))
+            if os.environ.get("MARU_PLANLOG"): print("MARU_LOG", json.dumps([x for m_ in MARU_ALL for x in m_.log if x[0] >= float(os.environ["MARU_PLANLOG"])]))   # 5章：遅れの原因を見るため（予定の時刻・動き・始められた時刻）
+            sys.exit(0)
         bake_maru(t0, t1)
         if fn is b_dark: after_dark(M_)
+        EVENTS[:] = [x for x in EVENTS if not any(x[1] == k_ and a_ <= x[0] <= b_ for k_, a_, b_ in NO_SOUND)]   # 5章：声がそのまま言う動き（「ふう」のため息）は、電子音を鳴らさない
         if QUIET_RANGES: EVENTS[:] = [x for x in EVENTS if not (x[1] in ("step", "step_turn") and any(a_ <= x[0] <= b_ for a_, b_ in QUIET_RANGES))]
         if RUN_RANGES: EVENTS[:] = [(a, k, (max(g, 0.2) if k == "step" and any(x <= a <= y for x, y in RUN_RANGES) else g), sr) for (a, k, g, sr) in EVENTS]   # 走る所の足音は 0.2 以上（SKILL §6）
         if cm is not None: cm(t0)

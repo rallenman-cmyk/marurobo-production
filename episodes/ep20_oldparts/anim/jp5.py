@@ -1,0 +1,145 @@
+# 20本目 5章（S14）の 2D：想像の場面 E（日本の夜の地図）の絵と、5章の札の部品。絵コンテ表：../絵コンテ_5章.md
+#   地図の素材は japan_map.py が tex20 に作る（jp_base.png・jp_land.png・jp_lights.json。国土地理院ベクトルタイルから。字は描かない）
+#   frame(t)：E14 の場面の 1 枚（1280×720 RGB）。組み立て（assemble.py）が 3D の絵の代わりに使う（E14 は 3D を描かない）
+#   町の明かり：点を「消える順」で 48 の組に分け、組ごとの光の絵を先に作っておく（毎コマは組を足すだけ）
+import os, sys, math, json
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import timing as T
+import plan20 as PL
+s, e, wp = T.s, T.e, T.wp
+TEX20 = os.environ.get("TEX20") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex20")
+NB = 48
+LIGHT = np.array((255, 214, 120), np.float32)
+_J = {}
+
+
+def _ss(a, b, t):
+    u = min(1.0, max(0.0, (t - a) / max(1e-6, b - a))); return u * u * (3 - 2 * u)
+
+
+def _load():
+    if _J: return _J
+    base = Image.open(os.path.join(TEX20, "jp_base.png")).convert("RGB")
+    land = Image.open(os.path.join(TEX20, "jp_land.png")).convert("L")
+    J = json.load(open(os.path.join(TEX20, "jp_lights.json")))
+    _J["base2"] = base; _J["land2"] = land; _J["tokyo"] = tuple(J["tokyo"])
+    _J["base"] = np.asarray(base.resize((1280, 720), Image.LANCZOS), np.float32)
+    _J["land"] = np.asarray(land.resize((1280, 720), Image.BILINEAR), np.float32)[..., None] / 255.0
+    bins = [[] for _ in range(NB)]
+    for x, y, br, o in J["pts"]: bins[min(NB - 1, int(o * NB))].append((x, y, br))
+    L = []
+    for pts in bins:
+        im = Image.new("L", (1280, 720), 0); d = ImageDraw.Draw(im)
+        for x, y, br in pts: d.ellipse((x - 0.8, y - 0.8, x + 0.8, y + 0.8), fill=int(255 * br))
+        g = np.asarray(im.filter(ImageFilter.GaussianBlur(2.5)), np.float32) + np.asarray(im, np.float32) * 0.6
+        L.append(g / 255.0 * 0.7)          # 試しの絵：点が重なって白くつぶれた → 弱く
+    _J["bins"] = np.stack(L, 0)                          # (48, 720, 1280)
+    yy, xx = np.mgrid[0:720, 0:1280].astype(np.float32)
+    r = np.sqrt(((xx - 640) / 700) ** 2 + ((yy - 360) / 420) ** 2)
+    _J["vig"] = (1.0 - 0.55 * np.clip((r - 0.55) / 0.6, 0, 1) ** 1.5)[..., None]   # 想像の場面：ふちを暗く
+    _J["sq"] = _tokyo_sq()
+    return _J
+
+
+def _tokyo_sq():
+    """東京の真ん中の機械（109 万台）：橙に光る小さな四角（本当の大きさ 13.5 km は地図で約 4 px。見えるように 9 px と光のにじみ）"""
+    im = Image.new("L", (1280, 720), 0); d = ImageDraw.Draw(im); x, y = _J["tokyo"]
+    d.rectangle((x - 4.5, y - 4.5, x + 4.5, y + 4.5), fill=255)
+    a = np.asarray(im, np.float32) / 255.0; g = np.asarray(im.filter(ImageFilter.GaussianBlur(7)), np.float32) / 255.0
+    return a, g
+
+
+# ---------------------------------------------------------------- 時刻ごとの決まり
+def lights_level(t):
+    """組ごとの明るさ（0〜1）。14-04「次々に」で日本のはし（組 0）から東京（組 47）へ消える。
+    14-14「日本中の電気が」で一度全部つき、すぐまた消える。14-16 の小窓では、東京から外へもどる"""
+    k = np.arange(NB, dtype=np.float32) / (NB - 1)
+    if t < PL.T_DARK0: return np.ones(NB, np.float32)
+    toff = PL.T_DARK0 + k * (PL.T_DARK1 - PL.T_DARK0)
+    lv = np.clip(1.0 - (t - toff) / 0.25, 0, 1)
+    t_fl = wp("14-14", "日本中の電気が") - 0.05
+    if t >= t_fl - 0.3:                                  # 一度ついて、また消える（はしから 0.8 秒で）
+        on = _ss(t_fl - 0.3, t_fl, t); off2 = t_fl + 0.7 + k * 0.8
+        lv = np.maximum(lv, on * np.clip(1.0 - (t - off2) / 0.25, 0, 1))
+    return lv
+
+
+def land_glow(t):
+    """14-11：日本の陸が黄色くうすく光る（この夏いちばん電気を使っていた時間）"""
+    return 0.28 * _ss(wp("14-11", "日本中") - 0.1, wp("14-11", "日本中") + 0.5, t) * (1 - _ss(s("14-12") + 0.2, s("14-12") + 0.8, t))
+
+
+def dim(t):
+    """札・図を重ねる間、地図をうすく（0〜1 の暗さ）"""
+    d0 = _ss(s("14-06") - 0.2, s("14-06") + 0.3, t) * (1 - _ss(s("14-07") - 0.1, s("14-07") + 0.4, t))
+    d1 = _ss(s("14-08") - 0.1, s("14-08") + 0.4, t) * (1 - _ss(s("14-11") - 0.1, s("14-11") + 0.4, t))
+    d2 = _ss(s("14-12") - 0.1, s("14-12") + 0.4, t) * (1 - _ss(s("14-14") - 0.1, s("14-14") + 0.4, t))
+    return 0.5 * max(d0, d1, d2)
+
+
+def tokyo_glow(t):
+    """東京の橙の四角の明るさ。14-07「109万台」でぱっと明るく、14-05 はゆっくり明るくなったり暗くなったり"""
+    g = 1.0
+    if s("14-05") <= t < s("14-06"): g = 0.75 + 0.35 * math.sin((t - s("14-05")) * 2 * math.pi / 1.6)
+    tp = wp("14-07", "109万台") - 0.05
+    if tp <= t < tp + 1.2: g = 1.0 + 1.2 * (1 - (t - tp) / 1.2)
+    return g
+
+
+VIEW = None
+
+
+def view(t):
+    """ゆっくり寄る：(倍率, 画面のまん中にする地図の場所)。日本全体 → 14-05 で東京へ → 14-08 から日本全体へもどる"""
+    global VIEW
+    if VIEW is None:
+        tk = _load()["tokyo"]; c0 = (640.0, 330.0); ck = (tk[0], tk[1] - 20)
+        VIEW = [(PL.T_E0, 1.0, c0), (s("14-05"), 1.06, c0), (e("14-05") + 0.3, 1.5, ck), (e("14-07") + 0.3, 1.6, ck),
+                (s("14-08") + 1.5, 1.0, c0), (s("14-10"), 1.03, c0), (s("14-13"), 1.07, c0), (s("14-14"), 1.08, c0), (PL.T_E1 + 0.7, 1.0, c0)]
+    for (ta, za, ca), (tb, zb, cb) in zip(VIEW, VIEW[1:]):
+        if t < tb:
+            u = _ss(ta, tb, t); return za + (zb - za) * u, (ca[0] + (cb[0] - ca[0]) * u, ca[1] + (cb[1] - ca[1]) * u)
+    return VIEW[-1][1], VIEW[-1][2]
+
+
+def to_screen(t, p):
+    """地図の場所（1280×720 の地図の上）→ いまの画面の場所（寄っているので動く）"""
+    z, c = view(t)
+    return (640 + (p[0] - c[0]) * z, 360 + (p[1] - c[1]) * z)
+
+
+def compose(t, lv=None, tg=None, lg=0.0, dm=0.0):
+    J = _load()
+    lv = lights_level(t) if lv is None else lv
+    li = np.minimum(1.3, np.tensordot(lv, J["bins"], axes=1))[..., None]
+    img = J["base"] + li * LIGHT + J["land"] * lg * np.array((255, 205, 70), np.float32)
+    a, g = J["sq"]; tg = tokyo_glow(t) if tg is None else tg
+    img = img + (a[..., None] * np.array((255, 150, 50), np.float32) + g[..., None] * np.array((255, 120, 30), np.float32) * 1.6) * tg
+    img = img * (1 - dm)
+    return img
+
+
+def frame(t):
+    """E14 の 1 枚：地図＋町の明かり＋東京の四角。ゆっくり寄る。ふちを暗く（想像の場面）"""
+    J = _load()
+    img = np.clip(compose(t, lg=land_glow(t), dm=dim(t)), 0, 255).astype(np.uint8)
+    im = Image.fromarray(img)
+    z, c = view(t)
+    if abs(z - 1.0) > 1e-3 or abs(c[0] - 640) > 0.5 or abs(c[1] - 360) > 0.5:
+        w_, h_ = 1280 / z, 720 / z
+        im = im.transform((1280, 720), Image.EXTENT, (c[0] - w_ / 2, c[1] - h_ / 2, c[0] + w_ / 2, c[1] + h_ / 2), Image.BICUBIC, fillcolor=(8, 14, 34))
+    out = np.asarray(im, np.float32) * J["vig"]
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+
+
+def pip(t):
+    """14-16 の小窓：日本の夜の地図で、東京から外へ明かりがもどる（2 秒）"""
+    k = np.arange(NB, dtype=np.float32) / (NB - 1)
+    ton = PL.T_BACK5 + (1 - k) * 2.0
+    lv = np.clip((t - ton) / 0.3, 0, 1)
+    img = np.clip(compose(t, lv=lv, tg=1.0 - _ss(PL.T_OFF5, PL.T_OFF5 + 0.5, t)), 0, 255).astype(np.uint8)
+    im = Image.fromarray(img).crop((200, 10, 1010, 600))          # 日本の本州〜北海道・九州と、左上の沖縄の枠が入る所
+    return im
