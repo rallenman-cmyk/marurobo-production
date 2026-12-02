@@ -1086,12 +1086,15 @@ def _wave_glow(m, gain=2.6, base=0.0):
     b.inputs["Emission Color"].default_value = srgb("#FF9A3C"); nt.links.new(m3.outputs[0], b.inputs["Emission Strength"])
     far = 1500.0
     tn, dn = PL.LIGHT_NEAR
-    fac_keys(fr.outputs[0], [(-100.0, -20.0), (PL.T_LIGHT, 0.0), (PL.T_LIGHT + 0.6, 14.0), (PL.T_LIGHT + tn, dn)])   # まるロボの足もとから 0.6 秒で 14 m（手前の棚が順に）
+    fac_keys(fr.outputs[0], [(-100.0, -20.0), (PL.T_LIGHT, 0.0), (PL.T_LIGHT + 0.8, 10.0), (PL.T_LIGHT + tn, dn)])   # 3 回目の確認役：手前の棚が 0.25 秒で全部ついた → はじめの 0.8 秒で 10 m   # まるロボの足もとから 0.6 秒で 14 m（手前の棚が順に）
     fr.outputs[0].default_value = far; fr.outputs[0].keyframe_insert("default_value", frame=f(PL.T_LIGHT + tn + (far - dn) / PL.LIGHT_V))
     for fc in nt.animation_data.action.fcurves:
         if "wave_front" in fc.data_path:
             for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
-    fac_keys(on.outputs[0], [(-100.0, 1.0), (PL.T_OFF5 - 0.05, 1.0), (PL.T_OFF5 + 0.9, 0.0)])   # 2 回目の確認役：消える瞬間が 1 コマで見えなかった → 0.9 秒で
+    fac_keys(on.outputs[0], [(-100.0, 1.0), (PL.T_OFF5 + 0.05, 1.0), (PL.T_OFF5 + 0.6, 0.0)])   # 2 回目の確認役：消える瞬間が 1 コマ → 3 回目：なめらかな印では「ふう」の中まで残った → 着いてすぐ、0.55 秒でまっすぐ消す
+    for fc in nt.animation_data.action.fcurves:
+        if "wave_on" in fc.data_path:
+            for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
 
 
 NO_SOUND = []   # (音の種類, 始め, 終わり)：この間はその音を鳴らさない
@@ -1121,10 +1124,10 @@ def ch5(M, gl):
     # 確認役：昼の明るい空と床では、光が走るのが見えにくい・上からは床に見えた → 明かりがついている間は、空と日の光を暗くする（劇の照明を落とすように）
     wn = bpy.context.scene.world.node_tree.nodes.get("Background")
     suns = [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"]
-    for t_, v_ in ((-100.0, 1.0), (PL.T_LIGHT + 0.1, 1.0), (PL.T_LIGHT + 1.6, 0.12), (PL.T_OFF5 - 0.05, 0.12), (PL.T_OFF5 + 1.2, 1.0)):   # 2 回目の確認役：0.3 では空が明るい灰色のまま → 0.12
+    for t_, v_ in ((-100.0, 1.0), (s("14-02") - 0.1, 1.0), (PL.T_LIGHT - 0.2, 0.12), (PL.T_OFF5 + 0.05, 0.12), (PL.T_OFF5 + 0.9, 1.0)):   # 2 回目の確認役：0.3 では空が明るい灰色のまま → 0.12。3 回目：光がつく前から暗く（14-02 の頭から）
         if wn: wn.inputs["Strength"].default_value = 0.9 * v_; wn.inputs["Strength"].keyframe_insert("default_value", frame=f(t_))
         for o in suns: o.data.energy = 3.2 * v_; o.data.keyframe_insert("energy", frame=f(t_))
-    emit_set(gl, PL.T_LIGHT, 0.0); emit_set(gl, PL.T_LIGHT + 0.3, 1.8); emit_set(gl, PL.T_OFF5 - 0.05, 1.8); emit_set(gl, PL.T_OFF5 + 0.9, 0.0)
+    emit_set(gl, PL.T_LIGHT, 0.0); emit_set(gl, PL.T_LIGHT + 0.3, 1.8); emit_set(gl, PL.T_OFF5 + 0.05, 1.8); emit_set(gl, PL.T_OFF5 + 0.6, 0.0)
     ev(PL.T_LIGHT, "pipo", 0.25, ""); ev(PL.T_LIGHT + 0.1, "twinkle", 0.22, "")
     M.at(PL.T_LIGHT + 0.3, look=10); M.glow(PL.T_LIGHT + 0.2, 1.3)
     M.hops(PL.T_JOY5, n=2, height=0.08)
@@ -1142,7 +1145,7 @@ def ch5(M, gl):
     GAIN5.append(("beep_surprise", PL.T_SURP5 - 0.1, PL.T_SURP5 + 1.0, 0.45))   # 確認役：いちばん大きい電子音が声と重なった → 小さく
     M.hopto(PL.T_OFF5, (PL.P_AISLE[0], PL.P_AISLE[1], 0.0))
     ev(T_LEAVE5 + 0.05, "click", 0.35, "big_sw"); btn_set(gm, PL.T_OFF5, False)
-    ev(PL.T_OFF5 + 0.05, "stop", 0.25, "")
+    ev(PL.T_OFF5 + 0.1, "stop", 0.25, "")
     # ---- 14-16：ふう（ため息）
     M.sigh(PL.T_FUU); NO_SOUND.append(("sigh", PL.T_FUU - 0.3, PL.T_FUU + 2.5))   # 声の「ふう」と同じ所なので、ため息の電子音は鳴らさない（16本目の決まり）
 
@@ -1347,8 +1350,8 @@ CUTS = [
     # ---- 5章（絵コンテ表 ../絵コンテ_5章.md）。E14 は想像の場面（日本の夜の地図）で、3D を描かない（組み立ての道具が 2D で描く）
     ("F14a", b_floor, s("14-01"), C((PL.MC_X + 2.1, PL.P_AISLE[1] + 1.25, 0.55), (PL.MC_X + 0.55, PL.P_AISLE[1], 0.28), 28, (PL.MC_X + 2.0, PL.P_AISLE[1] + 1.2, 0.55)), "B"),   # 斜め前の低い所：まるロボ・せり上がるスイッチ・うしろの列。確認役：390px で 25px と小さい → 寄せる
     ("F14b", b_floor, s("14-02"), C((PL.MC_X - 1.8, PL.P_AISLE[1] + 1.0, 0.8), (PL.MC_X + 60.0, PL.P_AISLE[1] + 0.5, -3.0), 24, (PL.MC_X - 1.65, PL.P_AISLE[1] + 1.0, 0.8)), "B"),   # まるロボの肩ごし：通りの先へ光が走る。--track：近いと、まるロボの体が字幕の帯（y 560 より下）に入った → 離して下を向ける（proj で足もと y 540・頭 352）
-    ("F14c", b_floor, PL.T_JOY5 - 0.35, CA3([PL.T_UP5, PL.T_UP5 + 0.6, PL.T_E0 + 0.6], [(PL.MC_X + 2.4, PL.P_AISLE[1] + 0.9, 0.5), (PL.MC_X + 6.0, PL.AISLE_Y, 1.6), (PL.MC_X + 30.0, PL.AISLE_Y, 30.0)],
-                                                                   [(PL.P_BIG[0], PL.P_BIG[1], 0.3), (PL.P_BIG[0], PL.AISLE_Y, 0.4), (PL.MC_X - 80.0, PL.AISLE_Y, 0.0)], 26, 26), "B"),   # 2 回目の確認役：まるロボの頭の横と棚の間を低く抜けた → まず通りのまん中をうしろへ引き、通りの真上を上がる   # 確認役：跳ねる喜びが背中しか見えない → 前から跳ねる顔、そのまま光った列の上へ（通りの上。機械の外）
+    ("F14c", b_floor, PL.T_JOY5 - 0.35, CA3([PL.T_UP5, PL.T_UP5 + 0.55, PL.T_E0 + 0.6], [(PL.MC_X + 2.4, PL.P_AISLE[1] + 0.9, 0.5), (PL.MC_X + 6.0, PL.AISLE_Y, 4.2), (PL.MC_X + 22.0, PL.AISLE_Y, 20.0)],
+                                                                   [(PL.P_BIG[0], PL.P_BIG[1], 0.3), (PL.MC_X - 10.0, PL.AISLE_Y, 0.0), (PL.MC_X - 70.0, PL.AISLE_Y, 0.0)], 26, 26), "B"),   # 3 回目の確認役：低い所で棚の柱の間を通り、1 コマで真上へ飛んだ → 引きながら棚より上（4.2 m）へ、そこから同じ向きのままゆっくり上がる   # 2 回目の確認役：まるロボの頭の横と棚の間を低く抜けた → まず通りのまん中をうしろへ引き、通りの真上を上がる   # 確認役：跳ねる喜びが背中しか見えない → 前から跳ねる顔、そのまま光った列の上へ（通りの上。機械の外）
     ("E14", b_floor, PL.T_E0, C((0.0, 0.0, 50.0), (0.0, 0.0, 0.0), 30), "E"),   # 想像の場面（2D。描かない）
     ("P14m", b_floor, PL.T_E0 + 0.2, C((PL.P_BIG[0] + 1.3, PL.P_BIG[1] + 0.75, 0.5), (PL.P_BIG[0], PL.P_BIG[1], 0.33), 30), "B"),   # 小窓だけ：スイッチの上のまるロボの顔（想像の場面の間の反応）
     ("F15a", b_floor, PL.T_E1, C((PL.MC_X + 2.4, PL.P_AISLE[1] + 1.5, 0.6), (PL.MC_X + 0.4, PL.P_AISLE[1], 0.28), 28, (PL.MC_X + 1.75, PL.P_AISLE[1] + 1.05, 0.5), None, None, 7.5), "B"),   # 斜め前：あわてて降りる → ふう。確認役：ため息が小さく見えない → 14-16 へ向けてゆっくり寄る
