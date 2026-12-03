@@ -280,7 +280,7 @@ for p in P:
 sys.path.insert(0, os.path.join(HERE, "..", "bgm"))
 import bgm_bus
 SCST = {}
-for p in P: SCST.setdefault(T.L[p["no"]]["scene"], p["start"])
+for p in json.load(open(os.path.join(HERE, "..", "voice", "placement.json"), encoding="utf-8")): SCST.setdefault(T.L[p["no"]]["scene"], p["start"])   # 11本目 3章：範囲だけの文で作ると、範囲の外の曲の替わり目（S18）がなくて止まった → 全部の文から
 music = bgm_bus.make(T.END + 1, SCST, SR, W)[:N]
 g = np.where(on > 0, 10 ** (-6 / 20), 1.0).astype(np.float32)
 kk = int(0.4 * SR)   # 0.4 秒の移動平均（累積和で。np.convolve だと何十分もかかる）

@@ -60,6 +60,7 @@ def ev_list():
     add(wp("09-09", "長さ約60メートル") - 0.1, e("09-10") + 0.4, "ruler", dict(t_2s=wp("09-09", "約2秒") - 0.1, t_pool=wp("09-10", "25メートル") - 0.1))
     add(wp("10-04", "タンク") - 0.1, e("10-05") + 0.3, "tag", dict(text="タンク", pos=(330, 230), size=56, bg=YEL))   # 3 秒ごとの点検：上のまん中では入口の管の口に重なった → 左の壁
     add(PL.T_X_TANK, e("10-06") + 0.3, "ring", dict(obj="x_tank", r=150, col=YEL))
+    add(s("11-04") + 0.3, e("11-04") + 0.3, "arrow", dict(a="x_exit_in", b="x_exit_out", label="機体の外へ", col=WHITE))   # v1 のコメント「外に出てるのが分かりにくい」
     add(wp("11-06", "ウンチは") - 0.1, e("11-06") + 0.3, "ring", dict(obj="poo", r=70))
     add(wp("11-06", "上の出口") - 0.1, e("11-06") + 0.3, "ring", dict(obj="outlet", r=90))
     # ---- 3章（絵コンテ ../絵コンテ_3to5.md）
@@ -78,6 +79,8 @@ def ev_list():
     add(wp("14-06", "風船の") - 0.1, e("14-06") + 0.3, "balloon", dict(t_open=wp("14-06", "勢いよく") - 0.3))
     add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_route_in", dy=-150, size=48, bg=WHITE))
     add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=-40, dy=-120, size=48, bg=YEL))
+    add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "ring", dict(obj="x_poo_dot", r=40, col=YEL))   # 文ごとの点検：引きの絵ではウンチの印が小さい → 黄色い輪と札で追う
+    add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "tag", dict(text="ウンチ", obj="x_poo_dot", dy=-110, size=46, bg=WHITE))
     add(s("15-06") + 0.1, e("15-06") + 0.4, "tag", dict(text="空気が運ぶ", pos=(640, 90), size=56, bg=YEL))
     # ---- 4章
     add(s("16-02") + 0.2, e("16-02") + 0.3, "tag", dict(text="空気の音", pos=(640, 90), size=52, bg=WHITE))
@@ -136,6 +139,7 @@ def sfx_list():
     L.append((wp("09-05", "ゆっくり") - 0.1, "pop", 0.2)); L.append((s("09-06") - 0.05, "pop", 0.2))
     L.append((wp("09-09", "長さ約60メートル") - 0.1, "pop", 0.22)); L.append((wp("09-09", "約2秒") - 0.1, "pi", 0.22)); L.append((wp("09-10", "25メートル") - 0.1, "pop", 0.2))
     L.append((wp("10-04", "タンク") - 0.1, "pop", 0.25))
+    L.append((s("11-04") + 0.3, "pop", 0.2)); L.append((s("11-04") + 0.3, "swish", 0.25))
     L.append((PL.T_DOTS, "twinkle", 0.25)); L.append((PL.T_DOTS + 0.3, "pop", 0.2))                       # 3章：空気のつぶが出る・札
     L.append((wp("13-06", "4分の1") - 0.6, "pop", 0.2)); L.append((wp("13-09", "4分の3") - 0.6, "pop", 0.2))
     L.append((wp("13-08", "空気を") - 0.2, "swish", 0.25))
