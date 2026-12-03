@@ -942,12 +942,20 @@ def b_air(cl):
     obs = []
     for k in range(3):
         obs.append(dot_cloud("dots_in%d" % k, ins[k::3], 0.11, dm)); obs.append(dot_cloud("dots_out%d" % k, outs[k::3], 0.11, dm))   # 確認役：0.075 では引きの絵（45 m 先）で 1 点にもならなかった
-    alpha_set(dm, s("14-01") - 0.2, 1.0); alpha_set(dm, s("14-01") + 0.3, 0.3); alpha_set(dm, e("14-04") + 0.3, 0.3); alpha_set(dm, e("14-04") + 0.8, 1.0)   # 試しの絵：寄りの実験の絵では、板のつぶが大きく前に出て、管とまるロボが見えなかった → その間だけうすく
+    # 試しの絵：0.11 m のつぶは、実験の寄り（4 m 先）で大きな六角に見え、管とまるロボを埋めた → 寄りの間だけ、同じ並びの小さなつぶ（0.04 m）に入れかえる
+    T14a, T14b = s("14-01") - 0.25, s("14-05") + 0.15   # 寄りのカット（E14a は 14-01 の 0.1 秒前から、E14b は 14-05 の重ねまで）の全部
+    dms = alpha_mat("dots_s", "#FFFFFF", 0.7, emit=1.2)
+    for k in range(3):
+        o_ = dot_cloud("dots_s%d" % k, [p_ for p_ in ins[k::3] if p_.x < 2.0] + [p_ for p_ in outs[k::3] if -12 < p_.x < 2.0 and -6 < p_.z < 5], 0.04, dms)
+        vis(o_, T14a, T14b); jiggle(o_, T14a - 0.5, T14b + 0.5, ph=k * 1.1)
+    for o_ in obs: vis(o_, PL.T_DOTS - 0.05, None); hide_key(o_, T14a, True); hide_key(o_, T14b, False)
+    wn_ = bpy.data.materials.get("x_win")
+    if wn_: alpha_set(wn_, T14a, 0.7); alpha_set(wn_, T14a + 0.05, 0.0); alpha_set(wn_, T14b, 0.0); alpha_set(wn_, T14b + 0.05, 0.7)   # 寄りで窓が大きな紺の板に見えた   # 試しの絵：寄りの実験の絵では、板のつぶが大きく前に出て、管とまるロボが見えなかった → その間だけうすく
     if sk: alpha_set(sk, s("14-01") - 0.2, 0.18); alpha_set(sk, s("14-01") + 0.3, 0.1); alpha_set(sk, e("14-04") + 0.3, 0.1); alpha_set(sk, e("14-04") + 0.8, 0.18)
     bpy.ops.object.light_add(type='POINT', location=(PL.M_X[0] + 0.6, y + 1.2, 1.0)); lt_ = bpy.context.object; lt_.data.energy = 90; lt_.data.shadow_soft_size = 0.6
     vis(lt_, s("14-01") - 0.3, e("14-04") + 0.8)   # 確認役：皮のすぐ内（2.0 m）の明かりが、窓の列の白い光・13-02 の大きなにじみになった → 皮から離し、実験の間だけ点ける
     for k, o in enumerate(obs):
-        vis(o, PL.T_DOTS - 0.05, None); jiggle(o, PL.T_DOTS - 0.5, CLOCK.get("T1", PL.T_DOTS + 120) + 0.5, ph=k * 1.1)
+        jiggle(o, PL.T_DOTS - 0.5, CLOCK.get("T1", PL.T_DOTS + 120) + 0.5, ph=k * 1.1)
     for o in bpy.data.objects:
         if o.type == "MESH" and o.data.materials and o.data.materials[0].name.startswith("x_wing") and abs(o.dimensions.x - 3.2) < 0.05 and o.location.z < -0.5:
             vis(o, None, s("12-01") - 0.3)   # 確認役：エンジンが機体の下の灰色の四角いかたまりに見えた → 3章から消す（前半は同じ）
@@ -1208,7 +1216,7 @@ CUTS = [
     ("F13m", b_plane, s("13-07") - 0.3, C((2.0, 2.38, 0.80), (2.0, 1.4, 0.60), 35), "A"),   # 小窓：座席のまるロボ（窓の外から）。沈むと目が窓のふちで切れた → 少し下から
     ("X13f", b_air, s("13-08"), C((6.3, X + 45.0, 0.8), (6.3, X, 0.8), 30), "C"),
     ("X13h", b_air, s("13-09"), C((6.3, X + 45.0, 1.4), (6.3, X, 0.9), 30), "C"),
-    ("E14a", b_air, s("14-01") - 0.1, C((-4.7, X + 4.6, 0.1), (-4.8, X, -0.55), 28), "C"),   # 確認役：7 m 先ではまるロボが約 50px で目も見えず、管の外の端が字幕のすぐ上 → 4.6 m に寄り、管の口から外の出口までを画面のまん中に
+    ("E14a", b_air, s("14-01") - 0.1, C((-4.7, X + 3.9, 0.1), (-4.8, X, -0.4), 28), "C"),   # 確認役：7 m 先ではまるロボが約 50px で目も見えず、管の外の端が字幕のすぐ上 → 4.6 m に寄り、管の口から外の出口までを画面のまん中に
     ("E14b", b_air, s("14-04"), C((-4.2, X + 3.0, 1.3), (-4.75, X + 0.4, 0.1), 32), "C"),   # 確認役：低い角度で管の口が平たく、口がはっきり映らなかった → 上から見下ろし、口とまるロボを 1 枚に
     ("X14c", b_air, s("14-05"), C((6.3, X + 45.0, 0.2), (6.3, X, -0.2), 30), "C"),
     ("X14d", b_air, s("14-06"), C((6.3, X + 45.0, 0.2), (6.3, X, -0.2), 30), "C"),
