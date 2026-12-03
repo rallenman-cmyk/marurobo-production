@@ -287,7 +287,7 @@ def sfx_list():
     for t_ in (wp("19-05", "合図は") - 0.1, wp("19-06", "熱も") - 0.1, wp("19-07", "切れる") - 0.1): L.append((t_ + 0.1, "paper", 0.16))   # 札が裏返る
     L.append((PL.T_HOT7 + 0.1, "start", 0.12)); L.append((PL.T_FAST7, "pop", 0.2))   # 確認役 v8 の 24：熱の「ごおお」がない → 低いうなり
     L.append((wp("19-09", "小さくする") - 0.1, "pop", 0.16)); L.append((PL.T_FASTW7, "pi", 0.2))   # 確認役 v8 の 8：ピッは「速く」の声の頭
-    L.append((s("20-01") + 0.05, "zoom", 0.2))
+    L.append((PL.T_SKY7 - 0.25, "zoom", 0.15))   # 通しの聞き取り（v8）：声の頭に重なって「早送りで」が聞き取りにくい → 前の無音（881.61〜882.51）の中で、空へ替わりはじめる時に
     for t_ in PL.T_SH + [PL.T_VIRUS7]: L.append((t_, "pop", 0.18))
     L.append((wp("21-01", "この先") - 0.1, "pop", 0.18)); L.append((PL.T_ATOM7, "pop_many", 0.2))
     L.append((PL.T_NARROW7, "pop", 0.16)); L.append((PL.T_OFF7, "pop", 0.16)); L.append((PL.T_X7, "x_mark", 0.22))

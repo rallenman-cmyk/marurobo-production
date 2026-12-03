@@ -1583,15 +1583,15 @@ def ch7(M, gl, ph):
     for zl in range(4): cube(gm_, (0.0, 0.0, D_ * (0.7 + zl * 1.0)), (D_ * 0.4, D_ * 9.6, D_ * 0.3), parent=gate)
     for yl in range(-4, 5): cube(gm_, (0.0, yl * D_ * 1.1, D_ * 2.0), (D_ * 0.3, D_ * 0.25, D_ * 3.6), parent=gate)
     key(gate, "location", -100.0, (ax0, ay0, -D_ * 5.0), "CONSTANT"); key(gate, "location", PL.T_OFF7 - 0.05, (ax0, ay0, -D_ * 5.0)); key(gate, "location", PL.T_OFF7 + 0.35, (ax0, ay0, 0.0))   # 床からせり上がって閉まる
-    vis(gate, PL.T_OFF7 - 0.1, PL.T_ONE7)
-    ev(PL.T_OFF7 + 0.3, "gashan", 0.16, "gate7")
+    vis(gate, PL.T_OFF7 - 0.1, s("21-06") - 0.2)                    # flash_check：次の粒のカット（門のすぐそばのカメラ）の頭に、門の大写しが 0.1 秒映った → 替わる前に消す
+    # 通しの聞き取り（v8）：門の「ガシャン」が「オフ」の声に重なった → 鳴らさない（「オフ」の札の音だけ）
     track("gate7", gate, 0.03); track("gate7_top", gate, D_ * 4.6)
     lk = glow_obj_mat("leak7", "#FFD23A", 6.0)
     o = sphere(lk, (ax0 - 0.5, ay0, D_ * 1.6), 0.032, seg=12)       # 確認役 v8 の 10：ばらばらの点がかぎに見えた → 1 つをゆっくり（門の左から右へ、すりぬける）
     t_ = PL.T_LEAK7
     key(o, "location", t_, (ax0 - 0.42, ay0, D_ * 1.6), "LINEAR"); key(o, "location", t_ + 1.1, (ax0 - 0.06, ay0, D_ * 1.6), "LINEAR")
     key(o, "location", t_ + 1.9, (ax0 + 0.06, ay0, D_ * 1.6), "LINEAR"); key(o, "location", t_ + 3.0, (ax0 + 0.42, ay0, D_ * 1.6), "LINEAR")
-    vis(o, t_, t_ + 3.05)
+    vis(o, t_, min(t_ + 3.05, s("21-06") - 0.2))
     ev(t_ + 1.1, "buzz", 0.08, "neck7")
     # 21-06：粒 1 つだけ（まん中）が残り、ほかは消える
     one = neck[(0, 0, 1)]
