@@ -496,7 +496,6 @@ def b_plane(cl):
     Mw = MaruR((2.0, 0.2, 0.0), face=180.0, s=PL.M_S); track("maru_w", Mw.body, 0.06); track("maru_w_top", Mw.body, 0.09)
     Mw.jump(PL.T_SEAT_ON, PL.M_SEAT, apex=0.85)                 # 当たりの点検：2 回の小さい跳びでは、ひじかけを通り抜けた → 1 回で高く跳び越える
     Mw.at(PL.T_SEAT_ON + 0.3, face=180.0, look=-8)
-    Mw.walk(PL.T_SEAT_ON + 0.35, PL.T_SEAT_ON + 0.95, (PL.M_SEAT[0], 1.46, PL.M_SEAT[2]))   # 確認役：窓から離れて止まり「はりつきました」に見えない → 窓へ寄る（ひじかけ 1.62 の手前）
     Mw.at(s("03-03") + 0.2, look=-25)
     Mw.surprise(PL.T_GYO)
     Mw.at(PL.T_TURN4, face=270.0, look=0)                     # 振り返る：前（−x）へ 90 度だけ（半回転は 3 秒おくれる。カメラを斜め前に）
@@ -699,6 +698,7 @@ def b_xray(cl):
     cyl(om, (tx + 0.5, y - 0.7, tz + 0.95), 0.05, 1.4, rot=(R(90), 0, 0))
     track("x_tank", tank, 0.0); track("x_lav", lv, 0.0); track("x_pipe_mid", bw, -0.5)
     track("x_nose", empty((PL.FUS_X0 - 3.0, y, 1.0)), 0.0); track("x_tail", empty((PL.FUS_X1 + 5.5, y, 1.0)), 0.0)   # 09-09 の物さし（機体の前と後ろ）
+    track("x_front", empty((PL.FUS_X0 + 1.0, y, 1.0)), 0.0); track("x_back", empty((PL.FUS_X1 - 1.0, y, 1.0)), 0.0)   # 札「前」「後ろ」（物さしの印は機体の外で、09-02 の画面の外だった）
     # 光る順：09-02 管 → 10-06 タンク → 11-04 出口から外へ白い線 → 11-08 便器・管・タンクの順に
     emit_set(pmat, PL.T_X_PIPE0, 0.4); emit_set(pmat, PL.T_X_PIPE0 + 0.8, 5.0); emit_set(pmat, PL.T_X_PIPE1 + 1.0, 0.6)
     tm = tank.data.materials[0]
