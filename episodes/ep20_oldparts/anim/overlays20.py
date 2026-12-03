@@ -201,7 +201,7 @@ def ev_list():
     add(PL.T_X7 - 0.05, e("21-06") + 0.4, "x7", dict(obj="one7"))
     add(wp("21-07", "積み上げ") - 0.05, e("21-07") + 0.4, "tag", dict(text="積み上げる", pos=(330, 110), size=52, bg=TEAL, fg=WHITE))
     add(PL.T_ARR7, e("21-07") + 0.4, "tag", dict(text="並べ方を くふう", pos=(330, 205), size=52, bg=TEAL, fg=WHITE))
-    add(PL.T_STACK7[0] + 0.1, e("21-07") + 0.4, "tag", dict(text="スイッチの板", obj="plates7", dx=200, dy=-20, size=44, bg=WHITE))   # 5 回目：すべりこむ道の上 → 右   # 確認役 v8 の 11：板がスイッチと分からない
+    add(PL.T_STACK7[0] + 0.1, e("21-07") + 0.4, "tag", dict(text="スイッチの板", obj="plates7", dx=250, dy=-20, size=44, bg=WHITE))   # 5 回目：すべりこむ道の上 → 右   # 確認役 v8 の 11：板がスイッチと分からない
     add(wp("22-02", "東京の真ん中") - 0.1, e("22-02") + 0.4, "pip", dict(clip="G15a", src=PL.T_FIELD6 + 1.5, pos=(250, 190), w=420, tag=("東京の真ん中", ORANGE), tsize=44))   # 確認役 v8 の 12：灰色の四角は 20章の橙とつながらず、小さくて地図に見えない → 光る橙の四角（6章の空）を大きく
     add(wp("22-02", "まともに") - 0.1, e("22-02") + 0.4, "tag", dict(text="動かない", pos=(250, 470), size=52, bg=GREY, fg=WHITE))   # 一覧：小窓の札に重なった → 下へ
     add(wp("22-03", "持ち運ぶ") - 0.1, e("22-03") + 0.4, "tag", dict(text="持ち運ぶため", pos=(215, 140), size=50, bg=WHITE))   # 確認役 v8 の 2 回目 L：目・頭にふれた → 左へ
@@ -1429,7 +1429,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             dd.rectangle((x - 12, y - 6, x + 12, y + 6), fill=(47, 200, 186, al))
             r_ = 48 * k
             dd.line((x - r_, y - r_, x + r_, y + r_), fill=(226, 58, 48, al), width=7); dd.line((x - r_, y + r_, x + r_, y - r_), fill=(226, 58, 48, al), width=7)
-            spl, off = tag_sprite("もっと小さな スイッチ", 40, TEAL, WHITE); _paste(base, spl, x + 80, y + 78, k, a)   # 5 回目：粒にかかった → × の右下（上では「粒（原子）」の札に重なった）   # 確認役 3 回目 17：× の付いた物に名前がない
+            spl, off = tag_sprite("もっと小さな スイッチ", 40, TEAL, WHITE); _paste(base, spl, x + 120, y + 78, k, a)   # 5 回目：粒にかかった → × の右下（上では「粒（原子）」の札に重なった）   # 確認役 3 回目 17：× の付いた物に名前がない
         elif kind == "town7":                     # 22-04：スマホの画面に、空から見た町の橙の四角をうっすら（言い終わりにかけて）
             q = where(p["obj"], t)
             if q is None: continue

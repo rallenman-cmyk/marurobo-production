@@ -1446,7 +1446,7 @@ def ch7(M, gl, ph):
         ball = sphere(bm, (cxy1[0], cxy1[1], 0.07), 0.07, seg=16)   # 3 回目：390px で 15px・床に溶けた → 大きく明るく
         key(ball, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(ball, "scale", PL.T_LAND7 - 0.55, (0.001,) * 3); key(ball, "scale", PL.T_LAND7 - 0.4, (1, 1, 1))   # 四角が縮みきる所で玉に替わる（床の上で待つ）
         for t_, (x_, y_, z_) in ((PL.T_LAND7 - 0.55, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7 + 0.9, (PL.P7[0] + 0.33, PL.P7[1] + 0.3, 0.47)), (PL.T_IN7 - 0.6, (PL.P7[0] + 0.17, PL.P7[1] + 0.15, 0.56)), (PL.T_IN7, (PL.P7[0], PL.P7[1], 0.5))):
-            key(ball, "location", t_, (x_, y_, z_))
+            key(ball, "location", t_, (x_, y_, z_), "LINEAR")   # 確認役 6 回目：印の前後で遅くなり、0.6 秒止まって見えた → 同じ速さで
         key(ball, "scale", PL.T_IN7 - 0.1, (1, 1, 1)); key(ball, "scale", PL.T_IN7 + 0.05, (0.001,) * 3)
         vis(ball, None, PL.T_IN7 + 0.08)                         # 描いた絵：消す印だけを打ち、玉がはじめからずっと消えていた
         track("ball7", ball, 0.0)
@@ -1621,7 +1621,7 @@ def ch7(M, gl, ph):
         plane(tp_m, (0, 0, 0.0245), (0.19, 0.19), parent=pr)
         z1 = 0.03 * k2
         # 確認役 v8 の 11：空から落ちてくるように見えた → 横からすべりこんで、そっと置く（床の近く）
-        key(pr, "location", -100.0, (mx - 0.3, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.45, (mx - 0.75, my, z1 + 0.04)); key(pr, "location", t_ - 0.06, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")   # 5 回目：まん中でいきなり出た → 画面の外からすべりこむ
+        key(pr, "location", -100.0, (mx - 0.75, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.45, (mx - 0.75, my, z1 + 0.04)); key(pr, "location", t_ - 0.06, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")   # 5 回目：まん中でいきなり出た → 画面の外からすべりこむ
         vis(pr, t_ - 0.47, PL.T_SINK7 + 1.0)
         ev(t_, "koto", 0.3, "plates7")   # 組み立て：目じるしのない名前で、映っていないとされ鳴らなかった
         plates.append(pr)
