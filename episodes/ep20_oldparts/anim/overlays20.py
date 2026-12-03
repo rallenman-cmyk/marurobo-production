@@ -178,7 +178,7 @@ def ev_list():
     add(s("19-02") + 0.05, e("19-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL), tsize=40))
     F7 = (wp("19-05", "合図は") - 0.1, wp("19-06", "熱も") - 0.1, wp("19-07", "切れる") - 0.1)   # 裏返す時刻：遠い・熱い・切れる（言った文の、その言葉の時）
     add(wp("19-04", "3つのわけ") - 0.1, e("19-08") + 0.4, "flip7", dict(ts=F7, t_fast=PL.T_FAST7))
-    add(PL.T_SMALL7 - 0.05, e("19-05") + 0.4, "tag", dict(text="すぐとなり", obj="near7__c", dx=210, dy=0, size=48, bg=TEAL, fg=WHITE))   # 確認役 v8 の 2：札の下に小さなボタンが隠れた・左の札と同じ言葉 → ボタンの横に（上では奥の列の線に重なった）、間の言葉で
+    add(PL.T_SMALL7 + 0.55, e("19-05") + 0.4, "tag", dict(text="すぐとなり", obj="near7__c", dx=265, dy=0, size=48, bg=TEAL, fg=WHITE))   # 確認役 v8 の 2：札の下に小さなボタンが隠れた・左の札と同じ言葉 → ボタンの横に（上では奥の列の線に重なった）、間の言葉で
     add(s("19-05") + 0.7, e("19-05") + 0.4, "tag", dict(text="はなれている", obj="far7__c", dy=-120, size=48, bg=BLUE6, fg=WHITE))   # 確認役 v8 の 23：場面の替わる途中に出て、機械の中のまるロボの目に重なった → 替わり終わってから
     add(PL.T_HOT7, e("19-06") + 0.4, "heat7", dict(obj="tube7_top"))
     for t0_, t1_, dxn, dyn in ((s("19-06") + 0.7, s("19-07") - 0.05, 90, -80), (s("19-07") + 0.05, e("19-07") + 0.4, -230, 0)):   # 390px で見た：右上の小窓にふれた → 小窓・筒をよけて   # 確認役 v8 の 3：どちらが昔か今か分からない → 札。熱のゆらぎ（筒の上）・左の札・右上の小窓をよけて、筒の左下・点の横に
@@ -193,7 +193,7 @@ def ev_list():
     add(PL.T_BOX7 + 0.4, PL.T_LIMIT7 - 0.05, "tag", dict(text="今のスイッチの模型", obj="box7", dy=-105, size=46, bg=TEAL, fg=WHITE))   # 確認役 v8 の 16：青緑の箱が何か分からない
     add(PL.T_LIMIT7 - 0.05, e("21-02") + 0.4, "tag", dict(text="限界", obj="limit7_top", dy=-60, size=56, bg=RED, fg=WHITE))   # 確認役 v8 の 15：札は赤い線（壁）の上
     add(PL.T_ATOM7, e("21-03") + 0.4, "tag", dict(text="原子（とても小さな粒）", pos=(430, 150), size=50, bg=WHITE))
-    add(PL.T_ROW7 - 0.05, e("21-04") + 0.4, "span7", dict(a="row7_a", b="row7_b", t_end=PL.T_ROW7_1, text="粒 数十個ほど"))
+    add(wp("21-04", "数十個") - 0.05, e("21-04") + 0.4, "span7", dict(a="row7_a", b="row7_b", t_end=PL.T_ROW7_1, text="粒 数十個ほど"))   # 確認役 v8 の 2 回目 D：「数十個」の声の 1.2 秒前に出た → 声の頭で
     add(PL.T_NARROW7 - 0.05, PL.T_ROW7, "tag", dict(text="いちばん細い所", obj="neck7", dy=-120, size=50, bg=YEL))   # 確認役 v8 の 9：どこか分からない → 細い所を枠で光らせて札
     add(PL.T_OFF7, e("21-05") + 0.4, "tag", dict(text="オフ（閉じた門）", obj="gate7_top", dy=-70, size=48, bg=WHITE))   # 確認役 v8 の 10：灰色の棒が何か分からない → 閉じた門の形と札
     add(s("21-03") + 0.7, e("21-06") + 0.3, "pip", dict(clip="P21m", live=True, crop=PIP7_CROP, h=230, pos=(1150, 300)))   # 確認役 v8 の 10：97〜120 秒まるロボが出ない → 小窓
@@ -204,9 +204,11 @@ def ev_list():
     add(PL.T_STACK7[0] + 0.1, e("21-07") + 0.4, "tag", dict(text="スイッチの板", obj="plates7", dy=-95, size=44, bg=WHITE))   # 確認役 v8 の 11：板がスイッチと分からない
     add(s("22-02") + 0.05, e("22-02") + 0.4, "pip", dict(clip="G15a", src=PL.T_FIELD6 + 1.5, pos=(250, 190), w=420, tag=("東京の真ん中", ORANGE), tsize=44))   # 確認役 v8 の 12：灰色の四角は 20章の橙とつながらず、小さくて地図に見えない → 光る橙の四角（6章の空）を大きく
     add(wp("22-02", "まともに") - 0.1, e("22-02") + 0.4, "tag", dict(text="動かない", pos=(250, 470), size=52, bg=GREY, fg=WHITE))   # 一覧：小窓の札に重なった → 下へ
-    add(wp("22-03", "持ち運ぶ") - 0.1, e("22-03") + 0.4, "tag", dict(text="持ち運ぶため", pos=(300, 150), size=50, bg=WHITE))
-    add(wp("22-03", "速くする") - 0.1, e("22-03") + 0.4, "tag", dict(text="速くするため", pos=(300, 260), size=56, bg=YEL))
-    add(PL.T_TOWN7, PL.T_FADE7 + 1.6, "town7", dict(obj="phone7_scr", t0=PL.T_TOWN7, t1=PL.T_TOWN7 + 1.5))   # 確認役 v8 の 13：「町 1 つ分」と結びつく物がない → スマホに橙の四角（空から見た町）をうっすら
+    add(wp("22-03", "持ち運ぶ") - 0.1, e("22-03") + 0.4, "tag", dict(text="持ち運ぶため", pos=(215, 140), size=50, bg=WHITE))   # 確認役 v8 の 2 回目 L：目・頭にふれた → 左へ
+    add(wp("22-03", "速くする") - 0.1, e("22-03") + 0.4, "tag", dict(text="速くするため", pos=(215, 245), size=56, bg=YEL))
+    add(PL.T_TOWN7, PL.T_FADE7 + 1.6, "town7", dict(obj="phone7_scr", t0=PL.T_TOWN7, t1=PL.T_TOWN7 + 1.5, hw=34, hh=34))
+    add(s("20-06") + 0.8, PL.T_LAND7 - 0.6, "ring", dict(obj="tile7", r=46, col=(255, 154, 60), w=8))   # 確認役 v8 の 2 回目 K：白い画面に橙の点だけが 1.5 秒 → 縮む四角を輪で指す
+    add(PL.T_BRK7 + 0.25, e("19-07") + 0.4, "ring", dict(obj="tube7_mid", r=58, col=(226, 58, 48), w=8))   # 確認役 v8 の 2 回目 H：切れたことが灰色になるだけ → 6章と同じ赤い輪   # 確認役 v8 の 13：「町 1 つ分」と結びつく物がない → スマホに橙の四角（空から見た町）をうっすら
     add(PL.T_FADE7, T.END + 0.5, "fade7", dict(t0=PL.T_FADE7, t1=T.END))
     return E
 
@@ -1046,9 +1048,16 @@ def _icon7(kind):
     """20：右の図。前の形を左に薄く残し、右に今の形を小さく（確認役 v8 の 6：同じ大きさでは小さくなるのが見えない）。名前は別の札（図の下）"""
     key = ("sw7", kind)
     if key in _cache: return _cache[key]
-    i = ICON7.index(kind); prev = ICON7[i - 1] if i > 0 else None
+    i = ICON7.index(kind); prev = ICON7[i - 1] if i > 0 and kind not in ("sand", "virus") else None   # 確認役 v8 の 2 回目 B：「板 ▶ 砂つぶ」「見えない ▶ ウイルス」は、スイッチが砂・ウイルスになったと読めた → 比べる相手と今のスイッチを横に並べる
     def dr(d, W_, H_, ss, img):
         cy = H_ / 2 + 10 * ss
+        if kind in ("sand", "virus"):                  # 比べる相手（大きく）と、その横の今のスイッチ（点と輪）
+            _draw7(d, kind, 140 * ss, cy, ss)
+            x2 = 300 * ss; rr = (5 if kind == "sand" else 2.5) * ss
+            d.ellipse((x2 - rr, cy - rr, x2 + rr, cy + rr), fill=(18, 140, 130))
+            d.ellipse((x2 - 22 * ss, cy - 22 * ss, x2 + 22 * ss, cy + 22 * ss), outline=(18, 140, 130), width=int(4 * ss))
+            D.ctext(d, (x2, cy + 52 * ss), "今の", D.font(30 * ss), (18, 140, 130)); D.ctext(d, (x2, cy + 86 * ss), "スイッチ", D.font(30 * ss), (18, 140, 130))
+            return
         if prev is None:
             _draw7(d, kind, W_ / 2, cy, ss); return
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _draw7(ImageDraw.Draw(lay), prev, 95 * ss, cy, ss * 0.95)
@@ -1406,7 +1415,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             for tt, kk2 in ((PL.T_SH[0], "bean"), (PL.T_SH[1], "ic"), (PL.T_SH[2], "sand"), (PL.T_SH[3], "none"), (PL.T_VIRUS7, "virus")):
                 if t >= tt: kd = kk2; tch = tt
             kk = _pop(t, tch, t1)[0] if kd != "tube" else k
-            spr = _icon7(kd); _paste(base, spr[0], 1060 + spr[1][0] + spr[0].width / 2, 330 + spr[1][1] + spr[0].height / 2, kk, a)
+            spr = _icon7(kd); _paste(base, spr[0], 1060, 330, kk, a)   # 確認役 v8 の 2 回目 C：替わるたびに 1 コマ、まん中寄りに小さく出た → 図の場所を中心に大きくする
             spl, off = tag_sprite(NAMES7[kd], 50, YEL); _paste(base, spl, min(1060, 1265 - spl.width / 2), 500, kk, a)   # 確認役 v8 の 6：名前は図の下の大きな札
         elif kind == "span7":                     # 21-04：光る 1 列の両はしに矢印と「粒 数十個ほど」
             qa, qb = where(p["a"], t), where(p["b"], t)
@@ -1428,8 +1437,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = where(p["obj"], t)
             if q is None: continue
             u = min(1.0, max(0.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"]))) * a
-            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay); h_ = p.get("half", 120)
-            dd.rectangle((q[0] - h_, q[1] - h_, q[0] + h_, q[1] + h_), fill=(255, 154, 60, int(70 * u)), outline=(255, 154, 60, int(200 * u)), width=6)
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay); hw, hh = p.get("hw", 30), p.get("hh", 30)   # 確認役 v8 の 2 回目 A：スマホより大きな四角が目と足にかかった → スマホの画面の中に入る小さな四角（空から見た町の形）
+            dd.rectangle((q[0] - hw, q[1] - hh, q[0] + hw, q[1] + hh), fill=(255, 154, 60, int(110 * u)), outline=(255, 154, 60, int(230 * u)), width=4)
             base.alpha_composite(lay)
         elif kind == "fade7":                     # 動画の終わり：絵を暗く
             u = min(1.0, max(0.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"])))
