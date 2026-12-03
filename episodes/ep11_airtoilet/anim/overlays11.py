@@ -48,9 +48,13 @@ def ev_list():
     add(wp("06-04", "底の穴") - 0.1, e("06-04") + 0.3, "ring", dict(obj="hole", r=60))
     add(wp("06-05", "何が") - 0.1, e("06-05") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(wp("06-06", "あの少しの") - 0.1, e("06-06") + 0.4, "clockbar", dict(t_push=None, hi=(0.0, 2.0)))
+    add(PL.T_NEWPOO, e("06-07") + 0.3, "tag", dict(text="実験用のウンチ", pos=(880, 80), size=46, bg=WHITE))   # 確認役：流したはずのウンチがまた便器にあり「また？」と迷う → 札で
     # ---- 2章
     add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
     add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_nose", dx=150, dy=-80, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_tail", dx=-200, dy=-80, size=48, bg=YEL))
+    add(PL.T_BIG - 0.05, PL.T_BIG + 0.9, "speed", {})                                              # 確認役：「ビュンッ」で止まった管が映るだけ → 速さの線
     add(wp("09-05", "ゆっくり") - 0.1, s("09-06") - 0.05, "tag", dict(text="ゆっくり", pos=(150, 70), size=48, bg=WHITE))
     add(s("09-06") - 0.05, e("09-07") + 0.3, "tag", dict(text="本当の速さ", pos=(170, 70), size=48, bg=YEL))
     add(wp("09-09", "長さ約60メートル") - 0.1, e("09-10") + 0.4, "ruler", dict(t_2s=wp("09-09", "約2秒") - 0.1, t_pool=wp("09-10", "25メートル") - 0.1))
@@ -67,6 +71,7 @@ def sfx_list():
     L.append((e("04-06") + 0.1, "jaan", 0.3))                                       # 題の「ジャン」
     L.append((s("04-03") - 0.05, "flush_home", 0.18))                               # 家のトイレのザーッ（小さく）
     L.append((wp("01-04", "流すボタン") - 0.05, "pop", 0.2)); L.append((s("07-04") - 0.05, "pop", 0.2))   # 「流すボタン」の札
+    L.append((PL.T_NEWPOO, "pop", 0.2)); L.append((wp("09-02", "後ろの方") - 0.1, "pop", 0.2))   # 「実験用のウンチ」「前・後ろ」の札
     L.append((wp("09-05", "ゆっくり") - 0.1, "pop", 0.2)); L.append((s("09-06") - 0.05, "pop", 0.2))
     L.append((wp("09-09", "長さ約60メートル") - 0.1, "pop", 0.22)); L.append((wp("09-09", "約2秒") - 0.1, "pi", 0.22)); L.append((wp("09-10", "25メートル") - 0.1, "pop", 0.2))
     L.append((wp("10-04", "タンク") - 0.1, "pop", 0.25))
@@ -223,6 +228,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, spr, cx, cy, k, a)
         elif kind == "qmark":                     # 語り手の問いの「？」は画面のすみ（人物の頭に付けない）
             spr, off = bubble_sprite("?"); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
+        elif kind == "speed":                     # ビュンッ：まん中から外へ走る白い線（コマごとに場所を変える）
+            rnd = random.Random(int(t * 24))
+            for _ in range(34):
+                ang = rnd.uniform(0, 2 * math.pi); r0 = rnd.uniform(150, 330); r1 = r0 + rnd.uniform(180, 420)
+                x0_, y0_ = 640 + r0 * math.cos(ang), 330 + r0 * math.sin(ang) * 0.7; x1_, y1_ = 640 + r1 * math.cos(ang), 330 + r1 * math.sin(ang) * 0.7
+                d.line((x0_, y0_, x1_, y1_), fill=(255, 255, 255, int(220 * a)), width=rnd.choice((3, 4, 6)))
         elif kind == "ring":
             q = where(p["obj"], t)
             if q is None: continue
