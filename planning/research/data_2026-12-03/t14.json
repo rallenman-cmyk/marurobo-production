@@ -1,0 +1,6333 @@
+{
+ "fetched_at": "2026-12-03T16:07:50.776238+00:00",
+ "sort": null,
+ "queries": {
+  "自動販売機 中 どうなってる 仕組み": [
+   {
+    "id": "o1IecnR-zxY",
+    "title": "自動販売機の仕組みを、中身を切って全部見る｜缶が出てくるまでの3秒",
+    "channel": "しくみ検証ラボ",
+    "channel_id": "UCJiHa5ps7weB2hJq6fH723g",
+    "views": 332,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "5:31"
+   },
+   {
+    "id": "jg_7S3s0LiE",
+    "title": "THE MAKING　（２５７）自動販売機ができるまで",
+    "channel": "SCIENCE CHANNEL（JST）",
+    "channel_id": "UCHpFyLQgg4h9VZuFyby7RbQ",
+    "views": 175409,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "14:01"
+   },
+   {
+    "id": "BIGz2YqQpms",
+    "title": "【検証】自販機の中では何が起きているのか？【雑学】",
+    "channel": "物の中身図鑑",
+    "channel_id": "UCWxntqa0diwJaFif-a0MhOA",
+    "views": 51,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:14"
+   },
+   {
+    "id": "AtCJ_nH67LE",
+    "title": "自販機ってどうなってるの？補充するタイミングで開けてみました。",
+    "channel": "DIYゆうぞう工務店 with ゆうぞうゲームズ",
+    "channel_id": "UC9pfpNBL5xG6CNvRYcvMOjQ",
+    "views": 3441,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:59"
+   },
+   {
+    "id": "gBN77cOwVtM",
+    "title": "自販機の中身と仕組みを3Dで解説｜お金を入れてから缶が落ちるまで",
+    "channel": "なるほどしくみ",
+    "channel_id": "UC8uw26KCJTUEgJ4IGmFeT1g",
+    "views": 94,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "14:56"
+   },
+   {
+    "id": "jepKsHGRTLU",
+    "title": "早回しで見る自動販売機のつくり方",
+    "channel": "日本経済新聞",
+    "channel_id": "UCHL12woHGeiqAqLrK-pJe7g",
+    "views": 32337,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "1:15"
+   },
+   {
+    "id": "14RQ4xoxEoo",
+    "title": "【仕事密着】一度は見たことがある自動販売機の仕事の裏側を公開！【自販機】【正社員】【サントリービバレッジソリューション】【おしごと百花】",
+    "channel": "おしごと百花",
+    "channel_id": "UCY5_DJqG-4X9MPbK2SOjLCQ",
+    "views": 29081,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:39"
+   },
+   {
+    "id": "xpsbuiWuxOE",
+    "title": "カップ式自販機のコーヒーができるまでの行程",
+    "channel": "一般社団法人日本自動販売システム機械工業会",
+    "channel_id": "UC40Lwlg2YukZqRi7VPB7u1Q",
+    "views": 17866,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "1:01"
+   }
+  ],
+  "ATM 中 どうなってる お札 数える 仕組み": [
+   {
+    "id": "DkUJc25eYu4",
+    "title": "ATMは、なぜお金を数え間違えないのか？",
+    "channel": "さくらの暮らし解説",
+    "channel_id": "UC5_EDItZ2ipsfGBXmgk2k5g",
+    "views": 33,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "9:00"
+   },
+   {
+    "id": "c8JjT_JyWd8",
+    "title": "ATMの中身を3Dで見る|お札を数えて、見分けて、しまうまで",
+    "channel": "ROBUSTAF LAB",
+    "channel_id": "UCRYm3M4SdrENLc06GiEsgyg",
+    "views": 250,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "6:53"
+   },
+   {
+    "id": "Z6LsBpJI914",
+    "title": "入れたお札を、なぜそのまま次の人に出せる？ ATMを6段で組み上げる【機械の仕組み】",
+    "channel": "ハカセの調査ラボ",
+    "channel_id": "UCFWPkezEEw7g0-t07UaHeQA",
+    "views": 21,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "5:44"
+   }
+  ],
+  "自動改札機 中 仕組み 切符 どうなってる": [
+   {
+    "id": "jcooOByEz5U",
+    "title": "【運輸部人材育成センターに潜入！】改札機の仕組みや券売機の便利機能について解説しまっせ【Ｎティーチャー参戦！】",
+    "channel": "【公式】阪急電車ファン全員集合!",
+    "channel_id": "UCly6FCcclDVBobU3L41-wQQ",
+    "views": 71683,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "14:34"
+   },
+   {
+    "id": "KfXXDoRLjTk",
+    "title": "改札機に入れた切符は、中で何が起きているのか？｜裏返しでも、重ねても、最短0.6秒で出てくるしくみ",
+    "channel": "日常の裏側【3Dしくみ解説】",
+    "channel_id": "UCLa5-MFrYbOpkT1V8FzQ8-Q",
+    "views": 141,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "8:32"
+   },
+   {
+    "id": "J6XmIbB9uBU",
+    "title": "入れた切符は、自動改札の中をどう通る？｜見えないしくみ劇場",
+    "channel": "GENSYNTH",
+    "channel_id": "UCXwDUnKsC6HSHlAHVhn7syw",
+    "views": 30,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "5:10"
+   },
+   {
+    "id": "8v-Qexms_hc",
+    "title": "切符をナナメに入れても詰まらない理由！自動改札0.7秒の秘密【3D解説】",
+    "channel": "理解デザイン室",
+    "channel_id": "UCN5yKOmFG5UtpLnzjpKD8sg",
+    "views": 9,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "1:57"
+   },
+   {
+    "id": "Pv7XY-iwZMs",
+    "title": "京都鉄道博物館　自動改札機の仕組み解説",
+    "channel": "Yokokawa Rokusaburou",
+    "channel_id": "UCMAWxCpbDhVz9gTUtq1P0mQ",
+    "views": 2798,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:06"
+   },
+   {
+    "id": "yW-ejz0ZRX8",
+    "title": "自動改札は、なぜ切符を一瞬で返せるのか？【中で起きていること】",
+    "channel": "景色の仕組み【壮大な物理・科学の解説ch】",
+    "channel_id": "UC93Nze5y1DW4aVyMLE9X4tQ",
+    "views": 1819,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:01"
+   },
+   {
+    "id": "qt7UJE12a0k",
+    "title": "自動改札はなぜ歩きながら切符を判定できるのか？内部に隠された高速処理の仕組み",
+    "channel": "モノづくりの科学",
+    "channel_id": "UCl6e9kFkefFRWI3xEgVONKQ",
+    "views": 466,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "25:28"
+   },
+   {
+    "id": "VSPX9oihlPI",
+    "title": "透明改札機の中を通り抜けていく切符",
+    "channel": "GIGAZINE（ギガジン）",
+    "channel_id": "UCLG4GhUwi3kzjxyzRbndyNA",
+    "views": 44403,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "0:12"
+   },
+   {
+    "id": "pF3PPAk1eEM",
+    "title": "自動改札機の中で、切符は裏返っていた｜QRに変わる前の1枚の旅",
+    "channel": "フタのむこう側",
+    "channel_id": "UCbpw7unIuQXBbf7h2yIlvQg",
+    "views": 1144,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:00"
+   },
+   {
+    "id": "Ae4q8Ula4eo",
+    "title": "紙の切符、2027年に消えるって本当？｜改札機の中は\"小さな工場\"だった",
+    "channel": "ダンメン先生のしくみ教室",
+    "channel_id": "UCs18yxKOIE_7NtqeQJfZv7Q",
+    "views": 13,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "9:50"
+   },
+   {
+    "id": "98-YATwz9bQ",
+    "title": "#JR #駅 ＃JR東日本　 自動改札機 仕組み",
+    "channel": "Japan JPBR",
+    "channel_id": "UC8hxoo0PmeQP792hV4pb9Dw",
+    "views": 52524,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:59"
+   },
+   {
+    "id": "2MLcavGVhpY",
+    "title": "【現場から、】平成の記憶、“便利さ”追い求め「切符」３０年",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 1333475,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:59"
+   },
+   {
+    "id": "sfmwAvZuNvs",
+    "title": "【タモリさん】新・日本の最先端 自動改札機の最先端技術【ヨルタモリ】",
+    "channel": "ヨルタモリ切り抜きの樹 ― 懐かしいチャンネル別館",
+    "channel_id": "UCF2hwpL8-3zk5ONkMzttUNQ",
+    "views": 214866,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:04"
+   }
+  ],
+  "セルフレジ 仕組み 中 お金 数える": [
+   {
+    "id": "apJ7yOSRAE4",
+    "title": "[kiimilog]セミセルフレジを使って小銭からお札へと変えました",
+    "channel": "kiimilog",
+    "channel_id": "UCWrPdXUqZ1QnAFVMM_6Fxhg",
+    "views": 26800,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:34"
+   },
+   {
+    "id": "s-5vuJvIPfU",
+    "title": "セルフレジはどうやって「カゴごと」1秒で会計するのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 261,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "7:40"
+   },
+   {
+    "id": "i-BI4XFXBIA",
+    "title": "小銭大量に持って行ったら銀行の凄いマシーンに案内された",
+    "channel": "あさひ",
+    "channel_id": "UCUW72rEthyinm0kp5iG_Sow",
+    "views": 4630407,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:43"
+   },
+   {
+    "id": "CrQZx2Zey5A",
+    "title": "セルフレジの使い方を簡単解説！【1分でわかる】",
+    "channel": "TERAOKA セルフレジ Channel",
+    "channel_id": "UCgzqGIThIM9FqeVQpVIb9LA",
+    "views": 52876,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:55"
+   }
+  ],
+  "券売機 中 仕組み お釣り": [
+   {
+    "id": "dmsJK-kP_6g",
+    "title": "【鉄道検証動画】UT70形自動券売機で150円の乗車券を万札で買ったらお釣りと乗車券が出てくるまでに何秒かかるか検証してみる！",
+    "channel": "幽雷鉄道 本部 / Yūrai Railway Headquarters",
+    "channel_id": "UCJ3iWHEpNcOA-kj3WMpU7iQ",
+    "views": 1913,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "3:47"
+   },
+   {
+    "id": "FSlZc9_id9k",
+    "title": "【ゆっくり解説】券売機の秘密の裏側　どんな構造なのか現役車掌が全解説",
+    "channel": "運転士のひとりごと",
+    "channel_id": "UC-NlWv2OUgCQO7LZVZk5uzQ",
+    "views": 11893,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "6:24"
+   },
+   {
+    "id": "q625NeuXo8Y",
+    "title": "※釣銭機エラー【新潟市 中央区】ウオロク 関屋店 セルフレジ（現金で支払い）",
+    "channel": "おでかけチャンネル/Outing channel",
+    "channel_id": "UCz7fS3DD75-YzAlNHgpF5NQ",
+    "views": 110903,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:36"
+   }
+  ],
+  "コインロッカー 仕組み 中": [],
+  "両替機 お札 見分ける 仕組み": [
+   {
+    "id": "sMMchXg3r9U",
+    "title": "ATMは、お札をどうやって1枚ずつ見分ける？【動く模式図】",
+    "channel": "奇妙な実話図鑑",
+    "channel_id": "UCbLx3vfotobE4MGOEKVMzNg",
+    "views": 23,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:44"
+   },
+   {
+    "id": "TDv-8TlPFR8",
+    "title": "スリム両替機の識別機（ビルバリ）変更を受け付け開始いたしました。2024年のお札変更に対応してます。旧1000円札・新1000円札どちらも使うことができますよ！",
+    "channel": "電動工具のアトラス",
+    "channel_id": "UC1cluUjZGVuWLM1AOf9uhtg",
+    "views": 1820,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:36"
+   },
+   {
+    "id": "c8JjT_JyWd8",
+    "title": "ATMの中身を3Dで見る|お札を数えて、見分けて、しまうまで",
+    "channel": "ROBUSTAF LAB",
+    "channel_id": "UCRYm3M4SdrENLc06GiEsgyg",
+    "views": 250,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "6:53"
+   },
+   {
+    "id": "PJKeQPts3n0",
+    "title": "知っておいて損はない事＠ATMの裏技",
+    "channel": "黒柴豆太郎",
+    "channel_id": "UCw-7rwloKSSqitOqkF4eu_A",
+    "views": 7308368,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "0:58"
+   },
+   {
+    "id": "Nl3x1-OvLn0",
+    "title": "【銀行】両替機の使い方",
+    "channel": "ハレルヤチャンス ぬおーチャンネル",
+    "channel_id": "UC1TbliYgmnhYaGdxvb5ALdw",
+    "views": 99522,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:26"
+   },
+   {
+    "id": "BirbqO7lVpo",
+    "title": "両替機で1000円札を100円玉10枚に両替してみた！",
+    "channel": "つぶゆう",
+    "channel_id": "UC0JgtdFzFqKsS9mhkRCJQlQ",
+    "views": 36,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "0:26"
+   },
+   {
+    "id": "QUs5PijSJSk",
+    "title": "自動販売機はなぜ偽札を見抜けるのか？｜入口の奥で光と磁気が調べるしくみ",
+    "channel": "日常の裏側【3Dしくみ解説】",
+    "channel_id": "UCLa5-MFrYbOpkT1V8FzQ8-Q",
+    "views": 46,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:25"
+   },
+   {
+    "id": "HGkpjcCU83g",
+    "title": "【ドット絵】自販機はどうやってお金を見分ける?硬貨の通り道とニセモノ対策のしくみ",
+    "channel": "ドッとわかる しくみ図鑑",
+    "channel_id": "UCPhO1kqNPKKaV81vf9oxjJQ",
+    "views": 4,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "5:03"
+   },
+   {
+    "id": "hp9-JPbwcjg",
+    "title": "埼玉りそな銀行　グローリー両替機(EN-710)で5000円札両替",
+    "channel": "外出バスチャンネル",
+    "channel_id": "UCINhTRal5OHdxmef7lG1Tbw",
+    "views": 8944,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:00"
+   }
+  ],
+  "レジ お釣り 自動 仕組み 自動釣銭機": [
+   {
+    "id": "hfqYlczs8eo",
+    "title": "【レジ締め・会計ミスゼロへ】自動釣銭機とは｜会計からセミセルフ活用まで",
+    "channel": "はじめよう! スマレジ",
+    "channel_id": "UCKnm9MeWXQWcPbU_Z94ffgg",
+    "views": 8625,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:03"
+   },
+   {
+    "id": "JQe9kInr088",
+    "title": "ユビレジ×自動釣銭機連携：セミセルフレジの場合【クリニック篇】",
+    "channel": "株式会社ユビレジ",
+    "channel_id": "UC7hbKw6swW6a0-521-yjm_w",
+    "views": 374,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "0:38"
+   },
+   {
+    "id": "qITloVtZKjs",
+    "title": "イシダ POSレジシステム iSP-1210/i-Scanner1210/自動釣銭機 ECS-77",
+    "channel": "RecycleCenter Nagano (長野リサイクルセンター)",
+    "channel_id": "UCVNdpBR_0vUA5FqFpbbhF-Q",
+    "views": 252569,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "7:52"
+   },
+   {
+    "id": "5i4LHB0S8TM",
+    "title": "GLORY 自動釣銭機 RT300 RAD300 基本操作 #バイト ",
+    "channel": "松島くん",
+    "channel_id": "UCSTsUKEdRqg6oBPnmVgalXQ",
+    "views": 25655,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:29"
+   },
+   {
+    "id": "WOCzjaUlnVI",
+    "title": "会計・レジ締め業務をサポート！自動釣銭機連携のご紹介",
+    "channel": "MIC",
+    "channel_id": "UCQBmC_Y-jejKXtfJWJUW3Fg",
+    "views": 46441,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "0:59"
+   },
+   {
+    "id": "1VBoQHLGiJo",
+    "title": "自動釣銭機の掃除方法をご紹介｜グローリー製ＲＴ－３００・ＲＡＤー３００シリーズです",
+    "channel": "春日井流通マシン",
+    "channel_id": "UC33VFXXTgPVnZABvKRMVCyA",
+    "views": 26575,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:40"
+   },
+   {
+    "id": "Z9QOpt58Rx4",
+    "title": "自動釣銭機動画",
+    "channel": "PLUGRAM",
+    "channel_id": "UCY1QPcNj8qdu30GDqoHsQcw",
+    "views": 29913,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "0:32"
+   },
+   {
+    "id": "TJh9X84JOhc",
+    "title": "レジと自動釣銭機の基本的な使い方｜東芝テックＦＳｃｏｍｐａｓｓとグローリー製自動釣銭機ＲＴー３００・ＲＡＤー３００",
+    "channel": "春日井流通マシン",
+    "channel_id": "UC33VFXXTgPVnZABvKRMVCyA",
+    "views": 74862,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:56"
+   },
+   {
+    "id": "RkQddQBFXY4",
+    "title": "CASIO EZネットレジ＋自動釣銭機紹介動画",
+    "channel": "CASIO Japan",
+    "channel_id": "UCAaJ7xaKXPVTtPdnNKtUD1g",
+    "views": 4787,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:25"
+   },
+   {
+    "id": "q97xSUdBCFw",
+    "title": "GLORY自動釣銭機比較#バイト ",
+    "channel": "松島くん",
+    "channel_id": "UCSTsUKEdRqg6oBPnmVgalXQ",
+    "views": 1248,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:06"
+   },
+   {
+    "id": "vo5pixb-R7g",
+    "title": "【自動釣銭機300シリーズ①】グローリー300シリーズの自動釣銭機にいろんな国のお金入れてみた。",
+    "channel": "はじめよう! スマレジ",
+    "channel_id": "UCKnm9MeWXQWcPbU_Z94ffgg",
+    "views": 4462,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:58"
+   },
+   {
+    "id": "a1E4BOC7Co8",
+    "title": "フルセルフレジは2タイプ｜キャッシュレス専用／自動釣銭機付き【VIORAレジ】",
+    "channel": "Vioraレジ",
+    "channel_id": "UCABB5xp7LRySIelf90jIt1g",
+    "views": 20,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "0:37"
+   },
+   {
+    "id": "LPEwS_m2kbc",
+    "title": "セミセルフレジセット｜POS端末＋GLORY製自動釣銭機【VIORAレジ】",
+    "channel": "Vioraレジ",
+    "channel_id": "UCABB5xp7LRySIelf90jIt1g",
+    "views": 55,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "0:35"
+   },
+   {
+    "id": "IHZIlAUCN5Y",
+    "title": "店舗の現金管理をサポートするつり銭機 500シリーズ",
+    "channel": "グローリー公式チャンネル | GLORY Official Channel",
+    "channel_id": "UCsln8v3hrtnqSf3p9Oqki2g",
+    "views": 23041,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "1:08"
+   },
+   {
+    "id": "Fn-OziWaNU4",
+    "title": "【スマレジ】自動釣銭機の運用について（両替/精算/残置回収）",
+    "channel": "はじめよう! スマレジ",
+    "channel_id": "UCKnm9MeWXQWcPbU_Z94ffgg",
+    "views": 11997,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "7:08"
+   },
+   {
+    "id": "sdhKfpgHb5g",
+    "title": "富士電機の自動釣銭機を購入したので、通電確認と入出金！",
+    "channel": "T.K.E.Dマニア",
+    "channel_id": "UCFZ-RF2eSYW7G-A1vO0F1aw",
+    "views": 4838,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:11"
+   },
+   {
+    "id": "X0aE4nEF6-8",
+    "title": "グローリー自動釣銭機 RT-380RAD-380を購入しました",
+    "channel": "T.K.E.Dマニア",
+    "channel_id": "UCFZ-RF2eSYW7G-A1vO0F1aw",
+    "views": 329336,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "4:02"
+   },
+   {
+    "id": "p6ad--H4FjA",
+    "title": "自動釣銭機の入金・出金（金額・枚数を指定）｜GLORY 300シリーズ｜VIORA POS 使い方",
+    "channel": "Vioraレジ",
+    "channel_id": "UCABB5xp7LRySIelf90jIt1g",
+    "views": 60,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "2:18"
+   },
+   {
+    "id": "18bABKOuf9c",
+    "title": "【レジ】セミセルフ対応レジ",
+    "channel": "ウェブスペース",
+    "channel_id": "UCD2C-JODSqbiDLMPxd5-OfQ",
+    "views": 8754,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:43"
+   },
+   {
+    "id": "3fdOddWKV5k",
+    "title": "【セルフレジ×N300(自動釣銭機)】 開局前準備、お会計、精算後回収までの一連の操作方法【ブレイン/blayn】",
+    "channel": "ブレインレジお客様サポート【blayn】",
+    "channel_id": "UCnX5Q6DAP6SEVEvNIgOqdkA",
+    "views": 567,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "5:50"
+   }
+  ],
+  "スマホ 1台 昔 道具 何個分 全部 入っている": [],
+  "スマホ 登場 消えた もの 道具": [
+   {
+    "id": "mfzzgTZi1J8",
+    "title": "【ゆっくり解説】昔の携帯 vs 最新スマホ！伸びるアンテナが消えた本当の理由",
+    "channel": "AIってなんなん。ゆっくり解説",
+    "channel_id": "UCacYx9HdEduwiJI7NwVOAIA",
+    "views": 1416,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "14:54"
+   },
+   {
+    "id": "Dp_1trtj1rc",
+    "title": "【知ってた？】なぜスマホからアンテナが消えたのか？外から消えた衝撃の理由",
+    "channel": "身近なハテナ【解説ch】",
+    "channel_id": "UCJuWkcHm_fBSrqTecdyvQgQ",
+    "views": 800,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "5:56"
+   },
+   {
+    "id": "x03BKd-iyH8",
+    "title": "なぜワンセグはスマホから消えた？【ゆっくり解説】",
+    "channel": "【ゆっくり解説】消えた理由",
+    "channel_id": "UCMFdl7Hhy9NkW8uJEbZ7D0w",
+    "views": 1799,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "27:39"
+   },
+   {
+    "id": "5_d8MZiyGCA",
+    "title": "スマホから消えた写真を戻す・復活させる方法！Androidの使い方",
+    "channel": "スマホとアプリの教科書チャンネル",
+    "channel_id": "UCnoQ6kc6iJhXVRNbnZv2J9g",
+    "views": 22875,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:44"
+   },
+   {
+    "id": "g38bIQhqmHU",
+    "title": "【もしも】世界からスマホが突然消えたら…1年後はヤバすぎた",
+    "channel": "もしもノート",
+    "channel_id": "UC2GudqS3MWcx5SbWvtBH31w",
+    "views": 53,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "4:47"
+   },
+   {
+    "id": "n8G-jvzAlGo",
+    "title": "もしも世界からスマホが消えたら？消えた朝から1年後まで、時間を追ってシミュレーション",
+    "channel": "もしも研究所",
+    "channel_id": "UCVABsLCgd1dFZzZ0nyNZwsA",
+    "views": 2,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "9:29"
+   },
+   {
+    "id": "vu6-52sBAaM",
+    "title": "【アプリが消えた！】ホーム画面から消えたアプリを必ず見つける3つの方法",
+    "channel": "スマホの学校",
+    "channel_id": "UCIaQ74jNWiiAWVE0yLR6YOQ",
+    "views": 4006,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "6:09"
+   }
+  ],
+  "データ 寿命 何年 保存 HDD SSD DVD 消える": [
+   {
+    "id": "3Rf6tf32zM0",
+    "title": "HDDやSSDは長期保存に向かない？記録メディア寿命ランキングと1000年残す方法｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 7927,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "7:39"
+   },
+   {
+    "id": "hYzPP7iCFGs",
+    "title": "データの長期保存に適している記憶メディアは？　平均寿命は？DVD-Rに写真データ保存しといたら大丈夫でしょ？　それ〇〇〇です！",
+    "channel": "パソコン修理屋-亀さんの知っ得チャンネル",
+    "channel_id": "UCeXvdlp4PWALgiO--w-rCDQ",
+    "views": 9106,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:09"
+   },
+   {
+    "id": "Q7AXy1FelrQ",
+    "title": "データはどれに保存するのが正解？HDD・クラウド等のメリットとデメリットを解説｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 1941,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "4:44"
+   },
+   {
+    "id": "SQaLtCtMX_Q",
+    "title": "SSDの寿命はどれくらい？知らないと損する基礎知識と長持ちさせるコツ",
+    "channel": "C-BAmemo",
+    "channel_id": "UCu83NPOvfV8iOzPkxeqc1vA",
+    "views": 1992,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:09"
+   },
+   {
+    "id": "UVfa663vEpk",
+    "title": "HDDの寿命は何年？故障の前兆サインと長持ちさせる方法を徹底解説｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 5681,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "10:33"
+   },
+   {
+    "id": "6dxzerLG1Qw",
+    "title": "【注意喚起】電源を切ったSSDは徐々にデータを失う！長期保存の落とし穴とは",
+    "channel": "ゆるっとテックとーく! - 最新テック情報をゆるーくお届け",
+    "channel_id": "UCH3L4YHyyG9f7eZAlbUC43g",
+    "views": 9392,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:46"
+   },
+   {
+    "id": "MGkH1bbCZZI",
+    "title": "HDDの寿命は長い？解説します。",
+    "channel": "IT技術屋のボヤキ",
+    "channel_id": "UCB4rAdAoxcTqDg-Ew4PDW_Q",
+    "views": 2666,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:00"
+   },
+   {
+    "id": "pXQ2sn9Qhbw",
+    "title": "SSDとHDDの違い｜なぜ遅いHDDは消えない？結局どっちを買う？",
+    "channel": "ゼロイチ史",
+    "channel_id": "UC2gbht5rdD2gkKZvjhd3nyA",
+    "views": 14624,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "13:52"
+   },
+   {
+    "id": "7XnjQVg9H88",
+    "title": "SSDの寿命問題、無風で完全終了",
+    "channel": "PCニャー速報",
+    "channel_id": "UC0TzHhkV6l_p7a_oheaFVQg",
+    "views": 248299,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:13"
+   },
+   {
+    "id": "NourYxZ5umw",
+    "title": "【多分知らない】この数字が出たらSSDは危険｜パソコンの健康診断を無料でやる方法【Windows・Mac・HDD対応】",
+    "channel": "強い学校・強い会社",
+    "channel_id": "UCVhlEFZEwB6vlNo5yd9eWNw",
+    "views": 2956,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "11:33"
+   },
+   {
+    "id": "Ia26uxEbndk",
+    "title": "HDD vs SSD 2026年の結論！寿命とコスパの真実",
+    "channel": "あいてぃー時事ch",
+    "channel_id": "UCAr9UKQDBU6tIKRtD7MWdvg",
+    "views": 1692,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "4:10"
+   },
+   {
+    "id": "jqOQ6DlRaMc",
+    "title": "【コメント回答】外付けHDD?外付けSSD？どちらがいいですか？",
+    "channel": "パソコンやワイズチャンネル　【ITエンジニア・元外資系IT大手メーカー】",
+    "channel_id": "UC3j6aO7-jLja9Y182SCaiBA",
+    "views": 54342,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "21:57"
+   },
+   {
+    "id": "pFXcPEx4WGI",
+    "title": "【HDD故障率】34万台のデータで判明｜HDDが壊れる前に見直したいこと",
+    "channel": "パソコン修理屋の豆知識",
+    "channel_id": "UCKPZsaXTuIgEfzeKVFMpn7Q",
+    "views": 62882,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "14:03"
+   },
+   {
+    "id": "OrorR8wg0xs",
+    "title": "PCの処理速度に影響するSSDの寿命は何年？初心者でもわかりやすく解説！",
+    "channel": "@nifty プロバイダーチャンネル【公式】",
+    "channel_id": "UCiZTWtsMFBvfZ_SsQWjB2Hg",
+    "views": 102061,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "5:22"
+   }
+  ],
+  "デジタルデータ 1000年 保存 どうやって": [
+   {
+    "id": "kr5K3ixh1f4",
+    "title": "【Inter BEE 2020 出展動画】デジタルデータの長期保存方法 JIS Z 6019 とは",
+    "channel": "JEITAテープストレージ専門委員会",
+    "channel_id": "UC0yQ-44MqvtybUwstsqWyYA",
+    "views": 79,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:21"
+   },
+   {
+    "id": "3Rf6tf32zM0",
+    "title": "HDDやSSDは長期保存に向かない？記録メディア寿命ランキングと1000年残す方法｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 7927,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "7:39"
+   },
+   {
+    "id": "ItU3vXhXCAg",
+    "title": "デジタル資料の長期保存に関する基礎知識1―記録媒体の特性の違いや課題を理解する―",
+    "channel": "国立国会図書館公式チャンネル National Diet Library, Japan",
+    "channel_id": "UCHpDnv60i1LxOszXgBSE7DA",
+    "views": 1706,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "57:27"
+   },
+   {
+    "id": "hYzPP7iCFGs",
+    "title": "データの長期保存に適している記憶メディアは？　平均寿命は？DVD-Rに写真データ保存しといたら大丈夫でしょ？　それ〇〇〇です！",
+    "channel": "パソコン修理屋-亀さんの知っ得チャンネル",
+    "channel_id": "UCeXvdlp4PWALgiO--w-rCDQ",
+    "views": 9106,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:09"
+   },
+   {
+    "id": "SOHiQtoYB6E",
+    "title": "データ保存ストレージ 容量の変遷【1846〜2026年】",
+    "channel": "データは語る",
+    "channel_id": "UC-te6wlY2GiVOK9v54lXvCA",
+    "views": 435189,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "3:40"
+   },
+   {
+    "id": "Q7AXy1FelrQ",
+    "title": "データはどれに保存するのが正解？HDD・クラウド等のメリットとデメリットを解説｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 1941,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "4:44"
+   },
+   {
+    "id": "a4DL9kDNKwM",
+    "title": "【保存の限界】なぜ人類は記録を失い続けるのか？データ消失の真実【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 12594,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "36:55"
+   },
+   {
+    "id": "UPNw2BJ4Yg0",
+    "title": "1000年以上長持ちするDNAハードドライブの登場",
+    "channel": "Mohsin Insights ",
+    "channel_id": "UC-MQclc03gjp0d8rTjma1ng",
+    "views": 72,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "7:04"
+   },
+   {
+    "id": "v9SJVK7uyLQ",
+    "title": "【最強日立】データ革命！3億年保存する「新型ストレージ」の技術に世界が震撼した理由とは・・・",
+    "channel": "輝くジャパンテクノ",
+    "channel_id": "UCKimSog4Ut2tRCevfe-rERA",
+    "views": 557,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "26:17"
+   },
+   {
+    "id": "zYSiYnW5z9w",
+    "title": "長期保存データにもバックアップは必要？「保存してあるから大丈夫」ではない理由とは",
+    "channel": "株式会社ネクフル - Necfru Inc. ",
+    "channel_id": "UCMillV8HD5rNaoeCTbUS4Vg",
+    "views": 28,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "9:38"
+   },
+   {
+    "id": "HdKG_sKr-3s",
+    "title": "大切なデータを長期間保存するために【光学ドライブで長期保存　コスパ高い】",
+    "channel": "少しでも得しよう",
+    "channel_id": "UC-1sDHtoyl-hWpOZxc9EFEw",
+    "views": 173,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "10:05"
+   },
+   {
+    "id": "nA-HL6pvnBk",
+    "title": "【世界一やさしい】おすすめの写真動画データ管理術とデータ復旧ツール紹介 | SSD HDD iCloud NAS Recoverit",
+    "channel": "COM / ガジェット研究所",
+    "channel_id": "UCDc4ifGtrq28N3WcncYrcsg",
+    "views": 35119,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "20:24"
+   },
+   {
+    "id": "SVhPEta2uNs",
+    "title": "なぜ人類はデータをDNAに保存し始めたのか？半導体を超える生物のメモリ",
+    "channel": "この世界はバグってる",
+    "channel_id": "UCF-lFgQw6yPCsvZYKn-RLtQ",
+    "views": 549,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "7:04"
+   },
+   {
+    "id": "RbB8H2g9gGo",
+    "title": "【超朗報】データ革命！日立製作所が開発した「新型ストレージ」がとんでもないことに！【100層記録】【永久保存】【3億年】",
+    "channel": "NEX工業",
+    "channel_id": "UCf8arBDjvsjcoFyMVuB1YEg",
+    "views": 43565,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:27"
+   },
+   {
+    "id": "rawXs_40KT8",
+    "title": "デジタル記録媒体の変遷 紙テープから最新のSSDまで【ゆっくり解説】",
+    "channel": "よろずごと ゆっくり解説ch",
+    "channel_id": "UCEzMMSXw2PGOTeiRzREBFqg",
+    "views": 91105,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "17:45"
+   },
+   {
+    "id": "o9uUyzUUykE",
+    "title": "写真データの保存コストが限界です。SSD高騰でバックアップを考え直しました",
+    "channel": "Wataru Nishida 西田航",
+    "channel_id": "UCqGFPu-4jFeUR6pW-4qawDQ",
+    "views": 13763,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "17:47"
+   }
+  ],
+  "電波 届く 距離 比較 Bluetooth Wi-Fi 基地局": [
+   {
+    "id": "5yFfAj05RTA",
+    "title": "【ランキング1位！Wi-Fi中継機！】電波が弱い時は中継機！バッファローの無線LAN中継機　WEX-1166DHPL/N   wifi 無線LAN　ルーター インターネット　ワイファイ　レビュー",
+    "channel": "ガジェ丸 / iPhoneお得情報",
+    "channel_id": "UC-5ztjRXOCpOsJi0xMES52A",
+    "views": 191178,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:03"
+   },
+   {
+    "id": "4IscDw5Owr0",
+    "title": "ルーター2台でWi-Fiはこんなに変わるの？！自宅で実測！ZTE Sora BE3600 ProとAX3000を比較",
+    "channel": "シンきちのガジェット紹介",
+    "channel_id": "UCk0kVxH1A6dw4S888K43xhA",
+    "views": 25027,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "15:19"
+   },
+   {
+    "id": "bd1YJ3xpdys",
+    "title": "実は低スペックだった、、△注意△　バッファロー wifiルーター　WSR-5400XE6　レビュー",
+    "channel": "深掘りTV ",
+    "channel_id": "UCEWR3HlY7xg5LgIDD62HYMA",
+    "views": 114895,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:40"
+   },
+   {
+    "id": "GIdCkyOz_fw",
+    "title": "【電波の強さ】WiFiルーターの電波の飛ぶ距離について。海外製と比較して国産WiFiルーターの性能と強みとは？【電波の出力】",
+    "channel": "株式会社ワイディー",
+    "channel_id": "UCgO3cVAdqYh3nT5woxiPyDA",
+    "views": 10741,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:34"
+   },
+   {
+    "id": "R2Y_Zs0MTws",
+    "title": "【FA×無線通信】現場の無線がブチブチ切れる本当の理由！2.4GHz帯の混線とチャンネル設計",
+    "channel": "esb-system",
+    "channel_id": "UC1teKKSkM_Ol-vCayXjc5UQ",
+    "views": 170,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "13:33"
+   },
+   {
+    "id": "gdNKSXUVZas",
+    "title": "Wi-Fiの死角をゼロに！おすすめ中継機TOP5｜高速Wi-Fi 6＆コスパ最強モデルを徹底比較【2026年最新】",
+    "channel": "一円レビュー",
+    "channel_id": "UCqalg042FqONNnLkYTJSt7Q",
+    "views": 16595,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "6:09"
+   },
+   {
+    "id": "sC6RzXbLLn0",
+    "title": "ホームルーター4種を比較！回線と5G人口カバー率も詳しく解説",
+    "channel": "リアルネット技研",
+    "channel_id": "UCTQlUphDHHZznmJRAhQMB1A",
+    "views": 2570,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:08"
+   },
+   {
+    "id": "ttS6nNa0ylc",
+    "title": "【実機比較】Wi-Fiルーター買い換えると通信速度はどう変わる？Wi-Fi5→Wi-Fi7、メッシュ接続を試してみた",
+    "channel": "カカクTV by 価格ドットコム",
+    "channel_id": "UCI_mMTxs60gI8nLqbja8Drg",
+    "views": 34711,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:21"
+   },
+   {
+    "id": "aJ4GIz9dzXo",
+    "title": "名前が違うだけの同じ電波？WiFiとBluetoothのお話",
+    "channel": "ダブルユー",
+    "channel_id": "UCeeaTIawz0Id0TRWGI-Bnmw",
+    "views": 203,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:36"
+   },
+   {
+    "id": "VdrAzYQ7_Ew",
+    "title": "wifiルーター　中継専用機　・　スペックが低すぎてネットが遅い方続出！TP link バッファロー 深堀りTV",
+    "channel": "深掘りTV ",
+    "channel_id": "UCEWR3HlY7xg5LgIDD62HYMA",
+    "views": 78529,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "9:10"
+   },
+   {
+    "id": "N6XWhSM531w",
+    "title": "【Wi-Fiアクセスポイント】屋内AP間隔は10mが目安？屋外の基本距離とチャンネル設計の極意を徹底解説",
+    "channel": "電気設備のはてな",
+    "channel_id": "UCbczw-MnGYuKZWYLcdcpmFg",
+    "views": 129,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "8:28"
+   },
+   {
+    "id": "JK0aBHHp-pk",
+    "title": "2022年Wi-Fi、LTE、Bluetoothの違いとは？ネットに繋がる仕組みを初心者に解説",
+    "channel": "金子晃之",
+    "channel_id": "UCaxV7Sf7pdNjlahl6BtJBBw",
+    "views": 171020,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "19:44"
+   },
+   {
+    "id": "ne9y3aMv358",
+    "title": "バッファロー・NECも比較!Wi-Fiルーターおすすめランキング比較10選【2026年版】Wi-Fi 6・7を速度と電波で比較",
+    "channel": "もちすけの戯言",
+    "channel_id": "UCjDistCRU5XyWSBkeabMbZQ",
+    "views": 15248,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "9:05"
+   },
+   {
+    "id": "c7NMLHZwwF0",
+    "title": "最新版 結論これ！【Wi-Fiルーター】目的別おすすめ3選 選び方",
+    "channel": "まさとパパの家電チャンネル",
+    "channel_id": "UCcOh15aCCumRNsWHx-6zw7g",
+    "views": 86255,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "10:19"
+   },
+   {
+    "id": "2Z7rl5kg9v4",
+    "title": "【2026最新】wi-fiルーター おすすめTOP5！回線工事のプロが本音で徹底比較",
+    "channel": "テックセレクト",
+    "channel_id": "UCQLZVbrLOdbY9wFLnsAM3LA",
+    "views": 252,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "8:30"
+   },
+   {
+    "id": "mdJV4fCtHV4",
+    "title": "【これを見たら即解決！】最新版 Wi-Fiルーターの選び方！おすすめwifi  無線LAN バッファロー   WSR-1500AX2L   WSR-5400AX6P WSR3600BE4P　ドコモ光",
+    "channel": "ガジェ丸 / iPhoneお得情報",
+    "channel_id": "UC-5ztjRXOCpOsJi0xMES52A",
+    "views": 148478,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:04"
+   },
+   {
+    "id": "fjBmdPLDo3w",
+    "title": "Wi-Fiの電波が弱いときにつける中継器 vs メッシュWi-Fi　どちらがあなたに適している？メッシュWi-Fiがお勧めですが、中継器が安くて良い場合もあります",
+    "channel": "HONDA 街ネット研究部",
+    "channel_id": "UC97bk4a9Tb5T89GbWgLE4TA",
+    "views": 41490,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:14"
+   },
+   {
+    "id": "r_6uCeQRVTs",
+    "title": "Deco X50・BE25・BE65 V2はどれを選ぶ？回線と配線で決まるメッシュWi-Fi選び",
+    "channel": "ガジェットマスター・タコ",
+    "channel_id": "UCymjXnsaJ2u6G9P_QY3a_iQ",
+    "views": 1594,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:47"
+   },
+   {
+    "id": "I8BdCpaWzV0",
+    "title": "メッシュWi-Fiっていったい何？中継器と何が違う？メリット・デメリットを解説！",
+    "channel": "ネット回線アンバサダー",
+    "channel_id": "UCuMfQ0tD5_D-7Sn-6HlWI3Q",
+    "views": 47653,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:02"
+   }
+  ],
+  "サンタ 追跡 NORAD 仕組み": [
+   {
+    "id": "BoKhbjKTC_Y",
+    "title": "サンタが来るのはいつ？戦闘機も出動！リアルタイムで分かる「NORADの追跡ミッション」",
+    "channel": "市谷 陸 ミリタリーチャンネル",
+    "channel_id": "UC5XXgdwa-XCtBFTaWEKAsAA",
+    "views": 425,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "9:03"
+   },
+   {
+    "id": "2tntSUVFBEc",
+    "title": "サンタ追跡の秘密とは？NORADとグーグルの最新技術を徹底解説",
+    "channel": "ヤマト帰郷 日本の未来の図解",
+    "channel_id": "UCeA_10Yd-0HmhIUiGPNks8Q",
+    "views": 199,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "6:19"
+   },
+   {
+    "id": "gpKq6u2Jw0k",
+    "title": "NORADが恒例の「サンタの追跡作戦」（2020年12月25日）",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 558380,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:07"
+   },
+   {
+    "id": "Bayslg5duqM",
+    "title": "Xマス恒例サンタ追跡作戦 トランプ氏も電話で参加",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 97861,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "0:49"
+   },
+   {
+    "id": "BbH8iYiIti0",
+    "title": "【毎年追跡】サンタクロースに関する雑学　#shorts",
+    "channel": "雑学博士ミヤジマくん",
+    "channel_id": "UCZRY0qQI6ZPAHyvLxOnxZaw",
+    "views": 164722,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "0:43"
+   },
+   {
+    "id": "U-QbozGfds0",
+    "title": "60秒で分かるNORADのサンタ追跡｜北の空を見張る軍 #都市伝説 #shorts",
+    "channel": "未解明チャンネル【都市伝説】",
+    "channel_id": "UCz-W2VzDb842C6k6lSn5zWQ",
+    "views": 1094,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "1:01"
+   },
+   {
+    "id": "iGD7yYcmaGg",
+    "title": "NORAD サンタ追跡、なぜ軍の司令部がサンタを追うのか？",
+    "channel": "Wait, Why?",
+    "channel_id": "UCOHvjCXqa5r-QBWnVbPbMHA",
+    "views": 3,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "8:52"
+   },
+   {
+    "id": "8ajiRH9e_yI",
+    "title": "NORADのサンタ追跡 間違い電話から始まった70年の実話",
+    "channel": "感動アーカイブ",
+    "channel_id": "UCXqF-j78sJ3OPlrwUQMSCXg",
+    "views": 1073,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "0:55"
+   },
+   {
+    "id": "TkxfLdpGxgM",
+    "title": "NORADの「サンタ追跡作戦」、今年もスタート！🎅🎄",
+    "channel": "YenSanta",
+    "channel_id": "UCynm0Ezp3WCpyNzHPQWGMqA",
+    "views": 104,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:15"
+   },
+   {
+    "id": "3VDkgPYd7Ns",
+    "title": "【GPS?】軍が🎅を追跡する理由 #クリスマス #プレゼント #雑学",
+    "channel": "雑学もりもり",
+    "channel_id": "UCM8iMLzfMQYB0idw3SPAahA",
+    "views": 311,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "0:42"
+   },
+   {
+    "id": "PkGNhUCe5fE",
+    "title": "NORAD Santa Tracker 11PM Update",
+    "channel": "CBS New York",
+    "channel_id": "UCNZyLULUQBp5e9Q1cKtvk6Q",
+    "views": 591080,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:25"
+   },
+   {
+    "id": "CRV3QnTDwzk",
+    "title": "NORADのサンタ追跡",
+    "channel": "宇宙のすべての知識 プリンシピア",
+    "channel_id": "UC9iESz1KFaENfDvDcs6YpsA",
+    "views": 113,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "15:19"
+   },
+   {
+    "id": "DKoYEUzm3Eg",
+    "title": "How NORAD Started Tracking Santa (Not the Version You Know)",
+    "channel": "True Strange History",
+    "channel_id": "UCpc_YevoMQV3obXg0dimRfg",
+    "views": 73,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:08"
+   },
+   {
+    "id": "maT-RIDP_sc",
+    "title": "Why NORAD tracks Santa every Christmas Eve",
+    "channel": "embe",
+    "channel_id": "UCDWTeV1GpCszAK1rgHPB6BQ",
+    "views": 1987,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "1:08"
+   },
+   {
+    "id": "59mPHuc6b7E",
+    "title": "NORAD Tracking Santa? Here's How They Do It",
+    "channel": "A.I. INVESTIGATES",
+    "channel_id": "UCaDfWSyxjGeO6jPmvfcdoHA",
+    "views": 13,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "13:09"
+   },
+   {
+    "id": "XBpQnbMA6z8",
+    "title": "NORAD Santa Tracker 2026",
+    "channel": "Sonicboom363",
+    "channel_id": "UC6zon2RsdHnBmiXepMrVblA",
+    "views": 7066,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "1:11"
+   },
+   {
+    "id": "ebKHfYykOEs",
+    "title": "NORADはどうやってサンタを追跡するのか（短編）",
+    "channel": "Ryan McBeth",
+    "channel_id": "UC8URMa1fI4rlaLc-Lhev2fQ",
+    "views": 153789,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:38"
+   },
+   {
+    "id": "EkEG6VB1aXk",
+    "title": "AML Tracks Santa - 2026 NORAD Website Launch Stream",
+    "channel": "AML Tracks Santa & Easter Bunny",
+    "channel_id": "UCbFNT1KS6WmiN9HOEBAzU5w",
+    "views": 647,
+    "published": "2 日前 に配信済み",
+    "age_days": 2,
+    "length": "3:01:45"
+   }
+  ],
+  "イルミネーション LED プログラム 制御 仕組み": [
+   {
+    "id": "WB2mWjwcTSs",
+    "title": "【ESP32】イルミネーション＆インジケーター製作例　テープLEDの活用方法解説",
+    "channel": "まさやん",
+    "channel_id": "UCtZaPo15cki7797-SALhA1A",
+    "views": 1309,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:14"
+   },
+   {
+    "id": "T0HdX5sjDAo",
+    "title": "AC2芯制御 RGB LEDロープライト（チューブライト）20ｍ　ウェーブモード",
+    "channel": "イルミネーション販売 日研通商 動画チャンネル",
+    "channel_id": "UCGaV0ILS_nBDvTPu8LEXmow",
+    "views": 798,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:32"
+   },
+   {
+    "id": "fxZpRqbxHwA",
+    "title": "LEDの「光」の仕組み｜Panasonic",
+    "channel": "Channel Panasonic - Official",
+    "channel_id": "UCOcdBuUur7MiKPdHQUM_8IA",
+    "views": 142084,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "1:48"
+   },
+   {
+    "id": "AWvWwauUQwc",
+    "title": "【解説動画】LEDテープライトの仕組み解説【電気回路】",
+    "channel": "うどおの賃貸DIYライフ",
+    "channel_id": "UCwmws1z_CtzZ6fiSK58H74w",
+    "views": 60981,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "8:13"
+   },
+   {
+    "id": "ctVXlDkDvIQ",
+    "title": "Arduino　電子工作　LEDアナログ制御　　プログラム解説。",
+    "channel": "福島夢科学",
+    "channel_id": "UCZvo1RBNjP9mioJVEQmgksg",
+    "views": 233,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "3:05"
+   },
+   {
+    "id": "SzOJen84Agw",
+    "title": "簡単プログラミング！マイコンおじさんと色が変わるランプを作ろう",
+    "channel": "DigiKey日本公式チャンネル",
+    "channel_id": "UCc-7D4LcsxH2JP9TtylRuFQ",
+    "views": 6063,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "46:18"
+   },
+   {
+    "id": "MygpQI3ucQI",
+    "title": "計測制御プログラマー　防犯ライトの仕組み",
+    "channel": "ブレッドボード・カフェ",
+    "channel_id": "UCtq0vvZV122fQE6pFgq0qJg",
+    "views": 10,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:48"
+   },
+   {
+    "id": "It-DiOEp6VA",
+    "title": "まずは市販ライトをパソコンで操作するプログラム作ってみた【おうちライブハウス#１】",
+    "channel": "ゆたけもラボ",
+    "channel_id": "UCXrt__ydxlx-W4uev1c051g",
+    "views": 350,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "16:58"
+   },
+   {
+    "id": "vfWQiALh8ac",
+    "title": "青いLEDはノーベル賞もの!? イルミネーションのひみつ3つ｜もふまる大学",
+    "channel": "もふまる大学",
+    "channel_id": "UCYpVZkWfm7e9Dgf3nspUsyw",
+    "views": 7,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "9:04"
+   },
+   {
+    "id": "UQe3zSOkzNw",
+    "title": "LEDプログラムネットライト（TG5-6011）",
+    "channel": "POPGALLERY OnlineShop",
+    "channel_id": "UC_XDIEfJe_KNy1pGQxJAQuw",
+    "views": 293,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "0:48"
+   },
+   {
+    "id": "T66fPSnbb2k",
+    "title": "イルミネーションプログラミング（RoFReC教室）",
+    "channel": "RoFReCプログラミング教室",
+    "channel_id": "UCw0DmCHCKodCIn_o3JjgDEA",
+    "views": 122,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:44"
+   },
+   {
+    "id": "gE_5MRhrfQM",
+    "title": "【PFB #04.02】声で照明を操れ！オリジナルLEDライトシステム構築｜ESP32×MOSFET×Home AssistantFEB #04 02",
+    "channel": "Weekend Mod Lab",
+    "channel_id": "UCpetskyPbSVYhoHVRER0_ug",
+    "views": 377,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "12:53"
+   },
+   {
+    "id": "NTdtAUdPCZU",
+    "title": "【電子工作・マイコン】フルカラーLED イルミネーション【Lチカ シリーズ】",
+    "channel": "PICマイコンとプログラミング",
+    "channel_id": "UCDbQBub8RwKXwukMq4nJktw",
+    "views": 2750,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:39"
+   },
+   {
+    "id": "J5KWXrFe1_Q",
+    "title": "【クリスマス企画】LEDテープライトを光らせてクリスマスツリーを作ろう！【ESP32/LED/DIY/初心者】",
+    "channel": "DIY DOERAIMOOON",
+    "channel_id": "UCmMiial_to0sEagnPoYHSNA",
+    "views": 108,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "5:12"
+   },
+   {
+    "id": "2HUu1jwHRnc",
+    "title": "【ダイソー】LEDテープライト用の接続コネクターと電源ケーブルを紹介してます！  ダイソー  LEDテープライト  開封レビュー【コネクター】",
+    "channel": "NSRレビュー / ダイソー商品やガジェット、雑誌付録をレビュー",
+    "channel_id": "UCNEevM2chV8YyZalVn5KpDQ",
+    "views": 593346,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "12:26"
+   },
+   {
+    "id": "hrvrCFgvvmk",
+    "title": "EpicGear DeFiant LEDイルミネーション パターンプログラム",
+    "channel": "Jisaku Hibi",
+    "channel_id": "UC6OTi2hAj3jmM1uSwxvGbEg",
+    "views": 214,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "1:07"
+   },
+   {
+    "id": "4V8U9U7z0io",
+    "title": "肉じゃが夫婦の日常　－第14回　電子工作(ｲﾙﾐﾈｰｼｮﾝ編) マイコンによるLED点滅制御－ | #14 Electronics(Illumination) LED control by micom",
+    "channel": "肉じゃが夫婦 NikuJyaga",
+    "channel_id": "UCsIHdBF_9UW7DEhU73cjXiQ",
+    "views": 100,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:44"
+   }
+  ],
+  "年越し あけおめ つながらない なぜ 通信": [
+   {
+    "id": "acXXV9cR6jQ",
+    "title": "【今すぐオフ】LINEの青文字はまだ危険…12月から急増、iPhoneもAndroidもここがオンだと押さなくても不正接続で高額請求に？今すぐ確認を！",
+    "channel": "まどかのスマホ診断室",
+    "channel_id": "UCTxLXOpCMIE8B1Mkrtaxx2w",
+    "views": 808,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "18:00"
+   },
+   {
+    "id": "lv2PaQz-DyQ",
+    "title": "【LINE】「11月30日から使えなくなる」という嘘に騙されないで！設定を変える前に見てください",
+    "channel": "埼玉スマホ教室",
+    "channel_id": "UCKeSbR4kQK4RAPsrLVKJjCQ",
+    "views": 116971,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "17:42"
+   },
+   {
+    "id": "R3DVP8I8TXM",
+    "title": "【LINEヤフー】AIや人の目で誹謗中傷など削除  “投稿監視”拠点を初公開",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 2666,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "1:02"
+   },
+   {
+    "id": "lJnZSl1Aj1E",
+    "title": "【iPhoneもAndroidも】家のWi-Fiでも、ここが12月から勝手にオンになってると毎月の通信料が倍に？今すぐオフに！",
+    "channel": "まどかのスマホ診断室",
+    "channel_id": "UCTxLXOpCMIE8B1Mkrtaxx2w",
+    "views": 1165362,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "21:47"
+   },
+   {
+    "id": "bFRp1QunxlU",
+    "title": "【西野亮廣】LINEで繋がりすぎてしまった時代の「お正月の挨拶」、ぶっちゃけ全員苦しんでない？",
+    "channel": "西野亮廣ラジオ-Akihiro Nishino Radio-",
+    "channel_id": "UC5iR-oDx4P7j1kOz-bV7sEg",
+    "views": 2132,
+    "published": "18 時間前",
+    "age_days": 0,
+    "length": "36:39"
+   }
+  ],
+  "紅白 視聴者投票 仕組み データ放送": [
+   {
+    "id": "V-ofmtmkULw",
+    "title": "紅白歌合戦 歴史 なぜ大みそかなのか — 1945年のラジオ番組から視聴率81.4%の夜まで",
+    "channel": "騙されるな日本人",
+    "channel_id": "UC8Y_6lyn6QIh68lhRXUWcHQ",
+    "views": 78,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "19:56"
+   },
+   {
+    "id": "wCJ5qwwFqmM",
+    "title": "今週もあの番組を… 洋一さんはTBSキラー‼ / 一番受信料を出してくれてる高齢者を切り捨てるNHKの紅白歌合戦 対抗はテレ東の番組【マンデーバスターズ】581 Vol.3 / 20261130",
+    "channel": "マンデーバスターズ",
+    "channel_id": "UClcwehdywroHVXkROaPetrw",
+    "views": 92569,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "12:32"
+   },
+   {
+    "id": "QDDBGBTdkjQ",
+    "title": "【紅白の出場歌手・視聴者との距離】今年の紅白、あなたは何組知っていますか？「国民的番組」とお茶の間の距離",
+    "channel": "NHKを考えるチャンネル",
+    "channel_id": "UCEUtg9kHfq93pej6ltD0PKQ",
+    "views": 3,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "7:10"
+   },
+   {
+    "id": "XHZ1LVc6mjg",
+    "title": "【紅白】新たな審査方法導入…視聴者・会場・ゲストの3ポイント制",
+    "channel": "surpha",
+    "channel_id": "UCJPlpWyd1XYuurlN-hRbCcw",
+    "views": 49,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "4:14"
+   },
+   {
+    "id": "XdEa2hfO5-E",
+    "title": "紅白歌合戦ってなに?あらためて解説、始まりはラジオ!歴史としくみをやさしく解説【ニュースで学ぶ】",
+    "channel": "メガボメガボ",
+    "channel_id": "UCjvk08C8fz_40UPpfwbsCcA",
+    "views": 3,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "2:20"
+   },
+   {
+    "id": "1vv7ftgwsY4",
+    "title": "紅白の出場者はどう決まる？人気だけじゃない選考の裏側",
+    "channel": "雑学スクラップ",
+    "channel_id": "UC-7tNQhCh1ZFdd0vO88B_-Q",
+    "views": 15,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:16"
+   },
+   {
+    "id": "zjIGwNSFJ7g",
+    "title": "ＡＫＢ紅白選抜　指原の牙城を崩す新センター現れるか",
+    "channel": "コムギチャンネル",
+    "channel_id": "UCoAg5xdjANIvtprjpaT7uCw",
+    "views": 411,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "1:48"
+   },
+   {
+    "id": "9GEsP5MLlsk",
+    "title": "NHK紅白、観覧倍率約200倍に",
+    "channel": "エンタメNEWS",
+    "channel_id": "UCm1YAiKkyIdsGtNsED89INw",
+    "views": 1419,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "1:01"
+   },
+   {
+    "id": "z1kCz5XTuak",
+    "title": "第56回NHK紅白歌合戦",
+    "channel": "宇宙のすべての知識 プリンシピア",
+    "channel_id": "UC9iESz1KFaENfDvDcs6YpsA",
+    "views": 317,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:41"
+   },
+   {
+    "id": "eUSZV9hnxbQ",
+    "title": "【紅白2026】なぜ「今年は紅白を見ない」が増えている？NHKが明かした選考の3つの基準と視聴者の本音",
+    "channel": "J-POP速報ステーション",
+    "channel_id": "UCeIfom3a2ICKwhbPK0KgCVQ",
+    "views": 166,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "3:57"
+   },
+   {
+    "id": "bn0qsRZYeu8",
+    "title": "今日13時、紅白発表！＝LOVEは呼ばれる？｜第77回NHK紅白歌合戦 発表直前",
+    "channel": "あたらしい法律情報_弁護士:渡邉雅之",
+    "channel_id": "UCFrR7Ch7FnVFvw9ckbjR5ag",
+    "views": 522,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "7:43"
+   },
+   {
+    "id": "S8Gnl51lLU8",
+    "title": "【紅白2026】不公平すぎる…選考に失望、今年は紅白を見ません｜真田ナオキ・辰巳ゆうと出場ならず？視聴者の声",
+    "channel": "エンタメ速報JP",
+    "channel_id": "UCsTgsMRLvMS_Db3MG7G-9SQ",
+    "views": 7678,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:14"
+   },
+   {
+    "id": "j5ywAzuerLQ",
+    "title": "【㊗️】第77回 NHK紅白歌合戦 [初]出場決定の瞬間！【CUTIE STREET / きゅーすと】",
+    "channel": "CUTIE STREET",
+    "channel_id": "UCEz-AFAg3EUKsxraad1puQA",
+    "views": 788405,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "22:21"
+   },
+   {
+    "id": "L-1-hpwUGmA",
+    "title": "紅白に異変！白組から演歌歌手ゼロ…NHK会長が語った選考の真相とは？#NHK紅白歌合戦 #紅白歌合戦2026 #第77回紅白歌合戦 #NHK #井上樹彦 ",
+    "channel": "S.A.D",
+    "channel_id": "UChBYAAKoUfsJHg7JubZgyUw",
+    "views": 5919,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "4:00"
+   },
+   {
+    "id": "GHdhl8biW7I",
+    "title": "12月の音楽特番完全ガイド！FNS・紅白・CDTVの日程まとめ",
+    "channel": "日本エンタメ — Japan Entertainment",
+    "channel_id": "UCXOokW8gzzpWC_bDXY9cN-g",
+    "views": 49,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "7:00"
+   },
+   {
+    "id": "CUvyrgwI8G4",
+    "title": "【決定紅白歌合戦出場者】【12:00より同時視聴会ライブ】一緒に見よう!!紅白歌合戦出場者発表",
+    "channel": "Vibe Asia | 日本発ボーイズグループを熱く語るチャンネル",
+    "channel_id": "UC0buahsKioeiWONlRmCOHCA",
+    "views": 60192,
+    "published": "2 週間前 に配信済み",
+    "age_days": 14,
+    "length": "2:29:57"
+   },
+   {
+    "id": "LglxmieJSMw",
+    "title": "【紅白2026】出場者はどう決まる？NHKが公表した3つの選考基準と“見えない部分”",
+    "channel": "余響帖",
+    "channel_id": "UCzOe5d7sbti-cTI8DX8aRqg",
+    "views": 21,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:53"
+   }
+  ],
+  "初売り サイト つながらない アクセス集中 なぜ": [
+   {
+    "id": "yFDPm9wcX8M",
+    "title": "春節セールの戦い　アクセス集中でサイトダウン",
+    "channel": "TBCs-StgLib",
+    "channel_id": "UCTjkZlzXrk8xUeokOS-vo9w",
+    "views": 0,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "0:42"
+   },
+   {
+    "id": "TB7DPDto5Co",
+    "title": "春節セールの戦い　アクセス集中でサイトダウン",
+    "channel": "牛蔵先生",
+    "channel_id": "UCZhuv6GR2Pzu1OmMumJvdEA",
+    "views": 33,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "1:21"
+   },
+   {
+    "id": "NGmwaEagWcI",
+    "title": "【速報】JAL公式サイトが不具合　“タイムセール”でアクセス集中(2023年3月9日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 3279,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:41"
+   },
+   {
+    "id": "KUzrYD5GAqw",
+    "title": "なぜ人気チケットの予約は、何時間もつながらないのか",
+    "channel": "システムの言い分",
+    "channel_id": "UC6UXeo7tXDiKqmuw2ZWg8Nw",
+    "views": 2,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "6:56"
+   },
+   {
+    "id": "MNwzUUhUTio",
+    "title": "なぜアクセス集中でサーバーは落ちるのか【ゆっくり解説】",
+    "channel": "ゆっくりIT解説",
+    "channel_id": "UCa7blfH744ZRbM9TgjtjfDw",
+    "views": 5665,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "27:37"
+   },
+   {
+    "id": "PZf3M-a0xg8",
+    "title": "ｱｸｾｽ集中でｻｲﾄﾀﾞｳﾝ  8,374点　春節ｾｰﾙの戦い　#にゃんこ大戦争 ",
+    "channel": "にゃんこ総研",
+    "channel_id": "UCxRUUncVJLD0ScTZeO-ltLg",
+    "views": 52,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "1:33"
+   },
+   {
+    "id": "ylShtCILdK8",
+    "title": "日本航空JAL国内線 アクセス集中でキャンペーン中止も 接続トラブル解消",
+    "channel": "NOFOTO",
+    "channel_id": "UCbiUqgH4jsLU0QZ9vR7z1cA",
+    "views": 20,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:34"
+   },
+   {
+    "id": "5pLo2AycgYk",
+    "title": "「えきねっと」タイムセール、後半の発売が延期に　アクセス集中を受け変更",
+    "channel": "Japan news24",
+    "channel_id": "UC4BM0p-w0dkuJMJsRDRfKww",
+    "views": 12,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:49"
+   },
+   {
+    "id": "Yb1GpoSOkvM",
+    "title": "にゃんこ大戦争 春節セールの戦い2-4 アクセス集中でサイトダウン",
+    "channel": "萬事屋小埋",
+    "channel_id": "UCPhjAGbO5buPKNauCTuNgbQ",
+    "views": 111,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:02"
+   },
+   {
+    "id": "qaH0MU6Qus8",
+    "title": "【超かんたん】サイトにアクセスできない時の即効対処法【windows】",
+    "channel": "あかつきパソコン大学",
+    "channel_id": "UCIMkbieG05MGCEPVPcv8DqQ",
+    "views": 21186,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:19"
+   },
+   {
+    "id": "w3SrBV-lh0U",
+    "title": "【今すぐオフ】iPhoneの新しい規約を無視しても12月から自動で同意…12月4日までにコレしてないとAIで携帯代が超高額に。今すぐ確認を！",
+    "channel": "元スマホショップ店員のみずき",
+    "channel_id": "UC3UOKGQ6X8LquakOK3Yr5Aw",
+    "views": 20201,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "18:27"
+   },
+   {
+    "id": "DWzfyPadK-g",
+    "title": "【年末商戦】アプリで解決？アクセス集中・転売問題をどう乗り切るか＜音声解説＞",
+    "channel": "コマースピック - EC・ネット通販を中心とした物販ビジネス専門メディア",
+    "channel_id": "UC8a_UlNlTpYUrCinohhZSrw",
+    "views": 0,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "15:59"
+   },
+   {
+    "id": "Ec_pBI0D9-A",
+    "title": "GoogleとYouTube,facebook,Twitter以外にインターネットが繋がらない時の原因と対処方法。サイトが閲覧できない場合は接続方法を確認しよう【初心者向けパソコン教室PC部】",
+    "channel": "初心者向けパソコン教室【PC部】",
+    "channel_id": "UCNFA06BiOwfANUtCVmigLBg",
+    "views": 261371,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "6:27"
+   },
+   {
+    "id": "KP-pf1_x27A",
+    "title": "「えきねっと」タイムセール、後半の発売が延期に　アクセス集中を受け変更",
+    "channel": "Usman Khan",
+    "channel_id": "UC1O21UfzWCF0Qf1KQsZzG-w",
+    "views": 5,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:53"
+   }
+  ],
+  "蛍光灯 2027年 製造終了 なぜ LED": [
+   {
+    "id": "7KCuUmUnaNU",
+    "title": "「2027年問題」蛍光灯の製造終了迫る...照明器具のLED化が急務に 公共施設の取り換えを官民連携の新手法「ローカルPFI」で加速へ=静岡",
+    "channel": "SBSnews6",
+    "channel_id": "UCOLVB0iYK8ahQ0mFn-lF-8g",
+    "views": 3032,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "4:33"
+   },
+   {
+    "id": "wcvYudkH7NY",
+    "title": "蛍光灯が消える！？「2027年問題」をご存知ですか？　水俣条約で製造と輸出入が禁止に　LEDへの切り替えを",
+    "channel": "RKK NEWS DIG",
+    "channel_id": "UCG1ApxYbWaC9xUxgHCWyR5Q",
+    "views": 12139,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:29"
+   },
+   {
+    "id": "x6e0TlwgFYc",
+    "title": "【蛍光灯2027年問題】製造中止とLED交換の補助金｜お店・事務所で使える国と自治体の制度を解説",
+    "channel": "診断士社長えだもんの補助金·助成金の話",
+    "channel_id": "UCkke4sKG6bwuAgQyF6tPZ9A",
+    "views": 1242,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:19"
+   },
+   {
+    "id": "qfPRf_3UamM",
+    "title": "【蛍光灯の製造終了本格化】LED交換で火災リスクも",
+    "channel": "大阪NEWS【テレビ大阪ニュース】",
+    "channel_id": "UCd6GEK664CTEWRZda7Fu7Lg",
+    "views": 62126,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "2:39"
+   },
+   {
+    "id": "egWks54AYII",
+    "title": "対応誤ると出火の恐れ…製造等が禁止となる『蛍光灯2027年問題』街の便利屋さんでLED照明への切替依頼が増加",
+    "channel": "東海テレビ ニュースONE",
+    "channel_id": "UCUQ0AtI3k10_CyLYcu4WRVA",
+    "views": 83661,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "8:41"
+   },
+   {
+    "id": "W28WCn-NdM4",
+    "title": "【2027年末まで】蛍光灯の製造「段階的に終了」へ…家のLED移行はもう済んでいる？自己判断での取り替えは「発火リスク」も…工事店に相談した方がいいケースは？（2026年9月8日）",
+    "channel": "MBS NEWS",
+    "channel_id": "UCkKJhKO73xF1pK5h9R82ZGQ",
+    "views": 400427,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "15:55"
+   },
+   {
+    "id": "QGUI7gC8Ess",
+    "title": "【2027年問題】蛍光灯が製造終了するのでLED照明に交換する弱者男性Vlog【ALC-C08C】",
+    "channel": "ジャンクハウス・プンソン",
+    "channel_id": "UCpEym7W8QFy_iGCUA9K5AeA",
+    "views": 3252,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "11:38"
+   },
+   {
+    "id": "_eXdkYOxeGk",
+    "title": "蛍光灯の2027年問題。家の照明は使えなくなる？｜しくみのひとコマ",
+    "channel": "しくみのひとコマ",
+    "channel_id": "UCi-W5boAt_pPjloeglxNNwQ",
+    "views": 77,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "7:13"
+   },
+   {
+    "id": "oMISI6hIQoY",
+    "title": "【家電王】2027年末に蛍光灯の製造と輸出入が禁止されるって知ってますか？",
+    "channel": "くらしのラボ",
+    "channel_id": "UCGSXwlnTWgcf6wHoekOlq-Q",
+    "views": 174311,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:32"
+   },
+   {
+    "id": "67wnQgOO2XA",
+    "title": "2027年に作れなくなるのに、なぜ蛍光灯は天井から消えないのか【ゆっくり解説】",
+    "channel": "放課後の商売教室",
+    "channel_id": "UCMsniLTc2IJNtyj4PFgmfvQ",
+    "views": 70308,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "23:50"
+   },
+   {
+    "id": "Tsq1hI0tfI4",
+    "title": "💡 蛍光灯が2027年末で製造禁止へ！日本の照明がLEDに変わる理由とは？",
+    "channel": "JapaSphere",
+    "channel_id": "UCjd7ItkkX4tPAYqfG2TEm-A",
+    "views": 345,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:37"
+   },
+   {
+    "id": "6aL7Dkuacsc",
+    "title": "【警告】知らないと真っ暗？蛍光灯の2027年問題。製造禁止で大損する前にすべきこと",
+    "channel": "トヨおばちゃんの生活豆知識",
+    "channel_id": "UCrr4Uvn1wOizFydfPM3LYjw",
+    "views": 252,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "12:01"
+   },
+   {
+    "id": "CZ2HkXmmgXs",
+    "title": "2027年、蛍光灯製造禁止へ。今の内に自分でLED化。交換にも落とし穴？",
+    "channel": "改善好き夫婦のくらしアップデートCH",
+    "channel_id": "UCbaHTbW1LYCBMbv7zhZL4cg",
+    "views": 12979,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:07"
+   },
+   {
+    "id": "rPpmrpr3Z2E",
+    "title": "蛍光灯が2027年に消える!?温かく照らしてくれた蛍光灯にさよならの理由",
+    "channel": "NBC長崎放送",
+    "channel_id": "UCh0-nAqSYSYed_A4Qdz-0ww",
+    "views": 30360,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:12"
+   },
+   {
+    "id": "1JrX_qNCNh4",
+    "title": "【蛍光灯 製造】2027年末蛍光灯製造廃止！賃貸経営している大家さんは蛍光灯を早めにLEDに変えることをオススメします",
+    "channel": "賃貸管理サポートチャンネルbyちはや不動産",
+    "channel_id": "UCcOEUNwGGtJIk_A5_OBMoUA",
+    "views": 1465,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:34"
+   },
+   {
+    "id": "9SleEy1SVyc",
+    "title": "「蛍光灯」2027年末で製造禁止　福岡でも広がるLED化",
+    "channel": "FBS福岡放送ニュース",
+    "channel_id": "UC3X-tn7gpipCqOdYWCmdyJQ",
+    "views": 2681,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "3:23"
+   },
+   {
+    "id": "biVrk-6r5FA",
+    "title": "「壊れたらLEDでいい」は危険です。賃貸経営2027年蛍光灯問題を解説",
+    "channel": "クラスコ | 家賃を上げる不動産経営",
+    "channel_id": "UCDVp5r-Uuu2Ou5_ixhqa9EQ",
+    "views": 1017,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "5:53"
+   },
+   {
+    "id": "fpbvcDKjCTo",
+    "title": "2027年の大みそかで終わる。蛍光灯が消える理由",
+    "channel": "まことの部屋",
+    "channel_id": "UC3_0NrJHRHfT_g-zjb2aAlg",
+    "views": 62,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "10:47"
+   },
+   {
+    "id": "YpZzEmz0hvc",
+    "title": "2027年末に蛍光灯「製造禁止」へ　LED照明への交換にも“落とし穴”？【Nスタ解説】｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 515205,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:53"
+   },
+   {
+    "id": "wSpYb8JNZjw",
+    "title": "蛍光灯の製造2027年末までに終了　LEDへ交換する際には注意を　不適切な交換で発火の恐れも",
+    "channel": "鹿児島ニュース - KYT鹿児島読売テレビ",
+    "channel_id": "UCiyk6cY1ux2HCDycnMTksdg",
+    "views": 10257,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:25"
+   }
+  ],
+  "Windows 10 サポート終了 使い続けると どうなる": [
+   {
+    "id": "78vrf1nmQyg",
+    "title": "【Microsoft敗北宣言】Windows10延命決定！ある事をすれば１年無料でサポート延長！【公式発表】",
+    "channel": "パソコン博士TAIKI",
+    "channel_id": "UCYhXmcP7xSyGd5RFe15YJOg",
+    "views": 1382244,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:34"
+   },
+   {
+    "id": "fKmwVdrTzlQ",
+    "title": "サポート切れのWindows10を使い続ける方法。「サポート切れ」とはそもそも何なのか解説。",
+    "channel": "コネル研究所 ConeruLab",
+    "channel_id": "UCFtlSiS3hugdAAopZG4Vu3g",
+    "views": 1373,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:39"
+   },
+   {
+    "id": "EgypZtd7lJc",
+    "title": "【2026年最新版】Windows10 サポート終了後の現実的な対処法｜何もしていない人は危険",
+    "channel": "パソコン困ったらテクまる",
+    "channel_id": "UCMDrAXzxFkyoHRKSgAb0fTA",
+    "views": 8130,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "11:38"
+   },
+   {
+    "id": "E4dj6t6M3zc",
+    "title": "【2025年最新】Windows10サポート終了後でも使い続けるけるためにやっておくべき設定を徹底解説します",
+    "channel": "プロが簡単解説　あなたを守る　情報セキュリティ",
+    "channel_id": "UC7q0T--7aki86kABeZMiHjg",
+    "views": 299676,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:34"
+   },
+   {
+    "id": "xpXt1oRO5Mo",
+    "title": "Windowsサポート終了で起こる本当の危険とは？実例で解説",
+    "channel": "パソコン修理屋の豆知識",
+    "channel_id": "UCKPZsaXTuIgEfzeKVFMpn7Q",
+    "views": 266934,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "15:35"
+   },
+   {
+    "id": "JXYQarKlbL4",
+    "title": "2027年10月12日までWindows 10を無料で延命する",
+    "channel": "PCまなぶ",
+    "channel_id": "UCvPGNducnGL4_6nS469lWIA",
+    "views": 155423,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "6:09"
+   },
+   {
+    "id": "9P43hBx1dtE",
+    "title": "Windows10のサポート終了←世界中で大混乱発生中www",
+    "channel": "sakamoto-games",
+    "channel_id": "UCgpEcNWQZKs5nuoxko33GcQ",
+    "views": 21338,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:50"
+   },
+   {
+    "id": "-gPLUhvvR-o",
+    "title": "【簡単・無料10分】Win10サポート切れ後も安心！MIcorsoft公式の延命手順",
+    "channel": "パソコン困ったらテクまる",
+    "channel_id": "UCMDrAXzxFkyoHRKSgAb0fTA",
+    "views": 45196,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:03"
+   },
+   {
+    "id": "D8Az6xIjPAs",
+    "title": "【情報流出リスク大】サポート終了したWindows10をどっちで使う？ 非対応裏技で26H2化か公式ESUでサポートか！",
+    "channel": "SuzupinのゆるゆるDIY",
+    "channel_id": "UC1v4vhsaVEI6H5kf6uS-f2Q",
+    "views": 6028,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "11:18"
+   },
+   {
+    "id": "6LYBLncxGGc",
+    "title": "2025年にWindows10が終わる理由【ずんだもん&ゆっくり解説】",
+    "channel": "ずんだの知らない世界",
+    "channel_id": "UCea-LWt4tc-WjSCwxgXA9sw",
+    "views": 244967,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:53"
+   },
+   {
+    "id": "O5RQpyv3E-s",
+    "title": "【要注意】Windows10は今後も使用できます！でも使用には注意点があります！【ESU】",
+    "channel": "後藤PC塾:プロが伝えるパソコン教室",
+    "channel_id": "UCMvaNVWBGbEPuZllYZETjfQ",
+    "views": 145121,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "9:28"
+   },
+   {
+    "id": "lut8n86SiEI",
+    "title": "Windows 10 サポート終了後も低スペック PC を使い続ける方法",
+    "channel": "実践 Web Techniques Pro",
+    "channel_id": "UCCyXg2emNDZqtQiPkYj-CYQ",
+    "views": 3683,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:57"
+   },
+   {
+    "id": "XNwfNRkKCBM",
+    "title": "サポート終了後も Windows 10 を使い続けるのは可能？｜注意すべき点",
+    "channel": "実践 Web Techniques Pro",
+    "channel_id": "UCCyXg2emNDZqtQiPkYj-CYQ",
+    "views": 28290,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "9:12"
+   },
+   {
+    "id": "lZX0KpJ_uns",
+    "title": "サポート終了後もWindows 10を使い続けるとどうなる？",
+    "channel": "数分で理解",
+    "channel_id": "UCOlLfyHUmB4xyhyV56O7T8g",
+    "views": 20,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "2:27"
+   },
+   {
+    "id": "5ars_NUb9k8",
+    "title": "Windows10サポート終了 あなたのPCは大丈夫！？【ゆっくり解説】",
+    "channel": "よろずごと ゆっくり解説ch",
+    "channel_id": "UCEzMMSXw2PGOTeiRzREBFqg",
+    "views": 4289,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "25:39"
+   },
+   {
+    "id": "9nrblJKM_sY",
+    "title": "Windows 10のサポートが終了！あなたのパソコン、今後どうする？初心者向け対策ガイド",
+    "channel": "TSCシニアパソコン教室",
+    "channel_id": "UCT97j4AVAP3ccjdqGBHnDGA",
+    "views": 54,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:45"
+   },
+   {
+    "id": "Nd50qJt_h2w",
+    "title": "「Windows10」サポート終了で問い合わせ相次ぐ　そのまま使い続けるにはリスクも (25/10/14 19:23)",
+    "channel": "鹿児島ニュースKTS",
+    "channel_id": "UCqPDZgcJtyPFhJM4qx-PuKg",
+    "views": 4200,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:28"
+   },
+   {
+    "id": "7puLlxTCSD4",
+    "title": "Windows10サポート延長【完全解説】",
+    "channel": "金子晃之",
+    "channel_id": "UCaxV7Sf7pdNjlahl6BtJBBw",
+    "views": 181332,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:12"
+   },
+   {
+    "id": "ZURV-Wohc3k",
+    "title": "【朗報】Windows10がまた延長…2027年まで無料で使い続ける方法とは",
+    "channel": "ずんだITガジェ速報【ずんだもん解説】",
+    "channel_id": "UCBLNa3DKn2GHWZtd3NsPwug",
+    "views": 4214,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "16:12"
+   },
+   {
+    "id": "K3ueT_R9KH8",
+    "title": "【悲報】Windows10サポート終了のお知らせ",
+    "channel": "sakamoto-games",
+    "channel_id": "UCgpEcNWQZKs5nuoxko33GcQ",
+    "views": 92095,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:23"
+   }
+  ],
+  "スマホ 予測変換 なぜ わかる 仕組み": [
+   {
+    "id": "4AF9_Q2KEs4",
+    "title": "【一発で出せ】語彙力高いインテリならスマホの予測変換も操れるはず",
+    "channel": "QuizKnock",
+    "channel_id": "UCQ_MqAw18jFTlBB-f8BP7dw",
+    "views": 2804743,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "16:45"
+   },
+   {
+    "id": "3rPddgDaPx8",
+    "title": "【今すぐ消して】予測変換に前に打った言葉が丸見え…覚えた言葉を消す3つの設定｜iPhone・Android",
+    "channel": "かなのスマホ安心窓口",
+    "channel_id": "UCj3buEbsg3yFTi2pvsvQihw",
+    "views": 247,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "7:54"
+   },
+   {
+    "id": "aL34lBZblMo",
+    "title": "スマホの予測変換機能をリセット・履歴を表示しない方法【Androidのキーボード使い方】",
+    "channel": "スマホとアプリの教科書チャンネル",
+    "channel_id": "UCnoQ6kc6iJhXVRNbnZv2J9g",
+    "views": 61525,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:23"
+   },
+   {
+    "id": "Iv4CPkIYAms",
+    "title": "「予測変換」スマホの予測変換クイズしたら激ヤバワード出た！？",
+    "channel": "パトンチャンネル",
+    "channel_id": "UCSHz-dzcYxw2KN6hIa034dw",
+    "views": 62,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:35"
+   },
+   {
+    "id": "rrId3NAiurw",
+    "title": "[スマホ] 必見！予測変換が謎だらけ？　[android]",
+    "channel": "ドクターナバの研究所",
+    "channel_id": "UC9t74LFrinAcgRwduExQ_zg",
+    "views": 611,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "5:01"
+   },
+   {
+    "id": "qL3zuz7_Tik",
+    "title": "生成AIとは何か｜スマホの予測変換と、何がちがう？【#1】",
+    "channel": "ナミカのAIとWebの話",
+    "channel_id": "UCl5DjccVvm2aOCR_FQGKcTw",
+    "views": 104,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:44"
+   },
+   {
+    "id": "cFNRq10EJss",
+    "title": "【文字入力の履歴削除】スマホのキーボードで予測変換の履歴を削除する方法",
+    "channel": "スマホのコンシェルジュ「株式会社コアコンシェル」",
+    "channel_id": "UCd0lXfZHpNsfLtOBPWHkV8g",
+    "views": 78055,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:25"
+   }
+  ],
+  "スマホ 指 なぜ 反応 画面 仕組み タッチパネル": [
+   {
+    "id": "DX2xi135QWU",
+    "title": "スマホはなぜ指に反応する？毎日使うのに知らない仕組み！📱",
+    "channel": "サイエンス学校",
+    "channel_id": "UCsPGYKiDK77b6v69DPpaYzQ",
+    "views": 13,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "2:52"
+   },
+   {
+    "id": "t2YJd803W88",
+    "title": "【面白い物理】タッチパネルはなぜ触って操作できるのか？【静電容量方式】【スマホ】",
+    "channel": "ざっくり科学ちゃんねる",
+    "channel_id": "UCuh0AbhkeAPWoF1ZuLhZeYw",
+    "views": 3880,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:27"
+   },
+   {
+    "id": "WF3EwkIDIpU",
+    "title": "【ゆっくり解説】なぜスマホは指で反応する？タッチパネルの仕組みを霊夢と魔理沙が解き明かす！",
+    "channel": "ゆっくり解説 テックりラボ",
+    "channel_id": "UCbMIl5WCIQbGvq_dNGyUi8A",
+    "views": 161,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:13"
+   },
+   {
+    "id": "B6_8eb1Emzk",
+    "title": "スマホのタッチパネルが反応する仕組み｜静電容量方式を徹底解説",
+    "channel": "ちょこっといい雑学 Ι 身近な疑問や豆知識・ライフハックをお届け",
+    "channel_id": "UCYWCN7cGlFIm78PxxoEk-ig",
+    "views": 55,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "3:16"
+   },
+   {
+    "id": "B7QYpnUFBIU",
+    "title": "なぜスマホ画面は指で反応するのか？静電容量方式タッチパネルの仕組み【中学生・小学生向け科学】",
+    "channel": "探偵ロビンの日常ミステリー",
+    "channel_id": "UCWKcWjI0qK96thM05p8o5CQ",
+    "views": 34,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "1:48"
+   },
+   {
+    "id": "Yf1MTgWHWXc",
+    "title": "なぜスマホは濡れた指に反応しないのに、水しぶきには反応するのか？タッチパネルの仕組み【ゆっくり解説】",
+    "channel": "しくみの研究室",
+    "channel_id": "UCHOd5JU3VU6Yy4QzqAMCfKA",
+    "views": 398,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "24:16"
+   },
+   {
+    "id": "y_i5hCPxavQ",
+    "title": "スマホは、画面のどこを触ったかどうやって分かるの？",
+    "channel": "ITのなんでチャンネル",
+    "channel_id": "UCviNZD3EOvNfEHTmKPzNW1w",
+    "views": 3,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:13"
+   },
+   {
+    "id": "Iwn13X--Xt8",
+    "title": "スマホは、指が触れた場所をどうやって知る？【タッチパネルの仕組み】",
+    "channel": "ゼロから科学【昨日より一歩賢く】",
+    "channel_id": "UCzONMAPSf6PiasX3RE5Pzwg",
+    "views": 34,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "5:18"
+   },
+   {
+    "id": "JkWaKqNxmZ0",
+    "title": "スマートフォンの仕組み — なぜ指で触ると画面が分かるのか？｜さくらの暮らし解説",
+    "channel": "さくらの暮らし解説",
+    "channel_id": "UC5_EDItZ2ipsfGBXmgk2k5g",
+    "views": 32,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "6:21"
+   },
+   {
+    "id": "yocpRAY69sc",
+    "title": "【スマホ】今さら聞けないタッチパネルの仕組み。【今学べ！】",
+    "channel": "今さら聞けないをこっそり学ぶ",
+    "channel_id": "UCwhE4BX5Myo4Rae1z1l4fyw",
+    "views": 261,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:03"
+   },
+   {
+    "id": "ZAf0s1vUCGA",
+    "title": "スマホ タッチパネル 仕組み｜画面に触れた一瞬、スマホの中で起きていること【身近な物の仕組み】",
+    "channel": "まどろみ研究所",
+    "channel_id": "UCZmvI78ibTfS53vQGbSglag",
+    "views": 7,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:21"
+   }
+  ],
+  "カーナビ 声 案内 どうやって 作る 合成音声": [
+   {
+    "id": "CaZ6BRvlSe0",
+    "title": "【無料】これ本当にAI？リアルな日本語ボイスの作り方｜AI音声ツール完全ガイド（Fish Audio）",
+    "channel": "ハム先生のAI教室【AI動画の実務活用】",
+    "channel_id": "UCgwv7JsLDvGTtRdFI4TVRQw",
+    "views": 33876,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "23:41"
+   },
+   {
+    "id": "65bbYQrT5to",
+    "title": "AI音声合成入門｜ナレーションの作り方と確認",
+    "channel": "マナビズ | 仕事で使えるビジネススキル",
+    "channel_id": "UCc9RFBlSM_QyVI0s9wXpgIQ",
+    "views": 5,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "6:05"
+   },
+   {
+    "id": "GoAuv_Nubfs",
+    "title": "【無料で簡単】自分だけのオリジナルAI音声を作ってみよう！【Qwen3-TTS、MioTTS、Google Colab】",
+    "channel": "ゆうぷろ / YuuPro",
+    "channel_id": "UCWiED1Kp1MM532_p7QbhW_g",
+    "views": 20620,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "17:07"
+   },
+   {
+    "id": "eb37t1Sc02Y",
+    "title": "音声合成ソフトに漫才やらせてみた12「カーナビ」",
+    "channel": "まきゅん",
+    "channel_id": "UC8dHtM-4BbUsrTF_japqmaQ",
+    "views": 59,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:44"
+   },
+   {
+    "id": "CIZCOFDUz0E",
+    "title": "「最近」の合成音声ソフト事情とワンポイント調声講座的なの。【ソフトウェアトーク解説】",
+    "channel": "あおもや／BlueMist",
+    "channel_id": "UClDSeaNIwnXPLXjBcQVVLxQ",
+    "views": 21190,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:18"
+   },
+   {
+    "id": "KK6X09YLd8Q",
+    "title": "【無料】「3秒で声をコピーできるAI」が完全に一線超えた / 技術解説【Qwen3-TTS】",
+    "channel": "たてはま / CGBeginner",
+    "channel_id": "UC8AQxRa-WTwfWCJgkOKWxOQ",
+    "views": 148289,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "23:01"
+   },
+   {
+    "id": "BbXR8RL-i7M",
+    "title": "パイオニアカーナビ　操作音　効果音",
+    "channel": "danss_762",
+    "channel_id": "UCpOzx5dFnYvXrG4xdzKfaSg",
+    "views": 20404,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:21"
+   },
+   {
+    "id": "XgFbTQo9uuM",
+    "title": "トヨタナビ運転アドバイス音声集",
+    "channel": "ごりぽんのお部屋",
+    "channel_id": "UCXa6ip7XIBTEjKtZbkZmbzQ",
+    "views": 4876,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "5:35"
+   },
+   {
+    "id": "haZR8Ktew_s",
+    "title": "【初心者必見】はじめてでも使いやすい合成音声の読み上げソフト5選",
+    "channel": "ゆうぷろ / YuuPro",
+    "channel_id": "UCWiED1Kp1MM532_p7QbhW_g",
+    "views": 156065,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:25"
+   },
+   {
+    "id": "yq8NRarvhaE",
+    "title": "声優もビックリの無料音声合成ソフト「AivisSpeech」の知っておくと役立つこと10選",
+    "channel": "ゆうぷろ / YuuPro",
+    "channel_id": "UCWiED1Kp1MM532_p7QbhW_g",
+    "views": 87648,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "13:03"
+   },
+   {
+    "id": "mena7MwrN1I",
+    "title": "【神】無料で使える！高品質な音声合成ソフト3つを紹介するぜ！！！！",
+    "channel": "ぷらぐら",
+    "channel_id": "UC9yE5zNQtT-sItF53GfQs7w",
+    "views": 1271983,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "10:57"
+   },
+   {
+    "id": "DUoMfV46fZo",
+    "title": "【永久無料】日本のAI音声合成ツールが凄い！声優として自主制作アニメや実況にも使える「AivisSpeech」がアツい。",
+    "channel": "AI様の下僕",
+    "channel_id": "UCNBWx9JET3iRoCXliY2G4rQ",
+    "views": 224927,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "8:55"
+   },
+   {
+    "id": "Mi129UnB5sE",
+    "title": "PowerPointだけでAI音声付き動画を作る方法 #powerpoint #パワーポイント　#動画編集 #音声読み上げ #音声動画 #ai音声 #ai ",
+    "channel": "コネッサンスちゃんねる",
+    "channel_id": "UCGQwLgExZOwIHWWvZWwFv0w",
+    "views": 13170,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "6:31"
+   },
+   {
+    "id": "xH9p9_CNM2M",
+    "title": "音声合成ソフト　エーアイトーク３　声の職人　使ってみました",
+    "channel": "動画マニュアルYouTube",
+    "channel_id": "UChienso94gnpycrO2UZENbw",
+    "views": 30055,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "8:38"
+   },
+   {
+    "id": "-w7d6rT3128",
+    "title": "カーナビ音声収録風景",
+    "channel": "朗読教室パロケット",
+    "channel_id": "UCFo9EQ2fn0cZ65ls2LA6ysA",
+    "views": 123151,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:21"
+   },
+   {
+    "id": "V61uT165m_o",
+    "title": "【無料】リアルすぎてドン引き…！日本人のAI音声ツール8選を徹底比較してみました！",
+    "channel": "えーあいどりーむ",
+    "channel_id": "UCnzFITggW6lJkeUjwiRtzSQ",
+    "views": 671999,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:56"
+   },
+   {
+    "id": "EdSf1gTkT9k",
+    "title": "【知らないと損】動画生成で失敗しない音声AIの選び方…最新ツールを徹底比較！【2026年・最新版】",
+    "channel": "動画編集の中の人",
+    "channel_id": "UC6pAU449vK_UYQOYJ1JgLaQ",
+    "views": 43544,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "26:45"
+   },
+   {
+    "id": "SivW4AQTMNg",
+    "title": "【驚異のAI音声合成】AivisSpeechでプロ級のナレーションを簡単作成！|AI音声合成ソフト",
+    "channel": "【動画編集 初心者向けチャンネル】-Filmoraフィモーラでもっと楽しく編集しよう-",
+    "channel_id": "UCVmkRtz4yh2HWyych5d1cYw",
+    "views": 29987,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "13:02"
+   },
+   {
+    "id": "43Nr6PZpHmg",
+    "title": "あなたのカーナビも声で目的地を設定できる！ 音声vs手入力",
+    "channel": "あっちゃん3110",
+    "channel_id": "UCxVOOC81idHdiRAN2bHEgZQ",
+    "views": 2913,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:33"
+   },
+   {
+    "id": "6h0tr5PohO0",
+    "title": "【2026最新】日本人AI音声ランキングTop10【無料・商用利用OK】",
+    "channel": "えーあいどりーむ",
+    "channel_id": "UCnzFITggW6lJkeUjwiRtzSQ",
+    "views": 108558,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "13:45"
+   }
+  ],
+  "駅 アナウンス 自動 音声 どうやって 作る": [
+   {
+    "id": "Pif6zkF5vz8",
+    "title": "音声読み上げソフトで自動案内放送を作ってみよう　How to make a Japanese train announcement with a TTS software",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 5404,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:28"
+   },
+   {
+    "id": "XSgGBOacjtM",
+    "title": "【新幹線の英語アナウンス】“棒読みアナウンス”の理由　かつては「自動音声」のみ　勤続40年の大ベテランも特訓　東海道新幹線【関西テレビ・アーカイブ】",
+    "channel": "カンテレNEWS",
+    "channel_id": "UCQhaZjODkIjuv38d-i5TVRw",
+    "views": 297011,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "7:28"
+   },
+   {
+    "id": "qEhhWX1wn30",
+    "title": "南海電鉄　合成音声ソフトを使った　駅自動放送！",
+    "channel": "Atsuki (鉄道)",
+    "channel_id": "UC3CM6utgaTZYCwp6Bfz0G1A",
+    "views": 418,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:20"
+   },
+   {
+    "id": "zC44tETKK_M",
+    "title": "【理解困難】近鉄南大阪線の「伝説の駅アナウンス」を聞いてみよう　#鉄道アナウンス理解力検定",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 67660,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:00"
+   },
+   {
+    "id": "bIJlzL9yKNE",
+    "title": "【先進的】音声読み上げソフトの使い方がうますぎる、山陽電車のアナウンス事情",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 87814,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "13:17"
+   },
+   {
+    "id": "nJSQhodlt8c",
+    "title": "【2025年版】鉄道の車内自動放送で採用されている声優17選",
+    "channel": "かんてつ_Kantetsu",
+    "channel_id": "UC5u92FcW0k8x8WZiVZu3z3w",
+    "views": 74443,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:19:46"
+   },
+   {
+    "id": "-l4xpf-HSZI",
+    "title": "【前編】努力だけは認めたいJR九州の新放送　鹿児島本線に突如出現した読み上げソフトの駅放送を聞いてきた",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 38769,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "27:55"
+   },
+   {
+    "id": "Zk-WXfaMMHc",
+    "title": "【アノ声は誰?】関東の自動放送声優10選 (車内放送ver)",
+    "channel": "μ' Wing",
+    "channel_id": "UCQoLi_AxTZd8_os33re8a_A",
+    "views": 805926,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:38"
+   },
+   {
+    "id": "NGxwJcFDKRg",
+    "title": "大阪の地下鉄からあの“声”が、ついに消滅　――　御堂筋線の車内放送が放送更新、旧放送を振り返ってみよう",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 124150,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "16:29"
+   },
+   {
+    "id": "_kdSJ8W9Rwc",
+    "title": "【JR九州】不満続出だった車内放送が大幅改善！　新放送を聞いてきた",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 50537,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "25:36"
+   },
+   {
+    "id": "dS4LGLr50W0",
+    "title": "絶不評…JR九州の新しい車内アナウンスに失望の声　どこがダメだった？",
+    "channel": "やたてつの秘密基地【鉄道･道路･交通系チャンネル】 Yata-Tetsu's Man Cave",
+    "channel_id": "UCzvnZnPqtgP4TYFK5XzTLhw",
+    "views": 102796,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "23:08"
+   }
+  ],
+  "電車 遅延 情報 アプリ なぜ わかる": [
+   {
+    "id": "Zha-9h5LF9Q",
+    "title": "なぜ乗換案内は一瞬で経路がわかるのか【ずんだもん解説】",
+    "channel": "くらしのデジタルなぜなに【ずんだもん解説】",
+    "channel_id": "UCElibAd6un47BHAGSGFqnBw",
+    "views": 30,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "15:13"
+   },
+   {
+    "id": "m9XnwPOlQGI",
+    "title": "Google Homeで電車遅延情報",
+    "channel": "ノックスデータ株式会社",
+    "channel_id": "UCHvWebJnQGj5BEOF0QVgZpA",
+    "views": 1700,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "1:17"
+   },
+   {
+    "id": "vlthObqJ9mg",
+    "title": "【なるほどッ！】列車の遅延  “4月が最多”なぜ起きる？ #鉄道NEWS",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 177296,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:35"
+   },
+   {
+    "id": "mFm3E6-njrQ",
+    "title": "GoogleHome電車運行情報アプリ「電車動いてる？」",
+    "channel": "ノックスデータ株式会社",
+    "channel_id": "UCHvWebJnQGj5BEOF0QVgZpA",
+    "views": 406,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "1:29"
+   },
+   {
+    "id": "k6Vq4QmZVDQ",
+    "title": "東京メトロ遅延情報お伝え説明動画",
+    "channel": "株式会社ISLWARE",
+    "channel_id": "UCbiCc7Rtd3tNJVragTLiB9Q",
+    "views": 183,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "1:43"
+   },
+   {
+    "id": "SYk_iKpmkn8",
+    "title": "やば、寝坊した！電車までの時間が”リアルタイムで”わかるアプリが便利すぎる。",
+    "channel": "マメ",
+    "channel_id": "UCAaThwhgEMfisl0GMsd4SIg",
+    "views": 36597,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:41"
+   },
+   {
+    "id": "-4ULsSva_qg",
+    "title": "JR東日本 列車運行情報 プッシュ通知アプリ / iPhoneアプリ",
+    "channel": "AppBankMovie2",
+    "channel_id": "UC0H2MVOZVExSODvtTXrOwxw",
+    "views": 1456,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "0:59"
+   },
+   {
+    "id": "T-SNrcEJKEo",
+    "title": "【Yahoo!乗換案内】乗換案内アプリはコレが便利!! 神アプリの使い方を解説!!",
+    "channel": "How to チャンネル",
+    "channel_id": "UCgFapZx9EMJkcKg-0BR1Jvg",
+    "views": 18871,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "13:54"
+   }
+  ],
+  "バス どこにいる アプリ なぜ わかる 位置": [
+   {
+    "id": "QkaO_PwMraE",
+    "title": "【地図/乗換アプリ】バスの現在地がわかるのは？エレベーターの位置は？Googleマップと乗換案内をこう使い分ける",
+    "channel": "スマホのコンシェルジュ「株式会社コアコンシェル」",
+    "channel_id": "UCd0lXfZHpNsfLtOBPWHkV8g",
+    "views": 45370,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "21:28"
+   },
+   {
+    "id": "1BvJcMeZhDs",
+    "title": "無料の送迎バス位置アプリはどう稼ぐ？「バスみっけ！」の広告と運営費【令和の虎 #918】",
+    "channel": "令和の虎の経営ノート【切り抜き】",
+    "channel_id": "UCs1ug7CDEvkXusXJ5F7x7Rg",
+    "views": 176,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "8:56"
+   },
+   {
+    "id": "GwCXshdTN-A",
+    "title": "【バスアプリ】運行状況確認。あと何分でバスが来るか分かります！",
+    "channel": "吉祥寺スマホスクール",
+    "channel_id": "UC4V6nX77AYklcVdMIHotOyQ",
+    "views": 5268,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "7:58"
+   },
+   {
+    "id": "Xc9DGc7npoA",
+    "title": "【GoogleMAPアプリ】位置情報を共有する方法【初心者向け】",
+    "channel": "株式会社8bit",
+    "channel_id": "UC2o8x2yVleksI5SZFpAJWLA",
+    "views": 62478,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:27"
+   },
+   {
+    "id": "gbTsY99Pukc",
+    "title": "【初心者向け】電車やバスの乗り換えや時刻表を簡単に調べる！乗り換えアプリの使い方",
+    "channel": "シニア世代のためのスマホ入門講座",
+    "channel_id": "UCllToVrVB03RjqkZtUhA6sg",
+    "views": 15070,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "18:46"
+   },
+   {
+    "id": "m0JUM4sv7Ek",
+    "title": "通勤通学に最適！　バスいまどこ？",
+    "channel": "アプリの種チャンネル",
+    "channel_id": "UC09QArksDezSQJpQbRvDvcw",
+    "views": 20984,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "0:49"
+   },
+   {
+    "id": "YC5zda-OXsk",
+    "title": "スマホはなぜ場所がわかる？｜GPSの仕組み【図解】",
+    "channel": "まるっとテック",
+    "channel_id": "UC-Gy12tWDjsuQsgf04kBETg",
+    "views": 11,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "8:50"
+   },
+   {
+    "id": "qnuNppHEQO8",
+    "title": "iOS向け『NAVITIME』『バスNAVITIME』バスのリアルタイム案内 機能紹介",
+    "channel": "ナビタイムジャパン NAVITIME",
+    "channel_id": "UCt3CTfGZKsxCkf2HE6OkRzA",
+    "views": 1005,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:36"
+   },
+   {
+    "id": "iDPbR8gBCQM",
+    "title": "【危険】Googleマップを入れている人が今すぐ見直すべき設定を解説！あなたが行った場所、全部記録されています…",
+    "channel": "スマホとアプリの教科書チャンネル",
+    "channel_id": "UCnoQ6kc6iJhXVRNbnZv2J9g",
+    "views": 42389,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:02"
+   },
+   {
+    "id": "GrAfS2mJDh0",
+    "title": "【乗換案内】初心者向け簡単使い方解説！バスの乗換えや細かな設定も！",
+    "channel": "埼玉スマホ教室",
+    "channel_id": "UCKeSbR4kQK4RAPsrLVKJjCQ",
+    "views": 22188,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:45"
+   },
+   {
+    "id": "fHzwMuswpoM",
+    "title": "あなたの現在地が誰かにバレてる!?スマホで位置情報が見られないようにする設定",
+    "channel": "スマホとアプリの教科書チャンネル",
+    "channel_id": "UCnoQ6kc6iJhXVRNbnZv2J9g",
+    "views": 42779,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:16"
+   },
+   {
+    "id": "_DAJ7d4XBlo",
+    "title": "【韓国旅行】もう迷わない！ネイバーマップでバスの進行方向を調べる方法",
+    "channel": "いずみの50代から楽しむ韓国",
+    "channel_id": "UCvb7zSE0obhVnEKcQWaP4XQ",
+    "views": 17169,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "11:19"
+   }
+  ],
+  "宅配 荷物 今どこ 追跡 仕組み バーコード": [
+   {
+    "id": "Jlf4hyKsqM4",
+    "title": "荷物の追跡画面は、どうやって「配達中」に変わるの？",
+    "channel": "ITのなんでチャンネル",
+    "channel_id": "UCviNZD3EOvNfEHTmKPzNW1w",
+    "views": 13,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:53"
+   },
+   {
+    "id": "YxwaJ5J3Hf0",
+    "title": "宅配便のしくみ",
+    "channel": "大人のこれから図鑑",
+    "channel_id": "UCDr7LL5w8WoI4xdZS0vMDvQ",
+    "views": 152,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "4:53"
+   },
+   {
+    "id": "1M2-h3LD9Fc",
+    "title": "クロネコヤマト荷物お問合せ配送状況を確認する方法 追跡",
+    "channel": "re 技つかわないでw",
+    "channel_id": "UCbG4P-xXNmIr0UTOGaPV3IA",
+    "views": 4159,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:06"
+   },
+   {
+    "id": "VBgflksYyPs",
+    "title": "昨日頼んだ荷物が、なぜ今日届く？ 宅配便の夜の仕組み｜なるほど世の中研究所",
+    "channel": "なるほど世の中研究所",
+    "channel_id": "UC2OdWU-xjAn9GcnQmkZTTbg",
+    "views": 101,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "6:49"
+   },
+   {
+    "id": "C9dHEeK5tHQ",
+    "title": "宅配便は夜中にどこへ行く？｜翌日届く荷物と仕分けの仕組み",
+    "channel": "なぜの見取り図",
+    "channel_id": "UCSQKauhuCwuVE8aZQyoIY4w",
+    "views": 11,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "21:13"
+   },
+   {
+    "id": "fvh2hzZazAc",
+    "title": "ネットで買った荷物は、どうやって翌日届くのか【倉庫から玄関まで】",
+    "channel": "暮らしの断面図",
+    "channel_id": "UCCm6zPhEMVLsi70WJlzXhWA",
+    "views": 156,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "17:27"
+   },
+   {
+    "id": "M0_HSOaetts",
+    "title": "宅配便の裏側｜年間50億個をどう届ける?最初は11個・仕分けコード・再配達率8.3%",
+    "channel": "モノの裏側ラボ",
+    "channel_id": "UC3GnT-jxAZlIsxGzgDOwn7w",
+    "views": 4,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "3:56"
+   }
+  ],
+  "フードデリバリー 配達員 マッチング 仕組み": [
+   {
+    "id": "-qobY-eAbIg",
+    "title": "フードデリバリーの真実について【ウーバーイーツ配達員】",
+    "channel": "やまはんの軽貨物とトラック運送",
+    "channel_id": "UCWYiw4qalRO9jT-binjtlBg",
+    "views": 3700,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "8:02"
+   },
+   {
+    "id": "z21Ca7-u8As",
+    "title": "【Uber Eatsに独禁法問題？】加盟店の囲い込みで配達員にも影響が出るのか？",
+    "channel": "マツトシ",
+    "channel_id": "UCxssk470R5MeEqivXKpqWXQ",
+    "views": 5139,
+    "published": "6 時間前 に配信済み",
+    "age_days": 0,
+    "length": "51:26"
+   },
+   {
+    "id": "NGmGP9ErS7Y",
+    "title": "【Uber Eats】クエストがまさかの改悪!? 事前に選択した後「追加」しないと報酬が適用されない仕様に…",
+    "channel": "マツトシ",
+    "channel_id": "UCxssk470R5MeEqivXKpqWXQ",
+    "views": 10914,
+    "published": "1 日前 に配信済み",
+    "age_days": 1,
+    "length": "46:31"
+   },
+   {
+    "id": "Nqn5neUJH84",
+    "title": "【配達員対談】応答率・キャンセル率が完璧な理由とは？恩恵あるかと思いきや\"意外な事実\"が…Uber Eats配達員】",
+    "channel": "レクターの語り場 / スキマ配達員",
+    "channel_id": "UCOQvsgdLOTS-mAwnMiZYIXw",
+    "views": 12884,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "43:46"
+   },
+   {
+    "id": "UaogowE8Au8",
+    "title": "【Uber Eats】熟成案件って何？配達員のマッチングサービスだからこそ起こる問題【リスキーな配達でもある】",
+    "channel": "かたぴ",
+    "channel_id": "UCyxTK1Jr-BrchvqI4jW_uDA",
+    "views": 6306,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "13:38"
+   },
+   {
+    "id": "D6JlYRmIxtg",
+    "title": "フードデリバリー主要4社、メリットとデメリット解説。配達員が成績表を作ってみたよ",
+    "channel": "ウーバーイーツ大好きYouTuber「オオハシーズ」",
+    "channel_id": "UCQ3j1p1X0FoqYavo5i5W-Vg",
+    "views": 22299,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "21:40"
+   },
+   {
+    "id": "a68wyU2ULC4",
+    "title": "Uber Eatsの320円案件は受ける？ 15分の短距離配達とクエストで考える稼ぎ方【2026年】",
+    "channel": "デリバリーライダーズラボ",
+    "channel_id": "UCDqInD_OMtDSkTtlNiIO08Q",
+    "views": 292,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "5:49"
+   },
+   {
+    "id": "zUEha5dvZTU",
+    "title": "サラリーマンを辞めて配達員に…。「フードデリバリー」として働いた男の末路",
+    "channel": "俺たち天下のゆとりーマン",
+    "channel_id": "UCph76YzMKEXbVem2zqCM3BA",
+    "views": 1477657,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:35"
+   },
+   {
+    "id": "Pp517WAOBOw",
+    "title": "最近\"放置メシ\"が急増？過剰なクエスト環境が配達員の質に影響か【Uber Eats配達員】",
+    "channel": "レクターの語り場 / スキマ配達員",
+    "channel_id": "UCOQvsgdLOTS-mAwnMiZYIXw",
+    "views": 23872,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "14:36"
+   },
+   {
+    "id": "sO6zoVZA3p4",
+    "title": "フードデリバリーの配達員になるとどうなる？完全未経験者でも副業で人気だが…始め方もずんだもんで解説",
+    "channel": "ずんだもんの闇世界",
+    "channel_id": "UCnUVoRQ88-fF9F2l_oOOC4A",
+    "views": 10159,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "17:17"
+   },
+   {
+    "id": "UwfccDHJ-p8",
+    "title": "【初心者向け】Uber Eats配達員の始め方！登録から初配達、報酬の受け取りまで徹底解説！　#ウーバい",
+    "channel": "ウーバーニート2",
+    "channel_id": "UCBw6BIo6uuqW8ecwEoYijVA",
+    "views": 51,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "12:31"
+   },
+   {
+    "id": "06e9XjQYGok",
+    "title": "【フーデリ配達員へ喝！】その結果、まさかの休業へ…何が起きた？店舗と配達員の関係を考える【LIVE】",
+    "channel": "マツトシ",
+    "channel_id": "UCxssk470R5MeEqivXKpqWXQ",
+    "views": 13612,
+    "published": "9 日前 に配信済み",
+    "age_days": 9,
+    "length": "2:18:01"
+   },
+   {
+    "id": "Bh75_2i9x80",
+    "title": "トラブル誘発か？Uber Eatsの新システム「ウルトラファスト」が導入される【Uber Eats配達員】",
+    "channel": "レクターの語り場 / スキマ配達員",
+    "channel_id": "UCOQvsgdLOTS-mAwnMiZYIXw",
+    "views": 24388,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "16:47"
+   },
+   {
+    "id": "WqHAA3PCXtg",
+    "title": "高評価のウーバーイーツ配達員が優先的にマッチングされるのは本当か？【Uber Eats】",
+    "channel": "モフのでっぷり漫画",
+    "channel_id": "UCEaBld4MQWSbWbZiN_vP89g",
+    "views": 12505,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:27"
+   },
+   {
+    "id": "ZAktQlJIITo",
+    "title": "【配達員対談】アカウントBANされるも復活… Uber Eats配達員の仕事に固執する理由とは？",
+    "channel": "レクターの語り場 / スキマ配達員",
+    "channel_id": "UCOQvsgdLOTS-mAwnMiZYIXw",
+    "views": 8665,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "44:54"
+   },
+   {
+    "id": "8B-82Q2AKP8",
+    "title": "【閑散期 対策】Uber Eatsだけじゃない！複数デリバリーを同時オンラインして配達してみた！",
+    "channel": "マツトシ",
+    "channel_id": "UCxssk470R5MeEqivXKpqWXQ",
+    "views": 12810,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "10:40"
+   },
+   {
+    "id": "OVGIav5oAKw",
+    "title": "出前館・ウーバー配達員のマッチングアプリ事情",
+    "channel": "ミトログ〜89歳認知症ばぁばと35歳こどおじ二人暮らし〜",
+    "channel_id": "UC6TYfzCCi2sOWNW7HuuPt3Q",
+    "views": 434,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:30"
+   },
+   {
+    "id": "LoaY9Wt2Esg",
+    "title": "【UberEats/出前館/Wolt/menu】月100万円稼ぐフードデリバリー配達員に今から配達員始めても稼げるのか聞いてみた！",
+    "channel": "だもちゃんねる / 3児パパ会社員しながら月40万稼いだウーバー配達員",
+    "channel_id": "UC50NBq1uTJt4U2xvRcoZS1w",
+    "views": 10423,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "14:06"
+   },
+   {
+    "id": "RBLWJKYQXUU",
+    "title": "【初心者向け】フードデリバリーでもっと稼ぐ！掛け持ちが断然おすすめの理由を実体験をもとに解説します【Uber Eats配達員】",
+    "channel": "レクターの語り場 / スキマ配達員",
+    "channel_id": "UCOQvsgdLOTS-mAwnMiZYIXw",
+    "views": 6418,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "8:32"
+   }
+  ],
+  "回転寿司 タッチパネル 注文 レーン 仕組み 届く": [
+   {
+    "id": "ACn4Tecwukg",
+    "title": "【日本の寿司屋】はま寿司のデジタルレーンでの注文方法　一連の流れ",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 139086,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:59"
+   },
+   {
+    "id": "kCjBVnn3Zss",
+    "title": "【日本の寿司屋】タブレットを使用したスシローでの注文方法　一連の流れ",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 98249,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:27"
+   },
+   {
+    "id": "TCklutsIUbw",
+    "title": "【日本の回転寿司】くら寿司の注文方法と支払方法　【Sushi  in Tokyo Japan】  Kurasushi  how to order and eat | first time",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 208112,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:25"
+   },
+   {
+    "id": "8gOOo8DedhY",
+    "title": "「スシロー」タッチパネルで注文の商品のみ席に届く運用に　店舗の運営方法を一時変更（2023年2月3日）",
+    "channel": "MBS NEWS",
+    "channel_id": "UCkKJhKO73xF1pK5h9R82ZGQ",
+    "views": 294791,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:53"
+   },
+   {
+    "id": "7-oQA8isggY",
+    "title": "【海外の反応】「会計まで一人でやるの…？」タッチパネルとセルフレジだけの回転寿司システムに驚愕した瞬間",
+    "channel": "ニッポン最高",
+    "channel_id": "UC2NMIzZQkqIkpUWHURb63pA",
+    "views": 16,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "16:56"
+   },
+   {
+    "id": "O53zATHf2QY",
+    "title": "【2ch面白いスレ】回転寿司ワイ、店長に「注文はタッチパネルだけや」→口の注文を全部断った結果ｗｗｗｗ",
+    "channel": "ワイの職場",
+    "channel_id": "UCtG37zLqnjgVku5xiWd-7aA",
+    "views": 5689,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:21"
+   },
+   {
+    "id": "sS8klLGv73c",
+    "title": "くら寿司タッチパネル注文方法",
+    "channel": "高畑和幸",
+    "channel_id": "UCWecq5EIMabP4wxWRUApGYg",
+    "views": 96302,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "0:45"
+   },
+   {
+    "id": "zjs1pFGapko",
+    "title": "今どきの注文パネル（かっぱ寿司）",
+    "channel": "高畑和幸",
+    "channel_id": "UCWecq5EIMabP4wxWRUApGYg",
+    "views": 103453,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "0:44"
+   },
+   {
+    "id": "QrM6pJohJoI",
+    "title": "【スシロー】リニューアルした四街道店に行ってきた！新タッチパネル＆だっこずしゲームに挑戦！",
+    "channel": "Channel MAGMA",
+    "channel_id": "UCHop03AVYtcJGRRb4vkBzxw",
+    "views": 303,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "2:10"
+   },
+   {
+    "id": "Y8FDtkaD7Hk",
+    "title": "はま寿司 レーンに合わせて寿司メニュー表示するバーディスプレイでタッチ操作＆注文方法",
+    "channel": "2106bpm",
+    "channel_id": "UCL--LMG23mjVVvHsFAafhpQ",
+    "views": 10546,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:41"
+   },
+   {
+    "id": "GfQ3k_4gJU8",
+    "title": "スシローのデジロー、寿司が画面を流れるのはなぜ？",
+    "channel": "ずんだの物語帖",
+    "channel_id": "UClMhxgA3bfM5A-b4B_ZNuWQ",
+    "views": 3,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "3:52"
+   },
+   {
+    "id": "P7Ih6U_pkH0",
+    "title": "【県内初！】スシローで「一歩先の回転寿司」を体験｜デジタルを活用した新機能を搭載",
+    "channel": "【公式】HOME広島ニュース",
+    "channel_id": "UCRnFGOp_mjaCYEhMzsE2iHA",
+    "views": 27281,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:39"
+   },
+   {
+    "id": "i3rLKOcNvJA",
+    "title": "一歩先の回転すし｢デジロー｣とは 　デジタルで回る？鹿児島初上陸のシステム　大手回転すしチェーン｢スシロー｣導入",
+    "channel": "鹿児島ニュース - KYT鹿児島読売テレビ",
+    "channel_id": "UCiyk6cY1ux2HCDycnMTksdg",
+    "views": 46610,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:00"
+   },
+   {
+    "id": "ziNHAQRqKuI",
+    "title": "回転寿司5社の到着音",
+    "channel": "イギー",
+    "channel_id": "UCDc5Ax0_FB9eR2_PKH2M20Q",
+    "views": 488024,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:23"
+   },
+   {
+    "id": "chmFGcQWfYI",
+    "title": "【デジロー】デジタルビジョンを使用したスシローでの注文方法",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 41282,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:59"
+   },
+   {
+    "id": "Hlg-tJY3mNY",
+    "title": "スシロー レーン提供 注文のみ【WBS】（2023年2月3日）",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 95979,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:34"
+   }
+  ],
+  "映画館 座席 予約 重ならない 仕組み": [
+   {
+    "id": "GsSjCVquA0w",
+    "title": "「109シネマズ」チケット新規販売を中止　不正アクセス影響で4日上映分から6日まで(2026年12月3日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 535,
+    "published": "1 時間前",
+    "age_days": 0,
+    "length": "1:22"
+   },
+   {
+    "id": "lGRM2OUx8HI",
+    "title": "映画館で「席を交換して」交換する？しない？　わざと1席空けるまさかの手段も【Nスタ】｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 369407,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:31"
+   },
+   {
+    "id": "m6hAaokBoxE",
+    "title": "【聞いて覚える】映画館英語 30フレーズ 聞き流し｜チケット予約・座席選択・売店",
+    "channel": "ONESCOOP 英語",
+    "channel_id": "UCcfe_tV-5hUFe-LTLKGn3rQ",
+    "views": 27,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "14:35"
+   }
+  ],
+  "コンサート チケット 電子チケット 転売 防ぐ 仕組み": [
+   {
+    "id": "ww7vJuFsnN0",
+    "title": "【法学部】チケット転売はどう対策されているのか【ゆっくり解説】",
+    "channel": "法学部のゆっくり解説",
+    "channel_id": "UCtBjqq0EJIFfqUPFvq0hfBw",
+    "views": 7459,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "16:35"
+   },
+   {
+    "id": "_VVPLmI9-P4",
+    "title": "利益5億円以上か「Travis Japan」のチケット転売の母子逮捕 他人名義で不正入手「不要なチケットを販売しただけ」（2026年12月03日）",
+    "channel": "FNNプライムオンライン",
+    "channel_id": "UCoQBJMzcwmXrRSHBFAlTsIw",
+    "views": 4450,
+    "published": "5 時間前",
+    "age_days": 0,
+    "length": "1:28"
+   },
+   {
+    "id": "MzshJIqLRh8",
+    "title": "アイドルグループコンサートの電子チケットを不正に入手した疑い　東京都の親子を逮捕　宮城県警",
+    "channel": "khb東日本放送",
+    "channel_id": "UCkW_baVbq6aGPWeYY4hOPCA",
+    "views": 2172,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "1:33"
+   },
+   {
+    "id": "rfDb9rU7N_k",
+    "title": "チケット転売はどこから違法？知らないと危険な“境界線”を弁護士が解説",
+    "channel": "弁護士ドットコムニュース",
+    "channel_id": "UCJloEW4ZKkWboAHsqtr-wJw",
+    "views": 1636,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "6:26"
+   },
+   {
+    "id": "7PPimioqc_0",
+    "title": "【マイナカード】新たな実証実験　チケット転売防止などに活用へ",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 788,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:57"
+   },
+   {
+    "id": "47n0SE2BPwA",
+    "title": "“推し活”心理につけ込み５億円超の利益か 人気アイドルのライブチケット不正入手で逮捕〈宮城〉 (26/12/02 17:10)",
+    "channel": "仙台放送ニュースチャンネル",
+    "channel_id": "UClElfQ7F1QndkPEFuqrDCLQ",
+    "views": 6817,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "2:44"
+   },
+   {
+    "id": "DiIFPVmi8to",
+    "title": "スマートフォン７９０台を押収　人気アイドルグループのチケット不正入手　転売で５億円以上の利益か (26/12/03 11:31)",
+    "channel": "仙台放送ニュースチャンネル",
+    "channel_id": "UClElfQ7F1QndkPEFuqrDCLQ",
+    "views": 2959,
+    "published": "12 時間前",
+    "age_days": 0,
+    "length": "1:01"
+   },
+   {
+    "id": "Le-3ctI-FEA",
+    "title": "【実証実験】マイナカードでチケット不正転売防止  「ハロプロ」イベント",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 6327,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:56"
+   },
+   {
+    "id": "-Hi1McCCmb4",
+    "title": "電子チケットの発券方法 - チケットぴあ「Myチケット」",
+    "channel": "【ぴあ】チケットぴあチャンネル",
+    "channel_id": "UChgDW4zHJu7g1GE0KW3iHGA",
+    "views": 47761,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:31"
+   },
+   {
+    "id": "9SxbRO8EPoU",
+    "title": "過去にアイドルのチケット高額転売　女性が語る後悔「利益優先しやめられなかった」　不正入手で親子逮捕 (26/12/03 18:40)",
+    "channel": "仙台放送ニュースチャンネル",
+    "channel_id": "UClElfQ7F1QndkPEFuqrDCLQ",
+    "views": 114,
+    "published": "5 時間前",
+    "age_days": 0,
+    "length": "3:42"
+   },
+   {
+    "id": "JidjhZuyQQw",
+    "title": "チケット不正転売防止へ 警視庁や音楽業界が協定締結",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 1906,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:54"
+   },
+   {
+    "id": "Akg5mEcCArQ",
+    "title": "チケット不正転売　対策を強化（2022年3月14日）",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 15211,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:37"
+   },
+   {
+    "id": "amRsQj_zxAk",
+    "title": "チケット転売は犯罪になる？",
+    "channel": "大阪弁護士会",
+    "channel_id": "UCHWGTSPSgWAr0ucM9txrh9w",
+    "views": 600,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "3:47"
+   },
+   {
+    "id": "Thw3YzVGKq4",
+    "title": "【情報モラル】気をつけよう！不正転売チケット",
+    "channel": "ITサポートさが",
+    "channel_id": "UCYcMtwTDXiWGwjvWgC0D26Q",
+    "views": 1649,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:51"
+   },
+   {
+    "id": "9Nn8ETFDoGg",
+    "title": "気をつけよう！不正転売チケット（解説編）",
+    "channel": "ITサポートさが",
+    "channel_id": "UCYcMtwTDXiWGwjvWgC0D26Q",
+    "views": 438,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:23"
+   },
+   {
+    "id": "RT5vtMkcihA",
+    "title": "正規価格の３倍から５倍で転売か　コンサートチケット不正購入の疑いで逮捕の親子",
+    "channel": "khb東日本放送",
+    "channel_id": "UCkW_baVbq6aGPWeYY4hOPCA",
+    "views": 734,
+    "published": "13 時間前",
+    "age_days": 0,
+    "length": "1:00"
+   },
+   {
+    "id": "zTEd-8vG6S0",
+    "title": "ネットでコンサートのチケットを転売すると犯罪！？   【弁護士法律解説】",
+    "channel": "弁護士谷原誠のリーガルアイ",
+    "channel_id": "UCFkJAM4D7z4cHCpNIuv5jFQ",
+    "views": 729,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "4:37"
+   }
+  ],
+  "顔パス 入場 顔認証 ライブ 仕組み": [
+   {
+    "id": "CuWtmeygvkw",
+    "title": "【“顔認証\"の入場システム】新潟アルビレックスＢＢがホームの試合で試験運用開始",
+    "channel": "TeNY新潟一番ニュース",
+    "channel_id": "UC_0tfCjB-pPNR8r9G9G1fTA",
+    "views": 629,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:35"
+   },
+   {
+    "id": "vMW8rghykIo",
+    "title": "動く人の顔も識別　最新“個人認証”システムを公開(16/10/31)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 7813,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "0:54"
+   },
+   {
+    "id": "ZRnYo9Hy96I",
+    "title": "“顔パス”で改札や支払い　大手私鉄で初「ウォークスルー改札」本格運用(2025年11月13日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 10160,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:22"
+   },
+   {
+    "id": "JxWSm1ruPVQ",
+    "title": "【AI技術解説】顔認証システムの仕組み・最新導入事例・失敗しないポイント | 「顔パス」時代のセキュリティ対策",
+    "channel": "アビココ",
+    "channel_id": "UCo2Yj247Yx-wEigfk90b6TA",
+    "views": 150,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:34"
+   },
+   {
+    "id": "3VQTKUq4K40",
+    "title": "東武鉄道・日立製作所による顔認証「SAKULaLa」の改札顔入場",
+    "channel": "トラベル Watch",
+    "channel_id": "UC4sahDmJPH0HklYCj0kqmyQ",
+    "views": 460,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:06"
+   },
+   {
+    "id": "aV4PYd0UZ_8",
+    "title": "顔認証の手順",
+    "channel": "伊予銀行公式チャンネル",
+    "channel_id": "UC66qcMvNwhc_vuNpddlKiHQ",
+    "views": 57832,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:33"
+   },
+   {
+    "id": "GYIF_mtuod4",
+    "title": "タッチやゲート不要の“顔パス”改札　1分間に100人「顔認証」(2025年11月26日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 6084,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:22"
+   },
+   {
+    "id": "erP7yTQLcOE",
+    "title": "#10 LIVE QR PLUS 顔認証【同行者】",
+    "channel": "ticket board",
+    "channel_id": "UCz4T7qmvJIKyQ0BMuq9JCPQ",
+    "views": 49610,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:38"
+   },
+   {
+    "id": "snfEi4DGxiA",
+    "title": "#09 LIVE QR PLUS 顔認証【申込者】",
+    "channel": "ticket board",
+    "channel_id": "UCz4T7qmvJIKyQ0BMuq9JCPQ",
+    "views": 69631,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:20"
+   },
+   {
+    "id": "d8GmSj5e6w8",
+    "title": "【なるほどッ！】顔がお財布に？ 広がる『顔認証』メリットとリスクは",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 24452,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "8:44"
+   },
+   {
+    "id": "f1AMG02vfG4",
+    "title": "生体認証サービス「SAKULaLa」を活用した、国内の主な改札機と連携可能な顔認証改札の仕組みを実現",
+    "channel": "【公式】東武鉄道チャンネル / TOBU Railway",
+    "channel_id": "UCtoS9_BLDL3YgwWb42L9ApA",
+    "views": 11677,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "0:47"
+   },
+   {
+    "id": "fKIinf6_T9A",
+    "title": "「顔認証」で“入場チェック”簡単に　NECが新サービス開発(2022年4月25日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 3440,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:47"
+   },
+   {
+    "id": "sJhhwWKYrUA",
+    "title": "顔認証システム開発の進め方/費用/事例",
+    "channel": "株式会社ripla",
+    "channel_id": "UCZtAkxidcalR3Lgy3A1Nteg",
+    "views": 14,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "19:12"
+   },
+   {
+    "id": "Y0plxqlP4zc",
+    "title": "ウォークスルー顔認証～SecureFrontia X×NeoFace Access Control連携～ [NECプラットフォームズ公式]",
+    "channel": "NEC_Platforms [NECプラットフォームズ公式]",
+    "channel_id": "UCRndxah3e8yNL4VyUgX8QYw",
+    "views": 237,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "1:42"
+   },
+   {
+    "id": "2IXvoli4Lzg",
+    "title": "【1秒で本人特定】NECが世界初の顔認証技術を発表　富士通は“なりすまし”見抜くフェイク対策技術を開発｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 9009,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:31"
+   },
+   {
+    "id": "9uuhKhxBfxw",
+    "title": "メタ社「ＦＢ上での顔認証システム近く停止」プライバシー懸念背景",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 1105,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:54"
+   },
+   {
+    "id": "7W8VTI4NBqE",
+    "title": "顔認証改札が快適すぎる",
+    "channel": "電車と、バスと、乃木坂と。TTV",
+    "channel_id": "UC_lFPLsNtjoeY7H5CJUEIOg",
+    "views": 26584,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:19"
+   },
+   {
+    "id": "WAfLQsVfFCM",
+    "title": "「顔パス」コンビニ　セブンとNECの実験店舗",
+    "channel": "日本経済新聞",
+    "channel_id": "UCHL12woHGeiqAqLrK-pJe7g",
+    "views": 2986,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:45"
+   },
+   {
+    "id": "8Wk7vU1NcFs",
+    "title": "【顔パスで楽々入室！】顔認証システムで非接触解錠！あらゆるドアに対応",
+    "channel": "日本自動ドア株式会社（JAD）",
+    "channel_id": "UCGBe5goRpNWnQDng_SV3Pqg",
+    "views": 865,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:16"
+   },
+   {
+    "id": "t80T-U_0ES0",
+    "title": "顔認証で入退室管理できる「タッチレスソリューション」- 日立",
+    "channel": "Hitachi",
+    "channel_id": "UC1uLQAHSG6VXSypf5ng-hCQ",
+    "views": 7755,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:45"
+   }
+  ],
+  "テーマパーク 待ち時間 アプリ なぜ わかる": [
+   {
+    "id": "n2W6YAopfVQ",
+    "title": "ディズニーはなぜ待ち時間がわかるのか【ゆっくり解説】",
+    "channel": "ゆっくりIT解説",
+    "channel_id": "UCa7blfH744ZRbM9TgjtjfDw",
+    "views": 6650,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "17:04"
+   },
+   {
+    "id": "-3l1UViOrjg",
+    "title": "【初心者さん必見‼️】ディズニー公式アプリの使い方・小ワザを分かりやすく解説します",
+    "channel": "ゆずのディズニーパークちゃんねる",
+    "channel_id": "UC4u01oDVIUlW2DC2W2q8bmQ",
+    "views": 577795,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "26:44"
+   },
+   {
+    "id": "o73YzL0fiMk",
+    "title": "【検証】スマホを持たずにディズニーに行っても楽しめるのか？",
+    "channel": "ゆずのディズニーパークちゃんねる",
+    "channel_id": "UC4u01oDVIUlW2DC2W2q8bmQ",
+    "views": 446663,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "51:03"
+   },
+   {
+    "id": "Eb8Xp2qO--8",
+    "title": "【本当は教えたくない】初心者がディズニーで失敗する原因、大体これ。【神アプリで待ち時間短縮】",
+    "channel": "ちゃまディズニー",
+    "channel_id": "UCUfFWiftKqRJxl72k6hblaA",
+    "views": 57709,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:12"
+   },
+   {
+    "id": "K3RucpJzULE",
+    "title": "【テーマパーク比較】ディズニーやUSJを同じ縮尺で並べたら？日本の巨大テーマパーク8つの広さから構造までの違いを3D徹底比較",
+    "channel": "世界解剖図鑑",
+    "channel_id": "UCDnBfMRPftAmIHKd11sGK4g",
+    "views": 63713,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "12:36"
+   }
+  ],
+  "ホテル 自動チェックイン 仕組み": [
+   {
+    "id": "TBnleJJt6_4",
+    "title": "東横イン オムロン製自動チェックイン機 チェックアウト処理",
+    "channel": "関東のりものチャンネル",
+    "channel_id": "UCF9vX3KzLqbBSGlMVP6BXvw",
+    "views": 30840,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:30"
+   },
+   {
+    "id": "sxH2nKcfS3s",
+    "title": "【時代は自動チェックインへ】現在特定の航空会社は自動チェックイン機でチェックインをするのが当たり前！今回はそんな自動チェックイン機でのチェックイン方法をご説明します",
+    "channel": "トラベラーチャンネル",
+    "channel_id": "UCkdTAzIfA5sglZVLkuUUNvg",
+    "views": 59106,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:46"
+   },
+   {
+    "id": "n5J_H21OcvE",
+    "title": "自動チェックイン機操作方法",
+    "channel": "水口センチュリーホテル",
+    "channel_id": "UCyXJGQC6aPwv4p-wOAiuROw",
+    "views": 39584,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:15"
+   },
+   {
+    "id": "bUPiJj0vkbU",
+    "title": "【1秒でチェックイン!?】アパホテルのトリプルワンシステムを体感!!【川﨑チヒロ】",
+    "channel": "CreatorsTV 〜クリエイターズTV〜",
+    "channel_id": "UC_7diiJitkSgMopJrAPzvLQ",
+    "views": 543800,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:01"
+   },
+   {
+    "id": "fKRsB3me9_k",
+    "title": "【ANA 新システム】自動チェックイン機の使い方をざっくり解説",
+    "channel": "てんメモ!",
+    "channel_id": "UCaxkny146-H-qz4QC0WuMyg",
+    "views": 29842,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "3:55"
+   },
+   {
+    "id": "sEPaHEbh-zg",
+    "title": "自動チェックイン機操作方法（カードキー）",
+    "channel": "水口センチュリーホテル",
+    "channel_id": "UCyXJGQC6aPwv4p-wOAiuROw",
+    "views": 12456,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:51"
+   },
+   {
+    "id": "7xts6ZidknY",
+    "title": "初心者向けホテルの宿泊予約について解説！チェックインからチェックアウトまでもちょっと解説",
+    "channel": "naru旅ch",
+    "channel_id": "UC_falvx3f0aWMvRvMiarEBA",
+    "views": 9667,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:15"
+   },
+   {
+    "id": "prpNOG0dA2U",
+    "title": "無人ホテル対応！セルフチェックインアプリ「スマートホテリエ」のご紹介",
+    "channel": "Staysee",
+    "channel_id": "UC5OWvvcatiGzdSlajjRiKDA",
+    "views": 917,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "1:36"
+   },
+   {
+    "id": "Lq-JPCcXOJA",
+    "title": "JR東日本ホテルメッツ水戸のセルフチェックインのやり方",
+    "channel": "ノマドおでかけチャンネル",
+    "channel_id": "UCkpheZfQgQf9x6c_Iz_jVQQ",
+    "views": 2873,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:13"
+   },
+   {
+    "id": "wcNhQLUaZ3o",
+    "title": "【ホテルJALシティ東京 豊洲】自動チェックイン・チェックアウト機（KIOSK端末）のご案内",
+    "channel": "ホテルJALシティ東京 豊洲",
+    "channel_id": "UCK05dxQjdAmCXFMV9f9hxEw",
+    "views": 6609,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:58"
+   },
+   {
+    "id": "F1NHDE50H2s",
+    "title": "チェックインとは何か？ホテルの宿泊で必ず行う手続きのやり方や豆知識を解説",
+    "channel": "ホテルYouTuber・マイラーズTV",
+    "channel_id": "UCODYxBhsPZ1PJ8ps4xIYMRQ",
+    "views": 6665,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:51"
+   },
+   {
+    "id": "9zxvLDrm6c8",
+    "title": "【大町温泉ねるだけ】セルフチェックイン方法・予約確定後〜当日の流れ",
+    "channel": "『大町温泉 ねるだけ』〜THE HAKO【公式】",
+    "channel_id": "UCs-YKyGIgIjzkF7kZH1nNKA",
+    "views": 827,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:40"
+   },
+   {
+    "id": "3zvypCPYQB4",
+    "title": "【受付業務を削減！】セルフチェックイン機能【RESERVA機能紹介】",
+    "channel": "【公式】RESERVA予約システム",
+    "channel_id": "UCnXinynSTyK1l0COJ4Utiow",
+    "views": 1096,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "2:15"
+   },
+   {
+    "id": "wc9JvqfFzug",
+    "title": "ホテルシステム（PMS）とセルフチェックインで実現するホテルの省人化・無人ホテル運営",
+    "channel": "Staysee",
+    "channel_id": "UC5OWvvcatiGzdSlajjRiKDA",
+    "views": 376,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "10:02"
+   },
+   {
+    "id": "Irchow5QAsg",
+    "title": "【ANA国内線】自動チェックイン機の使い方！",
+    "channel": "旅をしよう！【Trip-Nomad】",
+    "channel_id": "UC0nN9HOO3vXxqNC5M3jBIOA",
+    "views": 168031,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "1:29"
+   },
+   {
+    "id": "wDL5u7K7wOA",
+    "title": "日本語でホテルのチェックイン🇯🇵 会話＋解説 [日本語会話]",
+    "channel": "NihongoDekita with Sayaka",
+    "channel_id": "UC7ETROycjsuo49xkneiX6MA",
+    "views": 102418,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "17:36"
+   },
+   {
+    "id": "XOwoGd9Scu4",
+    "title": "変なホテル　チェックイン方法",
+    "channel": "HISホテルホールディングス",
+    "channel_id": "UCXB8C-VIyfRYsw9b5CpNXfw",
+    "views": 19870,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:01"
+   },
+   {
+    "id": "Ic9fpfOnJk8",
+    "title": "【1秒チェックインで部屋を選べる？】アパホテル 横浜ベイタワーに泊まって検証 夜景が最高な部屋に宿泊できた #夜景 #みなとみらい #ベイブリッジ #アパ #アパホテル #旅行 #ビジネスホテル",
+    "channel": "APA Lab | アパホテル研究所",
+    "channel_id": "UCx9CiZvUM3aUqxMsEzoJ1aw",
+    "views": 15114,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "12:16"
+   }
+  ],
+  "コンビニ コピー機 スマホ 写真 印刷 仕組み": [
+   {
+    "id": "VRr7DvRBkuI",
+    "title": "【スマホから印刷】ファミマでスマホの画像を写真プリントする手順（コンビニのファミリーマートで写真印刷するやり方）",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 37191,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:35"
+   },
+   {
+    "id": "coCR9wX9bg0",
+    "title": "スマホ写真をコンビニで印刷する方法｜セブン・ローソン・ファミマ完全解説",
+    "channel": "シニア世代のためのスマホ入門講座",
+    "channel_id": "UCllToVrVB03RjqkZtUhA6sg",
+    "views": 27268,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "16:38"
+   },
+   {
+    "id": "d0ODR2f_AF0",
+    "title": "【スマホから印刷】セブンでスマホの画像を写真プリントする手順（コンビニのセブンイレブンで写真印刷するやり方）",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 78965,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:32"
+   },
+   {
+    "id": "I8AWDi7dzYY",
+    "title": "【実演】セブンイレブンのコピー機で、スマホの画像を写真プリントする手順（コンビニで写真印刷するやり方）",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 14826,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "1:20"
+   },
+   {
+    "id": "aZ30ZAbX7RA",
+    "title": "【ローソン】スマホ１台で証明写真を印刷！【How to print an ID photo with one smartphone at LAWSON】",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 19617,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:24"
+   },
+   {
+    "id": "5Wf-YJj1u5A",
+    "title": "【どれが便利？】スマホ写真を印刷する方法4選",
+    "channel": "スマホのコンシェルジュ「株式会社コアコンシェル」",
+    "channel_id": "UCd0lXfZHpNsfLtOBPWHkV8g",
+    "views": 149491,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "22:28"
+   },
+   {
+    "id": "uvTIcTWCeXk",
+    "title": "【cm単位で調整◎】画像をぴったりサイズに印刷する方法🪄┊スマホで簡単┊コンビニ印刷┊ぴたプリ",
+    "channel": "ぴか🐱",
+    "channel_id": "UCR4TAgGORzf0cM8XVbnWTqg",
+    "views": 13512,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:57"
+   },
+   {
+    "id": "fmbsV6t_uow",
+    "title": "【ファミリーマート】 スマホから印刷！マルチコピー機の使い方【Japanese convenience store family mart】How to print by smart phone",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 146866,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:48"
+   },
+   {
+    "id": "zJ1mnY80mE8",
+    "title": "コンビニで印刷するやり方。スマホやUSBのデータをネットプリントする方法（セブンイレブン、ファミマ、ローソン）【音速パソコン教室】",
+    "channel": "音速パソコン教室。1万人が自宅でパソコン上達。",
+    "channel_id": "UCYAPVqVW8hDn9K0zgpL0foQ",
+    "views": 1095960,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "16:00"
+   },
+   {
+    "id": "3h-ZP6cz1is",
+    "title": "【実演】スマホを使ってファミマで証明写真をプリントするやり方｜コンビニ印刷でネットプリント",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 4974,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "2:15"
+   },
+   {
+    "id": "sUrsp4ZAujw",
+    "title": "【ネットプリントでスマホから印刷】ローソンでスマホの画像を写真プリントする手順（コンビニで写真印刷するやり方）",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 21798,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:45"
+   },
+   {
+    "id": "htpdXuYu6IA",
+    "title": "【スマホで】セブンイレブンで証明写真をプリントするやり方｜コンビニ印刷でネットプリント",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 28992,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:28"
+   },
+   {
+    "id": "RfTofp5CrIM",
+    "title": "【ファミリーマート】スマホ１台で証明写真を印刷！【How to print an ID photo with one smartphone at Family Mart】",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 32347,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:20"
+   },
+   {
+    "id": "VshCeZSoZnY",
+    "title": "セブンイレブンのコピー機で写真を小さく印刷する5つの方法",
+    "channel": "元さくっとふぉとらいふ",
+    "channel_id": "UCkDCkT7RJbqT4wcVvHPgFXg",
+    "views": 14985,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:18"
+   },
+   {
+    "id": "p3tP_TOg8lI",
+    "title": "ファミリーマートで写真印刷／専用印刷アプリを利用 L版印刷1枚30円▶︎スマホの取扱説明書ムービー〈Android&iPhone対応〉※シニア初心者向け 2024年版",
+    "channel": "スマホHELPMAN",
+    "channel_id": "UCPV4MiiFbgSZ1QMESBCGlbQ",
+    "views": 36374,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:23"
+   },
+   {
+    "id": "4_9vV6g7y8s",
+    "title": "コンビニでスマホ写真をプリントする方法📱簡単！PrintSmashの使い方《ファミリーマート・ローソン編》",
+    "channel": "ぷーちゃんランド【62歳まだまだ遊ぶ】",
+    "channel_id": "UClPrwMcbCRWt6-6b8CqPtSg",
+    "views": 4870,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "5:21"
+   },
+   {
+    "id": "e4MxE0e-VyI",
+    "title": "一番かんたん！スマホの写真・PDFをコンビニ印刷！初心者にはセブンイレブンがおススメ！",
+    "channel": "吉祥寺スマホスクール",
+    "channel_id": "UC4V6nX77AYklcVdMIHotOyQ",
+    "views": 21826,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "14:05"
+   },
+   {
+    "id": "sbEWisoHadU",
+    "title": "セブンイレブンで写真印刷／専用印刷アプリを利用 L版印刷1枚40円 ▶︎スマホの取扱説明書ムービー〈Android&iPhone対応〉※シニア初心者向け 2024年版",
+    "channel": "スマホHELPMAN",
+    "channel_id": "UCPV4MiiFbgSZ1QMESBCGlbQ",
+    "views": 45757,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:50"
+   },
+   {
+    "id": "WS77KAqs1SA",
+    "title": "【実演】セブンイレブンでUSBメモリのPDFをプリントする手順｜コンビニで印刷するやり方",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 10582,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "1:41"
+   },
+   {
+    "id": "0raf6y8S1lE",
+    "title": "【スマホ】iPhoneの写真をコンビニで簡単に現像📸ネットプリント",
+    "channel": "スマキン【Smakin】",
+    "channel_id": "UC3zx3B5VObMmSGyZk0mijxw",
+    "views": 80453,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "6:04"
+   }
+  ],
+  "証明写真機 仕組み": [
+   {
+    "id": "daMHVYUb1bc",
+    "title": "【要注意】証明写真機の使い方間違えると大損！昭和生まれの方は特に気をつけて！",
+    "channel": "ウツボジローのラジオ日記",
+    "channel_id": "UChCksP0JZZu9G13vb4u493g",
+    "views": 721,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "7:15"
+   },
+   {
+    "id": "k6ZOlGOW3so",
+    "title": "カメラで写真が撮れる仕組み",
+    "channel": "仕組みチャンネル",
+    "channel_id": "UCFIFAinqRitrg-WJIoerl8A",
+    "views": 38494,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "19:08"
+   },
+   {
+    "id": "OfD4vRpytlw",
+    "title": "初めての証明写真機",
+    "channel": "Bunta1055",
+    "channel_id": "UCqpTitcrOM8wLhuGv8_geDw",
+    "views": 49962,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:53"
+   },
+   {
+    "id": "UBaTkO7287Y",
+    "title": "日本で仕事やアルバイトをしたい人は見て！　たった5分でわかる、証明写真機の使い方",
+    "channel": "TCJ日本語教室",
+    "channel_id": "UC6NcIEuxeLWejtY1rXrlg2g",
+    "views": 21056,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:27"
+   },
+   {
+    "id": "IeqcsXHn6Y0",
+    "title": "【ライティング】自宅でできる本格的な証明写真の撮り方！初級編と中級編の2パターンを紹介します",
+    "channel": "中原一雄 / studio9 channel",
+    "channel_id": "UCZVTuNM-35sxPYLM0bSQ3sA",
+    "views": 27119,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "27:34"
+   },
+   {
+    "id": "4zOF6qxtuzg",
+    "title": "「証明写真は白い服」都市伝説をカメラマンがぶった斬り！証明写真機の闇をも暴くぜ！ | Hidema Channel",
+    "channel": "まにあっく艦隊",
+    "channel_id": "UCcMbpr7eLy-h6L3smU7AI3w",
+    "views": 31931,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "15:23"
+   },
+   {
+    "id": "mjJMU9_SYUg",
+    "title": "スピード写真(証明写真機)ってダメなの？答えます",
+    "channel": "エルトの就活・転職チャンネル",
+    "channel_id": "UC3JDU1U32pvptG-Cl8O_jjA",
+    "views": 26317,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:41"
+   },
+   {
+    "id": "ZC_PhS0OFjs",
+    "title": "【必見】撮影した写真を狙い通りのサイズに正確にプリントする方法！証明写真の作成に最適です。",
+    "channel": "中原一雄 / studio9 channel",
+    "channel_id": "UCZVTuNM-35sxPYLM0bSQ3sA",
+    "views": 12895,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "25:34"
+   },
+   {
+    "id": "I1lgKiOaJsE",
+    "title": "【(騒)証明写真とったるでぃ！！】",
+    "channel": "それいけ!杉原隊員　海外サバイバル生活",
+    "channel_id": "UCUbMensjDMuHujGxj0BhuTg",
+    "views": 21918,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:19"
+   },
+   {
+    "id": "Kh2b0FNYWQw",
+    "title": "パスポートオンライン申請用の顔写真は証明写真機Ki-Re-iで！",
+    "channel": "DNPフォトイメージングジャパン",
+    "channel_id": "UCEQXAKyWVyPTqPoAHfbyCJA",
+    "views": 15131,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:42"
+   },
+   {
+    "id": "Ehbvs_q2SZc",
+    "title": "【就活/切り抜き】顔写真って証明写真機だとだめなの?　#就活 #24卒 #転職 #面接",
+    "channel": "エルトの就活・転職チャンネル",
+    "channel_id": "UC3JDU1U32pvptG-Cl8O_jjA",
+    "views": 27904,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:36"
+   },
+   {
+    "id": "vJvsI0CRvHg",
+    "title": "就活証明写真対決！ブスにならないのはどっち？",
+    "channel": "ダニエル社長の週刊ニュース",
+    "channel_id": "UCijhHCXNM1SoJemoycFt_Vg",
+    "views": 56608,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "13:53"
+   },
+   {
+    "id": "C0fXhv8HW-A",
+    "title": "【証明写真ボックス】写真データをスマホで受け取る（撮影編）／富士フイルム",
+    "channel": "FUJIFILMjapan",
+    "channel_id": "UCdNCyotL8zCRSHlJdHX3CxA",
+    "views": 42593,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:50"
+   },
+   {
+    "id": "XUtjwaM7U8g",
+    "title": "【45歳無職】証明写真を1枚たったの10円で作成する方法を紹介します！履歴書カメラのアプリを使えば簡単に出来る",
+    "channel": "鉄平ちゃんねる",
+    "channel_id": "UCo7ON3_xNOrjDlcxZFlLhFw",
+    "views": 4438,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "9:12"
+   },
+   {
+    "id": "Iv1yMP4VmWE",
+    "title": "マイナンバーカードの撮影+申請は証明写真機Ki-Re-iで！",
+    "channel": "DNPフォトイメージングジャパン",
+    "channel_id": "UCEQXAKyWVyPTqPoAHfbyCJA",
+    "views": 51972,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:00"
+   },
+   {
+    "id": "4DbrYTXHjWM",
+    "title": "【証明写真】KiReiの撮り方！パスポート用のスピード写真／how to take ID photo",
+    "channel": "中国の街歩き🇨🇳モワンヌファミリー",
+    "channel_id": "UCpMSAqrlLngZk_s5_uHdvzg",
+    "views": 71874,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:46"
+   },
+   {
+    "id": "lJHeoRH9iZI",
+    "title": "【ひるポチッ！】簡単にマイナンバーカード申請　証明写真機Ki-Re-i(22/12/14)",
+    "channel": "群馬テレビ・ぐんテレ",
+    "channel_id": "UCYwPpbi6PqfY1KJbg4H6xwA",
+    "views": 38594,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "7:34"
+   },
+   {
+    "id": "mQSJmb2MQjQ",
+    "title": "カメラのキタムラで証明写真を撮影してもらいました！",
+    "channel": "メゾンエイブル公式チャンネル",
+    "channel_id": "UCRZzPHVNx4eZm8eKexmr6Kw",
+    "views": 8371,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "10:13"
+   },
+   {
+    "id": "CwHQbSnCFrA",
+    "title": "証明写真ボックス取り方手順！",
+    "channel": "メディアウォッチャーかさこチャンネル",
+    "channel_id": "UCboIjoQoj1rFvNJUYV5dMGg",
+    "views": 18900,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "2:57"
+   },
+   {
+    "id": "ji25PBQkOTo",
+    "title": "便利でお得な ”Ki-Re-i最上級セット”をご紹介します。",
+    "channel": "DNPフォトイメージングジャパン",
+    "channel_id": "UCEQXAKyWVyPTqPoAHfbyCJA",
+    "views": 47552,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:41"
+   }
+  ],
+  "プリクラ 盛れる 仕組み 目 大きく": [],
+  "自動翻訳 イヤホン 仕組み 同時通訳": [
+   {
+    "id": "g7OlNW7N56Y",
+    "title": "【革命】Google翻訳がヘッドホンで同時通訳！70言語対応のリアルタイム翻訳がすごい",
+    "channel": "戒くんのIT力高めるチャンネル",
+    "channel_id": "UCe-sQjBOXaOLpRktgavAKmw",
+    "views": 1570,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "9:13"
+   },
+   {
+    "id": "0aBk0R3SlYQ",
+    "title": "【解禁】Google翻訳の超進化で同時通訳に対応！もう英語学習不要",
+    "channel": "スマホの知恵袋",
+    "channel_id": "UCS0UGrO17cCuz0F5wKDyHPQ",
+    "views": 684139,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "9:11"
+   },
+   {
+    "id": "pvEIP6e5Ljw",
+    "title": "ついに解禁！Google翻訳がGeminiで神進化！イヤフォンで同時通訳",
+    "channel": "動画ファン",
+    "channel_id": "UCF4c7UkIusFsfgdxcK3L_Aw",
+    "views": 134207,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "15:32"
+   },
+   {
+    "id": "M172T0mhG3Q",
+    "title": "【未来が来た！】わかる！伝わる！だから楽しい！翻訳イヤホン「Timekettle W4Plus」",
+    "channel": "石井正則",
+    "channel_id": "UCz9niPbNqxtS7NsdUMkekxA",
+    "views": 205767,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "36:50"
+   },
+   {
+    "id": "v_TnSrvwpWI",
+    "title": "【全イヤホン対応】Google翻訳のライブ翻訳機能がリリース！Geminiで70言語をリアルタイム翻訳",
+    "channel": "AI market",
+    "channel_id": "UCswNRnSQstgW_ePcJWx4zXQ",
+    "views": 35585,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "2:04"
+   },
+   {
+    "id": "1BrqqUKk0Qw",
+    "title": "超安いのに通訳できる!? 激安イヤホンで同時通訳を試したら意外な結末に…",
+    "channel": "ブルジョア魔理沙のレビュー詐欺ぶらり旅",
+    "channel_id": "UCPikJYh-LRNf720FTB1hJfw",
+    "views": 17945,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "13:13"
+   },
+   {
+    "id": "3B8Gd_RsI_I",
+    "title": "海外旅行に必携！1対1で同時通訳できるイヤホン『Timekettle W4 Pro』を紹介。",
+    "channel": "カワイコージ",
+    "channel_id": "UCRvFZvnqmjnyMJ9k1ZVpZzQ",
+    "views": 227528,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "13:20"
+   },
+   {
+    "id": "tYlIaD5b0OM",
+    "title": "Ankerのイヤホンに通訳機能が搭載されました！過去モデルまで対応で、現在無料で使えますよ",
+    "channel": "戸田覚ガジェット辛口採点",
+    "channel_id": "UC-IdN5EFZvzzZGqgul8eXKQ",
+    "views": 54842,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "8:43"
+   },
+   {
+    "id": "Z7v3-gAgKak",
+    "title": "【AirPodsに翻訳機能追加か!?】年商30億円CEOがTimekettle『W4 Pro』のリアルタイム翻訳をChatGPTと試してみた",
+    "channel": "Oh my week",
+    "channel_id": "UC33i4L38BFXWc2DDFv0n29Q",
+    "views": 19519,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:45"
+   },
+   {
+    "id": "bQIbMlk5o2o",
+    "title": "【2026年最新】AI通訳機、どれが最強？1万円以下の格安機 vs 7万円のハイエンド徹底比較！",
+    "channel": "いいもの発見",
+    "channel_id": "UC-Fb6O4kAf1I8r23fuztpNQ",
+    "views": 20561,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "10:21"
+   },
+   {
+    "id": "TvQ9AAmvAT0",
+    "title": "【言語の壁が消える】AI通訳イヤホン『W4 Plus』の完成度が高すぎる。しかも「電話でも」英語⇆日本語の超自然な会話が可能。",
+    "channel": "さがらごうち",
+    "channel_id": "UCQlgzAUA4O2yVgn8X8B5Xbw",
+    "views": 17378,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "27:10"
+   },
+   {
+    "id": "1R_nowHtb8I",
+    "title": "あらゆるミーティングで双方向翻訳機能を搭載できるAI翻訳イヤホンがすごすぎる。【クラウドファンディング】『ZensBuds AI』#audio",
+    "channel": "GREEN New Gadget",
+    "channel_id": "UCa8OnR-Qm9-h9yOZaMyShpg",
+    "views": 2620,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "16:08"
+   },
+   {
+    "id": "3NOj9IW-BZc",
+    "title": "ついにAirPodsで同時通訳が可能に！本当に使いものになる？",
+    "channel": "Kevin's English Room / 掛山ケビ志郎",
+    "channel_id": "UCFbp2XdRpKfk7mYt_uT8dxw",
+    "views": 1100743,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "24:37"
+   },
+   {
+    "id": "WQV21v5uCyE",
+    "title": "【2026年最新】AIイヤホンおすすめTOP5！5万円超えより2万円以下が最強な理由【文字起こし/翻訳】",
+    "channel": "KoreDa (コレだ)",
+    "channel_id": "UCdj9ay455dKuP_G3IXPvG1Q",
+    "views": 9952,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "7:50"
+   },
+   {
+    "id": "L7gIyS-IXFo",
+    "title": "あなたのイヤホンが通訳に！グーグルの新技術とは？",
+    "channel": "ゆっくり半導体チャンネル",
+    "channel_id": "UCH2f8uWChAhwTnhidN4hiTw",
+    "views": 133,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "4:28"
+   },
+   {
+    "id": "8V1MJQeFjNw",
+    "title": "【これは未来？通訳イヤホン】耳につけるだけで外国語でやりとりできる！TimeKettle「W4Pro AI 通訳イヤホン」をレビューします",
+    "channel": "戸田覚ガジェット辛口採点",
+    "channel_id": "UC-IdN5EFZvzzZGqgul8eXKQ",
+    "views": 103458,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:06"
+   },
+   {
+    "id": "i8XdSgUb9Ek",
+    "title": "言葉の壁は越えられる？AI翻訳イヤホン「Timekettle W4 Plus」を実際に試してみた",
+    "channel": "ワタナベカズマサ",
+    "channel_id": "UC8UXXTaoP6Xf-zGRLf0R46w",
+    "views": 58221,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "18:12"
+   },
+   {
+    "id": "cQ1oJR4U32Q",
+    "title": "【言葉の壁がなくなる!?】54言語対応＆4つの翻訳モード！AI翻訳イヤホン「Timekettle LiveTalk」を実機レビュー#AI翻訳イヤホン #翻訳イヤホン #AI翻訳 #リアルタイム翻訳",
+    "channel": "ガジェット紹介TAKAチャンネル",
+    "channel_id": "UCNLNnatC71QwWL11Gkq84Wg",
+    "views": 3330,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "26:43"
+   },
+   {
+    "id": "i70VmrS1QR0",
+    "title": "Timekettleの翻訳イヤホンW4 PlusとLiveTalkの違いを徹底解説！初めて買うならどっちがおすすめ？",
+    "channel": "ゆーにー / YUUNII",
+    "channel_id": "UCqv9csnK40cjpc2grTI25sQ",
+    "views": 9163,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "15:36"
+   },
+   {
+    "id": "gWUFnJnZwYQ",
+    "title": "イヤホンのリアルタイム翻訳って本当に使えるの？トリリンガルと実験してみた！【BUTTONS CLIP】",
+    "channel": "イヤホン・ヘッドホン専門店 eイヤホン",
+    "channel_id": "UCDppocjZtrwEMYmSyFmBmbA",
+    "views": 8000,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "17:58"
+   }
+  ],
+  "補聴器 仕組み 集音器 違い": [
+   {
+    "id": "PFXu0lPADYw",
+    "title": "【集音器】買って後悔する前に　補聴器と集音器の違い　/名古屋の耳鼻科医解説",
+    "channel": "耳鼻科医　Drはなまる",
+    "channel_id": "UCyVl7hxVxuenDdz1zUMQStg",
+    "views": 82796,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "6:36"
+   },
+   {
+    "id": "KO2ThApfNqs",
+    "title": "認定補聴器技能者が解説！補聴器と集音器の違いとは？",
+    "channel": "めがねの荒木チャンネル",
+    "channel_id": "UCsd43DNkJ9gO53g-7m-KjMA",
+    "views": 535,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:00"
+   },
+   {
+    "id": "vnVOppcPhYM",
+    "title": "【買って後悔する前に】補聴器のよくある勘違いを耳鼻科医が解説します！集音器との違い・値段・医療控除・おすすめの選び方",
+    "channel": "桃子先生の耳鼻科教室〜武田耳鼻咽喉科〜",
+    "channel_id": "UCoAo7dIAa2Nr9VoqnJPzyxg",
+    "views": 201495,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "14:00"
+   },
+   {
+    "id": "VJdpPXht7-8",
+    "title": "【補聴器と集音器の違い】専門販売スタッフがたっぷり解説",
+    "channel": "ビックカメラのB面【公式】",
+    "channel_id": "UC2c0mrWsOLts3U9Z44oXH-w",
+    "views": 49675,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "13:46"
+   },
+   {
+    "id": "yrf4Igc_xqs",
+    "title": "集音器と補聴器の違いとは？",
+    "channel": "補聴器専門店ブルーム 公式チャンネル",
+    "channel_id": "UCf_qrvpiVzo75n65FrLrClQ",
+    "views": 451,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:42"
+   },
+   {
+    "id": "KXUPwmUZrhI",
+    "title": "【シニア】補聴器と集音器の違いとは？【アトムミニ】",
+    "channel": "アトム/探求ちゃんねる",
+    "channel_id": "UCpjRcvQdZf_FfqgSh1FNjMw",
+    "views": 123,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:17"
+   },
+   {
+    "id": "Kz6tOYnG3l8",
+    "title": "補聴器と集音器の聞こえの違いを体感しよう！",
+    "channel": "補聴器プラザ小田原",
+    "channel_id": "UCc1B52cJx6pCGI9QGtBrJzQ",
+    "views": 1099,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "6:48"
+   },
+   {
+    "id": "Wh2nU2rFjgU",
+    "title": "補聴器の仕組みをアニメで解説｜音を大きくするだけじゃない？人工内耳との違いも",
+    "channel": "手話ライフ",
+    "channel_id": "UC1xTUP4sWo5EdV38kh8Sw_A",
+    "views": 106,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "2:14"
+   },
+   {
+    "id": "vASeOW0oXfE",
+    "title": "補聴器と集音器の違い、知っていますか？知らないと後悔します",
+    "channel": "さくらい補聴器「聞こえの相談室」",
+    "channel_id": "UCzZrt7q9rOXoM1n1_fojE3w",
+    "views": 254,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "2:29"
+   },
+   {
+    "id": "IyGpi0udlUw",
+    "title": "補聴器と集音器の違い、ご存知ですか？         認定補聴器技能士　塚田繁12",
+    "channel": "メガネ・補聴器のギルド",
+    "channel_id": "UCp97ZQ4AU9p-sRbSjoYEgzw",
+    "views": 51,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "2:52"
+   },
+   {
+    "id": "5L-rwZ1SYYM",
+    "title": "スマホを使って補聴器代わりに「スマート集音器」(19/10/24)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 88834,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:57"
+   },
+   {
+    "id": "KFXCpkM1rtk",
+    "title": "認定補聴器技能者が解説！　補聴器と集音器の違いとは？",
+    "channel": "めがねの荒木 追浜店チャンネル",
+    "channel_id": "UCeUnrVQibRJin55u7-_vvqA",
+    "views": 53,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:57"
+   },
+   {
+    "id": "swog3McmlLI",
+    "title": "耳を塞がない集音器「cocoe Ear」を2週間使ってみた正直レビュー。",
+    "channel": "みのはらみか@家電アドバイザー",
+    "channel_id": "UCKzKjTaLkRawJmXZvu1scVA",
+    "views": 39880,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "13:50"
+   },
+   {
+    "id": "yH7eGyrqhy8",
+    "title": "「補聴器」と「集音器（等）」の違いとは？",
+    "channel": "補聴器専門店　補聴器センターめいりょう",
+    "channel_id": "UClb1y46gupz_OTzWkXrhOXw",
+    "views": 1178,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:29"
+   },
+   {
+    "id": "tqrNqQn47IE",
+    "title": "【注意】補聴器と集音器は全然違います！",
+    "channel": "眼鏡屋あたりなりゆき",
+    "channel_id": "UCWhEVottVTVuXea3kJ9wJew",
+    "views": 7982,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:20"
+   },
+   {
+    "id": "yHjHfgPwMG0",
+    "title": "補聴器は高い！安い集音器は不安。そんな方に【オリーブスマートイヤー／Olive Smart Ear】をご提案します！",
+    "channel": "Tak Channel タック チャンネル",
+    "channel_id": "UCU3xZNPzdskE_rnAr1ElrYQ",
+    "views": 99428,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "16:22"
+   },
+   {
+    "id": "JAPhptlaefM",
+    "title": "結局、何が違う？【AI搭載】AI集音器と補聴器の違いは？聞こえ方を解説｜Cearvol Liberte",
+    "channel": "ジテモ / GTMO",
+    "channel_id": "UCR6I3KGG1hsFRqUM1LOUSJA",
+    "views": 2433,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "7:28"
+   }
+  ],
+  "スマートウォッチ 血中酸素 なぜ 測れる": [
+   {
+    "id": "Hg7H-TTXi9A",
+    "title": "パルスオキシメーターとスマートウォッチの血中酸素測定を比較してみました。",
+    "channel": "やっさんN ",
+    "channel_id": "UCp3QcUaZNjMyH2UfyB_xzwA",
+    "views": 519,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:44"
+   },
+   {
+    "id": "lFwAlDFRxAw",
+    "title": "【質問】Apple Watchの血中酸素濃度は、実測比較で、どの程度の誤差があるのか知りたいところです。#applewatch #pulseoximeter",
+    "channel": "布施 淳 (ウェルビーイングクリニック駒沢公園)",
+    "channel_id": "UC_OmX3bsDXLhemZKzDwz3vQ",
+    "views": 8609,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "10:28"
+   },
+   {
+    "id": "9FbRfRkO4Oc",
+    "title": "Apple Watchはなぜ心拍と血中酸素がわかるのか？光で測る仕組みを3DCGで解説｜How a Smartwatch Measures Heart Rate",
+    "channel": "NEXT ACADEMY_フリーランス・ひとり株式会社向けの次世代オンラインアカデミーチャンネル",
+    "channel_id": "UCv7O6Ruiupbic7Iw4yGmBMw",
+    "views": 34,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:12"
+   },
+   {
+    "id": "7mLolcpczUs",
+    "title": "スマートウォッチで体内の酸素を確認！医療器具(パルスオキシメーター)との数値がこんなにも違った…",
+    "channel": "学校より楽しいピラティスそうた",
+    "channel_id": "UCYcp2KQ9GNN8dZsjR0plebA",
+    "views": 1536,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:08"
+   },
+   {
+    "id": "1wKWUVLfPrc",
+    "title": "Timicon H2スマートウォッチで「血中酸素濃度が測れる！」",
+    "channel": "快眠デザイン研究所",
+    "channel_id": "UCCggYEFrUIKf6ekVVyXJdyA",
+    "views": 3445,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:21"
+   },
+   {
+    "id": "Tf9RB3bg1gI",
+    "title": "血中酸素って何？Amazfitでコンディションをチェックする方法",
+    "channel": "Amazfit Health Channel",
+    "channel_id": "UCEkdCk9W3UmpM2EiDRchOrA",
+    "views": 542,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "6:08"
+   },
+   {
+    "id": "GK07I_RHhBU",
+    "title": "【医師も勧める】スマートウォッチで出来る健康管理を今日から始めませんか？【カロリー計測、心拍数測定、血圧測定、血中酸素濃度、睡眠計、転倒検出】",
+    "channel": "メディバリー大学病院 /医師監修",
+    "channel_id": "UCVQjzmyombBVX4HZvmAWWIQ",
+    "views": 72443,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:40"
+   },
+   {
+    "id": "Clm14TzjUTs",
+    "title": "アップルウォッチ血中酸素ウェルネスとパルスオキシメーターの血中酸素濃度はどう違う？おまけにOuraリングも！ #applewatch  #pulseoximeter #oura",
+    "channel": "布施 淳 (ウェルビーイングクリニック駒沢公園)",
+    "channel_id": "UC_OmX3bsDXLhemZKzDwz3vQ",
+    "views": 1386,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "14:13"
+   },
+   {
+    "id": "gEDidoSK06o",
+    "title": "【Apple Watch 2024】Apple Watchの血中酸素ウェルネスの精度に関する質問が多いので、今現在の見解を2023年までの研究をもとに解説。活用方法にも言及します。",
+    "channel": "布施 淳 (ウェルビーイングクリニック駒沢公園)",
+    "channel_id": "UC_OmX3bsDXLhemZKzDwz3vQ",
+    "views": 2228,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:27"
+   },
+   {
+    "id": "-FyV1dYQQrg",
+    "title": "“異常”を数値化　パルスオキシメーターとは",
+    "channel": "福岡・佐賀 KBC NEWS",
+    "channel_id": "UCS8ZQejq2CL-nZcnRWZCA5Q",
+    "views": 34545,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:38"
+   },
+   {
+    "id": "EJ97BKtTXjg",
+    "title": "肺炎悪化を発見する・血中酸素濃度測定「パルスオキシメーター」・（SpO2）スマートウオッチで血中酸素濃度測定",
+    "channel": "Rapi TV",
+    "channel_id": "UCroEFscqw1K5GyU2XHmKV6Q",
+    "views": 15587,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "6:34"
+   },
+   {
+    "id": "6L71DhItDrM",
+    "title": "UMIDIGI Ufitレビュー - 血圧、血中酸素濃度が測れるスマートウォッチ！",
+    "channel": "ガジェットボックス │ Gadget Box",
+    "channel_id": "UCGbQjf8KzrAUJDkEL5a6PYw",
+    "views": 2687,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:43"
+   },
+   {
+    "id": "Ty_9kyE5vMU",
+    "title": "超最先端の「スマートウォッチ血圧計」を医師が徹底検証してみた。その驚きの機能とは？数値は信用できる？",
+    "channel": "予防医学ch /医師監修 ウチカラクリニック",
+    "channel_id": "UCN1w0Esm19bl7kMh5O23y-w",
+    "views": 169059,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:00"
+   },
+   {
+    "id": "Dp6Lg0MeQ6k",
+    "title": "【Apple Watch 血中酸素濃度を測定しよう！】アップルウォッチで、パルスオキシメーターのように計ることができるSeries6(シリーズ6）のアプリ機能です。中高年、アラフィフ方使ってみましょう",
+    "channel": "AMAP LAB.【AIミステリー】",
+    "channel_id": "UCmMYRHqNKbCJPl6_ujCHgaw",
+    "views": 2184,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:35"
+   },
+   {
+    "id": "M2sgD7s94eQ",
+    "title": "【完全ガイド】Apple Watchのヘルスケア機能を徹底解説｜心拍・心電図・血中酸素濃度・睡眠時無呼吸・バイタル",
+    "channel": "あっちゃん教えて",
+    "channel_id": "UCds0nELWhAGEyQ93vsaeCAA",
+    "views": 70975,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "34:40"
+   },
+   {
+    "id": "qADn8pEryG4",
+    "title": "血中酸素飽和濃度が測定できるスマートウォッチ！  パルスオキシメーター  説明編",
+    "channel": "Rapi TV",
+    "channel_id": "UCroEFscqw1K5GyU2XHmKV6Q",
+    "views": 38594,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "4:45"
+   },
+   {
+    "id": "zXZmbj0_nu4",
+    "title": "スマートウォッチで、Apple watchの血中酸素ウェルネスより精度高く、酸素飽和度を測定したい！伝説の？スマートウォッチCONTEC CMS50K！（注意：より新しい製品あります）",
+    "channel": "布施 淳 (ウェルビーイングクリニック駒沢公園)",
+    "channel_id": "UC_OmX3bsDXLhemZKzDwz3vQ",
+    "views": 3471,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "11:52"
+   },
+   {
+    "id": "dQKqGdJtAHo",
+    "title": "【格安スマートウォッチの真実】血圧や脈拍 酸素飽和度を測れるは嘘？おすすめしません！",
+    "channel": "Wasekan | Life & Adventures in Japan",
+    "channel_id": "UCtoXO0He5DCYLGu7_Hx6xFA",
+    "views": 29990,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "14:50"
+   },
+   {
+    "id": "6G0wlVjaV_k",
+    "title": "スマートウォッチの心拍数と血中酸素濃度の精度はおかしい？高精度なのはどれだ！",
+    "channel": "Rentryはるみchannel",
+    "channel_id": "UCrq6L7bvEQckO126hggtsQA",
+    "views": 11728,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:46"
+   },
+   {
+    "id": "yPAEUcDjvx8",
+    "title": "【GARMIN】新機能 ヘルスステータスの使い方を解説！健康のベースラインに基づいて毎日の状態をモニタリングできる便利機能【ガーミン】",
+    "channel": "スマートウォッチ・ラボ / Smart Watch Lab",
+    "channel_id": "UC5j4ltHt5WFNE6OanQGF61w",
+    "views": 22907,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:13"
+   }
+  ],
+  "体組成計 乗るだけ なぜ わかる": [
+   {
+    "id": "boLGgqUF0mE",
+    "title": "【体脂肪率は嘘だらけ？】ダイエット中に体組成計が当てにならない理由",
+    "channel": "林慧亮 / uFit代表",
+    "channel_id": "UCk769Z_Mwz_TYiHLmgA247g",
+    "views": 65415,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:48"
+   },
+   {
+    "id": "OwZyump5T6k",
+    "title": "【実は電気】乗るだけで体脂肪がわかる理由｜中学の理科と数学でゼロから",
+    "channel": "物理の不思議",
+    "channel_id": "UCtxiBlZHbSqwP3RTkshkC4Q",
+    "views": 6,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "26:44"
+   },
+   {
+    "id": "3qLuulw2aic",
+    "title": "体重計の正体｜「体脂肪率」は、実は測っていない",
+    "channel": "ギモン5分で解決ラボ",
+    "channel_id": "UCL85QlbbK2CtmzS8mWA1riQ",
+    "views": 47,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:52"
+   },
+   {
+    "id": "DyEmAtsoNgA",
+    "title": "体組成計は、なぜ体脂肪率まで分かるのか？｜さくらの暮らし解説",
+    "channel": "さくらの暮らし解説",
+    "channel_id": "UC5_EDItZ2ipsfGBXmgk2k5g",
+    "views": 15,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "6:37"
+   },
+   {
+    "id": "q4atx5Fbnzw",
+    "title": "【体年齢】体組成計の知られざる仕組みと正しい付き合い方【体脂肪率】",
+    "channel": "FitAgo!の身体づくり情報局",
+    "channel_id": "UCni4XkCelitzpePaZq8SvAQ",
+    "views": 3349,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:35"
+   },
+   {
+    "id": "iN6LhCRB9-Q",
+    "title": "体脂肪率測定の誤差はどのくらい？【体組成計のメカニズム】",
+    "channel": "NEXTFIT Kento 【身体を変える栄養学】",
+    "channel_id": "UCDTPZa_LsA5h5XxTrI9PSlA",
+    "views": 44336,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "13:40"
+   },
+   {
+    "id": "VJ4N_gtFuGo",
+    "title": "【要約】眠れなくなるほど面白い 図解 体脂肪の話: 体脂肪の原因から対処法まで 医師がすべて解説!【土田隆】",
+    "channel": "フェルミ漫画大学",
+    "channel_id": "UC9V4eJBNx_hOieGG51NZ6nA",
+    "views": 3679722,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:46"
+   },
+   {
+    "id": "40ot2Ve6FR4",
+    "title": "【体脂肪率が5％違う!?】InBody vs TANITA｜信頼できる測り方を解説！",
+    "channel": "ニトベさん / 忖度なしの正直トレーナー",
+    "channel_id": "UCjHrUj7qnilGMraFBHEXWQA",
+    "views": 61068,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:01"
+   },
+   {
+    "id": "m82rNNE90VU",
+    "title": "【注意】市販の体脂肪計、ほぼ◯◯です【体組成測定のカラクリ】",
+    "channel": "【スポーツ科学ラジオ】たいいくのじかん",
+    "channel_id": "UCIplH6YQDdPHV-qzdGnTEPw",
+    "views": 1918,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "30:44"
+   },
+   {
+    "id": "Ac5RIxuwNTI",
+    "title": "オムロンと日体大の共同研究で完成！筋肉量が多く体脂肪率を正確に計れない人に向けた新型体組成計",
+    "channel": "三矢 紘駆 【ボディビルサイボーグチャンネル】",
+    "channel_id": "UCNnJIwOcVqgr83v6Gvf9q-A",
+    "views": 10144,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "19:53"
+   },
+   {
+    "id": "-Ivu1ltFiF4",
+    "title": "【体脂肪計は当てにならない?!】筋トレ頑張ってるのに筋肉量が落ちて体脂肪率が上がった理由をボディビルダーが解説【Q&A】",
+    "channel": "katochan33",
+    "channel_id": "UC1sCj2fgOEphRa5H0ZaEjeg",
+    "views": 25352,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:24"
+   },
+   {
+    "id": "fX1xKz-FAwY",
+    "title": "【痩せる人ほど測らない】体組成計の体脂肪率を気にしない方がいい理由",
+    "channel": "片倉岳人/ダイエットの知恵袋",
+    "channel_id": "UCGvRIuZH1C6_-p3qsNR2I-g",
+    "views": 19231,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:23"
+   },
+   {
+    "id": "U6HKgF-wVso",
+    "title": "【InBody】結果用紙の見方。どのくらい正確？インボディの精度について。",
+    "channel": "YouTubeフィットネス",
+    "channel_id": "UCh4mgDXERAfG4uOrRfpEjwA",
+    "views": 17952,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:33"
+   },
+   {
+    "id": "ATYKBNbzJNw",
+    "title": "体重は減ってないけど、体脂肪が落ちてきたサイン10選",
+    "channel": "雑学ネットフリクス",
+    "channel_id": "UC2SGVDhLj6ZD56ty1XSvTfg",
+    "views": 345200,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "15:48"
+   },
+   {
+    "id": "BNlh_qYT4Tc",
+    "title": "【InBody】インボディと家庭用体組成計、全11回3ヶ月分比較検証してみた",
+    "channel": "ニコマッスル",
+    "channel_id": "UCFsr4jsIxDlbSMCLfO4lFBw",
+    "views": 27090,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:01"
+   },
+   {
+    "id": "BVyQpFcD9gM",
+    "title": "【これが結論】「脂肪が減る仕組み」と最も効果的に痩せる方法",
+    "channel": "片倉岳人/ダイエットの知恵袋",
+    "channel_id": "UCGvRIuZH1C6_-p3qsNR2I-g",
+    "views": 651522,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "15:59"
+   },
+   {
+    "id": "zDfPPi9lCE4",
+    "title": "【自宅の体組成計は大丈夫？】夏ダイエットする前に知って欲しい、体組成計の裏側と体脂肪が減る体重管理のコツをヘルスケアコーディネーターが解説！脂肪を自然と減らしちゃう体重管理方法って？",
+    "channel": "サトライフ",
+    "channel_id": "UChK_WZ9ltI9AOCGlRfZnLkg",
+    "views": 29252,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "18:28"
+   },
+   {
+    "id": "KD_7A2Y_Zo8",
+    "title": "【知っておくとダイエットで役立つ】体重計(体組成計)の６つの項目「体重・BMI・体脂肪率・筋肉量・基礎代謝量・水分率」【現役パーソナルトレーナーが解説】",
+    "channel": "無理せず痩せるパーソナルトレーナー",
+    "channel_id": "UCfz7AszEptIgmHgaeBMNrtw",
+    "views": 1812,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:15"
+   },
+   {
+    "id": "a4s_mVeTIHs",
+    "title": "体重計の体脂肪率は、脂肪を測っていない｜体脂肪率の正体",
+    "channel": "仕組みを解き明かす大人の教養ch",
+    "channel_id": "UCdBLNy05PPyakleOHvFz_zg",
+    "views": 99,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "30:16"
+   },
+   {
+    "id": "EiSSGvKvuxo",
+    "title": "【これが結論】トレーナーが最も効果的にお腹の脂肪を落とす方法を布教する動画です",
+    "channel": "片倉岳人/ダイエットの知恵袋",
+    "channel_id": "UCGvRIuZH1C6_-p3qsNR2I-g",
+    "views": 2724271,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "16:02"
+   }
+  ],
+  "デジタル 温度計 仕組み なぜ 測れる": [
+   {
+    "id": "rT-IEEEAHv4",
+    "title": "【解説】温度計の仕組み知ってる？",
+    "channel": "株式会社セネコム《計測・センサ の仕組み》",
+    "channel_id": "UC-WAq2yDCGLHtz__XGKQMTg",
+    "views": 1357,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:54"
+   },
+   {
+    "id": "D3PfnZgi2As",
+    "title": "温度計をつくる／Making a Thermometer",
+    "channel": "でんじろう先生のはぴエネ!【公式】Mr. Denjiro's Happy Energy!",
+    "channel_id": "UCk5qA4dVD1vipi6veZ9hewQ",
+    "views": 107947,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:01"
+   },
+   {
+    "id": "bStFec4po-k",
+    "title": "【温度計の歴史】～温度計の基本原理から最新の物まで～",
+    "channel": "ゆっくり解説チャンネル",
+    "channel_id": "UCvgJzJNe6e5d3-ZLk4YYJwA",
+    "views": 2426,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:04"
+   },
+   {
+    "id": "CWcFrurvrc4",
+    "title": "【シンワ測定】デジタル温度計I 製品説明",
+    "channel": "Shinwasokutei",
+    "channel_id": "UCjaZO8kPKkV2Gs0IKuV5GGA",
+    "views": 2495,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:35"
+   },
+   {
+    "id": "5f0OEqGYHo4",
+    "title": "【解説】中２理科　温度計の温度が上がる仕組み",
+    "channel": "まずはやってみよう",
+    "channel_id": "UCopuwntLfyVC_8vsTJ8fjDQ",
+    "views": 1241,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "2:54"
+   },
+   {
+    "id": "TxfxODNdrTk",
+    "title": "なぜ「第零」法則なのか？ 温度計が嘘をつかない理由｜熱力学第零法則【高専生のための熱力学】",
+    "channel": "人に教えるのも勉強になるらしい",
+    "channel_id": "UCsrddcya23eW9HL560RYfBA",
+    "views": 1,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "5:20"
+   },
+   {
+    "id": "XX1ocBLgJrw",
+    "title": "温度センサーの不思議／The Mysteries of a Temperature Senso",
+    "channel": "でんじろう先生のはぴエネ!【公式】Mr. Denjiro's Happy Energy!",
+    "channel_id": "UCk5qA4dVD1vipi6veZ9hewQ",
+    "views": 27280,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:01"
+   },
+   {
+    "id": "cGZHY2aBF1w",
+    "title": "デジタル温度計おすすめ7選｜見やすい大画面で使いやすさ抜群【2026年最新】",
+    "channel": "商品レビュー要約チャンネル",
+    "channel_id": "UCnZ6pewugcDt6e1x2aq7Dxw",
+    "views": 241,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "8:48"
+   },
+   {
+    "id": "8gH3Ix-dCzk",
+    "title": "【温度センサー】温度計の種類、測定原理、誤差を比較してみた",
+    "channel": "MONOSCOPE",
+    "channel_id": "UCG58T5qwSODMeexgfhS0RPg",
+    "views": 5902,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:47"
+   },
+   {
+    "id": "GlvbydPOjbo",
+    "title": "光で温度を測る　放射温度計の仕組みと展望",
+    "channel": "GPIchannel / 光産業創成大学院大学",
+    "channel_id": "UCLI8HEDREak8UnCRvYoxvkw",
+    "views": 1455,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:03"
+   },
+   {
+    "id": "q878nSM_ym4",
+    "title": "体温計の仕組み",
+    "channel": "柳田理科雄の1日1科学by栄光ゼミナール",
+    "channel_id": "UCfGev97nL44qTwj7rwZSaKA",
+    "views": 2563,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "2:20"
+   },
+   {
+    "id": "3SbP2k1rDPs",
+    "title": "意外と知らない体温計／Unknown Facts About Thermometers",
+    "channel": "でんじろう先生のはぴエネ!【公式】Mr. Denjiro's Happy Energy!",
+    "channel_id": "UCk5qA4dVD1vipi6veZ9hewQ",
+    "views": 34438,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:01"
+   },
+   {
+    "id": "ZOy4M_PCkAw",
+    "title": "S289 電子体温計の仕組み：なぜ「ピピッ」という音は必ずしも測定完了を意味しないのか",
+    "channel": "Secrets of Everyday Things",
+    "channel_id": "UCTsMCGz8-cxeMnjkT1Q0i6Q",
+    "views": 1618,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "21:55"
+   }
+  ],
+  "車 キー 近づく だけ 開く なぜ": [
+   {
+    "id": "SfqLMoxhYac",
+    "title": "なぜ車のスマートキーは近づくだけで開くのか【ずんだもん解説】",
+    "channel": "くらしのデジタルなぜなに【ずんだもん解説】",
+    "channel_id": "UCElibAd6un47BHAGSGFqnBw",
+    "views": 12,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "14:33"
+   },
+   {
+    "id": "NF33WP3xR9A",
+    "title": "【検証】イマドキの鍵も「とじ込み」って起きるの？？【インテリジェントキー/スマートキー】",
+    "channel": "福島日産",
+    "channel_id": "UCoXMUFy7ZcTEMoxtFnvY5bA",
+    "views": 82330,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:35"
+   },
+   {
+    "id": "wepb0wMTGxs",
+    "title": "【残念な事実】スマートキーでも閉じ込みは起きます…ならないための対策法は？",
+    "channel": "ジャパンカーレスキュー",
+    "channel_id": "UCIBEzlf_Fim3hbUHHYVu_og",
+    "views": 74569,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "6:37"
+   },
+   {
+    "id": "57jsOgbMNFs",
+    "title": "【初耳学】新型プリウスオーナー必見！スマートキーの便利機能知ってますか？",
+    "channel": "CAR!CAR!CAR!チャンネル",
+    "channel_id": "UCuDdrKrMtKfJFBJYQ3ct9rA",
+    "views": 70480,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:57"
+   },
+   {
+    "id": "MTbbRWuTQEY",
+    "title": "【納車前に必須】新型アルファードの近づくと勝手に鍵が開くやつ！ロック解除とパワーウインドウの設定も。",
+    "channel": "限界アルファードch",
+    "channel_id": "UCF1-FwkJHc13Z0R8SylLRiw",
+    "views": 24231,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:02"
+   },
+   {
+    "id": "tKufeMEx4Vc",
+    "title": "スマートキーのトラブル４選　原因と対処法とは",
+    "channel": "わいどチャンネル",
+    "channel_id": "UCdM-nQg25F6JF9fWm-P-IYA",
+    "views": 128237,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "4:40"
+   },
+   {
+    "id": "7GmoWebFCQM",
+    "title": "【スマートキー緊急対応！】スマートキーが反応しない時の緊急対応術！ボタンを押しているのにエンジンがかからない！スマートキーを操作してもドアが開かない時の対処方法を徹底紹介します",
+    "channel": "ウエインズトヨタ神奈川公式チャンネル",
+    "channel_id": "UC3Fq5eRJJVwLtZGHKFT31Vg",
+    "views": 21913,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:17"
+   },
+   {
+    "id": "HJ1I3VyZX8E",
+    "title": "中古のスマートキーでエンジンがかからないのはなぜ？",
+    "channel": "イケイケ55 マメックス自動車",
+    "channel_id": "UCaU19gnvmBFvr1l4J-kdXWw",
+    "views": 33853,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "7:27"
+   }
+  ],
+  "車 自動 ライト ワイパー センサー 仕組み": [
+   {
+    "id": "wZMJB5-_WkU",
+    "title": "【必見！】雨滴感知式ワイパーをOFFにする！！【アルファード】",
+    "channel": "KeiA Ch.  / KATSUTO",
+    "channel_id": "UCXF70hYgCUoM610eJwjFmlQ",
+    "views": 7400,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:38"
+   },
+   {
+    "id": "z324-rT0lLE",
+    "title": "オートワイパー不調？高額なセンサー交換の前に！",
+    "channel": "遊び方ファクトリー / AFC",
+    "channel_id": "UCKzAWY84_oYN8yvtN8CPK0w",
+    "views": 749,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "10:38"
+   },
+   {
+    "id": "V_7N2dGtvSU",
+    "title": "【仕様変更】雨滴感知オートワイパーを間欠ワイパー仕様に変更！",
+    "channel": "だっちゃんねる",
+    "channel_id": "UCrNIIki3C9WydqeE94lZ5gQ",
+    "views": 3598,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "13:48"
+   },
+   {
+    "id": "3o2I0YDR7y8",
+    "title": "オートライト検証動画！各メーカーで差はあるのか！？全８車種の点灯対決！",
+    "channel": "【CARチャンネル】マルミレンタリース宮城",
+    "channel_id": "UCuJjrAUxO0iY3dVAuMmpFVQ",
+    "views": 86509,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "13:09"
+   },
+   {
+    "id": "w2r7XkA0nSQ",
+    "title": "今さら聞けないLEXUSオートワイパー設定と実際の動き",
+    "channel": "MOFU",
+    "channel_id": "UCTeREfsM5b9SzePiq607p8w",
+    "views": 6173,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:36"
+   },
+   {
+    "id": "_7J91a53C1o",
+    "title": "【オートワイパー走行実験】アルファード/ワイパー徹底解説！/雨滴感知式ワイパー感度走行実験しました/",
+    "channel": "ALPapaチャンネル",
+    "channel_id": "UC0jwHVzSuhNW9kqw8cuU46w",
+    "views": 96409,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "23:15"
+   },
+   {
+    "id": "t-3iw8MkXHg",
+    "title": "【問題解消】義務化になったオートライトを３０秒で解消！トヨタ・ダイハツ・ハイエース編",
+    "channel": "ベンちゃん",
+    "channel_id": "UC_VTFGSpKP_BZpc3QKtNINw",
+    "views": 50803,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:20"
+   },
+   {
+    "id": "d0GIzzGnRGw",
+    "title": "BMW オートワイパー（レインセンサー）の検証",
+    "channel": "Let`s drive with BMW",
+    "channel_id": "UC-EFLmUmVe1EDqWrh7yI_9Q",
+    "views": 3596,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:17"
+   },
+   {
+    "id": "IY-t-Ld89bU",
+    "title": "【ライト自動で点くから…】クルマのライトちゃんと使えていますか？操作方法をおさらい！【車の解説】",
+    "channel": "福島日産",
+    "channel_id": "UCoXMUFy7ZcTEMoxtFnvY5bA",
+    "views": 175146,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "13:44"
+   },
+   {
+    "id": "aZa8qcv4r5I",
+    "title": "【迷惑すぎる！】なぜ最新の車はヘッドライトがここまで眩しいのか？ドライバーを襲う「光害」の衝撃的な真実！",
+    "channel": "日本車ニュース最前線",
+    "channel_id": "UCQUjNuvJeKp9qey8Z6ry3MA",
+    "views": 114319,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "19:19"
+   },
+   {
+    "id": "UPQfhTMzDXo",
+    "title": "ヤリスなどのオートライトの説明！",
+    "channel": "サウンドアップ",
+    "channel_id": "UCeqIV276yspZQbr2St73WZw",
+    "views": 249421,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "6:30"
+   }
+  ],
+  "タイヤ 空気圧 センサー 仕組み": [
+   {
+    "id": "9wFCwBhBs2o",
+    "title": "タイヤ空気圧監視システム「エアモニ」が便利過ぎる【TPMS】",
+    "channel": "三好さん",
+    "channel_id": "UCNuvnpVbZxZrrX1fvEG57yw",
+    "views": 5132,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:53"
+   },
+   {
+    "id": "ZkkdqGcZ94c",
+    "title": "毎日のドライブが快適に！TPMSでタイヤ空気圧管理＆パンク対策のススメ！",
+    "channel": "Mr Saten / ミスターサテン",
+    "channel_id": "UCPnd2ctHn6YNW8NumWC8FeQ",
+    "views": 33483,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:30"
+   },
+   {
+    "id": "iYFgqBVfMPM",
+    "title": "【こちらのマークをご存じでしょうか】タイヤ空気圧センサー警告灯｜トヨタ HOW TO",
+    "channel": "トヨタドライバーズチャンネル",
+    "channel_id": "UCFUye8RtvQO93tWhvhCi6nA",
+    "views": 40020,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:05"
+   },
+   {
+    "id": "amu_W8fLLTo",
+    "title": "【ご存じですか】タイヤ空気圧センサー警告灯",
+    "channel": "Lexus JP / レクサス",
+    "channel_id": "UCDy7RpxdBRnVJzDUJZ_-ktg",
+    "views": 72233,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:26"
+   },
+   {
+    "id": "tPoGi9kxNo4",
+    "title": "電波法適合 タイヤ空気圧センサー (TPMS)の取り付け方法 KD-220",
+    "channel": "カシムラ公式チャンネル",
+    "channel_id": "UCTaoBxVzk7ckgkTmb6l5umQ",
+    "views": 67190,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:14"
+   },
+   {
+    "id": "GSv5BpaDgeQ",
+    "title": "TPMSを２年間使ったら訪れた悲劇　タイヤ空気圧モニター",
+    "channel": "ポルシェ貧乏",
+    "channel_id": "UC72HIXBzWlJ7bdysgez2C8Q",
+    "views": 57214,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:49"
+   },
+   {
+    "id": "kYgrtnlIhtQ",
+    "title": "どうするセンサー交換!!レクサスクラウン純正の半額以下でセンサー交換修理した結果…",
+    "channel": "るなマジェCH",
+    "channel_id": "UCPB7hT6WqWho2vLmSJXRHVw",
+    "views": 24873,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "11:12"
+   },
+   {
+    "id": "p-ki9CvIoWQ",
+    "title": "待望の小型化！カシムラの新しいTPMS(タイヤ空気圧センサー)を実際に取り付けてみた｜KD-258",
+    "channel": "カシムラ公式チャンネル",
+    "channel_id": "UCTaoBxVzk7ckgkTmb6l5umQ",
+    "views": 60823,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:09"
+   },
+   {
+    "id": "7UNAwt5jtfM",
+    "title": "満足度100点だった！タイヤの空気圧モニタリングシステム ソーラーパネル付き",
+    "channel": "YU-GARAGE",
+    "channel_id": "UCOcsWKHjIfumR7FhKNZyQfw",
+    "views": 67464,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:02"
+   },
+   {
+    "id": "TdyTj8dYI7M",
+    "title": "【今すぐ観て】タイヤの正しい空気圧チェック・空気の入れ方を知っておかないと大きな事故につながることも…",
+    "channel": "タイヤマルゼン【よねチャンネル〜タイヤで日本を幸せに〜】",
+    "channel_id": "UC1ic9uM3vQ4K-u8dgP7YRkw",
+    "views": 1525710,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "20:30"
+   },
+   {
+    "id": "zSLY0aXGe4o",
+    "title": "【新旧比較】最新TPMSは社外ホイールに装着してもダサくないぞ‼️2024年最新タイヤ空気圧センサー‼️",
+    "channel": "hy-style",
+    "channel_id": "UCXy2hmmtVlWVK0Ipp6YEKSQ",
+    "views": 142551,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "12:01"
+   },
+   {
+    "id": "vI5db1Yfy88",
+    "title": "【2026最新】Amazonで買えるタイヤ空気圧センサーおすすめTOP5！5千円以下で命を守る最強コスパモデルはどれ？【TPMS 比較】",
+    "channel": "Smart暮らし JP",
+    "channel_id": "UCn7U6PtYWpcpMLgkMKzwvLg",
+    "views": 2254,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:38"
+   },
+   {
+    "id": "45u2tLSDgkQ",
+    "title": "「TPMSセンサーの交換＆学習作業をしていきます！」タイヤ空気圧を純正でモニタリングできるのは有難い機能ですが、交換したときに再登録が必要だったり取扱いに注意が必要だったりするのでそこは面倒よねって話",
+    "channel": "大林モータース",
+    "channel_id": "UC-iv-02xd8U75F2Dn_TB7Tg",
+    "views": 27388,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:53"
+   },
+   {
+    "id": "uif24vKzW34",
+    "title": "【2026年最新】タイヤ空気圧計おすすめTOP6｜初心者でも簡単に点検できる最強ツール",
+    "channel": "トップチョイス JP",
+    "channel_id": "UCFwZf7wtojWJ-weRxm4K5Rw",
+    "views": 3544,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "7:34"
+   },
+   {
+    "id": "zOdpN8FcLPQ",
+    "title": "タイヤ空気圧監視センサー（TPMS）の内部構造 • Cars Simplified",
+    "channel": "Cars Simplified",
+    "channel_id": "UCDUz1cHTRYPavruT-G4ivcA",
+    "views": 30852,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "2:36"
+   },
+   {
+    "id": "J69N_aaD6N4",
+    "title": "【DIY】気になる空気圧を常時監視！プリウス 50系にTPMSを取り付け！取付方法♪空気圧センサー 温度センサー タイヤチェック ZVW50 トヨタ TOYOTA",
+    "channel": "KFD119 / 警察・消防・カーライフ総合チャンネル",
+    "channel_id": "UCU6DSM-mtRseb-8papRkPvA",
+    "views": 16497,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "11:08"
+   },
+   {
+    "id": "2SI226E3k-0",
+    "title": "車内で空気圧、タイヤ温度がチェックできる！カシムラ タイヤ空気圧センサー タイヤ温度計",
+    "channel": "YU-GARAGE",
+    "channel_id": "UCOcsWKHjIfumR7FhKNZyQfw",
+    "views": 150913,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:56"
+   },
+   {
+    "id": "fWIPMU0pxc4",
+    "title": "【知らないと危険】タイヤ空気圧を見える化したら衝撃の結果に…TPMSレビュー",
+    "channel": "グラベル(バイクに乗ってる)おじさん",
+    "channel_id": "UC_VUxueJKAVarA_ayautiBA",
+    "views": 932,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "5:37"
+   },
+   {
+    "id": "IAhKmIDpfxc",
+    "title": "タイヤ空気圧センサー警告灯消えます。TPMS タイヤ空気圧センサー 警告灯 対策 レクサス トヨタ  LS GS ES CS RX NX RC LC",
+    "channel": "garage AME",
+    "channel_id": "UCvcKsKxDNqrjpBJEYA3oD2A",
+    "views": 47286,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:09"
+   },
+   {
+    "id": "j-k3F94r8d0",
+    "title": "【Car DIY】305/25/R21インチ極太タイヤのTPMS空気圧センサー交換",
+    "channel": "DIY Garage Channel",
+    "channel_id": "UCL0P9MY1hvw1S_vHhi3h-NA",
+    "views": 5030,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "8:46"
+   }
+  ],
+  "ガソリンスタンド セルフ 給油 許可 監視 仕組み": [
+   {
+    "id": "Nhx8qHbJA1w",
+    "title": "「謎の装置」使いセルフ給油で不正、スタンドを直撃",
+    "channel": "yas k",
+    "channel_id": "UCZD5vEO8TGABvyFNPduzjxw",
+    "views": 87819,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "8:05"
+   },
+   {
+    "id": "b0SKjfZ7VgQ",
+    "title": "「AIが給油許可」セルフGSで新システム導入　給油の待ち時間短縮、安全性向上へ",
+    "channel": "OBS News",
+    "channel_id": "UC04SqLqLWaH01DOka8e2yEQ",
+    "views": 1136,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "0:59"
+   },
+   {
+    "id": "8EJ5D3tNLrk",
+    "title": "ガソリンスタンドの人手不足解消へ、コスモ石油とELEMENTSがAI給油監視システムの実証実験",
+    "channel": "車の世界NOW",
+    "channel_id": "UCfAkh7HE8lCsaY90OlkEt5Q",
+    "views": 717,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:23"
+   },
+   {
+    "id": "th7u33j1SYg",
+    "title": "防犯カメラとらえた違反行為　セルフGSで携行缶給油→一瞬で火の手",
+    "channel": "朝日新聞",
+    "channel_id": "UCMKvT0YVLufHMdGLH89J1oA",
+    "views": 922977,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:58"
+   },
+   {
+    "id": "PcYffF2Ybuw",
+    "title": "セルフガソリンスタンドの夜勤バイトしてるけど質問ある？",
+    "channel": "職業レポート",
+    "channel_id": "UC_RtqWySN0WVZD3QFtOLH5A",
+    "views": 239473,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:37"
+   },
+   {
+    "id": "6Y3Iy6LB8IQ",
+    "title": "セルフスタンドの夜勤は座ってるだけ？店員がボタンを押さないとガソリンは出ない",
+    "channel": "わつたろ【なんでも解説チャンネル】",
+    "channel_id": "UC8PG-M4gUxc8r72p-sUMWbA",
+    "views": 1733,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "11:36"
+   },
+   {
+    "id": "Y2UAbMzFkYc",
+    "title": "注意して！セルフスタンドで起こりやすいトラブル４選",
+    "channel": "わいどチャンネル",
+    "channel_id": "UCdM-nQg25F6JF9fWm-P-IYA",
+    "views": 79920,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "4:52"
+   },
+   {
+    "id": "hEV_hJ5ZCag",
+    "title": "東徹のTHE三井石油夜間給油監視員の勤務！東燃ゼネラル。セルフガソリンスタンドのすべて！契約社員の東徹。危険物乙4類。",
+    "channel": "東アイドル7CH東北放送ロッキーアウトドアキャンプ写真館",
+    "channel_id": "UCLya07djEt8gxk5e-C87SRg",
+    "views": 918,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "23:27"
+   },
+   {
+    "id": "stfko3nI8Oc",
+    "title": "セルフガソリンスタンドの秘密",
+    "channel": "gwater12345",
+    "channel_id": "UC7oYRzHlgt-GM8Dr88SZcbg",
+    "views": 5798,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "0:17"
+   },
+   {
+    "id": "07Shb53sfIg",
+    "title": "【9割が知らない】セルフ給油機の自動停止の仕組み。その給油は危険！",
+    "channel": "カーチューブ",
+    "channel_id": "UC-f7DmpewKRJzmp5XLUTvlQ",
+    "views": 363068,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:10"
+   },
+   {
+    "id": "vhOPoBU_UeM",
+    "title": "【各務原市消防本部】セルフ式ガソリンスタンド夜間特別査察を実施しました！",
+    "channel": "【公式】各務原市消防本部",
+    "channel_id": "UCVnqzhSQHusAZoJr2bOMfOA",
+    "views": 4089,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:30"
+   },
+   {
+    "id": "VI_kqkUyxzo",
+    "title": "【老後不安】年金が足りない方必見、中高年者お勧めバイト、セルフガソリンスタンド夜間監視員、要危険物取扱者乙４",
+    "channel": "行政書士仁井田事務所　仁井田学",
+    "channel_id": "UCPKc3cxzHqVLuPSsWjOu8Vg",
+    "views": 9971,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:08"
+   },
+   {
+    "id": "BUuuNw_WodY",
+    "title": "夜間セルフガソリンスタンドバイトのひとコマ",
+    "channel": "SYNTH MANIA",
+    "channel_id": "UCs68G0FEVN3_AYmiKmOf1Ew",
+    "views": 33523,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:08"
+   },
+   {
+    "id": "Tunsw3wfIGc",
+    "title": "ガソリンスタンドの給油ノズル自動停止の仕組み",
+    "channel": "仕組みチャンネル",
+    "channel_id": "UCFIFAinqRitrg-WJIoerl8A",
+    "views": 1109288,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:08"
+   },
+   {
+    "id": "iWsVKU1dKHE",
+    "title": "【2ch】ガソリンスタンドのバイトでボタン押して年収600万目指してる件ｗ乙4持ちの最強コスパ【バイト・職場まとめ】",
+    "channel": "akiy",
+    "channel_id": "UC6nnHyI0Qa-UHBUZudGNK7Q",
+    "views": 9285,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "10:04"
+   }
+  ],
+  "コインパーキング 満車 空車 表示 なぜ わかる": [
+   {
+    "id": "66h6NAsad7A",
+    "title": "なぜコインパーキングは、空いていても儲かるのか？タイムズ国内で営業利益約375億円",
+    "channel": "ゆっくり商売の内訳書",
+    "channel_id": "UCzAykwbKbEbrtagPygNIwvQ",
+    "views": 7,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "10:56"
+   },
+   {
+    "id": "OUizO-_U5OA",
+    "title": "「またコインパーキング？」古い家を壊した土地が、いつも駐車場になる本当の理由",
+    "channel": "マネーのからくり図解室",
+    "channel_id": "UClmvStWJmLs1OpBKsoPHFyA",
+    "views": 258484,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "19:04"
+   },
+   {
+    "id": "YAvAmfqOcJg",
+    "title": "駐車場の入口にある「満車」の表示は、いつ「空」に変わるの？",
+    "channel": "ITのなんでチャンネル",
+    "channel_id": "UCviNZD3EOvNfEHTmKPzNW1w",
+    "views": 54,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "5:57"
+   },
+   {
+    "id": "AltXPwrq_XY",
+    "title": "無人なのになぜ儲かる？コインパーキング1区画の経済学",
+    "channel": "日本商売解剖",
+    "channel_id": "UCPjGp2JdgGxr6VvYxshf7cQ",
+    "views": 394,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "26:38"
+   },
+   {
+    "id": "8PGMcApdlOo",
+    "title": "空車から満車へ変わる様子 アメニティパーク神山町(大阪府大阪市北区神山町15-1) コインパーキング満空表示",
+    "channel": "yoshi",
+    "channel_id": "UCXIqfwESOIBi33uBi_k6cyA",
+    "views": 1418,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:41"
+   },
+   {
+    "id": "-IpvqiG6f-E",
+    "title": "【衝撃】コインパーキングは本当に儲かるのか？",
+    "channel": "疲れているあなたが見る動画",
+    "channel_id": "UCz1gEKNrl1neWbWzymqbvQA",
+    "views": 198,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "5:41"
+   }
+  ],
+  "エレベーター 重量オーバー なぜ わかる": [
+   {
+    "id": "b3rOidNC1xw",
+    "title": "妹が乗った瞬間エレベーターが重量オーバーになって逆ギレされたんやけど…",
+    "channel": "はんなりーず",
+    "channel_id": "UC5LiCoPtOS5Tr_fZ5qLc4eA",
+    "views": 498450,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "25:53"
+   },
+   {
+    "id": "ZJ7Q-Kobt1g",
+    "title": "【Twitterで話題】エレベーターに積載量以上のおもりを乗せたらどうなるのか問題を検証！　重量オーバーでロープが切れるのが先？床が抜けるのが先？",
+    "channel": "京都エレベータ_",
+    "channel_id": "UC-5UXqUsWh2z81dT0JIKVaw",
+    "views": 1598812,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:53"
+   },
+   {
+    "id": "JpHWeslAbfs",
+    "title": "重量オーバー",
+    "channel": "中山貴之",
+    "channel_id": "UCws0OIKd6v2_ttiKFdSFy0Q",
+    "views": 13244,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "0:17"
+   },
+   {
+    "id": "jDJbO8VEQS0",
+    "title": "エレベーターで重量オーバー！？　【加重検知器の調整】",
+    "channel": "京都エレベータ_",
+    "channel_id": "UC-5UXqUsWh2z81dT0JIKVaw",
+    "views": 73165,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "2:43"
+   },
+   {
+    "id": "ZEd5-8Cx7I8",
+    "title": "エレベーター 重量オーバーにならない方法を試す！【We will try ways to avoid exceeding the weight limit in the elevator!】",
+    "channel": "自閉症キッドの冒険エレベーター",
+    "channel_id": "UCsobTRwXEcRowLcS5YZzDQQ",
+    "views": 75807,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:34"
+   },
+   {
+    "id": "v48jzqOqBk0",
+    "title": "エレベーターはどうやって重さを測っているのか！？",
+    "channel": "京都エレベータ_",
+    "channel_id": "UC-5UXqUsWh2z81dT0JIKVaw",
+    "views": 45835,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "5:07"
+   },
+   {
+    "id": "WyC_Uk8yzQU",
+    "title": "日立エレベーター  重量OVERアラーム",
+    "channel": "saytakeable",
+    "channel_id": "UCF0tGEyt5OMtIjznswibs7A",
+    "views": 39369,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "0:22"
+   },
+   {
+    "id": "XQiPLQxvFwE",
+    "title": "パターン１８　エレベーターに乗って重量オーバーになったときの対応",
+    "channel": "パタンQ",
+    "channel_id": "UC3Kg3_D-wWBLJLenJxmGfZg",
+    "views": 226,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:28"
+   }
+  ],
+  "自動ドア なぜ 開く センサー 種類": [
+   {
+    "id": "SUTuD_a9VgQ",
+    "title": "自動ドアはなぜ開くの？センサーの仕組みをやさしく解説",
+    "channel": "つよぽん🌈",
+    "channel_id": "UCF4ZowrCeY0H3mX5s4HPsYA",
+    "views": 5,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "4:45"
+   },
+   {
+    "id": "9TnNeIsV6eo",
+    "title": "自動ドアはなぜ勝手に開くのか？実は知らない仕組み",
+    "channel": "身近な謎解説チャンネル",
+    "channel_id": "UC0Rh4cjY2sv94PP3lC_Cq6w",
+    "views": 442,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "5:12"
+   },
+   {
+    "id": "dOpfHJ4q0Ec",
+    "title": "自動ドアは、なぜ人が来たとわかる？（センサーと、開き切る前の落とし穴）",
+    "channel": "なるほど設備図鑑",
+    "channel_id": "UCaJlk2N3EV63Zw3knFzQKXA",
+    "views": 0,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "11:45"
+   },
+   {
+    "id": "t0gDASasULg",
+    "title": "なぜ世界一なのに無名なのか──自動ドアセンサーで世界を獲った「オプテックス」の物語",
+    "channel": "縁の下の世界",
+    "channel_id": "UCYFz46TzO4zsIInoQPHR9Ow",
+    "views": 105,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "9:37"
+   },
+   {
+    "id": "VqoowrUwl4o",
+    "title": "【実はすごい日本企業】世界で初めて、自動ドアのセンサーをつくった会社｜オプテックスを3分解説",
+    "channel": "実はすごい日本企業",
+    "channel_id": "UCp_jP89GXeKXxf6yP7PTDcQ",
+    "views": 73,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "3:21"
+   },
+   {
+    "id": "6ged0s2XWIM",
+    "title": "自動ドアはどうやって人を見つける？光と電波を使うセンサーの仕組み【ゆっくり解説】",
+    "channel": "モノのワケch",
+    "channel_id": "UCbrNYBunY_O9rSkc_0WtQrw",
+    "views": 15,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "15:33"
+   },
+   {
+    "id": "w-iw8AvoAl0",
+    "title": "自動ドアの仕組み|見えない光で床を見張ってる!?センサーとベルトで開く理由【3D図解・ゆっくり解説】",
+    "channel": "しくみ断面ラボ",
+    "channel_id": "UC_HHx87c5AH_O8SsQsxBdjQ",
+    "views": 6,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "6:12"
+   },
+   {
+    "id": "lLpH9_m1pvA",
+    "title": "じどうドアは どうして かってに ひらくの？ センサーの ひみつ｜しくみ探検",
+    "channel": "ミミとトト",
+    "channel_id": "UCb5ANdsrp6zLa7qxhJWwkKg",
+    "views": 317,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "3:04"
+   },
+   {
+    "id": "r6bskQQ6J_w",
+    "title": "【聞き流し・教養／睡眠導入】自動ドアはどうやって人を見つける？｜センサーの仕組みと自動ドアの歴史",
+    "channel": "クールな彼女のもの知り帳【眠れる教養】",
+    "channel_id": "UCuc0mzGsbbJIj5Z_6SQ55dw",
+    "views": 18,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:19:53"
+   },
+   {
+    "id": "rbA9ZhEbrDA",
+    "title": "【コーデンシTK】測距センサを使用した非接触自動ドア",
+    "channel": "コーデンシＴＫ株式会社",
+    "channel_id": "UCWXii_UwBEg4JQdghhwqXEw",
+    "views": 5896,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:28"
+   },
+   {
+    "id": "JqJDpY2-Hyk",
+    "title": "オプテックス - 自動ドアセンサー eスムースセンサー VVS-1",
+    "channel": "OPTEX Co.,Ltd",
+    "channel_id": "UCVxfLBgT7hqkWyos14u4YvQ",
+    "views": 9395,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "2:42"
+   },
+   {
+    "id": "UisSxcXbu3w",
+    "title": "反応が悪い自動ドアのセンサーカバーを開いてみた",
+    "channel": "Tシャツ屋コージ",
+    "channel_id": "UCfejVE8eVGo-D-GfB2-EPgA",
+    "views": 11477,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:06"
+   },
+   {
+    "id": "uhIYLrFpaFo",
+    "title": "シートシャッター、自動ドアの起動に「インテリジェントセンサー」",
+    "channel": "文化シヤッターテクノチャンネル",
+    "channel_id": "UCgZFIRpdUqVEvquZTtLdziA",
+    "views": 489,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:47"
+   }
+  ],
+  "トイレ 個室 空き 表示 センサー 仕組み": [
+   {
+    "id": "R4EvYuHgkl0",
+    "title": "人感センサーの電気、トイレでじっとしているとなぜ消える？",
+    "channel": "しくみの正体",
+    "channel_id": "UCS_EEYRtiF4Hl8aMjyu3xWA",
+    "views": 3518,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "6:30"
+   },
+   {
+    "id": "-4VxBktIKZQ",
+    "title": "TOYORAのIoTトイレ満空情報システム「Aitoru」 紹介動画",
+    "channel": "東洋ライト工業株式会社",
+    "channel_id": "UCWIlVw0XqSLw55UFzg64Lgw",
+    "views": 819,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:01"
+   },
+   {
+    "id": "lshRAeJ9dm8",
+    "title": "空いている個室トイレがすぐにわかる画期的なシステム！",
+    "channel": "えのっきーチャンネル",
+    "channel_id": "UCl7u5SBWHkrZKL6ts7thy9g",
+    "views": 696,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "9:37"
+   },
+   {
+    "id": "Nk_vbnB7LXk",
+    "title": "TOYORAのIoTトイレ満空情報システム「Aitoru」 Z－1インドアゴルフ 東八三鷹店導入実例（LED満空サイン編）",
+    "channel": "東洋ライト工業株式会社",
+    "channel_id": "UCWIlVw0XqSLw55UFzg64Lgw",
+    "views": 111,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:06"
+   },
+   {
+    "id": "f6mSU6XBTio",
+    "title": "トイレ利用状況案内「CoCoaki」紹介動画1.0",
+    "channel": "東洋通信工業株式会社",
+    "channel_id": "UC6-y1n6PAaiW29bgSnWeR5A",
+    "views": 174,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:45"
+   },
+   {
+    "id": "f-aAKTFmVDU",
+    "title": "KDDI IoTクラウド ～トイレ空室管理～",
+    "channel": "KDDIofficial",
+    "channel_id": "UCfcDUY22naURLRYKSbrEb9Q",
+    "views": 744,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:01"
+   },
+   {
+    "id": "cDNBUVEG0l8",
+    "title": "TOYORAのIoTトイレ満空情報システム「Aitoru」 株式会社ディビーエス導入実例（デジタルサイネージ配信編）",
+    "channel": "東洋ライト工業株式会社",
+    "channel_id": "UCWIlVw0XqSLw55UFzg64Lgw",
+    "views": 92,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:00"
+   },
+   {
+    "id": "Vnr1V7EFJrE",
+    "title": "照明もトイレ清掃も自動化｜TMSセンサーの方向判定 #スマートビル #スマートトイレ #TMSセンサー",
+    "channel": "フレンドルテクノロジーズ",
+    "channel_id": "UCev6-dGouanQyEpS2VQE04g",
+    "views": 7,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "0:52"
+   },
+   {
+    "id": "pfjl90nZkfQ",
+    "title": "TOYORAのIoTトイレ満空情報システム「Aitoru」 初台まちのクリニック導入実例（LED満空サイン編）",
+    "channel": "東洋ライト工業株式会社",
+    "channel_id": "UCWIlVw0XqSLw55UFzg64Lgw",
+    "views": 244,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:43"
+   },
+   {
+    "id": "UFMhs6HruE8",
+    "title": "トイレの空きをリアルタイムで｜閉まったドアでも判定 #ファシリティマネジメント #スマートビル #スマートトイレ",
+    "channel": "フレンドルテクノロジーズ",
+    "channel_id": "UCev6-dGouanQyEpS2VQE04g",
+    "views": 11,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "0:45"
+   },
+   {
+    "id": "zGnD6mFah-w",
+    "title": "TOYORAのIoTトイレ満空情報システム「Aitoru」 カフェ アコーディアナ導入実例（デジタルサイネージ・スマホ配信編）",
+    "channel": "東洋ライト工業株式会社",
+    "channel_id": "UCWIlVw0XqSLw55UFzg64Lgw",
+    "views": 303,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:19"
+   }
+  ]
+ }
+}
