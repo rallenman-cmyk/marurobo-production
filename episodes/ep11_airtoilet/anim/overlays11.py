@@ -66,22 +66,32 @@ def ev_list():
     # ---- 3章（絵コンテ ../絵コンテ_3to5.md）
     add(PL.T_CONF12, e("12-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     add(s("12-02") - 0.1, s("12-03") - 0.1, "pip", dict(clip="R04b", src=s("04-02") + 2.6, pos=(220, 150), w=384, tag=("さっき", WHITE)))
-    add(s("12-03") - 0.1, e("12-03") + 0.4, "pip", dict(clip="F04c", src=s("04-05") + 1.8, pos=(220, 150), w=384, tag=("窓の外", WHITE)))
+    add(s("12-03") - 0.1, e("12-03") + 0.4, "pip", dict(clip="F12w", src=s("12-03"), pos=(220, 150), w=384, tag=("窓の外", WHITE)))   # 確認役：F04c ではまるロボの後ろ姿が大きく映った → 雲だけの F12w
+    add(s("13-01") + 0.2, e("13-01") + 0.3, "tag", dict(text="前", obj="x_front", dx=-60, dy=-90, size=48, bg=WHITE))   # 確認役：3章の透かした機体にも前と後ろの札がなかった
+    add(s("13-01") + 0.2, e("13-01") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=60, dy=-90, size=48, bg=YEL))
     add(PL.T_DOTS + 0.3, e("13-02") + 0.3, "tag", dict(text="空気のつぶ", obj="x_cabin", dy=-150, size=48, bg=WHITE))
     add(wp("13-06", "4分の1") - 0.6, e("13-06") + 0.3, "countbox", dict(rows=[("地上", 4), ("高さ 1万m", 1)], note="約 1/4", t_note=wp("13-06", "4分の1") - 0.1))
-    add(s("13-07") - 0.05, e("13-07") + 0.3, "livepip", dict(clip="F13m"))
-    add(wp("13-08", "空気を") - 0.2, e("13-08") + 0.3, "arrow", dict(a="x_intake", b="x_cabin", label="送りこむ", col=WHITE))
+    add(s("13-07") - 0.05, e("13-07") + 0.3, "livepip", dict(clip="F13m", side="left"))   # 確認役：右下の小窓が、機体の後ろのタンクに重なった → 左下へ
+    add(wp("13-08", "空気を") - 0.2, e("13-08") + 0.3, "arrow", dict(a="x_intake", b="x_cabin8", label="送りこむ", col=WHITE, wide=True))   # 確認役：小さな矢印 1 本では見えなかった → 太く、つばさの付け根の下から（3D のつぶの流れと同じ道）
     add(wp("13-09", "4分の3") - 0.6, e("13-09") + 0.3, "countbox", dict(rows=[("地上", 4), ("機内", 3)], note="約 3/4 より濃く", t_note=wp("13-09", "4分の3") - 0.1))
     add(s("14-01") - 0.1, e("14-06") + 0.3, "ifframe", {})
+    add(s("14-01") + 0.3, e("14-03") + 0.3, "tag", dict(text="機内", obj="cab14", size=46, bg=WHITE))   # 確認役：寄りの絵で、どこが機内でどこが外か分からなかった
+    add(s("14-01") + 0.3, e("14-03") + 0.3, "tag", dict(text="外", obj="out14", size=46, bg=YEL))
     add(s("14-05") + 0.2, e("14-05") + 0.3, "arrow", dict(a="x_tube", b="x_tube_out", label=None, col=WHITE))
-    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_tube", dx=-150, dy=-110, size=48, bg=WHITE))   # 札の重なりの点検：機体の全体の引きにしたら、管の口と外が近くなり、2 枚が重なった → 左上と右下へ
-    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=150, dy=10, size=48, bg=YEL))
+    # 確認役：「濃い」が機体の上の外の空に出て、中身と逆に読めた → 「濃い」は機内（客室）の上に重ね、「うすい」は機体の外（管の出口の下）
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_cabin", dx=120, dy=0, size=48, bg=WHITE))
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=0, dy=70, size=48, bg=YEL))
     add(wp("14-06", "風船の") - 0.1, e("14-06") + 0.3, "balloon", dict(t_open=wp("14-06", "勢いよく") - 0.3))
-    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_route_in", dy=-150, size=48, bg=WHITE))
-    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=-40, dy=-120, size=48, bg=YEL))
+    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_cab15", dy=0, size=48, bg=WHITE))   # 確認役：「うすい」がタンクの上（機体の中）に出た → 「濃い」は機内、「うすい」は出口の外
+    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=60, dy=70, size=48, bg=YEL))
+    # 確認役：便器がどこか・道の名前がなく、道をたどれなかった → 「トイレ」「タンク」「外」
+    add(s("15-01") + 0.4, e("15-03") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dy=-90, size=46, bg=WHITE))
+    add(s("15-01") + 0.4, e("15-03") + 0.3, "tag", dict(text="タンク", obj="x_tank15", dy=-100, size=46, bg=WHITE))
+    add(PL.T_ROUTE15 + 0.6 * 6, e("15-03") + 0.3, "tag", dict(text="外", obj="x_route_out", dx=60, dy=60, size=46, bg=YEL))
     add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "ring", dict(obj="x_poo_dot", r=40, col=YEL))   # 文ごとの点検：引きの絵ではウンチの印が小さい → 黄色い輪と札で追う
     add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "tag", dict(text="ウンチ", obj="x_poo_dot", dy=-110, size=46, bg=WHITE))
     add(s("15-06") + 0.1, e("15-06") + 0.4, "tag", dict(text="空気が運ぶ", pos=(640, 90), size=56, bg=YEL))
+    add(s("15-06") - 0.05, e("15-06") + 0.3, "livepip", dict(clip="T15m", side="left"))   # 確認役：台本 15-06 の「まるロボの小窓でうなずく」がなかった
     # ---- 4章
     add(s("16-02") + 0.2, e("16-02") + 0.3, "tag", dict(text="空気の音", pos=(640, 90), size=52, bg=WHITE))
     add(wp("16-04", "ストロー") - 0.3, e("16-04") + 0.3, "card", dict(fn="straw", pos=(230, 180)))
@@ -499,14 +509,16 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if fr is None: continue
             sc_ = 220 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
-            _paste(base, card, 1270 - card.width / 2, SUB_TOP - 16 - card.height / 2, k, a)
+            cx_ = 10 + card.width / 2 if p.get("side") == "left" else 1270 - card.width / 2
+            _paste(base, card, cx_, SUB_TOP - 16 - card.height / 2, k, a)
         elif kind == "countbox":                  # 13-06・13-09：数える箱（同じ大きさの箱に、空気のつぶを数で）
             _paste(base, countbox_sprite(t, p), 1020, 190, k, a)
         elif kind == "arrow":                     # 物から物への矢印（白・紺のふち）と札
             qa, qb = where(p["a"], t), where(p["b"], t)
             if qa is None or qb is None: continue
             u = min(1.0, (t - t0) / 0.6); x1, y1 = qa[0] + (qb[0] - qa[0]) * u, qa[1] + (qb[1] - qa[1]) * u
-            for wdt, col in ((18, (22, 38, 74, int(255 * a))), (10, p.get("col", WHITE) + (int(255 * a),))):
+            ww_ = 1.8 if p.get("wide") else 1.0
+            for wdt, col in ((int(18 * ww_), (22, 38, 74, int(255 * a))), (int(10 * ww_), p.get("col", WHITE) + (int(255 * a),))):
                 d.line((qa[0], qa[1], x1, y1), fill=col, width=wdt)
             ang = math.atan2(y1 - qa[1], x1 - qa[0])
             d.polygon([(x1 + 22 * math.cos(ang), y1 + 22 * math.sin(ang)), (x1 + 26 * math.cos(ang + 2.4), y1 + 26 * math.sin(ang + 2.4)), (x1 + 26 * math.cos(ang - 2.4), y1 + 26 * math.sin(ang - 2.4))],
