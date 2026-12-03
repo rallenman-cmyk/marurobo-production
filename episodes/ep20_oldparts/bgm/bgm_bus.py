@@ -7,9 +7,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _sp = importlib.util.spec_from_file_location("bgm_bus_ep03", os.path.join(HERE, "..", "..", "ep03_ad", "bgm", "bgm_bus.py"))
 B3 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B3)
 
-PLAN = [("D", "S01"), ("W", "S03"), ("M", "S07"), ("W", "S08"), ("M", "S10"), ("D", "S14")]   # 5章（電気を入れる → 日本中の明かりが消える）：暗い所の曲 D   # 4章（機械を並べる → 空へ → 東京）：早送り・組み上げの曲 M   # 3章（機械の中を歩く・数をくらべる）：白い床の実験の曲 W にもどす
-OFFSET = {("D", "S01"): 16.5, ("W", "S03"): 14.0, ("M", "S07"): 16.5, ("W", "S08"): 60.0, ("M", "S10"): 60.0, ("D", "S14"): 16.5}   # 下書きの点検（BGM のへこみを道具で数えた）：D・M は出だし約 16 秒が音の少ない前奏で、早送りの所で 0.3〜0.7 秒ずつ 8 回途切れた → 前奏を飛ばす
-SECTION_DB = {"S10": -3.0}   # 場面ごとの曲の下げ（dB）。この場面から後ろを下げる
+PLAN = [("D", "S01"), ("W", "S03"), ("M", "S07"), ("W", "S08"), ("M", "S10"), ("D", "S14"), ("W", "S19"), ("M", "S20"), ("W", "S21")]   # 7章：最初の不思議にもどる・この先・まとめは白い床の曲 W、80 年の早送りは曲 M   # 5章（電気を入れる → 日本中の明かりが消える）：暗い所の曲 D   # 4章（機械を並べる → 空へ → 東京）：早送り・組み上げの曲 M   # 3章（機械の中を歩く・数をくらべる）：白い床の実験の曲 W にもどす
+OFFSET = {("D", "S01"): 16.5, ("W", "S03"): 14.0, ("M", "S07"): 16.5, ("W", "S08"): 60.0, ("M", "S10"): 60.0, ("D", "S14"): 16.5, ("W", "S19"): 60.0, ("M", "S20"): 60.0, ("W", "S21"): 100.0}   # 下書きの点検（BGM のへこみを道具で数えた）：D・M は出だし約 16 秒が音の少ない前奏で、早送りの所で 0.3〜0.7 秒ずつ 8 回途切れた → 前奏を飛ばす
+SECTION_DB = {"S10": -3.0, "S19": 0.0, "S20": -3.0, "S21": 0.0}   # 場面ごとの曲の下げ（dB）。この場面から次の場面までの大きさ（7章：曲 M だけ 3 dB 下げる。W は 3章と同じ大きさ）
 RMS = 0.0054   # 19本目と同じ大きさ（19本目 v4 のコメント「bgm もう少し音量下げて」→ 0.0076 から −3 dB（曲ごとでなく全体を下げ、章の間の大きさはそろえたまま）
 _RMS_OLD = 0.0076   # 7本目と同じ（声 -24 dB に合わせた大きさ）   # 7本目 v6：声を 4 dB 下げたので、曲も 4 dB 下げて差をそのままに（v5 まで 0.012）   # SKILL：新しい回は最初から 0.012（声より約 23 dB 下）
 _load0 = B3.load
@@ -35,9 +35,10 @@ def make(END, SCST, sr, work):
     y = B3.make(END, SCST, sr)
     # v4 のコメント（10-03「bgmの音量少し大きい」）：曲 M は全体の大きさ（RMS）は W と同じでも、高い音が約 5 dB 多く大きく聞こえた
     #   → 4章（S10 から）だけ 3 dB 下げる（2章の M は承認ずみなので変えない）。曲の替わり目の 2 秒前から 1.5 秒かけて下げる
-    for sc, db in SECTION_DB.items():
-        if sc not in SCST: continue
+    # 7章で、場面ごとの大きさを「足していく」から「その場面の大きさ」に替えた（S19 で 0 dB にもどす）。S18 までの大きさは前と同じ（S10 から −3 dB）
+    env = np.ones(len(y)); cur = 1.0
+    for sc, db in sorted(((k, v) for k, v in SECTION_DB.items() if k in SCST), key=lambda kv: SCST[kv[0]]):
         a = int(max(0.0, SCST[sc] - 2.0) * sr); b = a + int(1.5 * sr); g = 10 ** (db / 20.0)
-        env = np.ones(len(y)); env[a:b] = np.linspace(1.0, g, max(0, min(b, len(y)) - a)); env[b:] = g
-        y = y * (env[:, None] if np.ndim(y) > 1 else env)
+        env[a:b] = np.linspace(cur, g, max(0, min(b, len(y)) - a)); env[b:] = g; cur = g
+    y = y * (env[:, None] if np.ndim(y) > 1 else env)
     return y

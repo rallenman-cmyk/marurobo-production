@@ -30,7 +30,8 @@ CL = json.load(open(os.path.join(HERE, "clips.json")))
 import plan20 as _PL
 PIP_ONLY = set(_PL.PIP_ONLY)   # 小窓だけに使うクリップ（v4 のコメントで右下のまるロボの小窓 P11m を消した。5章：想像の場面の間のまるロボ P14m）
 ORDER = sorted([k for k in CL if k not in PIP_ONLY], key=lambda k: CL[k][2])
-CHAPTER = {"N01", "A02", "N02", "A02c", "B03", "D10a", "E14", "F15a", "G15a", "G15b", "G16e", "G16f", "G17a", "G17b", "G17d", "G17g", "G18a", "G18b", "G18d"}   # 6章：空 ↔ 地上 ↔ 白い床（舞台が変わる所）   # 5章：地上 ↔ 想像の場面（日本の夜の地図）も溶かす
+CHAPTER = {"N01", "A02", "N02", "A02c", "B03", "D10a", "E14", "F15a", "G15a", "G15b", "G16e", "G16f", "G17a", "G17b", "G17d", "G17g", "G18a", "G18b", "G18d",
+           "H19e", "H19f", "H19i", "H20a", "H21c", "H21g"}   # 7章：機械の中 ↔ 白い床の模型 ↔ 空・粒の模型 ↔ まるロボ（舞台が変わる所）   # 6章：空 ↔ 地上 ↔ 白い床（舞台が変わる所）   # 5章：地上 ↔ 想像の場面（日本の夜の地図）も溶かす
 TWO_D = {"E14"}   # 5章：3D を描かず、2D（jp5.frame）で描く場面   # 4章の頭（空から見た 1 台 → 地上で起き上がる）も溶かす   # 舞台が変わる所（スマホの外 ↔ 中・暗い所 → 白い床）。3章の頭（C08a）は、同じまるロボが 2 体に透けたので、すぱっと切りかえる（2 回目の確認役。決まり：同じまるロボの別の向きは溶かさない）：0.6 秒で溶かす（SKILL J）
 SEPIA = set()
 # v3（5本目 v2「左上の小窓を出しつつ、メインの映像もそこのシーンを」）：26-05「ぶつかって曲がるだけだった先輩たち」で、
@@ -373,7 +374,9 @@ for (t, kind), gain in sorted(EV.items()):
     fx[i:i + len(x)] += x[:N - i]
 # 16本目：駅の環境音（9本目の床の音）は使わない。夜の虫の声などは効果音（crickets）で鳴らす
 bed = 0.0
-mix = voice + music * g + fx * FX_GAIN + bed
+_fo = np.ones(N, np.float32); _a, _b = int(_PL.T_FADE7 * SR), int(T.END * SR)   # 動画の終わり：最後の 1.5 秒で曲・効果音を小さく（絵も暗くする。overlays20 の fade7）
+_fo[_a:_b] = np.linspace(1.0, 0.0, max(0, _b - _a)); _fo[_b:] = 0.0
+mix = voice + (music * g + fx * FX_GAIN + bed) * _fo
 if os.environ.get("MARU_DUMP_STEMS"):     # 20本目：声・BGM・効果音を別に残して、大きさの差を測る（SKILL §6：BGM は声より約 26 dB 下・効果音は声より小さく）
     _st = os.path.splitext(OUT)[0] + "_stems"; os.makedirs(_st, exist_ok=True)
     for _nm, _x in (("voice", voice), ("bgm", music * g), ("fx", fx * FX_GAIN)):
