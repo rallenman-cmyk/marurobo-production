@@ -31,6 +31,7 @@ def ev_list():
     add = lambda *a: E.append(a)
     # ---- 冒頭
     add(wp("01-01", "1万メートル") - 0.05, e("01-01") + 0.3, "tag", dict(text="高さ 1万m", pos=(1080, 70), size=48, bg=WHITE))
+    add(wp("01-04", "流すボタン") - 0.05, e("01-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # 描いた絵：白い四角だけでは、何のボタンか分からない
     add(PL.T_CONF2, e("02-03") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     add(PL.T_GYO + 0.05, e("03-05") + 0.3, "bubble", dict(obj="maru_w_top", icon="drop", dx=-10))     # 空から雲へ落ちていくウンチの絵（字なし）
     add(wp("03-04", "1万メートル") - 0.05, e("03-04") + 0.3, "tag", dict(text="高さ 1万m", pos=(1080, 70), size=48, bg=WHITE))
@@ -49,6 +50,7 @@ def ev_list():
     add(wp("06-06", "あの少しの") - 0.1, e("06-06") + 0.4, "clockbar", dict(t_push=None, hi=(0.0, 2.0)))
     # ---- 2章
     add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
+    add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
     add(wp("09-05", "ゆっくり") - 0.1, s("09-06") - 0.05, "tag", dict(text="ゆっくり", pos=(150, 70), size=48, bg=WHITE))
     add(s("09-06") - 0.05, e("09-07") + 0.3, "tag", dict(text="本当の速さ", pos=(170, 70), size=48, bg=YEL))
     add(wp("09-09", "長さ約60メートル") - 0.1, e("09-10") + 0.4, "ruler", dict(t_2s=wp("09-09", "約2秒") - 0.1, t_pool=wp("09-10", "25メートル") - 0.1))
@@ -64,6 +66,7 @@ def sfx_list():
     L = []
     L.append((e("04-06") + 0.1, "jaan", 0.3))                                       # 題の「ジャン」
     L.append((s("04-03") - 0.05, "flush_home", 0.18))                               # 家のトイレのザーッ（小さく）
+    L.append((wp("01-04", "流すボタン") - 0.05, "pop", 0.2)); L.append((s("07-04") - 0.05, "pop", 0.2))   # 「流すボタン」の札
     L.append((wp("09-05", "ゆっくり") - 0.1, "pop", 0.2)); L.append((s("09-06") - 0.05, "pop", 0.2))
     L.append((wp("09-09", "長さ約60メートル") - 0.1, "pop", 0.22)); L.append((wp("09-09", "約2秒") - 0.1, "pi", 0.22)); L.append((wp("09-10", "25メートル") - 0.1, "pop", 0.2))
     L.append((wp("10-04", "タンク") - 0.1, "pop", 0.25))
