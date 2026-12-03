@@ -496,7 +496,6 @@ def b_plane(cl):
     Mw = MaruR((2.0, 0.2, 0.0), face=180.0, s=PL.M_S); track("maru_w", Mw.body, 0.06); track("maru_w_top", Mw.body, 0.09)
     Mw.jump(PL.T_SEAT_ON, PL.M_SEAT, apex=0.85)                 # 当たりの点検：2 回の小さい跳びでは、ひじかけを通り抜けた → 1 回で高く跳び越える
     Mw.at(PL.T_SEAT_ON + 0.3, face=180.0, look=-8)
-    Mw.walk(PL.T_SEAT_ON + 0.35, PL.T_SEAT_ON + 0.95, (PL.M_SEAT[0], 1.46, PL.M_SEAT[2]))   # 確認役：窓から離れて止まり「はりつきました」に見えない → 窓へ寄る（ひじかけ 1.62 の手前）
     Mw.at(s("03-03") + 0.2, look=-25)
     Mw.surprise(PL.T_GYO)
     Mw.at(PL.T_TURN4, face=270.0, look=0)                     # 振り返る：前（−x）へ 90 度だけ（半回転は 3 秒おくれる。カメラを斜め前に）
