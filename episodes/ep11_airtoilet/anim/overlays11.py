@@ -52,8 +52,8 @@ def ev_list():
     # ---- 2章
     add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
     add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
-    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_front", dx=60, dy=-90, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
-    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=-60, dy=-90, size=48, bg=YEL))
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_front", dx=-60, dy=-90, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=60, dy=-90, size=48, bg=YEL))
     add(PL.T_BIG - 0.05, PL.T_BIG + 0.9, "speed", {})                                              # 確認役：「ビュンッ」で止まった管が映るだけ → 速さの線
     add(wp("09-05", "ゆっくり") - 0.1, s("09-06") - 0.05, "tag", dict(text="ゆっくり", pos=(150, 70), size=48, bg=WHITE))
     add(s("09-06") - 0.05, e("09-07") + 0.3, "tag", dict(text="本当の速さ", pos=(170, 70), size=48, bg=YEL))
@@ -569,12 +569,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if t >= p["t_2s"]:
                 spr, off = tag_sprite("約 2 秒", 56, WHITE); _paste(base, spr, (qa[0] + qb[0]) / 2, y + 60, 1.0, a)
             if t >= p["t_pool"]:
-                L_ = qb[0] - qa[0]; pw = L_ * 25.0 / 60.0; yy = min(SUB_TOP - 70, max(qa[1], qb[1]) + 80)
+                x_l = min(qa[0], qb[0]); L_ = abs(qb[0] - qa[0]); pw = L_ * 25.0 / 60.0; yy = min(SUB_TOP - 70, max(qa[1], qb[1]) + 80)   # 機体の向きが左右どちらでも（左はしから並べる）
                 for j in range(2):
-                    xa = qa[0] + j * pw
+                    xa = x_l + j * pw
                     d.rectangle((xa + 3, yy - 26, xa + pw - 3, yy + 26), fill=(90, 170, 230, int(230 * a)), outline=(22, 38, 74, int(255 * a)), width=4)
                     for ln in range(1, 4): d.line((xa + 6, yy - 26 + 13 * ln, xa + pw - 6, yy - 26 + 13 * ln), fill=(255, 255, 255, int(200 * a)), width=2)
-                spr, off = tag_sprite("25m × 2", 48, WHITE); _paste(base, spr, qa[0] + pw, yy - 60, 1.0, a)
+                spr, off = tag_sprite("25m × 2", 48, WHITE); _paste(base, spr, x_l + pw, yy - 60, 1.0, a)
         elif kind == "title":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
             _paste(base, title_sprite(), 640, 150, k, a)
