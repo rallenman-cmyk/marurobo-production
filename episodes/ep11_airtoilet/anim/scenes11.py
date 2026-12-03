@@ -379,7 +379,7 @@ def rinse(t0, t1, gain=1.0):
     sheet = bridge_rings("water_sheet%d" % len(WATER), rings, m)
     alpha_set(m, -100.0, 0.0); alpha_set(m, t0, 0.0); alpha_set(m, t0 + 0.25 * (t1 - t0), 0.55 * gain); alpha_set(m, t1, 0.0)
     key(sheet, "location", t0, (0, 0, 0.0)); key(sheet, "location", t1, (0, 0, -0.06))
-    ev(t0, "choro", 0.35, "bowl"); WATER.append(sheet)
+    ev(t0, "choro", 0.35, "hole"); WATER.append(sheet)   # 下書き：便器のふちの印は、便器の中のカメラ（F08a）では後ろになり鳴らなかった → 底の穴の印で見る
     return sheet
 
 

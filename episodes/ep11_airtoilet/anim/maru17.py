@@ -37,7 +37,10 @@ class MaruR:
         self.root = empty((0, 0, 0)); self.root.name = "maru%d follow" % len(MARU_ALL)   # 追うカメラ用：足もとの真ん中（上下にはずまない）。bake で打つ
         self.cmds = []; self.silent = []; self.quiet = []; self.drops = []; self.carries = []; self.flips = []
         self._last = {"loc": (-100.0, tuple(loc))}
-        track("maru_c", self.torso, 0.0); track("maru_c_f", self.root, 0.02)   # 体の真ん中と足もと（足だけ写す寄りの絵でも鳴らす）                     # 効果音の「映っているか」は体の真ん中で見る（"maru" は頭の上の吹き出し用）
+        # 11本目の下書き：1 つの舞台にまるロボが 3 体（トイレ・小さい・座席）いて、印「maru_c」を最後の 1 体（座席）が上書きし、
+        #   トイレのまるロボの跳ぶ・着く・電子音が「映っていない」とされ鳴らなかった → まるロボごとに印の名前を分ける（1 体目は前と同じ maru_c）
+        self.tag = "maru_c" if not MARU_ALL else "maru_c%d" % len(MARU_ALL)
+        track(self.tag, self.torso, 0.0); track(self.tag + "_f", self.root, 0.02)   # 体の真ん中と足もと（足だけ写す寄りの絵でも鳴らす）                     # 効果音の「映っているか」は体の真ん中で見る（"maru" は頭の上の吹き出し用）
         MARU_ALL.append(self); _M_[0] = self
 
     # ---------------------------------------------------------------- 命令（時刻は場面の時刻）
@@ -292,7 +295,7 @@ class MaruR:
             k_, g_ = snd[e_["kind"]]
             st = e_.get("strength", 1.0)
             g = g_ * (max(0.3, min(1.0, st / 3.0)) if e_["kind"] in ("takeoff", "land") else max(0.3, st))
-            ev(e_["t"], k_, round(g, 3), "maru_c")
+            ev(e_["t"], k_, round(g, 3), self.tag)
         if self.flips: self._bake_flips()
         self.p = p
         return frames
