@@ -359,8 +359,9 @@ def lav(front_wall=True):
 
 
 def flap_open(hinge, t_open, t_close, d=0.2):
-    key(hinge, "rotation_euler", t_open - 0.01, (0, 0, 0), "LINEAR"); key(hinge, "rotation_euler", t_open + d, (0, R(100), 0))
-    key(hinge, "rotation_euler", t_close, (0, R(100), 0)); key(hinge, "rotation_euler", t_close + d, (0, 0, 0))
+    # v1 のコメント「蓋開く時にウンチ貫通してる」（05-06・08-02）：上へ開くと、ふたの上のウンチを突き抜けた → 下（穴の中）へ開く
+    key(hinge, "rotation_euler", t_open - 0.01, (0, 0, 0), "LINEAR"); key(hinge, "rotation_euler", t_open + d, (0, R(-100), 0))
+    key(hinge, "rotation_euler", t_close, (0, R(-100), 0)); key(hinge, "rotation_euler", t_close + d, (0, 0, 0))
     ev(t_open, "kakon", 0.5, "hole"); ev(t_close + d, "kakon", 0.35, "hole")
 
 
@@ -444,10 +445,13 @@ def b_plane(cl):
     if CLIPNAME.startswith("M"):
         pm_ = poo(PL.POO, 1.0, "poo_if")
         wm_ = alpha_mat("flood", "#4FA8E8", 0.0, emit=0.3, rough=0.05)
-        fl_ = sphere(wm_, (PL.BOWL[0] - 0.05, PL.BOWL[1], 0.30), 0.17, scale=(1.2, 1.0, 0.6), seg=32)
+        # v1 のコメント「水が便器の外側にも貫通してる」：横に 0.20 m の玉が、便器の内側（0.17 × 0.14 m）より大きかった
+        #   → 便器の内側の形に合わせた、うすい水の面（上の輪より小さい楕円）。はじめ高く、穴へ向かって小さく下がる
+        cx_w = PL.BOWL[0] + 0.02
+        fl_ = sphere(wm_, (cx_w, PL.BOWL[1], 0.33), 0.15, scale=(1.0, 0.8, 0.35), seg=32)
         alpha_set(wm_, PL.T_IF0, 0.0); alpha_set(wm_, PL.T_IF0 + 0.5, 0.7)
-        key(fl_, "location", PL.T_IF0 + 0.3, (PL.BOWL[0] - 0.05, PL.BOWL[1], 0.36)); key(fl_, "location", PL.T_IF1, (PL.BOWL_HOLE[0], PL.BOWL_HOLE[1], 0.14))
-        key(fl_, "scale", PL.T_IF0 + 0.3, (1.2, 1.0, 0.6)); key(fl_, "scale", PL.T_IF1, (0.35, 0.35, 0.2))
+        key(fl_, "location", PL.T_IF0 + 0.3, (cx_w, PL.BOWL[1], 0.33)); key(fl_, "location", PL.T_IF1, (PL.BOWL_HOLE[0], PL.BOWL_HOLE[1], 0.15))
+        key(fl_, "scale", PL.T_IF0 + 0.3, (1.0, 0.8, 0.35)); key(fl_, "scale", PL.T_IF1, (0.3, 0.3, 0.15))
         poo_suck(pm_, PL.T_IF0 + 1.4, PL.T_IF1, PL.BOWL_HOLE); poo_vis(pm_, None, PL.T_IF1 + 0.02)
         ev(PL.T_IF0 + 0.2, "flush_home", 0.35, "bowl")
     # ---- 実験用のウンチ（06-07 でぽん → 2章で吸いこまれる）
@@ -517,6 +521,7 @@ def b_plane(cl):
 
 SEATM = []
 M4S = []
+M8S = []   # 11-08：透かした機体の道を進む小さなまるロボ（その文だけ見せる）
 
 
 def line_tube(name, pts, m, r=0.006):
@@ -820,8 +825,9 @@ def b_xray(cl):
     tank = add(bpy.ops.mesh.primitive_cylinder_add, glow_obj_mat("x_tank", "#9FD4EC", 0.3), (tx, y, tz), rot=(0, R(90), 0), radius=0.55, depth=1.8, vertices=40)
     for sg in (-1, 1): sphere(glow_obj_mat("x_tank_end", "#9FD4EC", 0.3), (tx + sg * 0.9, y, tz), 0.55, scale=(0.45, 1, 1), seg=24)
     om = glow_obj_mat("x_out", "#E6EEF4", 0.3)
-    cyl(om, (tx + 0.5, y, tz + 0.75), 0.05, 0.4)
-    cyl(om, (tx + 0.5, y - 0.7, tz + 0.95), 0.05, 1.4, rot=(R(90), 0, 0))
+    # v1 のコメント「外に出てるのが分かりにくい」（11-04）：出口の管がカメラの方（−y）へのびて、真横からは点にしか見えなかった
+    #   → タンクの上から後ろへのび、機体の腹を抜けて下の外へ（真横から道が見える）。X_OUT の折れ線
+    line_tube("x_outp", X_OUT_PTS(y)[:4], om, r=0.06)
     track("x_tank", tank, 0.0); track("x_lav", lv, 0.0); track("x_pipe_mid", bw, -0.5)
     track("x_nose", empty((PL.FUS_X0 - 3.0, y, 1.0)), 0.0); track("x_tail", empty((PL.FUS_X1 + 5.5, y, 1.0)), 0.0)   # 09-09 の物さし（機体の前と後ろ）
     track("x_front", empty((PL.FUS_X0 + 1.0, y, 1.0)), 0.0); track("x_back", empty((PL.FUS_X1 - 1.0, y, 1.0)), 0.0)   # 札「前」「後ろ」（物さしの印は機体の外で、09-02 の画面の外だった）
@@ -831,11 +837,32 @@ def b_xray(cl):
     emit_set(tm, PL.T_X_TANK, 0.3); emit_set(tm, PL.T_X_TANK + 0.6, 4.0); emit_set(tm, e("10-06") + 1.0, 0.4)
     am = glow_obj_mat("x_air", "#FFFFFF", 0.0)
     emit_set(am, PL.T_X_AIR, 6.0); emit_set(am, e("11-04") + 0.8, 0.0)
-    for k in range(10):
-        o = sphere(am, (0, 0, 0), 0.04, scale=(1, 3, 1), seg=8)
-        for j in range(0, 60):
-            t = PL.T_X_AIR - 0.5 + j * 0.1; u = ((t - PL.T_X_AIR) * 0.8 + k / 10.0) % 1.0
-            key(o, "location", t, (tx + 0.5, y - 0.2 - 3.0 * u, tz + 0.95 + 0.4 * u), "LINEAR")
+    pts_ = [Vector(p_) for p_ in X_OUT_PTS(y)]
+    Ls_ = [0.0]
+    for i in range(len(pts_) - 1): Ls_.append(Ls_[-1] + (pts_[i + 1] - pts_[i]).length)
+    def along_o(u):
+        d_ = u * Ls_[-1]
+        for i in range(len(pts_) - 1):
+            if d_ <= Ls_[i + 1] or i == len(pts_) - 2:
+                return pts_[i].lerp(pts_[i + 1], max(0.0, min(1.0, (d_ - Ls_[i]) / max(1e-6, Ls_[i + 1] - Ls_[i]))))
+    for k in range(16):
+        o = sphere(am, (0, 0, 0), 0.09, seg=8)
+        for j in range(0, 80):
+            t = PL.T_X_AIR - 0.5 + j * 0.1; u = ((t - PL.T_X_AIR) * 0.45 + k / 16.0) % 1.0
+            key(o, "location", t, tuple(along_o(u) + Vector((0.25 * u * math.sin(k * 2.1), 0, 0))), "LINEAR")
+    track("x_exit_in", empty(tuple(pts_[2])), 0.0); track("x_exit_out", empty(tuple(pts_[-1])), 0.0)
+    # v1 のコメント（11-08）「小さなウンチとまるロボ映してセリフに合わせて動かして」：便器の底の穴 → 細い管 → 後ろのタンクへ、言葉の時刻に
+    px8 = poo((0, 0, 0), 3.2, "poo_x8"); poo_vis(px8, s("11-08") - 0.3, e("11-08") + 0.8)
+    rt_ = ROUTE8(y); at_route = route8; T_d = e("11-08") + 0.2
+    M8 = MaruR(tuple(rt_[0]), face=0.0, s=0.42); track("maru8", M8.body, 0.06)
+    M8S.append(M8)
+    for j in range(0, 70):
+        t_ = s("11-08") - 0.5 + j * 0.1
+        key(px8, "location", t_, tuple(at_route(t_) + Vector((0, -0.25, -0.18))), "LINEAR")
+    x80 = at_route(s("11-08") - 0.5, 0.6) + Vector((0, -0.25, -0.18))
+    M8.at(-100.0, loc=tuple(x80), face=90.0)
+    M8.carry(s("11-08") - 0.5, T_d + 0.5, lambda t_: tuple(at_route(t_, 0.6) + Vector((0, -0.25, -0.18)) - x80))
+    track("poo_x8", px8, 0.4)
     bm_ = bw.data.materials[0]
     for k, (m_, t_) in enumerate([(bm_, PL.T_X_ROUTE), (pmat, PL.T_X_ROUTE + 1.0), (tm, PL.T_X_ROUTE + 2.0)]):
         if m_ is bm_:
@@ -931,8 +958,7 @@ def b_air(cl):
         if o.type in ("MESH", "CURVE"): vis(o, s("14-01") - 0.3, PL.T_TUBE_END)
     # ---- 15 トイレへの道（便器 → 管 → タンク → 出口 → 外）の光と、つぶ・ウンチの印
     tx, _, tz = PL.X_TANK; lx, _ = PL.X_LAV
-    route = [Vector((lx + 0.1, y, 0.35)), Vector((lx + 0.1, y, -0.35)), Vector((tx - 1.0, y, -0.35)), Vector((tx, y, tz)),
-             Vector((tx + 0.5, y, tz + 0.95)), Vector((tx + 0.5, y - 2.4, tz + 0.95)), Vector((tx + 0.5, y - 5.0, tz + 1.4))]
+    route = [Vector((lx + 0.1, y, 0.35)), Vector((lx + 0.1, y, -0.35)), Vector((tx - 1.0, y, -0.35)), Vector((tx, y, tz))] + [Vector(p_) for p_ in X_OUT_PTS(y)[1:]]
     rms = []
     for i in range(len(route) - 1):
         a_, b_ = route[i], route[i + 1]; d_ = b_ - a_
@@ -952,13 +978,13 @@ def b_air(cl):
                 w = (d - L_[i]) / max(1e-6, L_[i + 1] - L_[i]); return route[i].lerp(route[i + 1], max(0.0, min(1.0, w)))
     rf = glow_obj_mat("route_flow", "#FFFFFF", 0.0); emit_set(rf, T_FLOW15_A, 4.0)
     for k in range(36):
-        o = sphere(rf, (0, 0, 0), 0.07, seg=8); vis(o, T_FLOW15_A, None)
+        o = sphere(rf, (0, 0, 0), 0.13, seg=8); vis(o, T_FLOW15_A, None)   # 文ごとの点検：0.07 では引きの絵で見えなかった
         T_ = 2.2; t = T_FLOW15_A - T_ * k / 36.0
         while t < CLOCK.get("T1", T_FLOW15_A + 20) + 0.5:
             for j in range(11):
                 key(o, "location", t + T_ * j / 10, tuple(along(j / 10) + Vector((0, 0.05 * math.sin(k * 2.3), 0.05 * math.cos(k * 1.7)))), "LINEAR")
             t += T_
-    pb = sphere(mat("poo_dot", "#C98538", rough=0.2, coat=0.9), (0, 0, 0), 0.16, seg=24); vis(pb, PL.T_POO15 - 0.05, None)
+    pb = sphere(mat("poo_dot", "#C98538", rough=0.2, coat=0.9, emit=0.6), (0, 0, 0), 0.38, seg=24); vis(pb, PL.T_POO15 - 0.05, None)   # 文ごとの点検：0.16 では引きの絵で見えず、15-05「ウンチを運んでいました」に何も映らなかった
     for j in range(13):
         u = min(1.0, j / 12 * (L_[3] / L_[-1]) / 1.0)
         key(pb, "location", PL.T_POO15 + 2.2 * j / 12, tuple(along(u)), "LINEAR")
@@ -974,9 +1000,9 @@ def b_air(cl):
             key(o, "location", t, tuple(p0 + Vector((0.04 * math.sin(t * 2.0 + k), 0, 0.04 * math.cos(t * 1.7 + k)))), "LINEAR")
         if k % 3 != 0:   # 3 つに 2 つは出ていく
             t0_ = T9 + 0.12 * k
-            for j, pp in enumerate((Vector((tx + 0.5, y, tz + 0.3)), Vector((tx + 0.5, y, tz + 0.95)), Vector((tx + 0.5, y - 2.4, tz + 0.95)), Vector((tx + 0.5 + rnd.uniform(-1.5, 1.5), y - 4.5, tz + 1.4 + rnd.uniform(-0.5, 0.8))))):
+            for j, pp in enumerate([Vector((tx + 0.5, y, tz + 0.3))] + [Vector(p_) for p_ in X_OUT_PTS(y)[1:]]):
                 key(o, "location", t0_ + 0.5 * (j + 1), tuple(pp), "LINEAR")
-            vis(o, s("20-07") - 1.0, t0_ + 2.2)
+            vis(o, s("20-07") - 1.0, t0_ + 3.3)
         else:
             vis(o, s("20-07") - 1.0, None)
     track("x_tank_c", empty((tx, y, tz)), 0.0)
@@ -986,6 +1012,39 @@ def b_air(cl):
 T_ROUTE15_SHOW = PL.T_ROUTE15 - 0.3
 T_FLOW15_A = PL.T_FLOW15
 M_X_ = PL.M_X
+
+
+def ROUTE8(y):
+    """11-08 の道：便器の底の穴 → 下へ → 細い管を後ろへ → タンク"""
+    tx, _, tz = PL.X_TANK; lx, _ = PL.X_LAV
+    return [Vector((lx + 0.1, y, 0.25)), Vector((lx + 0.1, y, -0.35)), Vector((tx - 1.0, y, -0.35)), Vector((tx - 0.4, y, tz))]
+
+
+def route8(t_, lag=0.0):
+    """11-08：言葉の時刻に合わせた、道の上の場所（「便器の」→ 穴・「細い管」→ 管・「後ろの」→ タンク）。
+    lag：道の上で何 m 後ろを追うか（試しの絵：秒でおくらせると、管の中の速い所で 3.5 m 離れて画面に入らなかった）"""
+    rt_ = ROUTE8(PL.X_Y)
+    if lag:
+        Ls = [0.0] + [0.0] * (len(rt_) - 1)
+        for i in range(1, len(rt_)): Ls[i] = Ls[i - 1] + (rt_[i] - rt_[i - 1]).length
+        p0 = route8(t_)
+        d0 = next((Ls[i] + (p0 - rt_[i]).length for i in range(len(rt_) - 1) if (p0 - rt_[i]).length + (rt_[i + 1] - p0).length <= (rt_[i + 1] - rt_[i]).length + 1e-4), 0.0)
+        d = max(0.0, d0 - lag)
+        for i in range(len(rt_) - 1):
+            if d <= Ls[i + 1]: return rt_[i].lerp(rt_[i + 1], (d - Ls[i]) / max(1e-6, Ls[i + 1] - Ls[i]))
+        return rt_[-1]
+    T_a, T_b, T_c = wp("11-08", "便器の") + 0.1, wp("11-08", "細い管") - 0.1, wp("11-08", "後ろの") - 0.1
+    T_d = e("11-08") + 0.2
+    if t_ <= T_a: return rt_[0]
+    if t_ <= T_b: return rt_[0].lerp(rt_[1], (t_ - T_a) / (T_b - T_a))
+    if t_ <= T_c: return rt_[1].lerp(rt_[2], (t_ - T_b) / (T_c - T_b))
+    return rt_[2].lerp(rt_[3], min(1.0, (t_ - T_c) / max(0.1, T_d - T_c)))
+
+
+def X_OUT_PTS(y):
+    """タンクの上の空気の出口 → 後ろへ → 機体の腹を抜けて下の外へ（真横から見える道）。最後の点は外の空気の中"""
+    tx, _, tz = PL.X_TANK
+    return [(tx + 0.5, y, tz + 0.5), (tx + 0.5, y, tz + 0.95), (tx + 2.6, y, tz + 0.95), (tx + 2.6, y, -1.25), (tx + 3.4, y, -2.6), (tx + 4.4, y, -3.6)]
 
 
 # ======================================================================== カメラ（決まった時刻に動く・物を追う）
@@ -1055,13 +1114,13 @@ CUTS = [
     ("F08b", b_plane, s("08-04"), C((5.74, -0.43, 0.55), (5.99, -0.24, 0.13), 30, (5.75, -0.42, 0.53)), "A"),
     ("F08c", b_plane, s("08-05"), CA(PL.T_INTO - 0.2, PL.T_INTO + 0.7, (5.86, -0.33, 0.60), (5.95, -0.22, 0.13), 26, (5.99, -0.242, 0.02), (5.99, -0.24, -0.3), 26), "A"),   # 穴の中へ（カメラも追って暗がりへ）。描いた絵：カメラが穴の上（0.17）で止まり、閉じたふたの灰色を大写しにした → 穴の筒の中（0.02）まで入る。カメラの点検：便座の輪を突き抜けていた → 輪のまん中の上から下りる
     ("P09a", b_pipe, s("09-01") - 0.5, pipe_follow(-1.3, 0.26, -0.05, 1.2), "B"),
-    ("X09b", b_xray, s("09-02"), C((7.0, X - 30.0, 1.2), (7.0, X, 0.6), 26, (7.6, X - 29.5, 1.2)), "C"),   # 描いた絵：機体が画面の下のはしに切れていた → X09f と同じ高さ・向き
+    ("X09b", b_xray, s("09-02"), C((6.3, X - 44.0, 1.2), (6.3, X, 0.6), 30, (6.6, X - 43.0, 1.2)), "C"),   # v1 のコメント（09-10）「飛行機が画面からはみ出てるの分かりにくい」→ 同じ種類の引きは、機体の前から後ろまで入れる   # 描いた絵：機体が画面の下のはしに切れていた → X09f と同じ高さ・向き
     ("P09c", b_pipe, s("09-03"), pipe_follow(-1.1, 0.32, 0.02, 1.0, 24.0), "B"),   # 確認役：前から振り返る向きで、ウンチとまるロボの前後が入れかわって見えた → ほかの管のカットと同じ、後ろの斜めから
     ("P09d", b_pipe, s("09-05"), pipe_follow(-1.3, 0.12, -0.08, 1.2), "B"),
     ("P09d2", b_pipe, PL.T_BIG - 0.25, pipe_fixed(PL.T_BIG, -2.2, 2.0), "B"),
     ("P09e", b_pipe, s("09-08"), pipe_follow(1.3, -0.3, 0.1, 0.0, 30.0), "B"),
-    ("X09f", b_xray, s("09-09"), C((5.5, X - 30.0, 1.2), (5.5, X, 0.6), 24), "C"),   # 描いた絵：遠くて薄かった → 寄せる（機体の全体は入る）
-    ("X09g", b_xray, s("09-10"), C((5.5, X - 31.0, 2.6), (5.5, X, 0.3), 24, (6.0, X - 30.5, 2.5)), "C"),
+    ("X09f", b_xray, s("09-09"), C((6.3, X - 46.0, 1.4), (6.3, X, 0.8), 30), "C"),   # v1 のコメント「飛行機が画面からはみ出てる・矢印も」→ 機体と物さしの両はしを画面に入れる   # 描いた絵：遠くて薄かった → 寄せる（機体の全体は入る）
+    ("X09g", b_xray, s("09-10"), C((6.3, X - 46.0, 2.4), (6.3, X, 0.4), 30), "C"),
     ("P10a", b_pipe, s("10-01"), pipe_follow(-1.5, 0.12, -0.05, 2.5), "B"),
     ("T10b", b_tank, s("10-02") - 0.2, C((TK[0] - 1.6, TK[1] - 2.3, 0.5), (TK[0] + 1.3, TK[1] - 0.2, 1.05), 16, (TK[0] - 1.5, TK[1] - 2.35, 0.5)), "T"),   # 文ごとの点検：床と壁だけで「大きな入れ物」に見えなかった → 引いて、入口の管・丸い天井・床を 1 枚に（高さ 0.5 m・16 mm。1.0 m からではウンチの着く所が画面の下の外だった）
     ("T10b2", b_tank, wp("10-03", "ころん") - 0.7, C((TK[0] + 0.3, TK[1] - 1.5, 0.45), (TK[0] + 1.45, TK[1] - 0.35, 0.3), 24), "T"),   # 確認役：「ころん」が遠くて転がるのが見えない → 着く所の寄り
@@ -1069,30 +1128,31 @@ CUTS = [
     ("X10c", b_xray, s("10-06"), C((16.0, X - 18.0, 0.0), (16.5, X, -0.3), 35), "C"),
     ("T10d", b_tank, s("10-07"), C((TK[0] + 0.2, TK[1] - 0.6, 0.7), (TK[0] + 1.55, TK[1] + 0.05, 0.25), 32), "T"),
     ("T11a", b_tank, s("11-02"), CA(s("11-03"), s("11-03") + 1.4, (TK[0] - 0.9, TK[1] - 2.6, 0.6), (TK[0] + 1.0, TK[1] - 0.1, 1.05), 16, (TK[0] - 0.9, TK[1] - 2.6, 0.6), (TK[0] + 0.4, TK[1], 2.6)), "T"),   # 確認役：のぼる線が入口の管の横に見え、出口が見えなかった → 「白い線を追ってみると」で上の出口へ振る   # 描いた絵：うずを巻く線だけで、ウンチとまるロボが画面の外だった → 引いて少し上向き（下にウンチとまるロボ・まわりにうず）。まるロボのそばの低い所からは、上を向きすぎて何も映らなかった。うず（半径 2.2 m）の外にカメラを置く（中だと線がカメラの前を大きく通る）
-    ("X11a", b_xray, s("11-04"), C((15.5, X - 14.0, -1.0), (17.8, X, -0.2), 35), "C"),
+    ("X11a", b_xray, s("11-04"), C((19.3, X - 10.0, -0.8), (19.3, X, -0.9), 30), "C"),   # v1 のコメント「外に出てるのが分かりにくい」→ タンク・出口の管・腹の下の外を 1 枚に
     ("T11b", b_tank, s("11-05"), CA(wp("11-06", "上の出口") - 0.5, wp("11-06", "上の出口") + 0.6, (TK[0] + 1.2, TK[1] - 2.8, 0.6), (TK[0] + 1.0, TK[1], 1.0), 16, (TK[0] + 1.2, TK[1] - 2.8, 0.6), (TK[0] + 0.15, TK[1], 4.4)), "T"),   # 文ごとの点検：ウンチが字幕に重なった → 少し下向き。「上の出口」で上へ振る（輪が画面のはしで切れた）   # 描いた絵：上を向きすぎてウンチとまるロボが下のはしで小さかった → 引いて少し上向き（下にウンチとまるロボ・上へ抜ける空気）。0.3 m の低い所からではウンチが画面の外だった
-    ("X11c", b_xray, s("11-07"), C((9.0, X - 24.0, 0.8), (10.0, X, -0.1), 28, (9.6, X - 23.5, 0.8)), "C"),
+    ("X11c", b_xray, s("11-07"), C((6.3, X - 44.0, 1.0), (6.3, X, 0.4), 30), "C"),
+    ("X11d", b_xray, s("11-08") - 0.3, CF(lambda t: (tuple((route8(t) + route8(t, 0.6)) / 2 + Vector((-0.1, -1.85, 0.05))), tuple((route8(t) + route8(t, 0.6)) / 2 + Vector((0.0, -0.25, -0.2)))), 24), "C"),   # v1 のコメント（11-08）：ウンチとまるロボを言葉に合わせて追う。試しの絵：機体の外からは白い皮ごしでかすみ、近すぎると画面の外だった → 機体の中から、2 つのまん中を見る
     # ---- 3章（絵コンテ ../絵コンテ_3to5.md）
     ("T12a", b_tank, s("12-01") - 0.3, C((TK[0] + 0.35, TK[1] - 0.75, 0.55), (TK[0] + 1.6, TK[1] + 0.05, 0.3), 30), "T"),   # まるロボとウンチを右へ（左上に小窓）
     ("T12c", b_tank, s("12-03"), C((TK[0] + 0.1, TK[1] - 0.95, 0.4), (TK[0] + 1.5, TK[1] + 0.1, 0.45), 28), "T"),   # 12 秒をこえないよう割る（窓の外の小窓）
-    ("X12b", b_air, s("12-04"), C((5.0, X - 34.0, 1.2), (5.0, X, 0.8), 30, (4.0, X - 26.0, 1.2), (4.0, X, 0.8)), "C"),
+    ("X12b", b_air, s("12-04"), C((6.3, X - 47.0, 1.2), (6.3, X, 0.8), 30, (6.3, X - 44.0, 1.2), (6.3, X, 0.8)), "C"),
     ("X13b", b_air, s("13-02"), C((2.0, X - 18.0, 1.2), (2.0, X, 1.0), 30, (1.5, X - 16.0, 1.2), (1.5, X, 1.0)), "C"),
     ("X13c", b_air, s("13-03"), C((2.0, X - 7.5, 1.0), (2.0, X, 1.0), 30, (2.6, X - 7.2, 1.0), (2.6, X, 1.0)), "C"),
     ("X13d", b_air, s("13-04"), CA(s("13-04") + 0.2, s("13-04") + 1.6, (2.0, X - 9.0, 1.2), (2.0, X, 1.2), 28, (2.0, X - 9.0, 3.6), (2.0, X, 4.6)), "C"),
-    ("X13e", b_air, s("13-05"), C((4.0, X - 22.0, 1.5), (4.0, X, 1.2), 30, (4.5, X - 21.0, 1.5), (4.5, X, 1.2)), "C"),
-    ("X13g", b_air, s("13-07"), C((-4.0, X - 20.0, 2.0), (-2.0, X, 1.0), 30), "C"),
+    ("X13e", b_air, s("13-05"), C((6.3, X - 45.0, 1.5), (6.3, X, 1.2), 30), "C"),
+    ("X13g", b_air, s("13-07"), C((6.3, X - 45.0, 2.0), (6.3, X, 1.0), 30), "C"),
     ("F13m", b_plane, s("13-07") - 0.3, C((2.0, 2.38, 0.86), (2.0, 1.4, 0.70), 35), "A"),   # 小窓：座席のまるロボ（窓の外から）
-    ("X13f", b_air, s("13-08"), C((0.0, X - 17.0, 0.6), (1.0, X, 0.6), 30, (0.5, X - 16.0, 0.6), (1.0, X, 0.6)), "C"),
-    ("X13h", b_air, s("13-09"), C((-2.0, X - 18.0, 1.2), (0.0, X, 0.8), 30), "C"),
+    ("X13f", b_air, s("13-08"), C((6.3, X - 45.0, 0.8), (6.3, X, 0.8), 30), "C"),
+    ("X13h", b_air, s("13-09"), C((6.3, X - 45.0, 1.4), (6.3, X, 0.9), 30), "C"),
     ("E14a", b_air, s("14-01") - 0.1, C((-4.6, X - 7.0, 0.4), (-4.8, X, -0.8), 28), "C"),
     ("E14b", b_air, s("14-04"), C((-4.15, X - 3.4, 0.5), (-4.7, X - 0.6, 0.12), 32), "C"),
-    ("X14c", b_air, s("14-05"), C((-4.5, X - 13.0, 0.0), (-5.0, X, -0.8), 28), "C"),
-    ("X14d", b_air, s("14-06"), C((-3.0, X - 15.0, 0.2), (-5.0, X, -0.6), 30), "C"),
-    ("X15a", b_air, s("15-01"), C((12.0, X - 17.0, 0.8), (12.0, X, 0.0), 30), "C"),
+    ("X14c", b_air, s("14-05"), C((6.3, X - 45.0, 0.2), (6.3, X, -0.2), 30), "C"),
+    ("X14d", b_air, s("14-06"), C((6.3, X - 45.0, 0.2), (6.3, X, -0.2), 30), "C"),
+    ("X15a", b_air, s("15-01"), C((13.5, X - 32.0, 0.6), (13.5, X, -0.3), 30), "C"),   # 後ろ半分：しっぽまで入れる（はみ出すと分かりにくい）
     ("F15b", b_plane, s("15-02"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),
-    ("X15c", b_air, s("15-03"), C((12.0, X - 19.0, 0.6), (12.5, X - 1.5, -0.2), 30), "C"),
-    ("X15d", b_air, s("15-04"), C((12.0, X - 19.0, 0.6), (12.5, X - 1.5, -0.2), 30, (11.5, X - 17.5, 0.6), (12.5, X - 1.5, -0.2)), "C"),
-    ("X15e", b_air, s("15-06"), C((11.0, X - 21.0, 1.6), (12.0, X - 1.5, 0.0), 30), "C"),
+    ("X15c", b_air, s("15-03"), C((13.5, X - 32.0, 0.6), (13.5, X, -0.3), 30), "C"),
+    ("X15d", b_air, s("15-04"), C((13.5, X - 32.0, 0.6), (13.5, X, -0.3), 30), "C"),
+    ("X15e", b_air, s("15-06"), C((13.5, X - 33.0, 1.4), (13.5, X, -0.3), 30), "C"),
     # ---- 4章
     ("F16a", b_plane, s("16-01") - 0.4, C((4.95, -0.15, 0.95), (5.92, 0.02, 0.42), 28), "A"),            # 戻るまるロボと便器
     ("F16b", b_plane, s("16-02"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),                   # 便器の中：白い線が穴へ
@@ -1160,6 +1220,9 @@ if __name__ == "__main__" or True:
             sys.exit(0)
         bake_maru(t0, t1)
         if fn is b_plane: after_plane(M_)
+        for M8 in M8S:   # 11-08 の小さなまるロボは、その文の間だけ
+            for o in [M8.h.parent] + list(M8.h.parent.children_recursive):
+                if o.type in ("MESH", "CURVE"): vis(o, s("11-08") - 0.3, e("11-08") + 0.8)
         for (Mt, tt) in MOVES_T:
             for o in [Mt.h.parent] + list(Mt.h.parent.children_recursive):
                 if o.type in ("MESH", "CURVE"): vis(o, tt, None)

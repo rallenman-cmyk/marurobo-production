@@ -24,7 +24,7 @@ TO = float(sys.argv[sys.argv.index("--to") + 1]) if "--to" in sys.argv else T.EN
 # 12本目：章ごとの下書き。--end_line <文の ID> で、その文の 2 秒あとで終わる。次の文の声・字幕は入れず、終わりの 1.5 秒で音を消していく
 #   （冒頭〜2章 v1 の点検：--to だけだと、3章の頭の声「冒頭で言った…」が 1 秒だけ入り、途中で切れていた）
 END_LINE = sys.argv[sys.argv.index("--end_line") + 1] if "--end_line" in sys.argv else None
-if END_LINE: TO = T.e(END_LINE) + 2.0
+if END_LINE: TO = T.e(END_LINE) + (3.5 if END_LINE == "30-04" else 2.0)   # 8章：最後の文のあと 3.5 秒、引いていく絵を続けて終わる（絵コンテ表）
 FPS, SR, WV, HV = 24, 48000, 1280, 720
 CL = json.load(open(os.path.join(HERE, "clips.json")))
 PIP_ONLY = set()      # 小窓だけに使うクリップ（この回は今のところなし）
