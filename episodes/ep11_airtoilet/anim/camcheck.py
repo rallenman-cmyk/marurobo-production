@@ -39,7 +39,7 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 2)):
     for v in [mid] + [mid * 0.1 + c * 0.9 for c in fr]:
         dv = ((cm @ v) - cp).normalized()
         hit, loc, nor, _i, ob, _m = sc.ray_cast(dg, cp, dv, distance=3.0)
-        if not hit or ob.get("hollow") or min(ob.dimensions) < 0.001 or ob.name.startswith(("air", "pipe_air", "tank_air")): continue   # 平らな板（両面が見える）・空気の筋は除く
+        if not hit or ob.original.hide_render or ob.get("hollow") or min(ob.dimensions) < 0.001 or ob.name.startswith(("air", "pipe_air", "tank_air")): continue   # 平らな板（両面が見える）・空気の筋は除く
         # 平たくつぶした物は、scene.ray_cast の面の向きがずれて裏と出た → 物の中で当て直し、向きを正しく戻す
         mi = ob.matrix_world.inverted(); oe = ob.evaluated_get(dg)
         h2, _l2, n2, _f = oe.ray_cast(mi @ cp, (mi.to_3x3() @ dv).normalized())
