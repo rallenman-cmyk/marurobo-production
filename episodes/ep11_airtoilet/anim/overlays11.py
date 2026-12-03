@@ -62,6 +62,23 @@ def ev_list():
     add(PL.T_X_TANK, e("10-06") + 0.3, "ring", dict(obj="x_tank", r=150, col=YEL))
     add(wp("11-06", "ウンチは") - 0.1, e("11-06") + 0.3, "ring", dict(obj="poo", r=70))
     add(wp("11-06", "上の出口") - 0.1, e("11-06") + 0.3, "ring", dict(obj="outlet", r=90))
+    # ---- 3章（絵コンテ ../絵コンテ_3to5.md）
+    add(PL.T_CONF12, e("12-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("12-02") - 0.1, s("12-03") - 0.1, "pip", dict(clip="R04b", src=s("04-02") + 2.6, pos=(220, 150), w=384, tag=("さっき", WHITE)))
+    add(s("12-03") - 0.1, e("12-03") + 0.4, "pip", dict(clip="F04c", src=s("04-05") + 1.8, pos=(220, 150), w=384, tag=("窓の外", WHITE)))
+    add(PL.T_DOTS + 0.3, e("13-02") + 0.3, "tag", dict(text="空気のつぶ", obj="x_cabin", dy=-150, size=48, bg=WHITE))
+    add(wp("13-06", "4分の1") - 0.6, e("13-06") + 0.3, "countbox", dict(rows=[("地上", 4), ("高さ 1万m", 1)], note="約 1/4", t_note=wp("13-06", "4分の1") - 0.1))
+    add(s("13-07") - 0.05, e("13-07") + 0.3, "livepip", dict(clip="F13m"))
+    add(wp("13-08", "空気を") - 0.2, e("13-08") + 0.3, "arrow", dict(a="x_intake", b="x_cabin", label="送りこむ", col=WHITE))
+    add(wp("13-09", "4分の3") - 0.6, e("13-09") + 0.3, "countbox", dict(rows=[("地上", 4), ("機内", 3)], note="約 3/4 より濃く", t_note=wp("13-09", "4分の3") - 0.1))
+    add(s("14-01") - 0.1, e("14-06") + 0.3, "ifframe", {})
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "arrow", dict(a="x_tube", b="x_tube_out", label=None, col=WHITE))
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_tube", dx=40, dy=-120, size=48, bg=WHITE))
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=-60, dy=-150, size=48, bg=YEL))
+    add(wp("14-06", "風船の") - 0.1, e("14-06") + 0.3, "balloon", dict(t_open=wp("14-06", "勢いよく") - 0.3))
+    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_route_in", dy=-150, size=48, bg=WHITE))
+    add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=-40, dy=-120, size=48, bg=YEL))
+    add(s("15-06") + 0.1, e("15-06") + 0.4, "tag", dict(text="空気が運ぶ", pos=(640, 90), size=56, bg=YEL))
     return E
 
 
@@ -75,6 +92,11 @@ def sfx_list():
     L.append((wp("09-05", "ゆっくり") - 0.1, "pop", 0.2)); L.append((s("09-06") - 0.05, "pop", 0.2))
     L.append((wp("09-09", "長さ約60メートル") - 0.1, "pop", 0.22)); L.append((wp("09-09", "約2秒") - 0.1, "pi", 0.22)); L.append((wp("09-10", "25メートル") - 0.1, "pop", 0.2))
     L.append((wp("10-04", "タンク") - 0.1, "pop", 0.25))
+    L.append((PL.T_DOTS, "twinkle", 0.25)); L.append((PL.T_DOTS + 0.3, "pop", 0.2))                       # 3章：空気のつぶが出る・札
+    L.append((wp("13-06", "4分の1") - 0.6, "pop", 0.2)); L.append((wp("13-09", "4分の3") - 0.6, "pop", 0.2))
+    L.append((wp("13-08", "空気を") - 0.2, "swish", 0.25))
+    L.append((s("14-05") + 0.2, "pop", 0.2)); L.append((wp("14-06", "勢いよく") - 0.3, "pshu", 0.3))
+    L.append((PL.T_FLOW15 + 0.2, "pop", 0.2)); L.append((PL.T_FLOW15, "gooo", 0.4)); L.append((s("15-06") + 0.1, "pop", 0.25))
     return L
 
 
@@ -194,6 +216,39 @@ def clockbar_sprite(t, p):
     return im.resize((W_, H_), Image.LANCZOS)
 
 
+def countbox_sprite(t, p):
+    """同じ大きさの箱を並べ、空気のつぶを数で（地上 4 つ → 1 万 m 1 つ など）。下に答えの札"""
+    W_, H_ = 420, 300; im = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2
+    d.rounded_rectangle((4 * ss, 4 * ss, (W_ - 4) * ss, (H_ - 4) * ss), radius=18 * ss, fill=(255, 255, 255, 236), outline=NAVY, width=3 * ss)
+    rows = p["rows"]
+    for i, (lab, n) in enumerate(rows):
+        x0 = 30 + i * 195; bx = (x0 * ss, 70 * ss, (x0 + 165) * ss, 220 * ss)
+        d.rounded_rectangle(bx, radius=12 * ss, fill=(58, 96, 150), outline=NAVY, width=3 * ss)
+        D.ctext(d, ((x0 + 82) * ss, 40 * ss), lab, D.font(36 * ss), NAVY)
+        pts = [(0.3, 0.3), (0.7, 0.65), (0.7, 0.3), (0.3, 0.68)][:n] if n <= 4 else []
+        for (u, v) in pts:
+            cx_, cy_ = x0 + 12 + u * 141, 82 + v * 126; d.ellipse(((cx_ - 15) * ss, (cy_ - 15) * ss, (cx_ + 15) * ss, (cy_ + 15) * ss), fill=(255, 255, 255))
+    if t >= p["t_note"]:
+        D.ctext(d, (W_ * ss / 2, 262 * ss), p["note"], D.font(40 * ss), (200, 120, 10))
+    return im.resize((W_, H_), Image.LANCZOS)
+
+
+def balloon_sprite(t, t_open):
+    """風船（赤）。口が開くと、白い線が勢いよく出て、風船が小さくなる"""
+    W_, H_ = 360, 300; im = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2
+    d.rounded_rectangle((4 * ss, 4 * ss, (W_ - 4) * ss, (H_ - 4) * ss), radius=18 * ss, fill=(255, 255, 255, 236), outline=NAVY, width=3 * ss)
+    u = max(0.0, min(1.0, (t - t_open) / 1.6)); r = 95 * (1 - 0.55 * u)
+    cx_, cy_ = 150, 140
+    d.ellipse(((cx_ - r) * ss, (cy_ - r * 1.12) * ss, (cx_ + r) * ss, (cy_ + r * 1.12) * ss), fill=(232, 72, 72), outline=NAVY, width=3 * ss)
+    d.ellipse(((cx_ - r * 0.5) * ss, (cy_ - r * 0.8) * ss, (cx_ - r * 0.2) * ss, (cy_ - r * 0.45) * ss), fill=(255, 190, 190))
+    mx_ = cx_ + r * 0.98; d.polygon([(mx_ * ss, (cy_ - 12) * ss), ((mx_ + 22) * ss, (cy_ - 6) * ss), ((mx_ + 22) * ss, (cy_ + 6) * ss), (mx_ * ss, (cy_ + 12) * ss)], fill=(200, 50, 50))
+    if t >= t_open:
+        for k in range(6):
+            ph = ((t - t_open) * 3.0 + k / 6.0) % 1.0; x0 = mx_ + 28 + ph * 110; yy = cy_ + (k - 2.5) * 12 * (0.5 + ph)
+            d.line((x0 * ss, yy * ss, (x0 + 26) * ss, yy * ss), fill=(90, 150, 210), width=5 * ss)
+    return im.resize((W_, H_), Image.LANCZOS)
+
+
 def ruler_sprite(t, p, where):
     """09-09〜09-10：透かした機体の長さの物さし（機体の前と後ろの画面の場所から）と、25m のプール 2 つ"""
     return None
@@ -234,6 +289,36 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 ang = rnd.uniform(0, 2 * math.pi); r0 = rnd.uniform(150, 330); r1 = r0 + rnd.uniform(180, 420)
                 x0_, y0_ = 640 + r0 * math.cos(ang), 330 + r0 * math.sin(ang) * 0.7; x1_, y1_ = 640 + r1 * math.cos(ang), 330 + r1 * math.sin(ang) * 0.7
                 d.line((x0_, y0_, x1_, y1_), fill=(255, 255, 255, int(220 * a)), width=rnd.choice((3, 4, 6)))
+        elif kind == "pip":                       # 前の場面の小窓（その場面の 3D の絵を止めて）。20本目から写した
+            fr = frame_of(p["clip"], p["src"]) if frame_of else Image.new("RGB", (480, 270), (90, 90, 90))
+            if fr is None: continue
+            sc_ = p.get("w", 384) / fr.size[0]
+            im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
+            card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
+            _paste(base, card, p["pos"][0], p["pos"][1], k, a)
+            if "tag" in p:
+                spr, off = tag_sprite(p["tag"][0], 44, p["tag"][1]); _paste(base, spr, p["pos"][0], p["pos"][1] + card.height / 2 + 28, k, a)
+        elif kind == "livepip":                   # 右下の小窓：別に描いたカット（そのときの絵）
+            fr = frame_of(p["clip"], t) if frame_of else Image.new("RGB", (480, 270), (90, 90, 90))
+            if fr is None: continue
+            sc_ = 220 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
+            card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
+            _paste(base, card, 1270 - card.width / 2, SUB_TOP - 16 - card.height / 2, k, a)
+        elif kind == "countbox":                  # 13-06・13-09：数える箱（同じ大きさの箱に、空気のつぶを数で）
+            _paste(base, countbox_sprite(t, p), 1020, 190, k, a)
+        elif kind == "arrow":                     # 物から物への矢印（白・紺のふち）と札
+            qa, qb = where(p["a"], t), where(p["b"], t)
+            if qa is None or qb is None: continue
+            u = min(1.0, (t - t0) / 0.6); x1, y1 = qa[0] + (qb[0] - qa[0]) * u, qa[1] + (qb[1] - qa[1]) * u
+            for wdt, col in ((18, (22, 38, 74, int(255 * a))), (10, p.get("col", WHITE) + (int(255 * a),))):
+                d.line((qa[0], qa[1], x1, y1), fill=col, width=wdt)
+            ang = math.atan2(y1 - qa[1], x1 - qa[0])
+            d.polygon([(x1 + 22 * math.cos(ang), y1 + 22 * math.sin(ang)), (x1 + 26 * math.cos(ang + 2.4), y1 + 26 * math.sin(ang + 2.4)), (x1 + 26 * math.cos(ang - 2.4), y1 + 26 * math.sin(ang - 2.4))],
+                      fill=p.get("col", WHITE) + (int(255 * a),), outline=(22, 38, 74, int(255 * a)))
+            if p.get("label"):
+                spr, off = tag_sprite(p["label"], 48, WHITE); _paste(base, spr, (qa[0] + qb[0]) / 2, min(qa[1], qb[1]) - 60, k, a)
+        elif kind == "balloon":                   # 14-06：風船の口を開けると空気が出てしぼむ
+            _paste(base, balloon_sprite(t, p["t_open"]), 1070, 190, k, a)
         elif kind == "ring":
             q = where(p["obj"], t)
             if q is None: continue
