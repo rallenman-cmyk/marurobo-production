@@ -124,7 +124,9 @@ class MaruR:
     def wobble(self, t0, t1, deg=10, period=0.5): self.cmds.append((t0, "wobble", dict(t1=t1, deg=deg, period=period)))
     def nod(self, t, n=2): self.cmds.append((t, "nod", dict(n=n)))
     def shake(self, t): self.cmds.append((t, "shake", {}))
-    def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))  # 20本目：12本目 maru12 から写した。0.7 秒で大きく沈んで前へ倒れ、t1 まで止める
+    def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))
+    def relief(self, t, sink=0.28): self.cmds.append((t, "relief", dict(sink=sink)))   # 11本目：12本目 maru12 から写した（ライブラリの sigh は、あとのまばたきで目が点になり驚いた顔に見えた。確認役）
+    def dizzy(self, t0, t1, period=0.55): self.cmds.append((t0, "dizzy", dict(t1=t1, period=period)))   # 11本目：12本目から写した（09-08「目がぐるぐる」が、ゆれるだけで目が回らなかった。確認役）  # 20本目：12本目 maru12 から写した。0.7 秒で大きく沈んで前へ倒れ、t1 まで止める
     def surprise(self, t): self.cmds.append((t, "surprise", {}))
     def confused(self, t): self.cmds.append((t, "confused", {}))
     def sigh(self, t): self.cmds.append((t, "sigh", {}))
@@ -209,6 +211,20 @@ class MaruR:
                 p.tracks["lift"].set(t, 0.08, -0.06); p.tracks["lift"].set(t + 0.1, 0.45, 0.0)
                 p.tracks["pitch"].set(t, 0.08, 6.0); p.tracks["pitch"].set(t + 0.1, 0.5, 0.0)
                 p.event(t, "land", 2.5)
+            elif kind == "relief":                         # 12本目 maru12 から写した：息を吸って、吐いて体が沈み、アンテナが垂れ、目線が下がる
+                t0_ = t
+                up_ = lambda u, t0_=t0_: mm.env(u, t0_, 0.45, 0.0, 0.35)
+                dn_ = lambda u, t0_=t0_: mm.env(u, t0_ + 0.45, 0.9, 0.7, 0.9)
+                sk_ = a.get("sink", 0.28)
+                p.layer(t0_, t0_ + 3.2, lambda u, up_=up_, dn_=dn_, sk_=sk_: {"lift": 0.06 * up_(u) - sk_ * dn_(u), "pitch": -6.0 * up_(u) + 16.0 * dn_(u),
+                                                                       "ant": 22.0 * dn_(u), "gaze_pitch": -14.0 * dn_(u), "iris": -0.25 * dn_(u), "light": 0.35 * dn_(u)})
+                p.no_blink.append((t0_ - 0.3, t0_ + 3.3)); p.event(t0_ + 0.45, "sigh", 1.0)
+            elif kind == "dizzy":                          # 12本目 maru12 から写した：目（黒い所）が円を描いて回り、頭も円を描いてゆれる
+                t0_, t1_, per_ = t, a["t1"], a["period"]; p.no_blink.append((t0_ - 0.3, t1_ + 0.5))
+                p.layer(t0_, t1_ + 0.4, lambda u, t0_=t0_, t1_=t1_, per_=per_: (lambda w, k: {
+                    "gaze_yaw": 30.0 * math.sin(w) * k, "gaze_pitch": 30.0 * math.cos(w) * k,
+                    "roll": 22.0 * math.sin(w) * k, "pitch": 14.0 * math.cos(w) * k, "iris": -0.12 * k})(
+                    2 * math.pi * (u - t0_) / per_, mm.env(u, t0_, 0.2, max(0.01, t1_ - t0_ - 0.4), 0.3)))
             elif kind == "gakkuri":                        # 12本目 v6 の確認役：droop では見えなかった → 沈み＋前へ 26°（20本目：slump は見上げたように見えた）
                 t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
                 p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {

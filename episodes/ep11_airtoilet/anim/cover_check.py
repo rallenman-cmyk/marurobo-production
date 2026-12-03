@@ -6,11 +6,11 @@ import os, sys, json, glob
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import overlays20 as OV
+import overlays11 as OV
 
 R3, FONTS = sys.argv[1], sys.argv[2]
 CL = json.load(open(os.path.join(HERE, "clips.json")))
-import plan20 as _PL
+import plan11 as _PL   # 11本目：20本目から写した
 ORDER = sorted([k for k in CL if k not in _PL.PIP_ONLY], key=lambda k: CL[k][2])   # 5章：小窓だけのカット（P14m）を、映っているカットとして数えていた
 LOG = {}
 for nm in CL:

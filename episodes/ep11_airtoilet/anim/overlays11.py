@@ -39,7 +39,7 @@ def ev_list():
     add(s("04-03") - 0.05, e("04-03") + 0.3, "home", dict(pos=(1040, 300)))                       # 家のトイレの小窓（たっぷりの水）
     add(wp("04-04", "どうやって") - 0.1, e("04-04") + 0.3, "ring", dict(obj="hole", r=60))
     add(wp("04-04", "どうやって") - 0.1, e("04-04") + 0.3, "qmark", dict(pos=(1160, 110)))
-    add(e("04-06") + 0.1, s("05-01") - 0.15, "title", {})
+    add(e("04-06") + 0.1, s("05-01") - 0.5, "title", {})   # 一瞬の絵の点検：題が消えきる前に「さっき」の時計の帯が重なった → 題を 0.35 秒早く消す
     # ---- 1章
     add(s("05-01") - 0.3, e("05-07") + 0.45, "replay", {})
     add(s("05-01") - 0.3, e("05-07") + 0.45, "clockbar", dict(t_push=PL.T_R_PUSH, t_water=PL.T_R_WATER, t_open=PL.T_R_OPEN))
@@ -48,13 +48,17 @@ def ev_list():
     add(wp("06-04", "底の穴") - 0.1, e("06-04") + 0.3, "ring", dict(obj="hole", r=60))
     add(wp("06-05", "何が") - 0.1, e("06-05") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(wp("06-06", "あの少しの") - 0.1, e("06-06") + 0.4, "clockbar", dict(t_push=None, hi=(0.0, 2.0)))
+    add(PL.T_NEWPOO, e("06-07") + 0.3, "tag", dict(text="実験用のウンチ", pos=(880, 80), size=46, bg=WHITE))   # 確認役：流したはずのウンチがまた便器にあり「また？」と迷う → 札で
     # ---- 2章
     add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
     add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_nose", dx=150, dy=-80, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_tail", dx=-200, dy=-80, size=48, bg=YEL))
+    add(PL.T_BIG - 0.05, PL.T_BIG + 0.9, "speed", {})                                              # 確認役：「ビュンッ」で止まった管が映るだけ → 速さの線
     add(wp("09-05", "ゆっくり") - 0.1, s("09-06") - 0.05, "tag", dict(text="ゆっくり", pos=(150, 70), size=48, bg=WHITE))
     add(s("09-06") - 0.05, e("09-07") + 0.3, "tag", dict(text="本当の速さ", pos=(170, 70), size=48, bg=YEL))
     add(wp("09-09", "長さ約60メートル") - 0.1, e("09-10") + 0.4, "ruler", dict(t_2s=wp("09-09", "約2秒") - 0.1, t_pool=wp("09-10", "25メートル") - 0.1))
-    add(wp("10-04", "タンク") - 0.1, e("10-05") + 0.3, "tag", dict(text="タンク", pos=(640, 90), size=56, bg=YEL))
+    add(wp("10-04", "タンク") - 0.1, e("10-05") + 0.3, "tag", dict(text="タンク", pos=(330, 230), size=56, bg=YEL))   # 3 秒ごとの点検：上のまん中では入口の管の口に重なった → 左の壁
     add(PL.T_X_TANK, e("10-06") + 0.3, "ring", dict(obj="x_tank", r=150, col=YEL))
     add(wp("11-06", "ウンチは") - 0.1, e("11-06") + 0.3, "ring", dict(obj="poo", r=70))
     add(wp("11-06", "上の出口") - 0.1, e("11-06") + 0.3, "ring", dict(obj="outlet", r=90))
@@ -67,6 +71,7 @@ def sfx_list():
     L.append((e("04-06") + 0.1, "jaan", 0.3))                                       # 題の「ジャン」
     L.append((s("04-03") - 0.05, "flush_home", 0.18))                               # 家のトイレのザーッ（小さく）
     L.append((wp("01-04", "流すボタン") - 0.05, "pop", 0.2)); L.append((s("07-04") - 0.05, "pop", 0.2))   # 「流すボタン」の札
+    L.append((PL.T_NEWPOO, "pop", 0.2)); L.append((wp("09-02", "後ろの方") - 0.1, "pop", 0.2))   # 「実験用のウンチ」「前・後ろ」の札
     L.append((wp("09-05", "ゆっくり") - 0.1, "pop", 0.2)); L.append((s("09-06") - 0.05, "pop", 0.2))
     L.append((wp("09-09", "長さ約60メートル") - 0.1, "pop", 0.22)); L.append((wp("09-09", "約2秒") - 0.1, "pi", 0.22)); L.append((wp("09-10", "25メートル") - 0.1, "pop", 0.2))
     L.append((wp("10-04", "タンク") - 0.1, "pop", 0.25))
@@ -158,13 +163,13 @@ def home_sprite(t, t0):
     for k in range(7):
         a = ph + k * 0.9; r = 50 - 5 * k
         d.arc((150 * ss - r * ss, 177 * ss - r * 0.55 * ss, 150 * ss + r * ss, 177 * ss + r * 0.55 * ss), math.degrees(a), math.degrees(a) + 120, fill=(255, 255, 255), width=4 * ss)
-    f = D.font(30 * ss); D.ctext(d, (W_ * ss / 2, 262 * ss), "家のトイレ", f, NAVY)
+    f = D.font(44 * ss); D.ctext(d, (W_ * ss / 2, 262 * ss), "家のトイレ", f, NAVY)   # 390px の点検：30 では読めなかった
     return im.resize((W_, H_), Image.LANCZOS)
 
 
 def clockbar_sprite(t, p):
     """時計の帯（0〜6 秒）。もう一度の絵では、ボタンを押した時刻から帯の針がゆっくり進む（言葉の時刻に合わせて 1.8 秒・2 秒の印に着く）"""
-    W_, H_ = 900, 170; im = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2   # 試しの絵：字が小さかった（1080p で 50px 以上）→ 大きく
+    W_, H_ = 900, 186; im = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2   # 試しの絵：字が小さかった（1080p で 50px 以上）→ 大きく
     d.rounded_rectangle((4 * ss, 4 * ss, (W_ - 4) * ss, (H_ - 4) * ss), radius=18 * ss, fill=(255, 255, 255, 236), outline=NAVY, width=3 * ss)
     x0, x1, yb = 60, W_ - 60, 92
     X = lambda sec: x0 + (x1 - x0) * sec / 6.0
@@ -174,7 +179,7 @@ def clockbar_sprite(t, p):
     f = D.font(30 * ss)
     for sec in range(7):
         d.line((X(sec) * ss, (yb - 12) * ss, X(sec) * ss, (yb + 12) * ss), fill=NAVY, width=3 * ss)
-        D.ctext(d, (X(sec) * ss, (yb - 48) * ss), "%d秒" % sec, D.font(36 * ss), NAVY)
+        D.ctext(d, (X(sec) * ss, (yb - 48) * ss), "%d秒" % sec, D.font(44 * ss), NAVY)   # 390px の点検：36 では小さかった
     sec = 0.0
     if p.get("t_push") is not None and t >= p["t_push"]:
         tp, tw, to = p["t_push"], p["t_water"], p["t_open"]
@@ -184,7 +189,7 @@ def clockbar_sprite(t, p):
         for mk, lab in ((1.8, "水"), (2.0, "ふた")):
             if sec >= mk - 1e-3:
                 d.ellipse(((X(mk) - 10) * ss, (yb + 16) * ss, (X(mk) + 10) * ss, (yb + 36) * ss), fill=(47, 200, 186))
-                D.ctext(d, ((X(mk) + (-34 if mk < 1.9 else 40)) * ss, (yb + 52) * ss), lab, D.font(34 * ss), (20, 120, 110))
+                D.ctext(d, ((X(mk) + (-34 if mk < 1.9 else 40)) * ss, (yb + 52) * ss), lab, D.font(44 * ss), (20, 120, 110))   # 390px の点検：34 では読めなかった
     xn = X(sec); d.polygon([((xn - 16) * ss, (yb + 46) * ss), ((xn + 16) * ss, (yb + 46) * ss), (xn * ss, (yb + 14) * ss)], fill=(226, 58, 48))
     return im.resize((W_, H_), Image.LANCZOS)
 
@@ -223,6 +228,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, spr, cx, cy, k, a)
         elif kind == "qmark":                     # 語り手の問いの「？」は画面のすみ（人物の頭に付けない）
             spr, off = bubble_sprite("?"); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
+        elif kind == "speed":                     # ビュンッ：まん中から外へ走る白い線（コマごとに場所を変える）
+            rnd = random.Random(int(t * 24))
+            for _ in range(34):
+                ang = rnd.uniform(0, 2 * math.pi); r0 = rnd.uniform(150, 330); r1 = r0 + rnd.uniform(180, 420)
+                x0_, y0_ = 640 + r0 * math.cos(ang), 330 + r0 * math.sin(ang) * 0.7; x1_, y1_ = 640 + r1 * math.cos(ang), 330 + r1 * math.sin(ang) * 0.7
+                d.line((x0_, y0_, x1_, y1_), fill=(255, 255, 255, int(220 * a)), width=rnd.choice((3, 4, 6)))
         elif kind == "ring":
             q = where(p["obj"], t)
             if q is None: continue
