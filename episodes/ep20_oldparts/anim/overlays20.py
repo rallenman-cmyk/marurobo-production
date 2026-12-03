@@ -159,7 +159,7 @@ def ev_list():
     add(wp("17-01", "はしからはしまで") - 0.1, e("17-01") + 0.4, "diag", dict(dot=None))
     add(wp("17-03", "合図") - 0.1, PL.T_SIG_B - 0.1, "arrowtag2", dict(text="合図", obj="sig_a", pos=(330, 160), size=52, bg=YEL))
     add(s("17-04") + 0.05, PL.T_SIG_C - 0.05, "bubble", dict(obj="demo2", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
-    add(PL.T_DIAG6, e("17-10") + 0.4, "diag", dict(dot=(PL.T_DOT7_0, PL.T_DOT7_1)))
+    add(PL.T_DIAG6, s("17-10") + 0.3, "diag", dict(dot=(PL.T_DOT7_0, PL.T_DOT7_1)))   # 17-10 はくらべる図に替わる（重ねない）
     add(wp("17-06", "約19キロメートル") - 0.1, wp("17-08", "約0.00006秒") - 0.15, "tag", dict(text="ななめに 約 19 km", pos=(990, 245), size=56, bg=YEL))   # 四角を左へ寄せたので右の空いた所
     add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(990, 245), size=60, bg=WHITE))   # 確認役のあと：小窓を大きくしたので、「ななめに」の札と入れかえる   # 組み立てた動画：上の札が右上の札をよけて下がり、2 つが重なった → 上の札を下げ、この札を左へ・小さく
     add(s("17-05") + 0.15, s("17-11") - 0.1, "pip", dict(clip="P17m", live=True, crop=(0.30, 0.12, 0.78, 0.95), h=210, pos=(1140, 435)))
@@ -1207,8 +1207,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 dd.ellipse((x - 15, y - 15, x + 15, y + 15), fill=(255, 214, 40, int(255 * a)), outline=(22, 38, 74, int(255 * a)), width=3)
             dd.rectangle((0, SUB_TOP + 30, base.size[0], base.size[1]), fill=(0, 0, 0, 0))
             base.alpha_composite(lay)
-        elif kind == "cmp17":
-            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
+        elif kind == "cmp17":                     # tag_overlap_check：画面全体を暗くすると、右下のまるロボの小窓まで暗くなった → 暗くしない（白い札だけ）
             _paste(base, cmp17_sprite(t, p, t0), 490, 360, k, a)   # tag_overlap_check：右の札が右下の小窓にかかった → 左へ
         elif kind == "heat6":                     # 18-03〜18-04：光る四角の上で空気がゆらぐ（橙のうすい波線が上へのぼる）
             fn = _sq_map(where, t)
