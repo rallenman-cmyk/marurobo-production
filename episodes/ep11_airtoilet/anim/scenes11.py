@@ -1040,7 +1040,8 @@ def route8(t_, lag=0.0):
         for i in range(1, len(rt_)): Ls[i] = Ls[i - 1] + (rt_[i] - rt_[i - 1]).length
         p0 = route8(t_)
         d0 = next((Ls[i] + (p0 - rt_[i]).length for i in range(len(rt_) - 1) if (p0 - rt_[i]).length + (rt_[i + 1] - p0).length <= (rt_[i + 1] - rt_[i]).length + 1e-4), 0.0)
-        d = max(0.0, d0 - lag)
+        d = d0 - lag
+        if d < 0: return rt_[0] + Vector((0, 0, -d))   # v2 の点検：道の始めで 2 つが同じ所に重なり、ウンチがまるロボの体に入っていた → まるロボは穴の上で待つ
         for i in range(len(rt_) - 1):
             if d <= Ls[i + 1]: return rt_[i].lerp(rt_[i + 1], (d - Ls[i]) / max(1e-6, Ls[i + 1] - Ls[i]))
         return rt_[-1]
