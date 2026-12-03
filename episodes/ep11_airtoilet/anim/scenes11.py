@@ -748,46 +748,51 @@ def b_air(cl):
     b_xray(cl)
     y = PL.X_Y; rnd = random.Random(3)
     sk = bpy.data.materials.get("x_skin")
-    if sk: alpha_set(sk, PL.T_SKIN3, 0.18)          # つぶが見えるよう、皮をうすく
+    if sk: alpha_set(sk, PL.T_SKIN3, 0.3)           # つぶが見えるよう、皮を少しうすく
     dm = alpha_mat("dots", "#FFFFFF", 0.0, emit=1.6)
     alpha_set(dm, PL.T_DOTS, 0.0); alpha_set(dm, PL.T_DOTS + 0.4, 1.0)
-    # 機内：0.42 m ごと（ゆらして並べる）。外：機内の 4 分の 1（まばら）
+    # 試しの絵：機体の太さ全部につぶを入れると、奥まで重なって機内も外も同じ濃さの白い霧に見えた
+    #   → 機体のまん中を切った「うすい板」（厚さ 0.5 m）だけに並べる。機内は 0.42 m ごと、外はその 4 分の 1（面の濃さで比べる）
     ins, outs = [], []
-    xs = PL.FUS_X0 + 0.6
-    while xs < PL.FUS_X1 - 0.4:
-        for yy in [i * 0.42 for i in range(-4, 5)]:
-            for zz in [1.0 + i * 0.42 for i in range(-4, 5)]:
-                if yy * yy + (zz - 1.0) ** 2 < 1.8 ** 2:
-                    ins.append(Vector((xs + rnd.uniform(-0.12, 0.12), y + yy + rnd.uniform(-0.12, 0.12), zz + rnd.uniform(-0.12, 0.12))))
+    xs = PL.FUS_X0 + 0.5
+    while xs < PL.FUS_X1 - 0.3:
+        for zz in [1.0 + i * 0.42 for i in range(-4, 5)]:
+            if abs(zz - 1.0) < 1.75:
+                ins.append(Vector((xs + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.25, 0.25), zz + rnd.uniform(-0.1, 0.1))))
         xs += 0.42
-    n_out = int(len(ins) / (math.pi * 1.8 ** 2 * (PL.FUS_X1 - PL.FUS_X0)) * 0.25 * (60 * 7 * 13))
+    area_in = (PL.FUS_X1 - PL.FUS_X0) * 3.5
+    n_out = int(len(ins) / area_in * 0.25 * (64 * 12.5 - area_in))
     while len(outs) < n_out:
-        p_ = Vector((rnd.uniform(-24, 36), y + rnd.uniform(-3.5, 3.5), rnd.uniform(-5.5, 7.5)))
-        if (p_.y - y) ** 2 + (p_.z - 1.0) ** 2 > 2.3 ** 2 or not (PL.FUS_X0 - 3.5 < p_.x < PL.FUS_X1 + 6.0): outs.append(p_)
+        p_ = Vector((rnd.uniform(-26, 38), y + rnd.uniform(-0.25, 0.25), rnd.uniform(-5.0, 7.5)))
+        if not (PL.FUS_X0 - 1.0 < p_.x < PL.FUS_X1 + 4.0 and abs(p_.z - 1.0) < 2.15): outs.append(p_)
     obs = []
     for k in range(3):
-        obs.append(dot_cloud("dots_in%d" % k, ins[k::3], 0.045, dm)); obs.append(dot_cloud("dots_out%d" % k, outs[k::3], 0.045, dm))
+        obs.append(dot_cloud("dots_in%d" % k, ins[k::3], 0.075, dm)); obs.append(dot_cloud("dots_out%d" % k, outs[k::3], 0.075, dm))
+    alpha_set(dm, s("14-01") - 0.2, 1.0); alpha_set(dm, s("14-01") + 0.3, 0.3); alpha_set(dm, e("14-04") + 0.3, 0.3); alpha_set(dm, e("14-04") + 0.8, 1.0)   # 試しの絵：寄りの実験の絵では、板のつぶが大きく前に出て、管とまるロボが見えなかった → その間だけうすく
+    if sk: alpha_set(sk, s("14-01") - 0.2, 0.3); alpha_set(sk, s("14-01") + 0.3, 0.1); alpha_set(sk, e("14-04") + 0.3, 0.1); alpha_set(sk, e("14-04") + 0.8, 0.3)
+    bpy.ops.object.light_add(type='POINT', location=(PL.M_X[0] + 0.6, y - 2.0, 1.2)); lt_ = bpy.context.object; lt_.data.energy = 120; lt_.data.shadow_soft_size = 0.6
     for k, o in enumerate(obs):
         vis(o, PL.T_DOTS - 0.05, None); jiggle(o, PL.T_DOTS - 0.5, CLOCK.get("T1", PL.T_DOTS + 120) + 0.5, ph=k * 1.1)
     track("x_in", empty((-2.0, y, 1.0)), 0.0); track("x_out", empty((-2.0, y, 5.0)), 0.0)
     track("x_intake", empty((1.5, y - 1.0, -0.3)), 0.0); track("x_cabin", empty((-1.0, y, 1.3)), 0.0)
-    # ---- 14 実験の管（機内の口 → 横の壁を抜けて外へ。カメラの側 −y へ）
+    # ---- 14 実験の管（機内の床の口 → 腹を抜けて下の外へ。つぶの板と同じ面）
+    #   試しの絵：横の壁からカメラの方へ出すと、管が手前に向いて何か分からず、つぶの板とも別の面だった → 床から下へ
     tx_, ty_, tz_ = PL.X_TUBE
-    tm_ = mat("x_tube", "#F2F5F8", rough=0.3)
-    tube = cyl(tm_, (tx_, y + ty_ - 1.1, tz_), 0.13, 2.4, rot=(R(90), 0, 0), verts=32); tube["hollow"] = 1
-    rim = add(bpy.ops.mesh.primitive_torus_add, mat("x_tube_rim", "#8FA3B5", rough=0.3), (tx_, y + ty_ + 0.08, tz_), rot=(R(90), 0, 0), major_radius=0.13, minor_radius=0.025)
+    tm_ = alpha_mat("x_tube", "#3F86B0", 0.55, rough=0.3)   # 試しの絵：白い管は白い機体とつぶにまぎれて見えなかった → 青。中を流れるつぶが見えるよう少し透かす
+    tube = cyl(tm_, (tx_, y + ty_, tz_ - 1.3), 0.13, 2.6, verts=32); tube["hollow"] = 1
+    rim = add(bpy.ops.mesh.primitive_torus_add, mat("x_tube_rim", "#8FA3B5", rough=0.3), (tx_, y + ty_, tz_ + 0.01), major_radius=0.13, minor_radius=0.025)
     for o in (tube, rim):
         key(o, "scale", -100.0, (1, 1, 0.001), "CONSTANT"); key(o, "scale", PL.T_TUBE, (1, 1, 0.001)); key(o, "scale", PL.T_TUBE + 0.5, (1, 1, 1))
         vis(o, PL.T_TUBE - 0.05, PL.T_TUBE_END)
     ev(PL.T_TUBE, "slide", 0.3, "x_tube")
-    track("x_tube", empty((tx_, y + ty_, tz_)), 0.0); track("x_tube_out", empty((tx_, y + ty_ - 2.3, tz_)), 0.0)
+    track("x_tube", empty((tx_, y + ty_, tz_ + 0.6)), 0.0); track("x_tube_out", empty((tx_, y + ty_, tz_ - 3.2)), 0.0)
     fm = glow_obj_mat("tube_flow", "#FFFFFF", 0.0); emit_set(fm, PL.T_TUBE_FLOW - 0.1, 3.0); emit_set(fm, PL.T_TUBE_END - 0.4, 0.0)
     for k in range(40):   # 機内から管の口へ集まり、管を通って外へ広がる
-        o = sphere(fm, (0, 0, 0), 0.04, seg=8); vis(o, PL.T_TUBE_FLOW - 0.1, PL.T_TUBE_END)
+        o = sphere(fm, (0, 0, 0), 0.045, scale=(1, 1, 1.8), seg=8); vis(o, PL.T_TUBE_FLOW - 0.1, PL.T_TUBE_END)
         a0 = rnd.uniform(0, 2 * math.pi); r0 = rnd.uniform(0.8, 1.5); ph = k / 40.0; T_ = 1.6
-        p0 = Vector((tx_ + r0 * math.cos(a0), y + ty_ + 0.9 + 0.3 * math.sin(a0), tz_ + r0 * 0.5 * math.sin(a0)))
-        p1 = Vector((tx_, y + ty_, tz_)); p2 = Vector((tx_, y + ty_ - 2.3, tz_))
-        p3 = Vector((tx_ + rnd.uniform(-2.5, 2.5), y + ty_ - 4.5, tz_ + rnd.uniform(-1.5, 2.0)))
+        p0 = Vector((tx_ + r0 * math.cos(a0) * 1.4, y + ty_ + rnd.uniform(-0.2, 0.2), tz_ + 0.15 + abs(r0 * math.sin(a0))))
+        p1 = Vector((tx_, y + ty_, tz_)); p2 = Vector((tx_, y + ty_, tz_ - 2.6))
+        p3 = Vector((tx_ + rnd.uniform(-2.6, 2.6), y + ty_ + rnd.uniform(-0.3, 0.3), tz_ - 3.5 + rnd.uniform(-0.5, 0.4)))
         t = PL.T_TUBE_FLOW - T_ * ph
         while t < PL.T_TUBE_END + 0.2:
             for j, (u, pp) in enumerate(((0.0, p0), (0.45, p1), (0.6, p2), (1.0, p3))):
@@ -797,9 +802,9 @@ def b_air(cl):
     # まるロボ（元の大きさ）：管の口の横 → 吸い寄せられそうになり → ふんばる
     Mx = MaruR((M_X_[0], y + M_X_[1], M_X_[2]), face=0.0, s=PL.M_S); track("maru_x", Mx.body, 0.06); track("maru_x_top", Mx.body, 0.09)
     Mx.at(-100.0, look=-5)
-    Mx.at(PL.T_TUBE + 0.6, face=300.0, look=-8)                # 管の口の方を見る
-    Mx.lean(PL.T_MX_PULL, PL.T_MX_BRACE, 22.0, hold=0.4)       # 吸い寄せられそうになる（管の方へ傾く）
-    Mx.lean(PL.T_MX_BRACE, e("14-04") + 0.6, -16.0, hold=0.6)  # 後ろへそらして、ふんばる
+    Mx.at(PL.T_TUBE + 0.6, face=250.0, look=-20)               # 床の管の口の方を見る
+    Mx.lean(PL.T_MX_PULL, PL.T_MX_PULL + 0.6, 30.0, hold=PL.T_MX_BRACE - PL.T_MX_PULL - 0.6)   # 吸い寄せられそうになる（管の方へ傾く）。試しの絵：長い区間の lean はゆっくりで見えなかった → 0.6 秒で傾けて止める
+    Mx.lean(PL.T_MX_BRACE, PL.T_MX_BRACE + 0.5, -22.0, hold=1.2)  # 後ろへそらして、ふんばる
     ev(PL.T_MX_BRACE, "beep_hmph", 0.4, "maru_x")
     for o in [Mx.h.parent] + list(Mx.h.parent.children_recursive):
         if o.type in ("MESH", "CURVE"): vis(o, s("14-01") - 0.3, PL.T_TUBE_END)
@@ -941,10 +946,10 @@ CUTS = [
     ("F13m", b_plane, s("13-07") - 0.3, C((2.0, 2.38, 0.86), (2.0, 1.4, 0.70), 35), "A"),   # 小窓：座席のまるロボ（窓の外から）
     ("X13f", b_air, s("13-08"), C((0.0, X - 17.0, 0.6), (1.0, X, 0.6), 30, (0.5, X - 16.0, 0.6), (1.0, X, 0.6)), "C"),
     ("X13h", b_air, s("13-09"), C((-2.0, X - 18.0, 1.2), (0.0, X, 0.8), 30), "C"),
-    ("E14a", b_air, s("14-01") - 0.1, C((3.4, X - 6.2, 1.1), (2.2, X - 1.4, 0.45), 30), "C"),
-    ("E14b", b_air, s("14-04"), C((3.3, X - 3.6, 0.55), (2.35, X - 1.0, 0.25), 32), "C"),
-    ("X14c", b_air, s("14-05"), C((3.0, X - 16.0, 1.0), (2.0, X - 1.5, 0.8), 28), "C"),
-    ("X14d", b_air, s("14-06"), C((5.0, X - 18.0, 1.2), (3.0, X - 1.0, 0.8), 30), "C"),
+    ("E14a", b_air, s("14-01") - 0.1, C((-4.6, X - 7.0, 0.4), (-4.8, X, -0.8), 28), "C"),
+    ("E14b", b_air, s("14-04"), C((-4.15, X - 3.4, 0.5), (-4.7, X - 0.6, 0.12), 32), "C"),
+    ("X14c", b_air, s("14-05"), C((-4.5, X - 13.0, 0.0), (-5.0, X, -0.8), 28), "C"),
+    ("X14d", b_air, s("14-06"), C((-3.0, X - 15.0, 0.2), (-5.0, X, -0.6), 30), "C"),
     ("X15a", b_air, s("15-01"), C((12.0, X - 17.0, 0.8), (12.0, X, 0.0), 30), "C"),
     ("F15b", b_plane, s("15-02"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),
     ("X15c", b_air, s("15-03"), C((12.0, X - 19.0, 0.6), (12.5, X - 1.5, -0.2), 30), "C"),
