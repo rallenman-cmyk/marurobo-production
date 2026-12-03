@@ -1454,9 +1454,15 @@ def ch7(M, gl, ph):
     M.surprise(PL.T_IN7 + 0.15); M.glow(PL.T_IN7 + 0.1, 1.4)
     # ---- 20-08：スマホが頭から体の前へすべり下りて、体にもたれて立つ（抱える）。目の光をやわらかく
     k_ = 1.0 / M.s
-    mid = empty((0, 0, 0)); mid.parent = M.torso; mid.location = (0.3, 0.78, 0.30); mid.rotation_euler = (R(-40), 0, R(160)); mid.scale = (k_, k_, k_)
-    hug = empty((0, 0, 0)); hug.parent = M.torso; hug.location = (0.34, 0.42, -0.42); hug.rotation_euler = (R(-8), 0, R(160)); hug.scale = (k_, k_, k_)   # 一覧：体の前では、上からのカメラで目にかかった → 体の前の横寄りに立てて、体にもたれる
-    for tgt, t_a, t_b in ((mid, PL.T_HUG7_0, PL.T_HUG7_0 + 0.5), (hug, PL.T_HUG7_0 + 0.5, PL.T_HUG7_1)):
+    # 通り道（maru_gap で体・頭に入らないよう 3 段）：頭の上から上へ持ち上げる → 体の前の横へ → 体にもたれる
+    def anc(loc, rot):
+        o = empty((0, 0, 0)); o.parent = M.torso; o.location = loc; o.rotation_euler = rot; o.scale = (k_, k_, k_)
+        return o
+    a1 = anc((0.15, 0.6, 0.85), (R(-70), 0, R(170)))
+    a2 = anc((0.42, 0.95, 0.05), (R(-20), 0, R(160)))
+    hug = anc((0.36, 0.45, -0.42), (R(-8), 0, R(160)))   # 一覧：体の前では、上からのカメラで目にかかった → 体の前の横寄りに立てて、体にもたれる
+    t0_ = PL.T_HUG7_0
+    for tgt, t_a, t_b in ((a1, t0_, t0_ + 0.35), (a2, t0_ + 0.35, t0_ + 0.75), (hug, t0_ + 0.75, PL.T_HUG7_1)):
         c_ = ph.constraints.new("COPY_TRANSFORMS"); c_.target = tgt
         c_.influence = 0.0; c_.keyframe_insert("influence", frame=f(-100.0)); c_.keyframe_insert("influence", frame=f(t_a))
         c_.influence = 1.0; c_.keyframe_insert("influence", frame=f(t_b))
@@ -1873,7 +1879,7 @@ CUTS = [
     ("P19m", b_floor, s("19-05") + 0.1, C((PL.MC_X + 2.95, PL.P7[1] + 1.05, 0.52), (PL.MX6 + 0.05, PL.P7[1], 0.33), 30), "B"),   # 小窓だけ：模型の間のまるロボ
     ("H20a", b_floor, s("20-01") - 0.05, CF(cam_ff7, lambda t: 28.0, dt=0.05), "B"),   # 空 → 下りて、まるロボの頭のスマホ（切らない）
     ("H20b", b_floor, s("20-08") - 0.05, C((PL.P7[0] + 0.2, PL.P7[1] - 1.15, 0.42), (PL.P7[0], PL.P7[1], 0.26), 30, (PL.P7[0] + 0.15, PL.P7[1] - 1.0, 0.4)), "B"),   # 前：スマホを抱える
-    ("H21a", b_floor, s("21-01") - 0.05, C((PL.P7[0] + 0.8, PL.P7[1] - 2.1, 0.62), (PL.P7[0] - 0.3, PL.P7[1] - 0.4, 0.18), 30, (PL.P7[0] + 0.35, PL.P7[1] - 1.55, 0.45), (PL.P7[0] - 0.4, PL.P7[1] - 0.6, 0.12)), "B"),   # まるロボと箱。一覧：箱が小さく、小さくなるのが分かりにくい → 箱へ寄っていく
+    ("H21a", b_floor, s("21-01") - 0.05, C((PL.P7[0] + 0.8, PL.P7[1] - 2.1, 0.62), (PL.P7[0] - 0.3, PL.P7[1] - 0.4, 0.18), 30, (PL.P7[0] + 0.45, PL.P7[1] - 1.8, 0.55), (PL.P7[0] - 0.35, PL.P7[1] - 0.5, 0.17)), "B"),   # まるロボと箱。一覧：箱が小さく、小さくなるのが分かりにくい → 箱へ寄っていく（2 回目の一覧：寄りすぎて、まるロボの頭が上で切れた → 少し引く）
     ("H21b", b_floor, s("21-03") - 0.05, C((PL.P_MOD7[0] - 0.6, PL.P_MOD7[1] + 0.4, 0.35), (PL.P_MOD7[0], PL.P_MOD7[1], 0.05), 30, (PL.P_MOD7[0] - 0.4, PL.P_MOD7[1] + 0.27, 0.22), None, None, 2.2), "B"),   # 箱に寄る（試しの絵：まるロボが右上のはしで切れた → まるロボが画面の外になる向き）
     ("H21c", b_floor, PL.T_ATOM7 - 0.3, C((PL.P_MOD7[0] - 1.9 + 2.0, PL.P_MOD7[1] - 0.4, 1.5), (PL.P_MOD7[0] - 1.9, PL.P_MOD7[1] - 0.4, 0.0), 30, (PL.P_MOD7[0] - 1.9 + 1.8, PL.P_MOD7[1] - 0.4, 1.35)), "B"),   # 粒の模型（大きく）。試しの絵：上のはしにまるロボの足 → まるロボの側から（まるロボはカメラのうしろ）
     ("H21d", b_floor, s("21-04") - 0.05, C((PL.P_MOD7[0] - 1.9 + 1.45, PL.P_MOD7[1] - 0.4, 0.75), (PL.P_MOD7[0] - 1.9, PL.P_MOD7[1] - 0.4, 0.03), 30, (PL.P_MOD7[0] - 1.9 + 1.35, PL.P_MOD7[1] - 0.4 - 0.03, 0.7)), "B"),   # 首を横切る 1 列（引いて、両はしが入る）
