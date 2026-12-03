@@ -69,9 +69,9 @@ def ev_list():
     add(s("12-03") - 0.1, e("12-03") + 0.4, "pip", dict(clip="F12w", src=s("12-03"), pos=(220, 150), w=384, tag=("窓の外", WHITE)))   # 確認役：F04c ではまるロボの後ろ姿が大きく映った → 雲だけの F12w
     add(s("13-01") + 0.2, e("13-01") + 0.3, "tag", dict(text="前", obj="x_front", dx=-60, dy=-90, size=48, bg=WHITE))   # 確認役：3章の透かした機体にも前と後ろの札がなかった
     add(s("13-01") + 0.2, e("13-01") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=60, dy=-90, size=48, bg=YEL))
-    add(PL.T_DOTS + 0.3, e("13-02") + 0.3, "tag", dict(text="空気のつぶ", obj="x_cabin", dy=-150, size=48, bg=WHITE))
+    add(PL.T_DOTS + 0.3, e("13-02") + 0.3, "tag", dict(text="空気のつぶ", obj="x_cabin", dy=0, size=48, bg=WHITE))   # 確認役（2 回目）：dy −150 では外の空に出た → 機内のつぶの上
     add(wp("13-06", "4分の1") - 0.6, e("13-06") + 0.3, "countbox", dict(rows=[("地上", 4), ("高さ 1万m", 1)], note="約 1/4", t_note=wp("13-06", "4分の1") - 0.1))
-    add(s("13-07") - 0.05, e("13-07") + 0.3, "livepip", dict(clip="F13m", side="left"))   # 確認役：右下の小窓が、機体の後ろのタンクに重なった → 左下へ
+    add(s("13-07") - 0.05, e("13-07") + 0.3, "livepip", dict(clip="F13m"))   # 右下（透かした絵を +y から撮るようにしたので、右は機首・左がしっぽとタンク。左下はタンクを隠した）
     add(wp("13-08", "空気を") - 0.2, e("13-08") + 0.3, "arrow", dict(a="x_intake", b="x_cabin8", label="送りこむ", col=WHITE, wide=True))   # 確認役：小さな矢印 1 本では見えなかった → 太く、つばさの付け根の下から（3D のつぶの流れと同じ道）
     add(wp("13-09", "4分の3") - 0.6, e("13-09") + 0.3, "countbox", dict(rows=[("地上", 4), ("機内", 3)], note="約 3/4 より濃く", t_note=wp("13-09", "4分の3") - 0.1))
     add(s("14-01") - 0.1, e("14-06") + 0.3, "ifframe", {})
@@ -91,7 +91,7 @@ def ev_list():
     add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "ring", dict(obj="x_poo_dot", r=40, col=YEL))   # 文ごとの点検：引きの絵ではウンチの印が小さい → 黄色い輪と札で追う
     add(PL.T_POO15 + 0.1, e("15-05") + 0.3, "tag", dict(text="ウンチ", obj="x_poo_dot", dy=-110, size=46, bg=WHITE))
     add(s("15-06") + 0.1, e("15-06") + 0.4, "tag", dict(text="空気が運ぶ", pos=(640, 90), size=56, bg=YEL))
-    add(s("15-06") - 0.05, e("15-06") + 0.3, "livepip", dict(clip="T15m", side="left"))   # 確認役：台本 15-06 の「まるロボの小窓でうなずく」がなかった
+    add(s("15-06") - 0.05, e("15-06") + 0.3, "livepip", dict(clip="T15m"))   # 確認役：台本 15-06 の「まるロボの小窓でうなずく」がなかった
     # ---- 4章
     add(s("16-02") + 0.2, e("16-02") + 0.3, "tag", dict(text="空気の音", pos=(640, 90), size=52, bg=WHITE))
     add(wp("16-04", "ストロー") - 0.3, e("16-04") + 0.3, "card", dict(fn="straw", pos=(230, 180)))
@@ -103,14 +103,16 @@ def ev_list():
     add(s("17-06") - 0.1, e("17-06") + 0.3, "card", dict(fn="fuel", pos=(1000, 220), t0=s("17-06")))
     add(s("17-07") + 0.3, e("17-07") + 0.3, "tag", dict(text="空気で運ぶ", pos=(330, 90), size=50, bg=YEL))
     add(wp("17-07", "水は") - 0.1, e("17-07") + 0.3, "tag", dict(text="水は少し", pos=(950, 90), size=50, bg=WHITE))
-    add(s("17-08") + 0.1, e("17-09") + 0.3, "card", dict(fn="old", pos=(960, 250), t_flow=s("17-09")))
+    add(s("17-08") + 0.1, e("17-09") + 0.3, "card", dict(fn="old", pos=(970, 270), t_flow=s("17-09")))
     # ---- 5章
-    add(s("18-01") - 0.1, e("18-02") + 0.3, "pip", dict(clip="R05a3", src=wp("05-03", "ちょろっ") + 0.4, pos=(220, 150), w=384, tag=("さっき", WHITE)))
+    add(s("18-01") - 0.1, e("18-02") + 0.3, "pip", dict(clip="R05a3", src=wp("05-03", "ちょろっ") + 0.4, pos=(180, 120), w=320, tag=("さっき", WHITE)))   # 確認役（2 回目）：小窓がまるロボの体に重なった → 小さく左上へ
     add(s("18-03") + 0.2, e("18-03") + 0.3, "bubble", dict(obj="maru4_top", icon="?"))
     add(s("18-06") + 0.1, e("18-06") + 0.4, "tag", dict(text="小さなコンピューター", obj="pcb", dx=-260, dy=-150, size=48, bg=YEL))
     add(s("19-01") + 0.3, e("19-01") + 0.3, "tag", dict(text="合図", obj="button", dx=0, dy=-75, size=50, bg=WHITE))   # ボタンのすぐ上（まるロボが一歩さがって見えるボタンを指す）
     add(PL.T_SIG19 + 0.1, e("19-02") + 0.3, "tag", dict(text="「流して」", obj="pcb", dx=-200, dy=-150, size=48, bg=WHITE))
     add(s("19-03") - 0.1, e("19-03") + 0.3, "card", dict(fn="remote", pos=(1010, 200), t_push=wp("19-03", "ボタンを") + 0.2))
+    add(PL.T_LINES19, e("19-05") + 0.3, "link", dict(a="pcb", b="water_port"))   # 確認役（2 回目）：板からの 3D の線は便器と壁の中で切れて見え、丸まで届かなかった → 2D の光る線でつなぐ
+    add(PL.T_LINES19 + 0.4, e("19-05") + 0.3, "link", dict(a="pcb", b="flap_port"))
     add(PL.T_LINES19 + 0.4, e("19-05") + 0.3, "ring", dict(obj="water_port", r=50, col=TEAL))
     add(PL.T_LINES19 + 0.8, e("19-05") + 0.3, "ring", dict(obj="flap_port", r=55, col=TEAL))
     add(PL.T_LINES19 + 0.4, e("19-05") + 0.3, "tag", dict(text="水を出す口", obj="water_port", dx=170, dy=-130, size=46, bg=WHITE))
@@ -340,6 +342,20 @@ def straw_card(t, t0, p):
 def home_big_card(t, t0, p):
     """17-02〜04：大きい家のトイレ（たっぷりの水が「たっぷり」の言葉から流れる）"""
     im = home_sprite(t if t >= p["t_flow"] else p["t_flow"] - 0.01, p["t_flow"])
+    # 確認役（2 回目）：うずが回るだけで「たっぷりの水がザーッ」に見えなかった → タンクから太い水が落ち、便器のふちまで水があふれそうに上がる
+    if t >= p["t_flow"]:
+        im = im.resize((600, 600), Image.LANCZOS); d = ImageDraw.Draw(im); ss = 2
+        u = min(1.0, (t - p["t_flow"]) / 0.8)
+        for k in range(5):
+            x_ = (128 + k * 11) * ss; y0_ = 112 * ss; y1_ = (112 + 60 * u) * ss
+            d.line((x_, y0_, x_ + 4 * ss, y1_), fill=(90, 170, 240), width=7 * ss)
+        lv = 0.2 + 0.8 * u
+        d.ellipse(((150 - 85 * lv) * ss, (177 - 45 * lv) * ss, (150 + 85 * lv) * ss, (177 + 45 * lv) * ss), fill=(90, 170, 240))
+        for k in range(8):
+            a_ = (t * 5 + k * 0.8) % (2 * math.pi); r_ = 70 + 20 * math.sin(t * 7 + k)
+            xx, yy = 150 + r_ * math.cos(a_), 150 + 30 * math.sin(a_) - 10 * abs(math.sin(t * 9 + k))
+            d.ellipse(((xx - 5) * ss, (yy - 5) * ss, (xx + 5) * ss, (yy + 5) * ss), fill=(150, 205, 250))
+        im = im.resize((300, 300), Image.LANCZOS)
     return im.resize((470, 470), Image.LANCZOS)
 
 
@@ -380,24 +396,44 @@ def fuel_card(t, t0, p):
 
 
 def old_card(t, t0, p):
-    """17-08〜09：昔のトイレ（セピアのふち）。便器の下の青い液のタンク → ポンプ → こす網 → 便器へ、回る矢印"""
-    im = Image.new("RGBA", (440 * 2, 380 * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2
-    d.rounded_rectangle((8, 8, 880 - 8, 760 - 8), radius=36, fill=(250, 244, 230, 245), outline=(150, 110, 60), width=10)
-    D.ctext(d, (220 * ss, 40 * ss), "昔", D.font(40 * ss), (150, 110, 60))
-    d.ellipse((150 * ss, 70 * ss, 290 * ss, 140 * ss), fill=(236, 240, 244), outline=NAVY, width=4 * ss)
-    d.rounded_rectangle((110 * ss, 220 * ss, 330 * ss, 330 * ss), radius=14 * ss, fill=(70, 110, 230), outline=NAVY, width=4 * ss)
-    D.ctext(d, (220 * ss, 275 * ss), "洗う液", D.font(34 * ss), WHITE)
-    d.line((220 * ss, 140 * ss, 220 * ss, 220 * ss), fill=NAVY, width=8 * ss)
+    """17-08〜09：昔のトイレ（セピアのふち）。便器 → 下の青い液のタンク → ポンプ → こす網 → 便器のふちへ、回る液のつぶ。
+    確認役（2 回目）：だ円と棒と箱だけでは、何の絵か分からなかった → 便器の形・青い液の入ったタンク・ポンプ・網・回る矢印"""
+    W_, H_ = 500, 440; im = Image.new("RGBA", (W_ * 2, H_ * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); ss = 2
+    d.rounded_rectangle((8, 8, W_ * 2 - 8, H_ * 2 - 8), radius=36, fill=(250, 244, 230, 245), outline=(150, 110, 60), width=10)
+    D.ctext(d, (W_ * ss / 2, 38 * ss), "昔のトイレ", D.font(36 * ss), (150, 110, 60))
+    BLUE = (60, 110, 230)
+    # 便器（横から）：わんの形と台
+    d.pieslice((110 * ss, 40 * ss, 290 * ss, 200 * ss), 0, 180, fill=(236, 240, 244), outline=NAVY, width=4 * ss)
+    d.line((110 * ss, 120 * ss, 290 * ss, 120 * ss), fill=NAVY, width=4 * ss)
+    d.rectangle((180 * ss, 198 * ss, 220 * ss, 240 * ss), fill=(236, 240, 244), outline=NAVY, width=3 * ss)
+    d.chord((135 * ss, 70 * ss, 265 * ss, 170 * ss), 0, 180, fill=BLUE)   # 便器の中の青い液
+    # タンク（青い液）
+    d.rounded_rectangle((90 * ss, 250 * ss, 310 * ss, 360 * ss), radius=14 * ss, fill=(230, 236, 246), outline=NAVY, width=4 * ss)
+    d.rounded_rectangle((96 * ss, 280 * ss, 304 * ss, 354 * ss), radius=10 * ss, fill=BLUE)
+    D.ctext(d, (200 * ss, 316 * ss), "洗う液", D.font(32 * ss), WHITE)
+    # ポンプ（丸）と こす網（あみ）
+    d.ellipse((350 * ss, 280 * ss, 410 * ss, 340 * ss), fill=(190, 196, 206), outline=NAVY, width=4 * ss)
+    D.ctext(d, (380 * ss, 360 * ss), "ポンプ", D.font(24 * ss), NAVY)
+    d.rectangle((355 * ss, 150 * ss, 405 * ss, 200 * ss), fill=(250, 250, 250), outline=NAVY, width=3 * ss)
+    for k in range(1, 5):
+        d.line(((355 + k * 10) * ss, 150 * ss, (355 + k * 10) * ss, 200 * ss), fill=(120, 130, 145), width=2 * ss)
+        d.line((355 * ss, (150 + k * 10) * ss, 405 * ss, (150 + k * 10) * ss), fill=(120, 130, 145), width=2 * ss)
+    D.ctext(d, (440 * ss, 175 * ss), "こす", D.font(26 * ss), NAVY)
+    # 管：便器 → タンク（下）、タンク → ポンプ → 網 → 便器のふち（上）
+    path = [(200, 240), (200, 252), (310, 310), (350, 310), (380, 280), (380, 200), (380, 150), (380, 90), (290, 90)]
+    d.line([(x * ss, y * ss) for x, y in path[2:]], fill=BLUE, width=8 * ss)
     if t >= p["t_flow"]:
-        ph = (t - p["t_flow"]) * 1.2
-        pts = [(360, 275), (380, 180), (360, 100), (290, 95)]
-        d.line([(x * ss, y * ss) for x, y in pts], fill=(70, 110, 230), width=8 * ss)
-        d.ellipse((360 * ss, 160 * ss, 400 * ss, 200 * ss), fill=(170, 180, 190), outline=NAVY, width=3 * ss)
-        for k in range(3):
-            u = (ph + k / 3.0) % 1.0; i = min(2, int(u * 3)); w = u * 3 - i
-            x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * w; y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * w
-            d.ellipse(((x - 9) * ss, (y - 9) * ss, (x + 9) * ss, (y + 9) * ss), fill=(255, 255, 255), outline=NAVY, width=2 * ss)
-    return im.resize((440, 380), Image.LANCZOS)
+        ph = (t - p["t_flow"]) * 0.45
+        L_ = [0.0]
+        for i in range(len(path) - 1): L_.append(L_[-1] + math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]))
+        for k in range(6):
+            dd_ = ((ph + k / 6.0) % 1.0) * L_[-1]
+            i = max(j for j in range(len(path) - 1) if L_[j] <= dd_); w_ = (dd_ - L_[i]) / max(1e-6, L_[i + 1] - L_[i])
+            x = path[i][0] + (path[i + 1][0] - path[i][0]) * w_; y = path[i][1] + (path[i + 1][1] - path[i][1]) * w_
+            d.ellipse(((x - 10) * ss, (y - 10) * ss, (x + 10) * ss, (y + 10) * ss), fill=(130, 175, 255), outline=NAVY, width=2 * ss)
+        d.arc((430 * ss, 260 * ss, 490 * ss, 320 * ss), 200, 520 + (t * 200) % 1, fill=(150, 110, 60), width=5 * ss)   # 回る矢印
+        d.polygon([(484 * ss, 300 * ss), (496 * ss, 282 * ss), (474 * ss, 284 * ss)], fill=(150, 110, 60))
+    return im.resize((W_, H_), Image.LANCZOS)
 
 
 def remote_card(t, t0, p):
@@ -532,6 +568,15 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, CARDS[p["fn"]](t, t0, p), p["pos"][0], p["pos"][1], k, a)
         elif kind == "clockbar2":                 # 5章 20：時計の帯（針は言葉の時刻に合わせる。説明の間は止める）
             _paste(base, clockbar2_sprite(t, p), 640, 110, 1.0, a)
+        elif kind == "link":                      # 19-05・20-11・20-13：板から水の口・底のふたへ光る線（3D の線は便器と壁の中で見えなかった。確認役 2 回目）
+            qa, qb = where(p["a"], t), where(p["b"], t)
+            if qa is None or qb is None: continue
+            u = min(1.0, max(0.0, (t - t0) / 0.6)); x1, y1 = qa[0] + (qb[0] - qa[0]) * u, qa[1] + (qb[1] - qa[1]) * u
+            for wdt, col in ((14, (22, 38, 74, int(200 * a))), (7, (47, 217, 200, int(255 * a)))):
+                d.line((qa[0], qa[1], x1, y1), fill=col, width=wdt)
+            if u >= 1.0:
+                w_ = ((t - t0 - 0.6) * 1.5) % 1.0; xp, yp = qa[0] + (qb[0] - qa[0]) * w_, qa[1] + (qb[1] - qa[1]) * w_
+                d.ellipse((xp - 9, yp - 9, xp + 9, yp + 9), fill=(255, 255, 255, int(255 * a)), outline=(47, 217, 200, int(255 * a)), width=3)
         elif kind == "fan":                       # 21-02：センサーから出る見えない光（うすい赤い扇形）
             q = where(p["obj"], t)
             if q is None: continue
@@ -539,7 +584,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             ph = (t - t0) * 2.0 % 1.0
             for j in range(3):
                 rr = 60 + ((ph + j / 3.0) % 1.0) * 260
-                dd.pieslice((q[0] - rr, q[1] - rr, q[0] + rr, q[1] + rr), 145, 215, fill=(240, 80, 80, int(70 * a * (1 - rr / 330))))
+                dd.pieslice((q[0] - rr, q[1] - rr, q[0] + rr, q[1] + rr), 145, 215, fill=(240, 70, 70, int(140 * a * (1 - rr / 330))))   # 確認役（2 回目）：70 ではとてもうすかった
             base.alpha_composite(ov)
         elif kind == "ring":
             q = where(p["obj"], t)
