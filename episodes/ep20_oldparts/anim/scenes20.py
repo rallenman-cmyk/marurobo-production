@@ -1445,7 +1445,7 @@ def ch7(M, gl, ph):
         bm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = srgb("#FF9A3C")
         ball = sphere(bm, (cxy1[0], cxy1[1], 0.07), 0.07, seg=16)   # 3 回目：390px で 15px・床に溶けた → 大きく明るく
         key(ball, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(ball, "scale", PL.T_LAND7 - 0.55, (0.001,) * 3); key(ball, "scale", PL.T_LAND7 - 0.4, (1, 1, 1))   # 四角が縮みきる所で玉に替わる（床の上で待つ）
-        for t_, (x_, y_, z_) in ((PL.T_LAND7 - 0.55, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7 + 1.2, (PL.P7[0] + 0.33, PL.P7[1] + 0.3, 0.47)), (PL.T_IN7, (PL.P7[0], PL.P7[1], 0.5))):
+        for t_, (x_, y_, z_) in ((PL.T_LAND7 - 0.55, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7 + 0.9, (PL.P7[0] + 0.33, PL.P7[1] + 0.3, 0.47)), (PL.T_IN7 - 0.6, (PL.P7[0] + 0.17, PL.P7[1] + 0.15, 0.56)), (PL.T_IN7, (PL.P7[0], PL.P7[1], 0.5))):
             key(ball, "location", t_, (x_, y_, z_))
         key(ball, "scale", PL.T_IN7 - 0.1, (1, 1, 1)); key(ball, "scale", PL.T_IN7 + 0.05, (0.001,) * 3)
         vis(ball, None, PL.T_IN7 + 0.08)                         # 描いた絵：消す印だけを打ち、玉がはじめからずっと消えていた
@@ -1497,6 +1497,12 @@ def ch7(M, gl, ph):
     M.lean(t0_ + 0.8, PL.T_HUG7_1 + 0.2, 14.0, hold=60.0)        # 前へかたむいて体で支える（2 回目 4：抱えて見えるよう 14°）
     M.at(PL.T_HUG7_1 + 0.1, look=-8); M.glow(PL.T_HUG7_1, 0.75)
     track("phone7_scr", ph, 0.0)
+    # 22-04「町1つ分」：スマホの画面を夜の空の色にして、まん中に光る町の四角（確認役 5 回目：2D の札では貼ったように見えた → 画面そのものを替える）
+    tn = plane(glow_obj_mat("town7_bg", "#13224A", 0.8), (0, -PH_T / 2 - 0.0012, 0), (PH_W * 0.9, PH_H * 0.93), rot=(R(90), 0, 0), parent=ph)
+    to_m = glow_obj_mat("town7_sq", "#FF9A3C", 0.0)
+    to_ = plane(to_m, (0, -PH_T / 2 - 0.0018, 0.0), (PH_W * 0.5, PH_W * 0.5), rot=(R(90), 0, 0), parent=ph)
+    for o in (tn, to_): vis(o, PL.T_TOWN7, None)
+    emit_set(to_m, PL.T_TOWN7, 0.0); emit_set(to_m, PL.T_TOWN7 + 1.2, 6.0)
     track("hug7", hug, 0.0)
     # ---- S21：まるロボの前の床に、スイッチの模型（青緑の箱 → 粒）
     M.at(s("21-01") + 0.2, look=-4)
@@ -1532,7 +1538,7 @@ def ch7(M, gl, ph):
     # 21-03〜21-06：粒の模型（大きく見せる所。まるロボから 1.6 m 右の床。首の所を大きくした物）
     ax0, ay0 = mx - 1.9, my - 0.4
     am = _sm("atom7", "#7FD8F0", 0.15)
-    nx, ny = 20, 31                                                 # 首の幅（y）を 28 個・長さ（x）13 個。両はしに広い台（確認役 v8 の 9：細い所が分かるよう、台を首の 2.5 倍の幅に）
+    nx, ny = 20, 13                                                 # 首の幅（y）を 28 個・長さ（x）13 個。両はしに広い台（確認役 v8 の 9：細い所が分かるよう、台を首の 2.5 倍の幅に）
     D_ = 0.045
     atoms = []
     asrc = sphere(am, (0, 0, -50), D_ * 0.48, seg=10); asrc.hide_render = True
@@ -1547,8 +1553,8 @@ def ch7(M, gl, ph):
             for zl in (0, 1):
                 o = atom(ax0 + j * D_, ay0 + (i + 0.5) * D_, D_ * 0.5 + zl * D_ * 0.86, nm="nk_%d_%d_%d" % (i, j, zl)); neck[(i, j, zl)] = o
     for side in (-1, 1):
-        for i in range(-nx // 2 - 16, nx // 2 + 16):                  # 台は首より広く（首が「いちばん細い所」に見えるように）
-            for j in range(ny // 2 + 1, ny // 2 + 7):
+        for i in range(-nx // 2 - 15, nx // 2 + 15):                  # 台は首より広く（首が「いちばん細い所」に見えるように）
+            for j in range(ny // 2 + 1, ny // 2 + 21):   # 確認役 5 回目：台が細い帯で、首の方が広く見えた → 台を幅 50・奥行き 20 の広い板に（首は幅 20・長さ 13）
                 for zl in (0, 1):
                     atom(ax0 + side * j * D_, ay0 + (i + 0.5) * D_, D_ * 0.5 + zl * D_ * 0.86, nm="pd_%d_%d_%d_%d" % (side, i, j, zl))
     vis(aroot, PL.T_ATOM7 - 0.05, PL.T_SINK7)
@@ -1615,8 +1621,8 @@ def ch7(M, gl, ph):
         plane(tp_m, (0, 0, 0.0245), (0.19, 0.19), parent=pr)
         z1 = 0.03 * k2
         # 確認役 v8 の 11：空から落ちてくるように見えた → 横からすべりこんで、そっと置く（床の近く）
-        key(pr, "location", -100.0, (mx - 0.3, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.32, (mx - 0.3, my, z1 + 0.04)); key(pr, "location", t_ - 0.06, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")
-        vis(pr, t_ - 0.34, PL.T_SINK7 + 1.0)
+        key(pr, "location", -100.0, (mx - 0.3, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.45, (mx - 0.75, my, z1 + 0.04)); key(pr, "location", t_ - 0.06, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")   # 5 回目：まん中でいきなり出た → 画面の外からすべりこむ
+        vis(pr, t_ - 0.47, PL.T_SINK7 + 1.0)
         ev(t_, "koto", 0.3, "plates7")   # 組み立て：目じるしのない名前で、映っていないとされ鳴らなかった
         plates.append(pr)
     vis(broot, PL.T_BOX7 - 0.05, PL.T_ATOM7 + 0.35)                 # 粒の模型（大きな物）に替わるつなぎの中で消す（目じるし：粒のカットの上のはしに箱が映った）
