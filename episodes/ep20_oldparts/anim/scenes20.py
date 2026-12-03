@@ -1221,9 +1221,9 @@ def ch6(M, gl):
     fb = G4["field_b"]
     fb.inputs["Emission Color"].default_value = srgb("#FF9A3C")
     for n_ in G4["field"].material_slots[0].material.node_tree.nodes:   # 試しの絵：地の色（明るい灰）に光を足すと白っぽい桃色 → 地を暗くして、光の色が出るように
-        if n_.type == "MIX" and n_.data_type == "RGBA": n_.inputs[7].default_value = (*srgb("#3A2A22")[:3], 1.0)
+        if n_.type == "MIX" and n_.data_type == "RGBA": n_.inputs[7].default_value = (*srgb("#20160F")[:3], 1.0)
     # 試しの絵：0.9 では、うすい桃色の平らな四角で、光る機械に見えなかった → 強く
-    for t_, v_ in ((-100.0, 0.0), (PL.T_LIT6 - 0.3, 0.0), (PL.T_LIT6 + 0.2, 3.2), (PL.T_RED6 - 0.05, 3.2), (PL.T_RED6 + 0.6, 4.0)):
+    for t_, v_ in ((-100.0, 0.0), (PL.T_LIT6 - 0.3, 0.0), (PL.T_LIT6 + 0.2, 1.1), (PL.T_RED6 - 0.05, 1.1), (PL.T_RED6 + 0.6, 1.4)):
         fb.inputs["Emission Strength"].default_value = v_; fb.inputs["Emission Strength"].keyframe_insert("default_value", frame=f(t_))
     for t_, c_ in ((-100.0, "#FF9A3C"), (PL.T_RED6 - 0.05, "#FF9A3C"), (PL.T_RED6 + 0.6, "#FF2A10")):
         fb.inputs["Emission Color"].default_value = srgb(c_); fb.inputs["Emission Color"].keyframe_insert("default_value", frame=f(t_))
@@ -1282,7 +1282,8 @@ def ch6(M, gl):
     wm = _m("demo_wire", "#30343B", rough=0.5)
     for i in range(2):
         a_, b_ = xs[i] + PL.BTN_R + 0.02, xs[i + 1] - PL.BTN_R - 0.02
-        cyl(wm, ((a_ + b_) / 2, py, 0.012), 0.009, b_ - a_, rot=(0, R(90), 0), verts=10)
+        w_ = cyl(wm, ((a_ + b_) / 2, py, 0.012), 0.009, b_ - a_, rot=(0, R(90), 0), verts=10)
+        vis(w_, PL.T_DEMO_UP + 0.15 * (i + 1) + 0.45, None)   # 一覧：ボタンがせり上がる前に、線だけ宙に浮いていた → 両はしのボタンが上がってから
     dm = glow_obj_mat("demo_sig", "#FFC828", 6.0)
     def sig_dot(nm, pts):
         o = sphere(dm, (pts[0][1], py, 0.05), 0.05, seg=16); o.name = nm   # 試しの絵：小さくて点に見えない → 大きく
@@ -1533,9 +1534,9 @@ CUTS = [
     # ---- 6章（絵コンテ表 ../絵コンテ_6章.md）。G＝6章のカット。空（PL.SKY6）・白い床（PL.DEMO6）・地上（機械の中）
     ("G15a", b_floor, s("15-01") - 0.08, CF(cam_orbit6(s("15-01"), -35.0, 1.2, 26000.0, 14000.0), lambda t: 28.0), "B"),   # 空：南西の斜め上から、光る四角
     ("G15b", b_floor, s("15-03") - 0.05, C((PL.MC_X + 2.55, 6.3, 0.55), (PL.MX6, PL.P6_1[1], 0.3), 30, (PL.MC_X + 2.75, 5.9, 0.5)), "B"),   # 地上：機械の中、まるロボの前（奥）から。首をふる
-    ("G16a", b_floor, s("16-01") - 0.05, C((PL.MC_X + 2.85, PL.P6_1[1] + 1.3, 0.5), (PL.MX6 + 0.12, PL.P6_1[1], 0.33), 30, (PL.MC_X + 2.75, PL.P6_1[1] + 1.5, 0.52)), "B"),   # T1 が切れる
+    ("G16a", b_floor, s("16-01") - 0.05, C((PL.MC_X + 3.3, PL.P6_1[1] + 1.05, 1.1), (PL.MX6 + 0.05, PL.P6_1[1], 0.3), 30, (PL.MC_X + 3.2, PL.P6_1[1] + 1.25, 1.12)), "B"),   # T1 が切れる
     ("G16b", b_floor, s("16-03") - 0.05, C((PL.MC_X + 0.9, 1.3, 1.3), (PL.MC_X + 3.3, 6.5, 0.45), 28, (PL.MC_X + 1.0, 1.55, 1.25)), "B"),   # 試しの絵：まるロボが画面の外 → 右の棚へ向ける   # 通りから 1 台の口の中を見る（光る棚の中の 1 本）
-    ("G16c", b_floor, s("16-04") - 0.05, C((PL.MC_X + 2.95, PL.P6_1[1] + 1.0, 0.55), (PL.MX6 + 0.1, PL.P6_1[1], 0.34), 30), "B"),   # 頭で押しこむ
+    ("G16c", b_floor, s("16-04") - 0.05, C((PL.MC_X + 3.3, PL.P6_1[1] + 1.0, 1.05), (PL.MX6 + 0.08, PL.P6_1[1], 0.3), 30), "B"),   # 頭で押しこむ
     ("G16d", b_floor, s("16-05") - 0.05, CA3([s("16-05"), s("16-05") + 0.9, s("16-06") + 0.4], [(PL.MC_X + 1.5, PL.AISLE_Y, 1.3), (PL.MC_X + 1.0, PL.AISLE_Y, 5.0), (PL.MC_X - 15.0, PL.AISLE_Y, 30.0)],
                                               [(PL.MC_X + 60.0, PL.AISLE_Y, 0.5), (PL.MC_X + 60.0, PL.AISLE_Y, 0.0), (PL.MC_X + 120.0, PL.AISLE_Y, 0.0)], 26, 26), "B"),   # 通りの上へ上がる（光る列）
     ("G16e", b_floor, s("16-06") - 0.05, CF(cam_top6(s("16-06"), 34500.0), lambda t: 30.0), "B"),   # 空：真上。あちこちで切れる
