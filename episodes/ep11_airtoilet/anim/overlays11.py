@@ -74,8 +74,8 @@ def ev_list():
     add(wp("13-09", "4分の3") - 0.6, e("13-09") + 0.3, "countbox", dict(rows=[("地上", 4), ("機内", 3)], note="約 3/4 より濃く", t_note=wp("13-09", "4分の3") - 0.1))
     add(s("14-01") - 0.1, e("14-06") + 0.3, "ifframe", {})
     add(s("14-05") + 0.2, e("14-05") + 0.3, "arrow", dict(a="x_tube", b="x_tube_out", label=None, col=WHITE))
-    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_tube", dx=40, dy=-120, size=48, bg=WHITE))
-    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=-60, dy=-150, size=48, bg=YEL))
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_tube", dx=-150, dy=-110, size=48, bg=WHITE))   # 札の重なりの点検：機体の全体の引きにしたら、管の口と外が近くなり、2 枚が重なった → 左上と右下へ
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=150, dy=10, size=48, bg=YEL))
     add(wp("14-06", "風船の") - 0.1, e("14-06") + 0.3, "balloon", dict(t_open=wp("14-06", "勢いよく") - 0.3))
     add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_route_in", dy=-150, size=48, bg=WHITE))
     add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=-40, dy=-120, size=48, bg=YEL))

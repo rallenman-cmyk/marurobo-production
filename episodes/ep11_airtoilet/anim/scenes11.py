@@ -922,7 +922,7 @@ def b_air(cl):
     for k, o in enumerate(obs):
         vis(o, PL.T_DOTS - 0.05, None); jiggle(o, PL.T_DOTS - 0.5, CLOCK.get("T1", PL.T_DOTS + 120) + 0.5, ph=k * 1.1)
     track("x_in", empty((-2.0, y, 1.0)), 0.0); track("x_out", empty((-2.0, y, 5.0)), 0.0)
-    track("x_intake", empty((1.5, y - 1.0, -0.3)), 0.0); track("x_cabin", empty((-1.0, y, 1.3)), 0.0)
+    track("x_intake", empty((-1.0, y, -4.2)), 0.0); track("x_cabin", empty((-1.0, y, 1.3)), 0.0)   # 390px の点検：機体の全体の引きでは、つばさの付け根からの矢印が短くて見えなかった → 外の下から機内へ
     # ---- 14 実験の管（機内の床の口 → 腹を抜けて下の外へ。つぶの板と同じ面）
     #   試しの絵：横の壁からカメラの方へ出すと、管が手前に向いて何か分からず、つぶの板とも別の面だった → 床から下へ
     tx_, ty_, tz_ = PL.X_TUBE
