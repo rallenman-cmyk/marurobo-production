@@ -1429,7 +1429,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             dd.rectangle((x - 12, y - 6, x + 12, y + 6), fill=(47, 200, 186, al))
             r_ = 48 * k
             dd.line((x - r_, y - r_, x + r_, y + r_), fill=(226, 58, 48, al), width=7); dd.line((x - r_, y + r_, x + r_, y - r_), fill=(226, 58, 48, al), width=7)
-            spl, off = tag_sprite("もっと小さな スイッチ", 40, TEAL, WHITE); _paste(base, spl, x + 60, y - 85, k, a)   # 5 回目：粒にかかった → × の上   # 確認役 3 回目 17：× の付いた物に名前がない
+            spl, off = tag_sprite("もっと小さな スイッチ", 40, TEAL, WHITE); _paste(base, spl, x + 80, y + 78, k, a)   # 5 回目：粒にかかった → × の右下（上では「粒（原子）」の札に重なった）   # 確認役 3 回目 17：× の付いた物に名前がない
         elif kind == "town7":                     # 22-04：スマホの画面に、空から見た町の橙の四角をうっすら（言い終わりにかけて）
             q = where(p["obj"], t)
             if q is None: continue
