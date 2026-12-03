@@ -541,13 +541,22 @@
 "50": {
 "no": 50,
 "text": "ビュンッ！",
-"dur": 0.55,
+"dur": 0.66,
 "batch": "voicevox",
 "style": 118,
 "speed": 1.0,
 "t0": 0.0,
-"t1": 0.55,
-"tweak": null
+"t1": 0.66,
+"tweak": {
+"mora": [
+[
+0,
+0,
+"consonant_length",
+1.8
+]
+]
+}
 },
 "51": {
 "no": 51,
