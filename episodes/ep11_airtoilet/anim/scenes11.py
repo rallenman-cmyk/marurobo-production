@@ -855,7 +855,12 @@ def b_xray(cl):
     px8 = poo((0, 0, 0), 3.2, "poo_x8"); poo_vis(px8, s("11-08") - 0.3, e("11-08") + 0.8)
     rt_ = ROUTE8(y); at_route = route8; T_d = e("11-08") + 0.2
     # 確認役（11-08）：ウンチとまるロボが青緑の線の前のもやの中を動き、管の「中」を進むように見えなかった → その文の間だけ、道に太い透けた管をかぶせる
-    sm_ = alpha_mat("route8_sleeve", "#8FE3DA", 0.22, emit=0.15)
+    sm_ = alpha_mat("route8_sleeve", "#8FE3DA", 0.12)   # v2 の点検：0.22＋光で、白いもやになった → 薄く・光なし
+    # v2 の点検（11-08）：カメラが機体の皮（半径 2 m）の外で、白い皮と窓ごしに見て、もやで何も見えなかった
+    #   → その文の間だけ、皮と窓を消し・トイレの箱を薄くする（便器・管・タンク・床は残す）
+    for nm_, a0_, a1_ in (("x_skin", 0.42, 0.0), ("x_win", 0.7, 0.0), ("x_lav", 0.55, 0.12)):
+        m_ = bpy.data.materials.get(nm_)
+        if m_: alpha_set(m_, s("11-08") - 0.35, a0_); alpha_set(m_, s("11-08") - 0.25, a1_); alpha_set(m_, e("11-08") + 0.8, a1_); alpha_set(m_, e("11-08") + 1.0, a0_)
     for o in line_tube("route8_sleeve", [tuple(p_ + Vector((0, 0.25, -0.1))) for p_ in rt_], sm_, r=0.42): vis(o, s("11-08") - 0.3, e("11-08") + 0.8); o["hollow"] = 1
     fl_m = bpy.data.materials.get("x_floor")
     if fl_m: alpha_set(fl_m, s("11-08") - 0.4, 0.35); alpha_set(fl_m, s("11-08") - 0.2, 0.08); alpha_set(fl_m, e("11-08") + 0.8, 0.08); alpha_set(fl_m, e("11-08") + 1.0, 0.35)
@@ -872,7 +877,7 @@ def b_xray(cl):
     for k, (m_, t_) in enumerate([(bm_, PL.T_X_ROUTE), (pmat, PL.T_X_ROUTE + 1.0), (tm, PL.T_X_ROUTE + 2.0)]):
         if m_ is bm_:
             continue
-        emit_set(m_, t_, 5.0)
+        emit_set(m_, t_, 5.0 if m_ is not tm else 1.2)   # v2 の点検：タンクが 5.0 で白くとんで、形が見えなかった
     return None
 
 
@@ -1049,8 +1054,9 @@ def route8(t_, lag=0.0):
 def cam8(t):
     """11-08 のカメラ：ウンチとまるロボのまん中を追い、文の終わりに引いてタンクを見せる"""
     c_ = (route8(t) + route8(t, 0.6)) / 2
-    k = max(0.0, min(1.0, (t - (e("11-08") - 0.9)) / 0.9))
-    return (tuple(c_ + Vector((-0.1 - 1.2 * k, 1.85 + 0.3 * k, 0.05 + 0.4 * k))), tuple(c_ + Vector((0.0 - 0.6 * k, 0.25, -0.2))))
+    k = max(0.0, min(1.0, (t - (e("11-08") - 1.1)) / 1.1)); k = k * k * (3 - 2 * k)
+    # v2 の点検：引きが足りず、タンク（長さ 1.8 m）の白い壁しか映らなかった → タンク全体が入るまで引く
+    return (tuple(c_ + Vector((-0.1 + 0.9 * k, 1.85 + 2.2 * k, 0.05 + 0.5 * k))), tuple(c_ + Vector((0.0 + 0.9 * k, 0.25, -0.2))))
 
 
 def X_OUT_PTS(y):
