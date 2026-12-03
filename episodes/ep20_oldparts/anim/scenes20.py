@@ -1475,8 +1475,8 @@ def ch7(M, gl, ph):
     if scr is not None:
         es = scr.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
         fac_keys(es, [(PL.T_IN7 - 0.05, 1.1), (PL.T_IN7 + 0.1, 14.0), (PL.T_IN7 + 0.9, 1.1), (PL.T_PUSH7 + 1.0, 1.1), (PL.T_PUSH7 + 3.0, 1.8)])
-    ev(PL.T_IN7, "twinkle", 0.25, "phone"); ev(PL.T_IN7 + 0.05, "jaan", 0.14, "")
-    M.surprise(PL.T_IN7 + 0.15); M.glow(PL.T_IN7 + 0.1, 1.4)
+    ev(PL.T_IN7, "twinkle", 0.12, "phone"); ev(e("20-07") + 0.05, "jaan", 0.14, "")   # 通しの聞き取り（v8 の 3 回目）：「もどった！」の終わりで効果音が声と同じ大きさ → きらんを小さく、ジャンと驚く動き（音つき）は言い終えてから
+    M.surprise(e("20-07") + 0.05); M.glow(PL.T_IN7 + 0.1, 1.4)
     # ---- 20-08：スマホが頭から体の前へすべり下りて、体にもたれて立つ（抱える）。目の光をやわらかく
     k_ = 1.0 / M.s
     # 確認役 v8 の 4：頭から宙へ大きく上がり（ひとりでに浮く）、最後は体から離れて床に立った → 頭の前のふちから、体の前の面を伝ってすべり下り、体にもたれる

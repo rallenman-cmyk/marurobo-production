@@ -181,8 +181,8 @@ def ev_list():
     add(PL.T_SMALL7 + 0.55, e("19-05") + 0.4, "tag", dict(text="すぐとなり", obj="near7__c", dx=265, dy=0, size=48, bg=TEAL, fg=WHITE))   # 確認役 v8 の 2：札の下に小さなボタンが隠れた・左の札と同じ言葉 → ボタンの横に（上では奥の列の線に重なった）、間の言葉で
     add(s("19-05") + 0.7, e("19-05") + 0.4, "tag", dict(text="はなれている", obj="far7__c", dy=-120, size=48, bg=BLUE6, fg=WHITE))   # 確認役 v8 の 23：場面の替わる途中に出て、機械の中のまるロボの目に重なった → 替わり終わってから
     add(PL.T_HOT7, e("19-06") + 0.4, "heat7", dict(obj="tube7_top"))
-    for t0_, t1_, dxn, dyn in ((s("19-06") + 0.7, s("19-07") - 0.05, 90, -80), (s("19-07") + 0.05, e("19-07") + 0.4, -230, 0)):   # 390px で見た：右上の小窓にふれた → 小窓・筒をよけて   # 確認役 v8 の 3：どちらが昔か今か分からない → 札。熱のゆらぎ（筒の上）・左の札・右上の小窓をよけて、筒の左下・点の横に
-        add(t0_, t1_, "tag", dict(text="昔のスイッチ", obj="tube7", dx=-220, dy=-60, size=46, bg=WHITE))
+    for t0_, t1_, dxn, dyn, dyo in ((s("19-06") + 0.7, s("19-07") - 0.05, 90, -80, -20), (s("19-07") + 0.05, e("19-07") + 0.4, -230, 0, -60)):   # tag_overlap_check：19-06 の「昔のスイッチ」が左の札（切れる）に 30px 重なった → 下へ   # 390px で見た：右上の小窓にふれた → 小窓・筒をよけて   # 確認役 v8 の 3：どちらが昔か今か分からない → 札。熱のゆらぎ（筒の上）・左の札・右上の小窓をよけて、筒の左下・点の横に
+        add(t0_, t1_, "tag", dict(text="昔のスイッチ", obj="tube7", dx=-220, dy=dyo, size=46, bg=WHITE))
         add(t0_, t1_, "tag", dict(text="今のスイッチ", obj="now7", dx=dxn, dy=dyn, size=46, bg=TEAL, fg=WHITE))
     add(s("19-05") + 0.7, e("19-08") + 0.3, "pip", dict(clip="P19m", live=True, crop=PIP7_CROP, h=230, pos=(1150, 300)))   # 確認役 v8 の 7：顔が 390px で 12px → 顔のまわりを切り抜いて大きく（P19m は顔の寄り）
     add(wp("19-09", "小さくする") - 0.1, PL.T_FASTW7, "tag", dict(text="小さく", pos=(400, 150), size=56, bg=WHITE))
@@ -1029,8 +1029,6 @@ def _draw7(d, kind, cx, cy, ss):
             for j in range(6): d.ellipse((cx + (-40 + 16 * i) * ss - 4 * ss, cy + (-40 + 16 * j) * ss - 4 * ss, cx + (-40 + 16 * i) * ss + 4 * ss, cy + (-40 + 16 * j) * ss + 4 * ss), fill=TEAL)
     elif kind == "sand":                          # 砂つぶ（大きな薄茶の形）の上に、1 つのスイッチの点（板の点と同じ大きさ）
         d.polygon([(cx + x * ss, cy + y * ss) for x, y in ((-70, -10), (-40, -55), (20, -60), (70, -20), (60, 45), (-10, 60), (-60, 40))], fill=(214, 190, 140))
-        d.ellipse((cx - 5 * ss, cy - 5 * ss, cx + 5 * ss, cy + 5 * ss), fill=TEAL)
-        d.ellipse((cx - 18 * ss, cy - 18 * ss, cx + 18 * ss, cy + 18 * ss), outline=TEAL, width=max(1, int(3 * ss)))
     elif kind == "none":
         r_ = 60 * ss
         for a_ in range(0, 360, 20): d.arc((cx - r_, cy - r_, cx + r_, cy + r_), a_, a_ + 10, fill=(150, 158, 170), width=max(1, int(5 * ss)))
@@ -1040,23 +1038,21 @@ def _draw7(d, kind, cx, cy, ss):
             aa = math.radians(a_); d.line((cx + r_ * math.cos(aa), cy + r_ * math.sin(aa), cx + (r_ + 18 * ss) * math.cos(aa), cy + (r_ + 18 * ss) * math.sin(aa)), fill=(90, 160, 70), width=max(1, int(6 * ss)))
             d.ellipse((cx + (r_ + 18 * ss) * math.cos(aa) - 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) - 7 * ss, cx + (r_ + 18 * ss) * math.cos(aa) + 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) + 7 * ss), fill=(90, 160, 70))
         d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), fill=(130, 196, 100))
-        d.ellipse((cx + 20 * ss - 2.2 * ss, cy - 14 * ss - 2.2 * ss, cx + 20 * ss + 2.2 * ss, cy - 14 * ss + 2.2 * ss), fill=TEAL)
-        d.ellipse((cx + 20 * ss - 11 * ss, cy - 14 * ss - 11 * ss, cx + 20 * ss + 11 * ss, cy - 14 * ss + 11 * ss), outline=(18, 120, 110), width=max(1, int(3 * ss)))
 
 
 def _icon7(kind):
     """20：右の図。前の形を左に薄く残し、右に今の形を小さく（確認役 v8 の 6：同じ大きさでは小さくなるのが見えない）。名前は別の札（図の下）"""
     key = ("sw7", kind)
     if key in _cache: return _cache[key]
-    i = ICON7.index(kind); prev = ICON7[i - 1] if i > 0 and kind not in ("sand", "virus") else None   # 確認役 v8 の 2 回目 B：「板 ▶ 砂つぶ」「見えない ▶ ウイルス」は、スイッチが砂・ウイルスになったと読めた → 比べる相手と今のスイッチを横に並べる
+    i = ICON7.index(kind); prev = ICON7[i - 1] if i > 0 and kind not in ("sand", "virus", "none") else None   # 確認役 v8 の 2 回目 B：「板 ▶ 砂つぶ」「見えない ▶ ウイルス」は、スイッチが砂・ウイルスになったと読めた → 比べる相手と今のスイッチを横に並べる。「砂つぶ ▶ 見えない」も砂が消えたと読めるので、点線の丸だけ
     def dr(d, W_, H_, ss, img):
         cy = H_ / 2 + 10 * ss
         if kind in ("sand", "virus"):                  # 比べる相手（大きく）と、その横の今のスイッチ（点と輪）
             _draw7(d, kind, 140 * ss, cy, ss)
-            x2 = 300 * ss; rr = (5 if kind == "sand" else 2.5) * ss
-            d.ellipse((x2 - rr, cy - rr, x2 + rr, cy + rr), fill=(18, 140, 130))
-            d.ellipse((x2 - 22 * ss, cy - 22 * ss, x2 + 22 * ss, cy + 22 * ss), outline=(18, 140, 130), width=int(4 * ss))
-            D.ctext(d, (x2, cy + 52 * ss), "今の", D.font(30 * ss), (18, 140, 130)); D.ctext(d, (x2, cy + 86 * ss), "スイッチ", D.font(30 * ss), (18, 140, 130))
+            x2 = 290 * ss; y2 = cy - 40 * ss; rr = (5 if kind == "sand" else 2.5) * ss
+            d.ellipse((x2 - rr, y2 - rr, x2 + rr, y2 + rr), fill=(18, 140, 130))
+            d.ellipse((x2 - 22 * ss, y2 - 22 * ss, x2 + 22 * ss, y2 + 22 * ss), outline=(18, 140, 130), width=int(4 * ss))
+            D.ctext(d, (x2, cy + 18 * ss), "今の", D.font(38 * ss), (18, 140, 130)); D.ctext(d, (x2, cy + 60 * ss), "スイッチ", D.font(38 * ss), (18, 140, 130))   # 390px で読める大きさ
             return
         if prev is None:
             _draw7(d, kind, W_ / 2, cy, ss); return
@@ -1414,7 +1410,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             kd = "tube"
             for tt, kk2 in ((PL.T_SH[0], "bean"), (PL.T_SH[1], "ic"), (PL.T_SH[2], "sand"), (PL.T_SH[3], "none"), (PL.T_VIRUS7, "virus")):
                 if t >= tt: kd = kk2; tch = tt
-            kk = _pop(t, tch, t1)[0] if kd != "tube" else k
+            kk = (0.85 + 0.15 * min(1.0, (t - tch) / 0.2)) if kd != "tube" else k   # flash_check：替わるたびに小さな点から大きくなり、一瞬からっぽに見えた → 0.85 倍から
             spr = _icon7(kd); _paste(base, spr[0], 1060, 330, kk, a)   # 確認役 v8 の 2 回目 C：替わるたびに 1 コマ、まん中寄りに小さく出た → 図の場所を中心に大きくする
             spl, off = tag_sprite(NAMES7[kd], 50, YEL); _paste(base, spl, min(1060, 1265 - spl.width / 2), 500, kk, a)   # 確認役 v8 の 6：名前は図の下の大きな札
         elif kind == "span7":                     # 21-04：光る 1 列の両はしに矢印と「粒 数十個ほど」
