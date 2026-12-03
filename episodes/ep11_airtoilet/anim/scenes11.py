@@ -870,9 +870,9 @@ def b_xray(cl):
     for j in range(0, 70):
         t_ = s("11-08") - 0.5 + j * 0.1
         key(px8, "location", t_, tuple(at_route(t_) + Vector((0, 0.25, -0.18))), "LINEAR")
-    x80 = at_route(s("11-08") - 0.5, 0.6) + Vector((0, 0.25, -0.18))
+    x80 = at_route(s("11-08") - 0.5, -0.6) + Vector((0, 0.25, -0.18))
     M8.at(-100.0, loc=tuple(x80), face=90.0)
-    M8.carry(s("11-08") - 0.5, T_d + 0.5, lambda t_: tuple(at_route(t_, 0.6) + Vector((0, 0.25, -0.18)) - x80))
+    M8.carry(s("11-08") - 0.5, T_d + 0.5, lambda t_: tuple(at_route(t_, -0.6) + Vector((0, 0.25, -0.18)) - x80))
     track("poo_x8", px8, 0.4)
     bm_ = bw.data.materials[0]
     for k, (m_, t_) in enumerate([(bm_, PL.T_X_ROUTE), (pmat, PL.T_X_ROUTE + 1.0), (tm, PL.T_X_ROUTE + 2.0)]):
@@ -1041,10 +1041,12 @@ def route8(t_, lag=0.0):
         p0 = route8(t_)
         d0 = next((Ls[i] + (p0 - rt_[i]).length for i in range(len(rt_) - 1) if (p0 - rt_[i]).length + (rt_[i + 1] - p0).length <= (rt_[i + 1] - rt_[i]).length + 1e-4), 0.0)
         d = d0 - lag
-        if d < 0: return rt_[0] + Vector((0, 0, -d))   # v2 の点検：道の始めで 2 つが同じ所に重なり、ウンチがまるロボの体に入っていた → まるロボは穴の上で待つ
+        if d < 0: return rt_[0] + Vector((0, 0, -d))
+        # v2 の点検：①道の始めで 2 つが重なり、ウンチがまるロボの体に入った ②穴の上で待たせると、ウンチが管を速く進む間に
+        #   まるロボが 0.6 m の縦の管を 0.1 秒で落ちた（ワープ）→ まるロボが先を行く（lag=-0.6）。はじめは管の曲がり角で待ち、ウンチが下りてくると一緒に進む
         for i in range(len(rt_) - 1):
             if d <= Ls[i + 1]: return rt_[i].lerp(rt_[i + 1], (d - Ls[i]) / max(1e-6, Ls[i + 1] - Ls[i]))
-        return rt_[-1]
+        return rt_[-1] + (rt_[-1] - rt_[-2]).normalized() * (d - Ls[-1])   # 先を行く（lag が負）ときは、タンクの奥まで進む
     T_a, T_b, T_c = wp("11-08", "便器の") + 0.1, wp("11-08", "細い管") - 0.1, wp("11-08", "後ろの") - 0.1
     T_d = e("11-08") + 0.2
     if t_ <= T_a: return rt_[0]
@@ -1055,7 +1057,7 @@ def route8(t_, lag=0.0):
 
 def cam8(t):
     """11-08 のカメラ：ウンチとまるロボのまん中を追い、文の終わりに引いてタンクを見せる"""
-    c_ = (route8(t) + route8(t, 0.6)) / 2
+    c_ = (route8(t) + route8(t, -0.6)) / 2
     k = max(0.0, min(1.0, (t - (e("11-08") - 1.7)) / 1.5))   # 試しの絵：引きが遅いと、タンクが画面の左から大きくかぶさった; k = k * k * (3 - 2 * k)
     # v2 の点検：引きが足りず、タンク（長さ 1.8 m）の白い壁しか映らなかった → タンク全体が入るまで引く
     return (tuple(c_ + Vector((-0.1 + 0.9 * k, 1.85 + 2.2 * k, 0.05 + 0.5 * k))), tuple(c_ + Vector((0.0 + 0.9 * k, 0.25, -0.2))))
