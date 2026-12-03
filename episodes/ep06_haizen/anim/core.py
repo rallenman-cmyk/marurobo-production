@@ -337,6 +337,8 @@ def render_clip(name, t0, t1, outdir, samples, res, step, fr=None, stills=None):
         a, b = (fr if fr else (0, n - 1))
         frames = list(range(a, b + 1, step))
     for k in frames:
-        sc.frame_set(k)
         sc.render.filepath = os.path.join(outdir, "%s_%05d.png" % (name, k))
+        # 11本目：作業場所が途中で止まると、描いた絵をまた最初から描いていた → MARU_RESUME=1 のときは、もうある絵を飛ばす
+        if os.environ.get("MARU_RESUME") == "1" and os.path.exists(sc.render.filepath): continue
+        sc.frame_set(k)
         bpy.ops.render.render(write_still=True)
