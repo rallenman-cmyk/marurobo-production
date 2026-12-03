@@ -79,7 +79,7 @@ def ev_list():
     add(s("14-01") + 0.3, e("14-03") + 0.3, "tag", dict(text="外", obj="out14", size=46, bg=YEL))
     add(s("14-05") + 0.2, e("14-05") + 0.3, "arrow", dict(a="x_tube", b="x_tube_out", label=None, col=WHITE))
     # 確認役：「濃い」が機体の上の外の空に出て、中身と逆に読めた → 「濃い」は機内（客室）の上に重ね、「うすい」は機体の外（管の出口の下）
-    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_cabin", dx=120, dy=0, size=48, bg=WHITE))
+    add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="濃い", obj="x_cabin", dx=200, dy=0, size=48, bg=WHITE))
     add(s("14-05") + 0.2, e("14-05") + 0.3, "tag", dict(text="うすい", obj="x_tube_out", dx=0, dy=70, size=48, bg=YEL))
     add(wp("14-06", "風船の") - 0.1, e("14-06") + 0.3, "balloon", dict(t_open=wp("14-06", "勢いよく") - 0.3))
     add(PL.T_FLOW15 + 0.2, e("15-04") + 0.3, "tag", dict(text="濃い", obj="x_cab15", dy=0, size=48, bg=WHITE))   # 確認役：「うすい」がタンクの上（機体の中）に出た → 「濃い」は機内、「うすい」は出口の外
@@ -108,7 +108,7 @@ def ev_list():
     add(s("18-01") - 0.1, e("18-02") + 0.3, "pip", dict(clip="R05a3", src=wp("05-03", "ちょろっ") + 0.4, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(s("18-03") + 0.2, e("18-03") + 0.3, "bubble", dict(obj="maru4_top", icon="?"))
     add(s("18-06") + 0.1, e("18-06") + 0.4, "tag", dict(text="小さなコンピューター", obj="pcb", dx=-260, dy=-150, size=48, bg=YEL))
-    add(s("19-01") + 0.3, e("19-01") + 0.3, "tag", dict(text="合図", obj="button", dx=-150, dy=-120, size=50, bg=WHITE))
+    add(s("19-01") + 0.3, e("19-01") + 0.3, "tag", dict(text="合図", obj="button", dx=0, dy=-75, size=50, bg=WHITE))   # ボタンのすぐ上（まるロボが一歩さがって見えるボタンを指す）
     add(PL.T_SIG19 + 0.1, e("19-02") + 0.3, "tag", dict(text="「流して」", obj="pcb", dx=-200, dy=-150, size=48, bg=WHITE))
     add(s("19-03") - 0.1, e("19-03") + 0.3, "card", dict(fn="remote", pos=(1010, 200), t_push=wp("19-03", "ボタンを") + 0.2))
     add(PL.T_LINES19 + 0.4, e("19-05") + 0.3, "ring", dict(obj="water_port", r=50, col=TEAL))
@@ -122,7 +122,7 @@ def ev_list():
     add(s("20-01") + 0.1, s("20-07") - 0.05, "clockbar2", CK)
     add(s("20-10") - 0.1, e("20-19") + 0.4, "clockbar2", CK)
     add(wp("20-04", "約2秒") - 0.1, e("20-04") + 0.3, "tag", dict(text="約 2 秒", pos=(1070, 300), size=56, bg=YEL))
-    add(s("20-06") + 0.2, e("20-06") + 0.3, "bubble", dict(obj="maru4_top", icon="?"))
+    add(s("20-06") + 0.2, e("20-06") + 0.3, "bubble", dict(obj="maru4_top", icon="?", pos=(880, 420)))   # 札の重なりの点検：頭の上だと時計の帯に重なった → 頭の右・帯の下（頭のてっぺんが画面の外なので場所で決める）
     add(wp("20-07", "吸いこむ力") - 0.1, e("20-09") + 0.3, "tag", dict(text="吸いこむ力をためる", pos=(640, 90), size=52, bg=YEL))
     add(s("20-08") - 0.05, e("20-08") + 0.3, "livepip", dict(clip="F20m"))
     add(wp("20-15", "4秒") - 0.2, e("20-15") + 0.3, "tag", dict(text="約 4 秒", pos=(1000, 300), size=56, bg=YEL))
@@ -485,7 +485,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             q = (q[0] + p.get("dx", 0), q[1])
             spr, off = (bubble_sprite(p["icon"]) if p["icon"] in ("?", "!") else _q(p["icon"]))
             cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
-            if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:      # 頭の上が画面の外：頭の横（右）へ
+            if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10 or p.get("side"):      # 頭の上が画面の外（または side）：頭の横（右）へ
                 cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
             _paste(base, spr, cx, cy, k, a)
         elif kind == "qmark":                     # 語り手の問いの「？」は画面のすみ（人物の頭に付けない）
