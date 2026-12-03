@@ -1602,7 +1602,7 @@ def ch7(M, gl, ph):
     key(o, "location", t_, (ax0 - 0.42, ay0, D_ * 1.6), "LINEAR"); key(o, "location", t_ + 1.1, (ax0 - 0.06, ay0, D_ * 1.6), "LINEAR")
     key(o, "location", t_ + 1.9, (ax0 + 0.06, ay0, D_ * 1.6), "LINEAR"); key(o, "location", t_ + 3.0, (ax0 + 0.42, ay0, D_ * 1.6), "LINEAR")
     vis(o, t_, min(t_ + 3.05, s("21-06") - 0.2))
-    ev(t_ + 1.1, "buzz", 0.08, "neck7")
+    ev(t_ + 1.1, "chichi", 0.16, "neck7")                           # 通しの聞き取り 5 回目：震える音（buzz）が水もれの音に聞こえた → 電気の小さな「チチッ」
     # 21-06：粒 1 つだけ（まん中）が残り、ほかは消える
     one = neck[(0, 0, 1)]
     for o in atoms:
