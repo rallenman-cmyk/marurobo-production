@@ -140,7 +140,7 @@ def ev_list():
     add(wp("28-05", "2025") - 0.1, e("28-05") + 0.4, "card25", dict())
     add(wp("28-06", "高速") - 0.1, s("28-07") - 0.15, "card20", dict())
     # 8章：まとめのカード（左を暗くして、問いと答え 3 つを言葉の時刻に）。30-01 のカットの替わり目で消す
-    add(wp("29-01", "まとめ") - 0.1, s("30-01") - 0.05, "sum8", dict())
+    add(wp("29-01", "まとめ") - 0.1, s("30-01"), "sum8", dict())   # 下書きの点検：つなぎの途中で消えて 1 コマ残った → K85 はすぱっと切りかえ、その時刻に消す
     add(wp("30-01", "1台") + 0.1, e("30-01") + 0.3, "ring", dict(obj="k_pt1", r=40, col=YEL))   # 30-01：1 台の点（上がっていく点についていく）
     add(s("28-07") + 0.05, wp("28-07", "色が") + 0.35, "pip_clip", dict(clip="TEX:nav_grey", src_t=0, hold=True))   # 替わる所で小窓が消えないよう、次の小窓が出きるまで残す（4章と同じ）
     add(wp("28-07", "色が") - 0.07, e("28-07") + 0.4, "pip_clip", dict(clip="TEX:nav_field_col", src_t=0, hold=True))
@@ -380,7 +380,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             D.ctext(dd_, (W_ / 2, 150), "感知器 ＋ 走る車のデータ", D.font(48), (47, 160, 150))
             _paste(base, im_, 640, 170, k, a)
         elif kind == "sum8":                                  # 8章 29-01〜29-04：まとめ。左を暗くし（右のまるロボは暗くしない）、問いの札と答えの札 3 枚
-            ua_ = min(1.0, max(0.0, (t - t0) / 0.5)) * a
+            a = 1.0                                           # 下書きの点検：消える前の 0.2 秒でうすくなり、前のカット（K84）の上でカードが透けた → 替わり目まで濃いまま、すぱっと消す
+            ua_ = min(1.0, max(0.0, (t - t0) / 0.5))
             grad_ = Image.linear_gradient("L").rotate(90, expand=True).resize((1280, 720))   # 左が白（255）→ 右が黒（0）
             grad_ = grad_.point(lambda v: int(max(0, (v - 70)) / 185 * 175 * ua_))           # 左 175 → x≒900 で 0
             dk_ = Image.composite(Image.new("RGBA", (1280, 720), (8, 14, 30, 255)), Image.new("RGBA", (1280, 720), (0, 0, 0, 0)), grad_)
