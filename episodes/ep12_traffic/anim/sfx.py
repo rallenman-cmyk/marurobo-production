@@ -2,7 +2,7 @@
 #   clank：くしに乗り上げる・ふたを外す（ガチッ）／snap：くしの歯の先が折れる（ポキッ）／roll：ボールが転がる（ころころ）／
 #   stop：エスカレーターが止まる（うなりが下がって静かになる）／click：ボタン（カチッ）／thunk：ガクンと止まる（想像の場面）
 #   決まり（SKILL §6）：絵の動き 1 つに音 1 つ。同じ動きに 3D の音と札の音を重ねない。足音は小さく（0.05）
-import os, importlib.util
+import os, sys, importlib.util
 import numpy as np
 _sp = importlib.util.spec_from_file_location("sfx_ep06", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "ep06_haizen", "anim", "sfx.py"))
 S6 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(S6)
@@ -170,7 +170,30 @@ def make12(kind, sr):
     return None
 
 
+_KCOUNT = {}
+
+
 def make(kind, sr=48000):
+    """v9 の点検：ざらつきの乱数が全部の音で一続きだったので、あとの章に音を足すと前の章の音まで変わった →
+    音の種類ごとに「何回目か」で乱数を決める（あとに足した音は、前の音を変えない）"""
+    import zlib
+    k_ = _KCOUNT.get(kind, 0); _KCOUNT[kind] = k_ + 1
+    seed_ = zlib.crc32(kind.encode()) * 1000 + k_
+    _r0 = S3._rng; S3._rng = np.random.default_rng(seed_)
+    ms_ = sys.modules.get("maru_sfx"); _r1 = getattr(ms_, "_rng", None)
+    if ms_ is not None: ms_._rng = np.random.default_rng(seed_ + 7)
+    try:
+        x = _make0(kind, sr)
+        ms2_ = sys.modules.get("maru_sfx")
+        if ms_ is None and ms2_ is not None:                # 初めて読み込んだ回は、決めた乱数で作り直す
+            ms2_._rng = np.random.default_rng(seed_ + 7); x = _make0(kind, sr)
+        return x
+    finally:
+        S3._rng = _r0
+        if ms_ is not None: ms_._rng = _r1
+
+
+def _make0(kind, sr=48000):
     x = make12(kind, sr)
     if x is not None: return x
     x = make17(kind, sr)
