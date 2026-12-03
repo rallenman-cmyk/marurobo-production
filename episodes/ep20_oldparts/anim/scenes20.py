@@ -1250,7 +1250,7 @@ def ch6(M, gl):
     ev(PL.T_BRK1, "putsu", 0.3, "dead_T1")
     M.at(PL.T_BRK1 + 0.25, face=140.0); M.at(s("16-02") + 1.2, face=180.0)
     M.walk(PL.T_FIX1 - 1.4, PL.T_FIX1 - 0.55, PL.P6_1b)     # 筒の横まで 0.11 m 進む
-    M.tilt(PL.T_FIX1 - 0.4, 30, d=0.4); M.push(PL.T_FIX1 - 0.4, d=0.4); M.tilt(PL.T_FIX1 + 0.35, 0, d=0.4)      # 体を前と右へかたむけて、頭で筒を押す
+    M.tilt(PL.T_FIX1 - 0.4, 28, d=0.4); M.push(PL.T_FIX1 - 0.4, d=0.4); M.tilt(PL.T_FIX1 + 0.35, 0, d=0.4)      # 体を前と右へかたむけて、頭で筒を押す
     ev(PL.T_FIX1, "click", 0.35, "dead_T1"); ev(PL.T_FIX1 + 0.15, "pipo", 0.22, "maru_c")
     M.nod(e("16-04") - 0.3, n=1)
     # ---- 16-06〜16-07（空から）：小窓のまるロボが、あちこちで切れるのに驚く
