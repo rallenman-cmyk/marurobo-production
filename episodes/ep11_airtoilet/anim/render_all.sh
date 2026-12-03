@@ -14,6 +14,8 @@ one(){
     echo "FAIL $1"; grep -A4 "Error\|Traceback" "$OUT/$1/r.log" | tail -5
   fi
 }
+# 11本目：作業場所が止まって描き直すとき、もう描いた絵は飛ばす（直したカットは、古い絵を消してから描く）
+export MARU_RESUME=1
 export -f one; export B OUT TEX11
 printf "%s\n" $LIST | xargs -P 4 -I{} bash -c 'one "$@"' _ {}
 echo ALL_RENDERED
