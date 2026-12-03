@@ -42,6 +42,7 @@ def _opt(name, n=1, default=None):
 SAMPLES = int(_opt("--samples", 1, 4)); RES = tuple(int(x) for x in _opt("--res", 2, ("480", "270"))); STEP = int(_opt("--step", 1, 3))
 STILLS = [float(x) for x in _opt("--stills", 1, "").split(",") if x]
 TRACK_ONLY = "--track" in _argv
+FAST_TRANSP = 16   # 本番の速い設定でも、透ける物を 16 枚まで通す（11-08：透かした機体・透けた管・輪・床が重なり、4 枚では暗い青緑のかたまりになった）
 _M_ = [None]
 exec(open(os.path.join(_K7, "maru17.py"), encoding="utf-8").read())
 
