@@ -351,7 +351,8 @@ def lav(front_wall=True):
     flap = cyl(mat("flap", "#AEB5BE", rough=0.2, metal=0.95), (hx, hy, hz + 0.002), 0.047, 0.006, verts=32)
     flap.parent = hinge; flap.matrix_parent_inverse = hinge.matrix_world.inverted()
     parts.update(hinge=hinge, flap=flap, bowl=bowl, seat=seat)
-    track("button", btn, 0.0); track("hole", flap, 0.0); track("bowl", seat, 0.0)
+    hole_pt = empty((hx, hy, hz)); hole_pt.name = "hole_pt"
+    track("button", btn, 0.0); track("hole", hole_pt, 0.0); track("bowl", seat, 0.0)   # 文ごとの点検：ふた（flap）の印は、ふたが開くと上へ動き、05-05 の輪が時計の帯の所に出た → 動かない穴のまん中の点
     return parts
 
 
@@ -623,17 +624,23 @@ def b_tank(cl):
     tm = mat("tank_in", "#D3E8F4", rough=0.45, emit=0.18)
     tw_ = add(bpy.ops.mesh.primitive_cylinder_add, tm, (cx, cy, cz + H / 2), radius=R_, depth=H, vertices=64, end_fill_type='NOTHING'); tw_["hollow"] = 1
     dome = sphere(tm, (cx, cy, cz + H), R_, scale=(1, 1, 0.45), seg=64); dome["hollow"] = 1
+    # 文ごとの点検：つぶした球の下半分が、タンクの中の 2 m の高さにふたをして、入口の管と上の出口を隠していた（どのカットにも映らなかった）
+    #   → 上半分だけ残す（丸い天井）
+    import bmesh
+    bm_ = bmesh.new(); bm_.from_mesh(dome.data)
+    bmesh.ops.delete(bm_, geom=[v for v in bm_.verts if v.co.z < -1e-4], context='VERTS')
+    bm_.to_mesh(dome.data); bm_.free()
     plane(noise_tex_mat("tank_floor", "#C4DCEB", "#D6E9F4", scale=2.0), (cx, cy, cz + 0.002), (2 * R_ + 0.2, 2 * R_ + 0.2))
     for z in (0.9, 1.9, 2.9):
         rb_ = add(bpy.ops.mesh.primitive_torus_add, mat("tank_rib", "#B6CEDD", rough=0.4), (cx, cy, cz + z), major_radius=R_ - 0.01, minor_radius=0.03); rb_["hollow"] = 1   # かべの輪（まるロボから 1.4 m 以上はなれている）
     # 入ってくる管（上の方から下へ曲がる）と、上の空気の出口
     IN = (cx + 1.7, cy, cz)
-    i1 = add(bpy.ops.mesh.primitive_cylinder_add, mat("tank_inlet", "#E9EEF2", rough=0.3), (IN[0], IN[1], cz + 3.1), radius=0.42, depth=1.0, vertices=40, end_fill_type='NOTHING'); i1["hollow"] = 1
-    i2 = add(bpy.ops.mesh.primitive_cylinder_add, mat("inlet_dark", "#2A3138", rough=0.8), (IN[0], IN[1], cz + 3.12), radius=0.40, depth=0.96, vertices=40, end_fill_type='NOTHING'); i2["hollow"] = 1   # 当たりの点検：入口の暗い板をまるロボが通り抜けた → 穴のあいた筒（中が暗い）
+    i1 = add(bpy.ops.mesh.primitive_cylinder_add, mat("tank_inlet", "#E9EEF2", rough=0.3), (IN[0], IN[1], cz + 3.65), radius=0.42, depth=2.1, vertices=40, end_fill_type='NOTHING'); i1["hollow"] = 1   # 文ごとの点検：天井を直したら、短い管が宙に浮いて見えた → 丸い天井までのばす
+    i2 = add(bpy.ops.mesh.primitive_cylinder_add, mat("inlet_dark", "#2A3138", rough=0.8), (IN[0], IN[1], cz + 3.67), radius=0.40, depth=2.06, vertices=40, end_fill_type='NOTHING'); i2["hollow"] = 1   # 当たりの点検：入口の暗い板をまるロボが通り抜けた → 穴のあいた筒（中が暗い）
     add(bpy.ops.mesh.primitive_torus_add, mat("outlet_ring", "#7FA0B4", rough=0.3), (cx, cy, cz + H + R_ * 0.45 - 0.02), major_radius=0.35, minor_radius=0.05)
     cyl(mat("outlet_dark", "#1B2228", rough=0.9), (cx, cy, cz + H + R_ * 0.45 - 0.01), 0.33, 0.05, verts=40)
     track("outlet", dome, 0.0)
-    bpy.ops.object.light_add(type='AREA', location=(cx, cy, cz + 3.4)); a = bpy.context.object; a.data.energy = 600; a.data.size = 3.0
+    bpy.ops.object.light_add(type='AREA', location=(cx, cy, cz + 3.4)); a = bpy.context.object; a.data.energy = 120; a.data.size = 3.0   # 天井を上半分にしたら、前は球の中に閉じこめられていた明かりが出て、白くとんだ → 600 から下げる
     # ウンチ：入口から落ちて、ころん → 少し転がる
     land = (cx + 1.35, cy - 0.45, cz)
     po = poo((IN[0], IN[1], cz + 2.5), PL.M_S / PL.M_SMALL * 0.95, "poo_t"); track("poo", po, 0.2)
@@ -656,6 +663,7 @@ def b_tank(cl):
     emit_set(am, s("11-02") - 0.2, 4.0); emit_set(am, e("11-06") + 0.5, 0.0)
     for k in range(20):
         o = sphere(am, (0, 0, 0), 0.025, scale=(1, 1, 4), seg=8); ph = k / 20.0
+        vis(o, s("11-02") - 0.3, e("11-06") + 0.6)   # 光らない間も白い玉が見えた（10-02 から）→ 出す間だけ見せる
         for j in range(0, int((e("11-06") + 1.0 - s("11-02") + 1.0) / 0.1)):
             t = s("11-02") - 0.5 + j * 0.1
             up = max(0.0, min(1.0, (t - PL.T_AIR_UP) / 2.0))
@@ -739,7 +747,7 @@ CUTS = [
     ("F01a", b_plane, 0.0, C((-24.0, -36.0, 9.0), (4.0, 0.0, 0.5), 35, (-19.0, -37.0, 8.5), (5.0, 0.0, 0.5), None, 6.0), "A"),
     ("F01b", b_plane, s("01-02") - 0.2, CA(s("01-02"), e("01-02") + 0.5, (0.0, 0.0, 1.35), (6.0, -0.1, 0.6), 28, (4.3, 0.0, 1.15), (6.0, -0.15, 0.45), 28), "A"),
     ("F01c", b_plane, s("01-03"), C((4.35, -0.15, 1.38), (5.95, 0.0, 0.40), 30, (4.42, -0.15, 1.36), None, None, 10.0), "A"),
-    ("F01d", b_plane, PL.T_FLUSH1 + 0.3, C((4.6, 0.42, 1.0), (5.98, 0.29, 0.98), 30), "A"),
+    ("F01d", b_plane, PL.T_FLUSH1 + 0.3, C((4.5, 0.42, 0.95), (5.98, 0.29, 0.88), 20), "A"),   # 文ごとの点検：30 mm では着いたあとのまるロボ（01-06 のくらくら）が下のはしで字幕に隠れた → 天井と台の両方が入る
     ("F02a", b_plane, s("02-01") + 0.1, C((5.6, -0.35, 1.42), (5.95, -0.22, 0.13), 30), "A"),
     ("F02b", b_plane, s("02-03"), C((4.95, 0.05, 0.85), (5.86, 0.17, 0.70), 40), "A"),
     ("F03a", b_plane, s("03-01") - 0.1, C((1.5, -0.35, 1.1), (2.05, 1.45, 0.72), 28, (1.52, -0.3, 1.08)), "A"),
@@ -781,13 +789,13 @@ CUTS = [
     ("X09f", b_xray, s("09-09"), C((5.5, X - 30.0, 1.2), (5.5, X, 0.6), 24), "C"),   # 描いた絵：遠くて薄かった → 寄せる（機体の全体は入る）
     ("X09g", b_xray, s("09-10"), C((5.5, X - 31.0, 2.6), (5.5, X, 0.3), 24, (6.0, X - 30.5, 2.5)), "C"),
     ("P10a", b_pipe, s("10-01"), pipe_follow(-1.5, 0.12, -0.05, 2.5), "B"),
-    ("T10b", b_tank, s("10-02") - 0.2, C((TK[0] - 0.3, TK[1] - 1.4, 0.9), (TK[0] + 1.5, TK[1] - 0.1, 0.35), 28, (TK[0] - 0.25, TK[1] - 1.45, 0.88)), "T"),
+    ("T10b", b_tank, s("10-02") - 0.2, C((TK[0] - 1.6, TK[1] - 2.3, 1.0), (TK[0] + 1.3, TK[1] - 0.2, 1.8), 18, (TK[0] - 1.5, TK[1] - 2.35, 1.0)), "T"),   # 文ごとの点検：床と壁だけで「大きな入れ物」に見えなかった → 引いて、入口の管・丸い天井・床を 1 枚に
     ("T10c", b_tank, s("10-04"), C((TK[0] - 2.6, TK[1] - 1.8, 1.6), (TK[0] + 0.6, TK[1], 1.2), 24, (TK[0] - 2.5, TK[1] - 1.85, 1.6)), "T"),   # タンクの全体
     ("X10c", b_xray, s("10-06"), C((16.0, X - 18.0, 0.0), (16.5, X, -0.3), 35), "C"),
     ("T10d", b_tank, s("10-07"), C((TK[0] + 0.2, TK[1] - 0.6, 0.7), (TK[0] + 1.55, TK[1] + 0.05, 0.25), 32), "T"),
-    ("T11a", b_tank, s("11-02"), C((TK[0] - 0.9, TK[1] - 2.6, 0.6), (TK[0] + 1.0, TK[1] - 0.1, 1.3), 16), "T"),   # 描いた絵：うずを巻く線だけで、ウンチとまるロボが画面の外だった → 引いて少し上向き（下にウンチとまるロボ・まわりにうず）。まるロボのそばの低い所からは、上を向きすぎて何も映らなかった。うず（半径 2.2 m）の外にカメラを置く（中だと線がカメラの前を大きく通る）
+    ("T11a", b_tank, s("11-02"), C((TK[0] - 0.9, TK[1] - 2.6, 0.6), (TK[0] + 1.0, TK[1] - 0.1, 1.05), 16), "T"),   # 描いた絵：うずを巻く線だけで、ウンチとまるロボが画面の外だった → 引いて少し上向き（下にウンチとまるロボ・まわりにうず）。まるロボのそばの低い所からは、上を向きすぎて何も映らなかった。うず（半径 2.2 m）の外にカメラを置く（中だと線がカメラの前を大きく通る）
     ("X11a", b_xray, s("11-04"), C((15.5, X - 14.0, -1.0), (17.8, X, -0.2), 35), "C"),
-    ("T11b", b_tank, s("11-05"), C((TK[0] + 1.2, TK[1] - 2.8, 0.6), (TK[0] + 1.0, TK[1], 1.3), 16), "T"),   # 描いた絵：上を向きすぎてウンチとまるロボが下のはしで小さかった → 引いて少し上向き（下にウンチとまるロボ・上へ抜ける空気）。0.3 m の低い所からではウンチが画面の外だった
+    ("T11b", b_tank, s("11-05"), CA(wp("11-06", "上の出口") - 0.5, wp("11-06", "上の出口") + 0.6, (TK[0] + 1.2, TK[1] - 2.8, 0.6), (TK[0] + 1.0, TK[1], 1.0), 16, (TK[0] + 1.2, TK[1] - 2.8, 0.6), (TK[0] + 0.15, TK[1], 4.4)), "T"),   # 文ごとの点検：ウンチが字幕に重なった → 少し下向き。「上の出口」で上へ振る（輪が画面のはしで切れた）   # 描いた絵：上を向きすぎてウンチとまるロボが下のはしで小さかった → 引いて少し上向き（下にウンチとまるロボ・上へ抜ける空気）。0.3 m の低い所からではウンチが画面の外だった
     ("X11c", b_xray, s("11-07"), C((9.0, X - 24.0, 0.8), (10.0, X, -0.1), 28, (9.6, X - 23.5, 0.8)), "C"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]

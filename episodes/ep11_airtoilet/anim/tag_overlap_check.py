@@ -9,13 +9,13 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import overlays20 as OV   # 20本目：12本目から写した
+import overlays11 as OV   # 20本目：12本目から写した
 
 R3, FONTS = sys.argv[1], sys.argv[2]
 T_A = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
 T_B = float(sys.argv[4]) if len(sys.argv) > 4 else 1e9
 CL = json.load(open(os.path.join(HERE, "clips.json")))
-import plan20 as _PL
+import plan11 as _PL   # 11本目：20本目から写した
 ORDER = sorted([k for k in CL if k not in _PL.PIP_ONLY], key=lambda k: CL[k][2])   # 5章：小窓だけのカット（P14m）を、映っているカットとして数えていた
 LOG = {}
 for nm in CL:
