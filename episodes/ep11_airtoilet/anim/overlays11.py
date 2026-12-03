@@ -105,7 +105,7 @@ def ev_list():
     add(wp("17-07", "水は") - 0.1, e("17-07") + 0.3, "tag", dict(text="水は少し", pos=(950, 90), size=50, bg=WHITE))
     add(s("17-08") + 0.1, e("17-09") + 0.3, "card", dict(fn="old", pos=(960, 250), t_flow=s("17-09")))
     # ---- 5章
-    add(s("18-01") - 0.1, e("18-02") + 0.3, "pip", dict(clip="R05a", src=s("05-02") + 1.2, pos=(220, 150), w=384, tag=("さっき", WHITE)))
+    add(s("18-01") - 0.1, e("18-02") + 0.3, "pip", dict(clip="R05a3", src=wp("05-03", "ちょろっ") + 0.4, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(s("18-03") + 0.2, e("18-03") + 0.3, "bubble", dict(obj="maru4_top", icon="?"))
     add(s("18-06") + 0.1, e("18-06") + 0.4, "tag", dict(text="小さなコンピューター", obj="pcb", dx=-260, dy=-150, size=48, bg=YEL))
     add(s("19-01") + 0.3, e("19-01") + 0.3, "tag", dict(text="合図", obj="button", dx=-150, dy=-120, size=50, bg=WHITE))
@@ -134,8 +134,9 @@ def ev_list():
     add(PL.T_WALK21 + 0.3, PL.T_FLUSH21 + 0.2, "fan", dict(obj="sensor"))
     add(s("21-05") - 0.1, e("21-06") + 0.3, "card", dict(fn="faucet", pos=(1010, 200), t_hand=wp("21-05", "手を") + 0.1))
     add(s("21-06") + 0.2, e("21-06") + 0.3, "tag", dict(text="新しい機体では選べる", pos=(640, 470), size=48, bg=YEL))
-    add(wp("21-07", "合図を") - 0.1, e("21-07") + 0.3, "tag", dict(text="合図", obj="button", dx=-130, dy=-120, size=48, bg=WHITE))
-    add(wp("21-07", "決まった順番") - 0.1, e("21-07") + 0.3, "tag", dict(text="決まった順番", obj="pcb", dx=-220, dy=60, size=48, bg=YEL))
+    # 文ごとの点検：2 枚とも、まるロボの顔の上に重なった → ボタン・板の右へ
+    add(wp("21-07", "合図を") - 0.1, e("21-07") + 0.3, "tag", dict(text="合図", obj="button", dx=150, dy=-60, size=48, bg=WHITE))
+    add(wp("21-07", "決まった順番") - 0.1, e("21-07") + 0.3, "tag", dict(text="決まった順番", obj="pcb", dx=260, dy=30, size=48, bg=YEL))
     return E
 
 
