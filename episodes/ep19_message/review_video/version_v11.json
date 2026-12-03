@@ -1,0 +1,3298 @@
+{
+ "project_id": "MARU-MESSAGE",
+ "number": 11,
+ "label": "v11（本番：PC で描いた絵で最初から最後まで）",
+ "status": "ready",
+ "duration": 1082.0,
+ "segment_count": 181,
+ "segments": [
+  {
+   "i": 0,
+   "file": "seg000.mp4",
+   "url": "/_blob/05ba5dca0a48e02e2ae463309c539dcd",
+   "id": "05ba5dca0a48e02e2ae463309c539dcd",
+   "start": 0.0,
+   "dur": 6.0,
+   "size": 2799753,
+   "sha256": "798b11b1b4b0300d9e4840662ac11d653d1c9fb76f62eafeb1e5e123c610dc21"
+  },
+  {
+   "i": 1,
+   "file": "seg001.mp4",
+   "url": "/_blob/31e8a63caf8ee356d94393fa55825841",
+   "id": "31e8a63caf8ee356d94393fa55825841",
+   "start": 6.0,
+   "dur": 6.0,
+   "size": 2683144,
+   "sha256": "59f395418ca9ebe2b9fa926340764bd056100639c3c32e55364328c73698d9e1"
+  },
+  {
+   "i": 2,
+   "file": "seg002.mp4",
+   "url": "/_blob/7ef47e09337cc04908b9c70b1d01346d",
+   "id": "7ef47e09337cc04908b9c70b1d01346d",
+   "start": 12.0,
+   "dur": 6.0,
+   "size": 2161560,
+   "sha256": "49d8f2e7d705e4e21d5e3fb1fc13fbd5a3913a997b80aa4d840714d860a1b456"
+  },
+  {
+   "i": 3,
+   "file": "seg003.mp4",
+   "url": "/_blob/c4a6ec22ca938232159cf5cafbf5a7bb",
+   "id": "c4a6ec22ca938232159cf5cafbf5a7bb",
+   "start": 18.0,
+   "dur": 6.0,
+   "size": 2387527,
+   "sha256": "d852f75dda9ccb5ff9a34b40f970b3d70aaf228c84437af605d7ef22a1accb44"
+  },
+  {
+   "i": 4,
+   "file": "seg004.mp4",
+   "url": "/_blob/36ce436510713af1a31d6dd84782a8bd",
+   "id": "36ce436510713af1a31d6dd84782a8bd",
+   "start": 24.0,
+   "dur": 6.0,
+   "size": 2051841,
+   "sha256": "ecd1a10ba79f1513f01c75eef1272ba0a305aed13848764e9570d8175816b53c"
+  },
+  {
+   "i": 5,
+   "file": "seg005.mp4",
+   "url": "/_blob/d5c88ec7b78490f65b6bdd538bb05b35",
+   "id": "d5c88ec7b78490f65b6bdd538bb05b35",
+   "start": 30.0,
+   "dur": 6.0,
+   "size": 2082713,
+   "sha256": "ac66fb705c12299dfb0cc80149921ef0db6e9f5bb42d658683fdc70b076451a9"
+  },
+  {
+   "i": 6,
+   "file": "seg006.mp4",
+   "url": "/_blob/0b37b6fb166620ed98a673b69a9bc540",
+   "id": "0b37b6fb166620ed98a673b69a9bc540",
+   "start": 36.0,
+   "dur": 6.0,
+   "size": 2357819,
+   "sha256": "3c98bb77db6a629ae926e6e7b6587cafbb9ce2859b6c529745ca288be73630cf"
+  },
+  {
+   "i": 7,
+   "file": "seg007.mp4",
+   "url": "/_blob/ade7088b0398412107b551a4f1071f38",
+   "id": "ade7088b0398412107b551a4f1071f38",
+   "start": 42.0,
+   "dur": 6.0,
+   "size": 1899624,
+   "sha256": "a8324e96855e5314e73a12d4ceb7472c5ed1861d6dd7d1e2e8182a325902ee98"
+  },
+  {
+   "i": 8,
+   "file": "seg008.mp4",
+   "url": "/_blob/f1cb7d5c577af90702c3c3bd36e05ef1",
+   "id": "f1cb7d5c577af90702c3c3bd36e05ef1",
+   "start": 48.0,
+   "dur": 6.0,
+   "size": 2616399,
+   "sha256": "f3367b28674e5b5e887456ce020fb1ff30dd059f04c7e1cb9dc0c5bbeded60d2"
+  },
+  {
+   "i": 9,
+   "file": "seg009.mp4",
+   "url": "/_blob/50f8add4ef40b7c723160c1f09862c84",
+   "id": "50f8add4ef40b7c723160c1f09862c84",
+   "start": 54.0,
+   "dur": 6.0,
+   "size": 2252561,
+   "sha256": "702f2ae46094535ef88d383888801695355f965da3c54f801edf109967e36479"
+  },
+  {
+   "i": 10,
+   "file": "seg010.mp4",
+   "url": "/_blob/89420c6cc1c45bd54b10b9132659ec14",
+   "id": "89420c6cc1c45bd54b10b9132659ec14",
+   "start": 60.0,
+   "dur": 6.0,
+   "size": 1974083,
+   "sha256": "282376f46adf8bfaebd35053ce71bc004b9842a032de4b5f4a1c18051e1cc45d"
+  },
+  {
+   "i": 11,
+   "file": "seg011.mp4",
+   "url": "/_blob/32c40f5fe27cc759bf81485ecb5c390f",
+   "id": "32c40f5fe27cc759bf81485ecb5c390f",
+   "start": 66.0,
+   "dur": 7.083333,
+   "size": 2878063,
+   "sha256": "e86091f6e21b70839ade8f859e7490bdd46c13fdd169fc038652c2a93ff5bbfe"
+  },
+  {
+   "i": 12,
+   "file": "seg012.mp4",
+   "url": "/_blob/6dee55f999f836e2a4b8fbf1c6ad3b5d",
+   "id": "6dee55f999f836e2a4b8fbf1c6ad3b5d",
+   "start": 73.083333,
+   "dur": 6.0,
+   "size": 2070686,
+   "sha256": "68449fa80c276c9cbcfc3bb2cbc3328d4abf0e8a7ebea7eed8310a8a30281b36"
+  },
+  {
+   "i": 13,
+   "file": "seg013.mp4",
+   "url": "/_blob/fc58a5a4b0891e028693de4f6924fd96",
+   "id": "fc58a5a4b0891e028693de4f6924fd96",
+   "start": 79.083333,
+   "dur": 6.0,
+   "size": 2471605,
+   "sha256": "4d9dcb55443e354e7594bec50df1e510bad0e700623a9150ff6a661b45c2f697"
+  },
+  {
+   "i": 14,
+   "file": "seg014.mp4",
+   "url": "/_blob/116950f7474358b26db4689ad215a635",
+   "id": "116950f7474358b26db4689ad215a635",
+   "start": 85.083333,
+   "dur": 6.0,
+   "size": 2229597,
+   "sha256": "9eef1e79c20c8a7ac79868abc025c928d06fff7afa7cb3cc89fd127d3f6a5bf8"
+  },
+  {
+   "i": 15,
+   "file": "seg015.mp4",
+   "url": "/_blob/9d9f8d88f191783bbd0b4171e8aa8614",
+   "id": "9d9f8d88f191783bbd0b4171e8aa8614",
+   "start": 91.083333,
+   "dur": 6.0,
+   "size": 2501387,
+   "sha256": "37094c3e28dbb6fcfc04961b0789d5e524bdef5639ddb08d2eaac51ebec12163"
+  },
+  {
+   "i": 16,
+   "file": "seg016.mp4",
+   "url": "/_blob/9b2118a8c68467098bb67d19fabcf983",
+   "id": "9b2118a8c68467098bb67d19fabcf983",
+   "start": 97.083333,
+   "dur": 6.0,
+   "size": 2588019,
+   "sha256": "49dd6ee44c8cfa622d643f900da91de9a143587d648e6dced31d10f130293278"
+  },
+  {
+   "i": 17,
+   "file": "seg017.mp4",
+   "url": "/_blob/5dcb5fb35e26f49261c1ba97afbe0c1c",
+   "id": "5dcb5fb35e26f49261c1ba97afbe0c1c",
+   "start": 103.083333,
+   "dur": 6.0,
+   "size": 1721576,
+   "sha256": "811feeb26823533809cb903926c306e73ba098733a65b5bd736110101d815c0c"
+  },
+  {
+   "i": 18,
+   "file": "seg018.mp4",
+   "url": "/_blob/64ab4a5b501313ae5c3c39feb184d601",
+   "id": "64ab4a5b501313ae5c3c39feb184d601",
+   "start": 109.083333,
+   "dur": 6.0,
+   "size": 1978519,
+   "sha256": "b8265469aa6bcb816a8ebee03748643b457329659e23989a79d4ad6e5bb91c62"
+  },
+  {
+   "i": 19,
+   "file": "seg019.mp4",
+   "url": "/_blob/1acbdfe5f9de5ca2e57bf9447fe80c28",
+   "id": "1acbdfe5f9de5ca2e57bf9447fe80c28",
+   "start": 115.083333,
+   "dur": 6.0,
+   "size": 2379174,
+   "sha256": "736d57b86b1a02bac0bc4d73b719d8389d4e25cecd15de59867b9a484ccc1202"
+  },
+  {
+   "i": 20,
+   "file": "seg020.mp4",
+   "url": "/_blob/23bb392de989b7ce13334779daac6f93",
+   "id": "23bb392de989b7ce13334779daac6f93",
+   "start": 121.083333,
+   "dur": 6.0,
+   "size": 3134704,
+   "sha256": "19dc1f9ce7c26e96c48e2f5574bcd160115af7e88216620e09f04b2cc0c4eb2b"
+  },
+  {
+   "i": 21,
+   "file": "seg021.mp4",
+   "url": "/_blob/f090708b427afeebae359cf772b59c7f",
+   "id": "f090708b427afeebae359cf772b59c7f",
+   "start": 127.083333,
+   "dur": 6.0,
+   "size": 1306197,
+   "sha256": "c20b05404c944f80b64581ae328f9053e760650c3aaca96430d8b83078dbba40"
+  },
+  {
+   "i": 22,
+   "file": "seg022.mp4",
+   "url": "/_blob/98a6c20197b1a5466ee721d127a2a9c2",
+   "id": "98a6c20197b1a5466ee721d127a2a9c2",
+   "start": 133.083333,
+   "dur": 6.0,
+   "size": 1315401,
+   "sha256": "a1a99396cc46ef0fcaec4b7865aa4ed6f9dc923bf8184c5c5eb493dfba616b2a"
+  },
+  {
+   "i": 23,
+   "file": "seg023.mp4",
+   "url": "/_blob/b26c7c9fee681ff401a7f34464b9ecec",
+   "id": "b26c7c9fee681ff401a7f34464b9ecec",
+   "start": 139.083333,
+   "dur": 6.0,
+   "size": 1467357,
+   "sha256": "fdac68b862d357d37845d523c17aef1447ccb78c54fb4155e0b80dde9f7a0db5"
+  },
+  {
+   "i": 24,
+   "file": "seg024.mp4",
+   "url": "/_blob/51c7437b1fb24280a44c8b0c0dcd5cae",
+   "id": "51c7437b1fb24280a44c8b0c0dcd5cae",
+   "start": 145.083333,
+   "dur": 6.0,
+   "size": 2867404,
+   "sha256": "b5d724a7a8c95b6c87d79cd2374e016585d58e7aa70025c43b54b49ac858bc27"
+  },
+  {
+   "i": 25,
+   "file": "seg025.mp4",
+   "url": "/_blob/041f33451dbc2ff96ded1c3101813833",
+   "id": "041f33451dbc2ff96ded1c3101813833",
+   "start": 151.083333,
+   "dur": 6.0,
+   "size": 1670780,
+   "sha256": "5f5e32e988560a95a526b56f2f26e8cb4e96149313df65fe21c51e0814f28941"
+  },
+  {
+   "i": 26,
+   "file": "seg026.mp4",
+   "url": "/_blob/84c8eb27ef2c036e723c85b470d0a693",
+   "id": "84c8eb27ef2c036e723c85b470d0a693",
+   "start": 157.083333,
+   "dur": 6.0,
+   "size": 3098711,
+   "sha256": "ee3f41659ba13ff40783847d7f6d30bd2c5864a5348a5db5e8f7e5b04c79897f"
+  },
+  {
+   "i": 27,
+   "file": "seg027.mp4",
+   "url": "/_blob/d22909f6dd98af3d9254e07dd569f9b2",
+   "id": "d22909f6dd98af3d9254e07dd569f9b2",
+   "start": 163.083333,
+   "dur": 6.0,
+   "size": 1788989,
+   "sha256": "2cd0a7e9cc9c53cb20b64ab2575b644a6ca8cdcf526263330450daf6772465fd"
+  },
+  {
+   "i": 28,
+   "file": "seg028.mp4",
+   "url": "/_blob/6a1797472eb706abf2618dd621e4d19a",
+   "id": "6a1797472eb706abf2618dd621e4d19a",
+   "start": 169.083333,
+   "dur": 6.0,
+   "size": 2095120,
+   "sha256": "d8cd0911e69d2720689772b86fa1f2ac960d412c5186a5f7d788fd18591f6867"
+  },
+  {
+   "i": 29,
+   "file": "seg029.mp4",
+   "url": "/_blob/789a2dd188ff462b812ee8f0c86a3ada",
+   "id": "789a2dd188ff462b812ee8f0c86a3ada",
+   "start": 175.083333,
+   "dur": 6.0,
+   "size": 1681953,
+   "sha256": "f90ed7a3bf503e58c788599466d9ca048eb0e3a9fcff28aecfa7b211730c5705"
+  },
+  {
+   "i": 30,
+   "file": "seg030.mp4",
+   "url": "/_blob/1f78eccfc53edfee039e41986837fa97",
+   "id": "1f78eccfc53edfee039e41986837fa97",
+   "start": 181.083333,
+   "dur": 6.0,
+   "size": 2613329,
+   "sha256": "508444365ae40d68a6e891763b17c45c9f10b39469338c8d8b9182803e0cda53"
+  },
+  {
+   "i": 31,
+   "file": "seg031.mp4",
+   "url": "/_blob/3439f8b2728ebfbafc40ea891a2509d5",
+   "id": "3439f8b2728ebfbafc40ea891a2509d5",
+   "start": 187.083333,
+   "dur": 6.0,
+   "size": 1930565,
+   "sha256": "06996f00c4a1404249d1c4970b21f9668e68625542e7b5156b88171fafd2c090"
+  },
+  {
+   "i": 32,
+   "file": "seg032.mp4",
+   "url": "/_blob/07ccf8005a09986baecb097c549ea17c",
+   "id": "07ccf8005a09986baecb097c549ea17c",
+   "start": 193.083333,
+   "dur": 6.0,
+   "size": 2360158,
+   "sha256": "19660452c477cd057423085b04ca5cb6fd6c66bf3196a4966da577d79b9adad4"
+  },
+  {
+   "i": 33,
+   "file": "seg033.mp4",
+   "url": "/_blob/a7fd2933c34b98d82e769b7ec29860c4",
+   "id": "a7fd2933c34b98d82e769b7ec29860c4",
+   "start": 199.083333,
+   "dur": 6.0,
+   "size": 2046486,
+   "sha256": "3d626748e621199e45355b30235b34bfd2fcf3444af389df046e3eda9d122a25"
+  },
+  {
+   "i": 34,
+   "file": "seg034.mp4",
+   "url": "/_blob/6e94a944e0e87014b1a2c8b79e381075",
+   "id": "6e94a944e0e87014b1a2c8b79e381075",
+   "start": 205.083333,
+   "dur": 6.0,
+   "size": 1785648,
+   "sha256": "d50e15d572385d4c851d4eecfbb9193543f3449a76994e0615abeec3ea284db8"
+  },
+  {
+   "i": 35,
+   "file": "seg035.mp4",
+   "url": "/_blob/7e6198909a3faca2e54b5af2fb33e127",
+   "id": "7e6198909a3faca2e54b5af2fb33e127",
+   "start": 211.083333,
+   "dur": 6.0,
+   "size": 1366920,
+   "sha256": "c7b6577ba41777b000da0c8b4c702868b7117b86f7bffeb8ca7cb7be08afc723"
+  },
+  {
+   "i": 36,
+   "file": "seg036.mp4",
+   "url": "/_blob/86a292c7acc308c7d5033e4120dc997e",
+   "id": "86a292c7acc308c7d5033e4120dc997e",
+   "start": 217.083333,
+   "dur": 6.0,
+   "size": 1622617,
+   "sha256": "5614902f4a084eae756ac8c5e5e4864a3cafab980b7dbf7d68596449ddb9754f"
+  },
+  {
+   "i": 37,
+   "file": "seg037.mp4",
+   "url": "/_blob/78e5c01fd26b719edf1c0733cb2ab410",
+   "id": "78e5c01fd26b719edf1c0733cb2ab410",
+   "start": 223.083333,
+   "dur": 6.0,
+   "size": 1997995,
+   "sha256": "a360ede0ebaa94ac26c35b93b3a708385ec3ca427191818adbab5dbe3534c467"
+  },
+  {
+   "i": 38,
+   "file": "seg038.mp4",
+   "url": "/_blob/ce490c5919323a5418d121f3085dc8ac",
+   "id": "ce490c5919323a5418d121f3085dc8ac",
+   "start": 229.083333,
+   "dur": 6.0,
+   "size": 1540286,
+   "sha256": "56618e2dbe3e560b4f5ec5d0c570a46bec73420e43da2d5763e43d1607b194d4"
+  },
+  {
+   "i": 39,
+   "file": "seg039.mp4",
+   "url": "/_blob/dd752a8fa4993998d0b0b0adf747eab5",
+   "id": "dd752a8fa4993998d0b0b0adf747eab5",
+   "start": 235.083333,
+   "dur": 6.0,
+   "size": 1723346,
+   "sha256": "7509839e575ed17a1fda4b21da5d506c3a74ad70ee86c474d5d138ab90cdc229"
+  },
+  {
+   "i": 40,
+   "file": "seg040.mp4",
+   "url": "/_blob/f7a19191a25cd2adf39d699edcdfbe6f",
+   "id": "f7a19191a25cd2adf39d699edcdfbe6f",
+   "start": 241.083333,
+   "dur": 6.0,
+   "size": 1465398,
+   "sha256": "b81f4bb4a7b10dafad99040de1a9c2ee3eb588571a6680a8486d922122b45801"
+  },
+  {
+   "i": 41,
+   "file": "seg041.mp4",
+   "url": "/_blob/88b2150a995dd4cd209b5b3ea47d7427",
+   "id": "88b2150a995dd4cd209b5b3ea47d7427",
+   "start": 247.083333,
+   "dur": 6.0,
+   "size": 1231865,
+   "sha256": "bd7830bec45e9405705af0b46b80c7d8f2af2ddb99f668205a1a4d703feb9413"
+  },
+  {
+   "i": 42,
+   "file": "seg042.mp4",
+   "url": "/_blob/ffc62f3f860b7f0922b9af32d162efe8",
+   "id": "ffc62f3f860b7f0922b9af32d162efe8",
+   "start": 253.083333,
+   "dur": 6.0,
+   "size": 1667099,
+   "sha256": "2c52ec1d747f662ce063d56c277e2684a4ea450a2f7bbd170e7739de14bef25e"
+  },
+  {
+   "i": 43,
+   "file": "seg043.mp4",
+   "url": "/_blob/9cb0ee0284d595fab27621af27050aca",
+   "id": "9cb0ee0284d595fab27621af27050aca",
+   "start": 259.083333,
+   "dur": 6.0,
+   "size": 1577151,
+   "sha256": "3bcd1f98dc43401c7b8275e6fa481e2ee4ed28fbf51e0a2098920dfa5e2773f4"
+  },
+  {
+   "i": 44,
+   "file": "seg044.mp4",
+   "url": "/_blob/242ef846767d182f65c3df248719da86",
+   "id": "242ef846767d182f65c3df248719da86",
+   "start": 265.083333,
+   "dur": 6.0,
+   "size": 1879873,
+   "sha256": "3bfed03d8ea6f1e2879e13125c99d51b7e1b5db6bb72ffa021d4a04939c304f4"
+  },
+  {
+   "i": 45,
+   "file": "seg045.mp4",
+   "url": "/_blob/600d8bdb5865951ef997aac351d08186",
+   "id": "600d8bdb5865951ef997aac351d08186",
+   "start": 271.083333,
+   "dur": 6.0,
+   "size": 2251650,
+   "sha256": "781e61c8fe2b68805298620030b503d1dd1ddfef24824497e3d0cdd473b647e4"
+  },
+  {
+   "i": 46,
+   "file": "seg046.mp4",
+   "url": "/_blob/30456f96607897bfcc58d47695f075b2",
+   "id": "30456f96607897bfcc58d47695f075b2",
+   "start": 277.083333,
+   "dur": 6.0,
+   "size": 2013290,
+   "sha256": "de50ee286a78ffe73f4b5c39d4f540ce6fea384035c8db0ef5fadc0b80402d83"
+  },
+  {
+   "i": 47,
+   "file": "seg047.mp4",
+   "url": "/_blob/0084dd3ef638d2e097ee0e0d7760f8ea",
+   "id": "0084dd3ef638d2e097ee0e0d7760f8ea",
+   "start": 283.083333,
+   "dur": 6.0,
+   "size": 1942871,
+   "sha256": "8881c679cdeeb58120184d74d8e1e1d4f8e86aeac017c33c544974b69c822c6d"
+  },
+  {
+   "i": 48,
+   "file": "seg048.mp4",
+   "url": "/_blob/5032292757de3effe0b884cea2bb013b",
+   "id": "5032292757de3effe0b884cea2bb013b",
+   "start": 289.083333,
+   "dur": 6.0,
+   "size": 1979005,
+   "sha256": "e1fca50e52a5a31e0d80b1cc623e9e6df056646c0d135a90b21122ec46ac9c90"
+  },
+  {
+   "i": 49,
+   "file": "seg049.mp4",
+   "url": "/_blob/0ad22297ab2822cde75d6927aa85419b",
+   "id": "0ad22297ab2822cde75d6927aa85419b",
+   "start": 295.083333,
+   "dur": 6.0,
+   "size": 2803690,
+   "sha256": "3fc446cef2ce82d08c5b6038bbe01acb3a4d2b01e40bf82cecca93d0e7a094d9"
+  },
+  {
+   "i": 50,
+   "file": "seg050.mp4",
+   "url": "/_blob/7df330fd25d50835d915d42aadec1560",
+   "id": "7df330fd25d50835d915d42aadec1560",
+   "start": 301.083333,
+   "dur": 6.0,
+   "size": 2384727,
+   "sha256": "e30378cd4e6dbdb05b00e3c36d0e1297c6c5aa2cc850946898f4eda405bfd259"
+  },
+  {
+   "i": 51,
+   "file": "seg051.mp4",
+   "url": "/_blob/a09e1c4b468472e404cdd4eef34778bd",
+   "id": "a09e1c4b468472e404cdd4eef34778bd",
+   "start": 307.083333,
+   "dur": 6.0,
+   "size": 2167823,
+   "sha256": "82e5497343f03a19d7d5af92d3567c7b67c412f3c879c922b0edf28da1b6da0b"
+  },
+  {
+   "i": 52,
+   "file": "seg052.mp4",
+   "url": "/_blob/79a1042d61b7432f71d40b96dc17461d",
+   "id": "79a1042d61b7432f71d40b96dc17461d",
+   "start": 313.083333,
+   "dur": 6.0,
+   "size": 1597055,
+   "sha256": "402666f1c9d976bd17e247e802c113249ccdacdeb07c3f1d82114b9d5e767ea9"
+  },
+  {
+   "i": 53,
+   "file": "seg053.mp4",
+   "url": "/_blob/589e5143d4a6cfb4957809a303e1179c",
+   "id": "589e5143d4a6cfb4957809a303e1179c",
+   "start": 319.083333,
+   "dur": 6.0,
+   "size": 922433,
+   "sha256": "cfc4c8f5180b47485c8f61a5ee3d7d44f59d9334075238fbb30ed756b4246697"
+  },
+  {
+   "i": 54,
+   "file": "seg054.mp4",
+   "url": "/_blob/9b1dc93ae6e05dcd58446aa6401f9a5f",
+   "id": "9b1dc93ae6e05dcd58446aa6401f9a5f",
+   "start": 325.083333,
+   "dur": 6.0,
+   "size": 1246333,
+   "sha256": "e5c647ca9839a3ea010a83a0cc260a5d7e6a2109a407beb8940d1a86f010fe55"
+  },
+  {
+   "i": 55,
+   "file": "seg055.mp4",
+   "url": "/_blob/d3b2f6d005513f5c0dfd867da142a72e",
+   "id": "d3b2f6d005513f5c0dfd867da142a72e",
+   "start": 331.083333,
+   "dur": 5.791667,
+   "size": 1109945,
+   "sha256": "13f15153101e350eb078f6790c22cd700da540aced42e510b9ea62d4b2f5938b"
+  },
+  {
+   "i": 56,
+   "file": "seg056.mp4",
+   "url": "/_blob/e86705b6f87dd234f2e4b2eb8027aba7",
+   "id": "e86705b6f87dd234f2e4b2eb8027aba7",
+   "start": 336.875,
+   "dur": 6.0,
+   "size": 2422704,
+   "sha256": "0b177ff3263a98e472880e1a3c4f69d20db0a071a93fb8360bab1de39fd91244"
+  },
+  {
+   "i": 57,
+   "file": "seg057.mp4",
+   "url": "/_blob/af864377ec235dfde5d315bc20746943",
+   "id": "af864377ec235dfde5d315bc20746943",
+   "start": 342.875,
+   "dur": 6.0,
+   "size": 1756527,
+   "sha256": "d6ee3b199ff87b874c00ff51580c958f3101771ea29f98b9f1b4386d6562f5cd"
+  },
+  {
+   "i": 58,
+   "file": "seg058.mp4",
+   "url": "/_blob/71965752c18a179a2bdfa1d0122e2190",
+   "id": "71965752c18a179a2bdfa1d0122e2190",
+   "start": 348.875,
+   "dur": 6.0,
+   "size": 2838001,
+   "sha256": "208e83bb271b152b6d647b69dab84fba6b793b744539d2797bfa08e09a544622"
+  },
+  {
+   "i": 59,
+   "file": "seg059.mp4",
+   "url": "/_blob/2e97cb7f87e2ad82eb3f6d85e530e496",
+   "id": "2e97cb7f87e2ad82eb3f6d85e530e496",
+   "start": 354.875,
+   "dur": 6.0,
+   "size": 1102019,
+   "sha256": "c0b043c513f304d078647e240c6d79466b9c32c9ce7538eeae3512579c0e1c72"
+  },
+  {
+   "i": 60,
+   "file": "seg060.mp4",
+   "url": "/_blob/c44f799b2ad2354f4493df96094090e5",
+   "id": "c44f799b2ad2354f4493df96094090e5",
+   "start": 360.875,
+   "dur": 6.0,
+   "size": 1305721,
+   "sha256": "c0f02966956bb94a539a98aee8c069e41d2e417d60d53129a37c2340e9fcee5e"
+  },
+  {
+   "i": 61,
+   "file": "seg061.mp4",
+   "url": "/_blob/fc774f25bf4f8f0af260f8fdabe089c1",
+   "id": "fc774f25bf4f8f0af260f8fdabe089c1",
+   "start": 366.875,
+   "dur": 6.0,
+   "size": 1171744,
+   "sha256": "607692046834c2d4916092cd3cdd827b1e51df056e1b8cf5565d5935c550c9b5"
+  },
+  {
+   "i": 62,
+   "file": "seg062.mp4",
+   "url": "/_blob/52525a77a950e5c361891e9efa5341e7",
+   "id": "52525a77a950e5c361891e9efa5341e7",
+   "start": 372.875,
+   "dur": 6.0,
+   "size": 1095708,
+   "sha256": "6d6af4ac80cab75c6228a879cbcd6811918b8c54da3df1fa9e94cfaf891b2405"
+  },
+  {
+   "i": 63,
+   "file": "seg063.mp4",
+   "url": "/_blob/c96eb251d384049a2167cb7351ca158a",
+   "id": "c96eb251d384049a2167cb7351ca158a",
+   "start": 378.875,
+   "dur": 6.0,
+   "size": 980421,
+   "sha256": "1fcaedc3dd0cd360bdec661025f488df7ab28881ffc78b907f5f2059e7eb7340"
+  },
+  {
+   "i": 64,
+   "file": "seg064.mp4",
+   "url": "/_blob/5a9f34960cd2f27c11818231f6841365",
+   "id": "5a9f34960cd2f27c11818231f6841365",
+   "start": 384.875,
+   "dur": 6.0,
+   "size": 1089611,
+   "sha256": "301c6072dc4dbe693a0ab61bcdea441fae6c7b58a2505e5c07a6949ccd511d42"
+  },
+  {
+   "i": 65,
+   "file": "seg065.mp4",
+   "url": "/_blob/7ff60c62b28a7d6d4238a570afb412ad",
+   "id": "7ff60c62b28a7d6d4238a570afb412ad",
+   "start": 390.875,
+   "dur": 6.0,
+   "size": 1241654,
+   "sha256": "2177704ecf38bce90e7dc57d0b44c16b4a46fc6ffd22da16b1c95816c06e8cf0"
+  },
+  {
+   "i": 66,
+   "file": "seg066.mp4",
+   "url": "/_blob/7be86b174c6454e3b546cecfdbd1bbe1",
+   "id": "7be86b174c6454e3b546cecfdbd1bbe1",
+   "start": 396.875,
+   "dur": 6.0,
+   "size": 1301602,
+   "sha256": "932cfeda81f4af42108b9c10c7535e2694bf93496661959f21eb6723d4d1e1e8"
+  },
+  {
+   "i": 67,
+   "file": "seg067.mp4",
+   "url": "/_blob/280e8e4df687ccbe4e9b7d19dfcd4c95",
+   "id": "280e8e4df687ccbe4e9b7d19dfcd4c95",
+   "start": 402.875,
+   "dur": 6.0,
+   "size": 1000892,
+   "sha256": "4588caa636c900cf09f68ff76e0e0e589be08fb30cd491c4f4de33a8daf715f6"
+  },
+  {
+   "i": 68,
+   "file": "seg068.mp4",
+   "url": "/_blob/199fea81d2c8a5b81bfb88287e1650db",
+   "id": "199fea81d2c8a5b81bfb88287e1650db",
+   "start": 408.875,
+   "dur": 6.0,
+   "size": 916723,
+   "sha256": "cec9d1e3966be77998f6c8be008d2492ff37352a4a13222939b00ecf780cbd83"
+  },
+  {
+   "i": 69,
+   "file": "seg069.mp4",
+   "url": "/_blob/b74df6cd88724740ae3fc389c3ddcc41",
+   "id": "b74df6cd88724740ae3fc389c3ddcc41",
+   "start": 414.875,
+   "dur": 6.0,
+   "size": 8037641,
+   "sha256": "d3308922f464e682b9d68e167a07ddd19588d64bcca2a48798503af61613ccf2"
+  },
+  {
+   "i": 70,
+   "file": "seg070.mp4",
+   "url": "/_blob/34b661316feae4a10988189e7a765b04",
+   "id": "34b661316feae4a10988189e7a765b04",
+   "start": 420.875,
+   "dur": 6.0,
+   "size": 11481734,
+   "sha256": "fb8b92b6bf97bdbf6842dd2b2b5caaa429036748e5d33fb4890bae56afa4b29a"
+  },
+  {
+   "i": 71,
+   "file": "seg071.mp4",
+   "url": "/_blob/04f649474c94f009c0af915cf6aba5e4",
+   "id": "04f649474c94f009c0af915cf6aba5e4",
+   "start": 426.875,
+   "dur": 6.0,
+   "size": 9740844,
+   "sha256": "ff520f9030559acd10b05d752b4dd26548959b1d70a38be45c1a8bd7b12342f6"
+  },
+  {
+   "i": 72,
+   "file": "seg072.mp4",
+   "url": "/_blob/ed40f87dc118174f807ae3495dd130a9",
+   "id": "ed40f87dc118174f807ae3495dd130a9",
+   "start": 432.875,
+   "dur": 6.0,
+   "size": 2548025,
+   "sha256": "0b025c2e0a5c0d7a58ae5f78f419b5b90215a7bcccf038999b87e6694b5b6e89"
+  },
+  {
+   "i": 73,
+   "file": "seg073.mp4",
+   "url": "/_blob/4b7319c48ee9e85033cfcff21f20dd67",
+   "id": "4b7319c48ee9e85033cfcff21f20dd67",
+   "start": 438.875,
+   "dur": 6.0,
+   "size": 2584081,
+   "sha256": "fa6d241d1ea81163d0068444331e84f23e702f5316c4afda109377d40689a2f6"
+  },
+  {
+   "i": 74,
+   "file": "seg074.mp4",
+   "url": "/_blob/b6409a9e82e1ee85c2e7aa6513391ca2",
+   "id": "b6409a9e82e1ee85c2e7aa6513391ca2",
+   "start": 444.875,
+   "dur": 6.0,
+   "size": 3073304,
+   "sha256": "40b17f680312b2c829b27b6be38957ca1532d86bda01a59f052d590fcad31384"
+  },
+  {
+   "i": 75,
+   "file": "seg075.mp4",
+   "url": "/_blob/ba6c1ba72195c7d899e5631f3f8dcbb1",
+   "id": "ba6c1ba72195c7d899e5631f3f8dcbb1",
+   "start": 450.875,
+   "dur": 6.0,
+   "size": 2839169,
+   "sha256": "cedbe7c497b38d869aff6147c390e93f706ccad1197754aeccf0dc63f84ca769"
+  },
+  {
+   "i": 76,
+   "file": "seg076.mp4",
+   "url": "/_blob/b1f11a67e49b1ab0d3d9d703771f40b0",
+   "id": "b1f11a67e49b1ab0d3d9d703771f40b0",
+   "start": 456.875,
+   "dur": 6.0,
+   "size": 2753325,
+   "sha256": "3386b9a6ea95794dd9848538fe52e50942d7a9ed658988ff93e6f349be548dc2"
+  },
+  {
+   "i": 77,
+   "file": "seg077.mp4",
+   "url": "/_blob/5280eb811423a7cd490ac26604b435c5",
+   "id": "5280eb811423a7cd490ac26604b435c5",
+   "start": 462.875,
+   "dur": 6.0,
+   "size": 3173335,
+   "sha256": "a862dde7c641dd0ecd7189201b2b53354bf3436675dc36bf29b18df7bc812fba"
+  },
+  {
+   "i": 78,
+   "file": "seg078.mp4",
+   "url": "/_blob/bf9e49d9d65936135482578a8cd3c307",
+   "id": "bf9e49d9d65936135482578a8cd3c307",
+   "start": 468.875,
+   "dur": 6.0,
+   "size": 1696366,
+   "sha256": "b28ff804b4bdf6c7ccb473214be9fca6791d31316524ab90210d1b893e6846f2"
+  },
+  {
+   "i": 79,
+   "file": "seg079.mp4",
+   "url": "/_blob/2af9cb83172fd33487d1f3f5b5d94c05",
+   "id": "2af9cb83172fd33487d1f3f5b5d94c05",
+   "start": 474.875,
+   "dur": 6.0,
+   "size": 2223824,
+   "sha256": "e8a6aa265b568d67c83fa5d81267faef1b50c3081eca94bd26ce68f022b2e037"
+  },
+  {
+   "i": 80,
+   "file": "seg080.mp4",
+   "url": "/_blob/6a7dfeb90e54636ccf62fd1b14fce8ec",
+   "id": "6a7dfeb90e54636ccf62fd1b14fce8ec",
+   "start": 480.875,
+   "dur": 6.0,
+   "size": 1325025,
+   "sha256": "3080fd02e550ad3a333eb714d19abdca251e78f5d570248b974dd0c6fddf8998"
+  },
+  {
+   "i": 81,
+   "file": "seg081.mp4",
+   "url": "/_blob/7a64e74cce7f89d83b5a78852e6b4ce9",
+   "id": "7a64e74cce7f89d83b5a78852e6b4ce9",
+   "start": 486.875,
+   "dur": 6.0,
+   "size": 784487,
+   "sha256": "f5adf427943fb3ade3ae0a62e5b691618b1e10eb214a49ca962ee18f2bbd9b74"
+  },
+  {
+   "i": 82,
+   "file": "seg082.mp4",
+   "url": "/_blob/214684d9d853611e9a727d0a6224b7bc",
+   "id": "214684d9d853611e9a727d0a6224b7bc",
+   "start": 492.875,
+   "dur": 6.0,
+   "size": 889639,
+   "sha256": "61a4c374016927810d1cf4e80f3031a7c46386ea88ee22a8de6bbf451fec1b5e"
+  },
+  {
+   "i": 83,
+   "file": "seg083.mp4",
+   "url": "/_blob/4f81fe3ff6533d75a4f08ac6ac459667",
+   "id": "4f81fe3ff6533d75a4f08ac6ac459667",
+   "start": 498.875,
+   "dur": 6.0,
+   "size": 1575819,
+   "sha256": "ccd9d5946f6d4b1caad7632768dce490ad310cad8c6d78e2c18e7a1529d20e5c"
+  },
+  {
+   "i": 84,
+   "file": "seg084.mp4",
+   "url": "/_blob/45fb33d3015f225194f3eecf38a0db0f",
+   "id": "45fb33d3015f225194f3eecf38a0db0f",
+   "start": 504.875,
+   "dur": 6.0,
+   "size": 1253464,
+   "sha256": "2eab0cc39ad9a481d5f33c9cf89b288e6eb3bdc2e8c29b13ad6596a4431721df"
+  },
+  {
+   "i": 85,
+   "file": "seg085.mp4",
+   "url": "/_blob/4785119adae2dbaea3d5e96c9bf36844",
+   "id": "4785119adae2dbaea3d5e96c9bf36844",
+   "start": 510.875,
+   "dur": 6.0,
+   "size": 1129929,
+   "sha256": "702886385d2c19c8222ec52cb4e2f4da04d72fe3b5da24f91ecf479aae84825f"
+  },
+  {
+   "i": 86,
+   "file": "seg086.mp4",
+   "url": "/_blob/fca5a6e7a4e12be6da9bded74c15bafb",
+   "id": "fca5a6e7a4e12be6da9bded74c15bafb",
+   "start": 516.875,
+   "dur": 6.0,
+   "size": 946668,
+   "sha256": "a4d3d8adde99290e0f8f9693872a9dd187638a09f80a19087de2cc22d357d152"
+  },
+  {
+   "i": 87,
+   "file": "seg087.mp4",
+   "url": "/_blob/1644ae4d676820d6d35a997ac97ec2a0",
+   "id": "1644ae4d676820d6d35a997ac97ec2a0",
+   "start": 522.875,
+   "dur": 6.0,
+   "size": 967443,
+   "sha256": "95c1c7110369c3e43efb7bf2094a33534f7f1c5943584779329f35d64611c03d"
+  },
+  {
+   "i": 88,
+   "file": "seg088.mp4",
+   "url": "/_blob/87e9e99744ba83c623f2db59765000e3",
+   "id": "87e9e99744ba83c623f2db59765000e3",
+   "start": 528.875,
+   "dur": 6.0,
+   "size": 894838,
+   "sha256": "c3505a4e67a8646bfd846111a38a50a5838ce5e19b9a669dd5cf086bb6a91c27"
+  },
+  {
+   "i": 89,
+   "file": "seg089.mp4",
+   "url": "/_blob/582d4da8f5214feb0f6ee32fbd869cb8",
+   "id": "582d4da8f5214feb0f6ee32fbd869cb8",
+   "start": 534.875,
+   "dur": 6.0,
+   "size": 1217081,
+   "sha256": "578fb74293d8cdc0cb44172a99aac138a62a329a293eb5d29899df30f23bdf05"
+  },
+  {
+   "i": 90,
+   "file": "seg090.mp4",
+   "url": "/_blob/74ceaad3dca96707db20fe65481cfd38",
+   "id": "74ceaad3dca96707db20fe65481cfd38",
+   "start": 540.875,
+   "dur": 6.0,
+   "size": 1309637,
+   "sha256": "e4db1ea756f57810718292869a59525feeb896a1e6a77eacdddb34fe550355f8"
+  },
+  {
+   "i": 91,
+   "file": "seg091.mp4",
+   "url": "/_blob/851f86a764d2fdccd41c7a7a06713fc0",
+   "id": "851f86a764d2fdccd41c7a7a06713fc0",
+   "start": 546.875,
+   "dur": 6.0,
+   "size": 1179316,
+   "sha256": "fd49345e4f70b53135557e7f483180816616437f3ca052798bdb5b3690c1ea54"
+  },
+  {
+   "i": 92,
+   "file": "seg092.mp4",
+   "url": "/_blob/c914bcd0a9ab7623672c68d614831109",
+   "id": "c914bcd0a9ab7623672c68d614831109",
+   "start": 552.875,
+   "dur": 6.0,
+   "size": 1564027,
+   "sha256": "783ae042d0ca54de703a5580085abd968de279d250a2dafd5c27b96eb77d9a34"
+  },
+  {
+   "i": 93,
+   "file": "seg093.mp4",
+   "url": "/_blob/a38bb9f04e5ce9c60fb347ce4d01804b",
+   "id": "a38bb9f04e5ce9c60fb347ce4d01804b",
+   "start": 558.875,
+   "dur": 6.0,
+   "size": 1427564,
+   "sha256": "4e7020f79a4840b872128491de80bfa06ea6c13a4d9d4ed253fd5cf1ec0a92d6"
+  },
+  {
+   "i": 94,
+   "file": "seg094.mp4",
+   "url": "/_blob/334efb5f8fc32f83507f4939267772ba",
+   "id": "334efb5f8fc32f83507f4939267772ba",
+   "start": 564.875,
+   "dur": 6.0,
+   "size": 1271977,
+   "sha256": "b7491c548a758c9cb6ccf81cbba1fc6103df2bbad03084c824266fd44974aa74"
+  },
+  {
+   "i": 95,
+   "file": "seg095.mp4",
+   "url": "/_blob/85c9305fc36c94ddc490ecbc8af82b92",
+   "id": "85c9305fc36c94ddc490ecbc8af82b92",
+   "start": 570.875,
+   "dur": 6.0,
+   "size": 892155,
+   "sha256": "830ee30860e6663ae084fb2839f41a18ef1ebccba5d7d5b2ad0dbd1c4692612d"
+  },
+  {
+   "i": 96,
+   "file": "seg096.mp4",
+   "url": "/_blob/0cc32a26752aa38c1fe2c76c3b296d13",
+   "id": "0cc32a26752aa38c1fe2c76c3b296d13",
+   "start": 576.875,
+   "dur": 6.0,
+   "size": 972244,
+   "sha256": "2f483f04b89ef266bf7ae55826d1f37224675987db9f7cd7afae22c3b735d947"
+  },
+  {
+   "i": 97,
+   "file": "seg097.mp4",
+   "url": "/_blob/70f7c950dfff04f9e6bdd22cdfc7b1e0",
+   "id": "70f7c950dfff04f9e6bdd22cdfc7b1e0",
+   "start": 582.875,
+   "dur": 6.0,
+   "size": 1833120,
+   "sha256": "98998ac6482e1a1887a632f398b93b1a567da2bf5d44cef1634c9b7942e51593"
+  },
+  {
+   "i": 98,
+   "file": "seg098.mp4",
+   "url": "/_blob/dbb7aadf2ff57f05b9f2932a15cbd7d1",
+   "id": "dbb7aadf2ff57f05b9f2932a15cbd7d1",
+   "start": 588.875,
+   "dur": 6.0,
+   "size": 2123284,
+   "sha256": "57bacc134cf6a753788e453e7fa0a1dfcf13141fd8aaba5b39fdebf4bd7a4ceb"
+  },
+  {
+   "i": 99,
+   "file": "seg099.mp4",
+   "url": "/_blob/fdc2f172d00a05909dde048095991c51",
+   "id": "fdc2f172d00a05909dde048095991c51",
+   "start": 594.875,
+   "dur": 6.0,
+   "size": 794631,
+   "sha256": "4c5558b08777e233df084fdca8f389a471f07082a4a21cb7ae54be1e4c1349a9"
+  },
+  {
+   "i": 100,
+   "file": "seg100.mp4",
+   "url": "/_blob/bb3ddc662b0950ffb1edf39e737b03a0",
+   "id": "bb3ddc662b0950ffb1edf39e737b03a0",
+   "start": 600.875,
+   "dur": 6.0,
+   "size": 1099914,
+   "sha256": "094a5a9c862999de679677d6e9404bca621e67d900163a0388d00e1e4a9679f5"
+  },
+  {
+   "i": 101,
+   "file": "seg101.mp4",
+   "url": "/_blob/5df7d0c053cd94e9ed7080cab877293b",
+   "id": "5df7d0c053cd94e9ed7080cab877293b",
+   "start": 606.875,
+   "dur": 6.0,
+   "size": 1055273,
+   "sha256": "a9be03b57f1e2d224bfd967e7ca24eb4f32f5967702c324fd85c863a6ab370ba"
+  },
+  {
+   "i": 102,
+   "file": "seg102.mp4",
+   "url": "/_blob/b11d5232d3221f352c2ebf60bf95b4c9",
+   "id": "b11d5232d3221f352c2ebf60bf95b4c9",
+   "start": 612.875,
+   "dur": 6.0,
+   "size": 1207721,
+   "sha256": "1152da77c268ad2ffded932164c3472cbafb41a9d8447821eb561ea70e9e21b3"
+  },
+  {
+   "i": 103,
+   "file": "seg103.mp4",
+   "url": "/_blob/11e9fbcf945ec55a8f28457039502333",
+   "id": "11e9fbcf945ec55a8f28457039502333",
+   "start": 618.875,
+   "dur": 6.0,
+   "size": 1005954,
+   "sha256": "4c50121c50457a776be9d4f783c4e68e54a522ad0965a7add7c8f9a07e4eb38c"
+  },
+  {
+   "i": 104,
+   "file": "seg104.mp4",
+   "url": "/_blob/880acb65bbc80788c3604b14b85de35b",
+   "id": "880acb65bbc80788c3604b14b85de35b",
+   "start": 624.875,
+   "dur": 6.0,
+   "size": 770755,
+   "sha256": "978de372ccbcb552ca0fa9204edd48bdeab4687f3bdd3c58a5f93a65b472e5a7"
+  },
+  {
+   "i": 105,
+   "file": "seg105.mp4",
+   "url": "/_blob/1c8b8dc5e0d308a32676ff50450ff784",
+   "id": "1c8b8dc5e0d308a32676ff50450ff784",
+   "start": 630.875,
+   "dur": 6.0,
+   "size": 823240,
+   "sha256": "0f76dac3a4d8271cb2bd1ffbe7f740fcf387b0bb498119804f1e3be1b9371d0d"
+  },
+  {
+   "i": 106,
+   "file": "seg106.mp4",
+   "url": "/_blob/28317dab9e5f5812e03162663d5b3c89",
+   "id": "28317dab9e5f5812e03162663d5b3c89",
+   "start": 636.875,
+   "dur": 6.0,
+   "size": 897764,
+   "sha256": "9498aeebae35f33f6c307d0e9948b9216871b1fdd52933f081d64724cfd86e30"
+  },
+  {
+   "i": 107,
+   "file": "seg107.mp4",
+   "url": "/_blob/4b33ae3b7773e7ad2427dd717f7a0dd6",
+   "id": "4b33ae3b7773e7ad2427dd717f7a0dd6",
+   "start": 642.875,
+   "dur": 6.0,
+   "size": 1030340,
+   "sha256": "affeecdfab201067a1adb200ece54fdffdc033b02f81359edb0688380d861530"
+  },
+  {
+   "i": 108,
+   "file": "seg108.mp4",
+   "url": "/_blob/a4dfc983d39061c6b1ba229275f640e9",
+   "id": "a4dfc983d39061c6b1ba229275f640e9",
+   "start": 648.875,
+   "dur": 6.0,
+   "size": 648931,
+   "sha256": "0d2dffed010c1b6b6ed1805e04efc97b7a6ed99605a0f46649a262c08c4a9696"
+  },
+  {
+   "i": 109,
+   "file": "seg109.mp4",
+   "url": "/_blob/de062e3bf476d5f3e3842f697f1aca0d",
+   "id": "de062e3bf476d5f3e3842f697f1aca0d",
+   "start": 654.875,
+   "dur": 6.0,
+   "size": 593541,
+   "sha256": "171fd290e3dc5b575a771c938fa09d8ad4bd1c72ac069674cfb80e0d9e0f3a49"
+  },
+  {
+   "i": 110,
+   "file": "seg110.mp4",
+   "url": "/_blob/3422030266790980e57c1c4e81f798a5",
+   "id": "3422030266790980e57c1c4e81f798a5",
+   "start": 660.875,
+   "dur": 6.0,
+   "size": 809816,
+   "sha256": "c558d3837b651d6b3e3da409d1627608ff843963c0e52cbc756974d1d821a24c"
+  },
+  {
+   "i": 111,
+   "file": "seg111.mp4",
+   "url": "/_blob/24bd438f99a522b978e7053cbb083546",
+   "id": "24bd438f99a522b978e7053cbb083546",
+   "start": 666.875,
+   "dur": 6.0,
+   "size": 814884,
+   "sha256": "0e9e4676862461fdf767467cb00ecaa9be69602b15f903ab9c0ee4687eb46172"
+  },
+  {
+   "i": 112,
+   "file": "seg112.mp4",
+   "url": "/_blob/2f6615eae13d5b8db99acaee222d0d45",
+   "id": "2f6615eae13d5b8db99acaee222d0d45",
+   "start": 672.875,
+   "dur": 6.0,
+   "size": 853632,
+   "sha256": "57616820fabeac3e90685dd964f5bab9fba400bf776dbac29ba3726c13029736"
+  },
+  {
+   "i": 113,
+   "file": "seg113.mp4",
+   "url": "/_blob/186060d9afa1a4b91737757da4a0b8ff",
+   "id": "186060d9afa1a4b91737757da4a0b8ff",
+   "start": 678.875,
+   "dur": 5.666667,
+   "size": 1425797,
+   "sha256": "78f32ec0371533c28b4d6097c1dccb6040ed8afa32f4af4d94117ce5010d8eee"
+  },
+  {
+   "i": 114,
+   "file": "seg114.mp4",
+   "url": "/_blob/e7e88bc79ad628f981b5b27fca1441d3",
+   "id": "e7e88bc79ad628f981b5b27fca1441d3",
+   "start": 684.541667,
+   "dur": 6.0,
+   "size": 2024277,
+   "sha256": "7f945e560e4196b85fbfa2f0e96ca3149138829ac7ab738cb431e1c92b821560"
+  },
+  {
+   "i": 115,
+   "file": "seg115.mp4",
+   "url": "/_blob/718ee6bf2792c023b31bfb81a9be0fe3",
+   "id": "718ee6bf2792c023b31bfb81a9be0fe3",
+   "start": 690.541667,
+   "dur": 6.0,
+   "size": 1454101,
+   "sha256": "9b4edee0a57153483a4409ec61ed5dbb82cf51d5b693a9be7ddcf0f35bec0fce"
+  },
+  {
+   "i": 116,
+   "file": "seg116.mp4",
+   "url": "/_blob/75b60806ae5ec276ef2ff960fd1637e0",
+   "id": "75b60806ae5ec276ef2ff960fd1637e0",
+   "start": 696.541667,
+   "dur": 6.0,
+   "size": 1177184,
+   "sha256": "27371380915cd2cd1894ae826dcbced676c97b774e529fb917bd9af2efc86bba"
+  },
+  {
+   "i": 117,
+   "file": "seg117.mp4",
+   "url": "/_blob/b9583f17b4c67dbe4926ff9d65cb86bf",
+   "id": "b9583f17b4c67dbe4926ff9d65cb86bf",
+   "start": 702.541667,
+   "dur": 6.0,
+   "size": 1769926,
+   "sha256": "34bfed47fea3b981478dfa86cc7d2f5a2b052f1546b569ba82851199221e763b"
+  },
+  {
+   "i": 118,
+   "file": "seg118.mp4",
+   "url": "/_blob/3ab77d8643df9309d315218c97914fc7",
+   "id": "3ab77d8643df9309d315218c97914fc7",
+   "start": 708.541667,
+   "dur": 6.0,
+   "size": 1951063,
+   "sha256": "be1cac9a6edfaa5e158a0434b73ecfeea227563e0ed3124d565d30ac2c27b882"
+  },
+  {
+   "i": 119,
+   "file": "seg119.mp4",
+   "url": "/_blob/8068315db9fb399561b0fdbb2892af89",
+   "id": "8068315db9fb399561b0fdbb2892af89",
+   "start": 714.541667,
+   "dur": 6.0,
+   "size": 975713,
+   "sha256": "c3d160aa6e3129247a2895cb2829fc204baccdb05b55afc0efbfa4cc9dac22e8"
+  },
+  {
+   "i": 120,
+   "file": "seg120.mp4",
+   "url": "/_blob/5f5d9e681d26f80e9d3e3366e0fef525",
+   "id": "5f5d9e681d26f80e9d3e3366e0fef525",
+   "start": 720.541667,
+   "dur": 6.0,
+   "size": 1367561,
+   "sha256": "556705c29a3a32dd0864ba8888f4994cc62502f7cc37966fa17c3c1da5d40258"
+  },
+  {
+   "i": 121,
+   "file": "seg121.mp4",
+   "url": "/_blob/e6fc57b54275dcca506ab468656a820c",
+   "id": "e6fc57b54275dcca506ab468656a820c",
+   "start": 726.541667,
+   "dur": 6.0,
+   "size": 1871295,
+   "sha256": "e0a4c0174ea5638854fa26910f16d73c226c40d83f0f1a6a8a2a1812bbacbc0e"
+  },
+  {
+   "i": 122,
+   "file": "seg122.mp4",
+   "url": "/_blob/beda46237a7a46f370ab9115cfc31037",
+   "id": "beda46237a7a46f370ab9115cfc31037",
+   "start": 732.541667,
+   "dur": 6.0,
+   "size": 1021421,
+   "sha256": "a0a2027860932a70758ad470b35f66fc19054e313d5313a38f80e6a2630b9e42"
+  },
+  {
+   "i": 123,
+   "file": "seg123.mp4",
+   "url": "/_blob/34d06039b27d929104878ec52991d7d0",
+   "id": "34d06039b27d929104878ec52991d7d0",
+   "start": 738.541667,
+   "dur": 6.0,
+   "size": 1158956,
+   "sha256": "bbafb468b9fc540d615186941756e9a88541fb0af4c613432aeae9a6cb0255d9"
+  },
+  {
+   "i": 124,
+   "file": "seg124.mp4",
+   "url": "/_blob/545c85d04d666de9eca944af85ec2322",
+   "id": "545c85d04d666de9eca944af85ec2322",
+   "start": 744.541667,
+   "dur": 6.0,
+   "size": 1443534,
+   "sha256": "0d5b8061230184c802ee764675c044ea19ac39428ce3571bdca1a848edf8f75c"
+  },
+  {
+   "i": 125,
+   "file": "seg125.mp4",
+   "url": "/_blob/9d00de371d4357f86e5f5dca253a6064",
+   "id": "9d00de371d4357f86e5f5dca253a6064",
+   "start": 750.541667,
+   "dur": 6.0,
+   "size": 1868585,
+   "sha256": "08221db749cbdca098ec081f4704e4eb86371c57dfb021c2967e278845a219d8"
+  },
+  {
+   "i": 126,
+   "file": "seg126.mp4",
+   "url": "/_blob/79d336964dec8c6a7b7b38e546785eb7",
+   "id": "79d336964dec8c6a7b7b38e546785eb7",
+   "start": 756.541667,
+   "dur": 6.0,
+   "size": 1379005,
+   "sha256": "464b57cb9e2ea21460376d6626446cec0223fca1f57d3cbbd9e6d5e7147b29d3"
+  },
+  {
+   "i": 127,
+   "file": "seg127.mp4",
+   "url": "/_blob/53c8eebb069c126b70a11d8e896f6895",
+   "id": "53c8eebb069c126b70a11d8e896f6895",
+   "start": 762.541667,
+   "dur": 6.0,
+   "size": 1602808,
+   "sha256": "50dc5b65a15ee566cfac5b5f274035df81df4c995e1cec5153fdab4ae8e256f4"
+  },
+  {
+   "i": 128,
+   "file": "seg128.mp4",
+   "url": "/_blob/aab923429e49ca415e63e40ad25cb522",
+   "id": "aab923429e49ca415e63e40ad25cb522",
+   "start": 768.541667,
+   "dur": 6.0,
+   "size": 2017554,
+   "sha256": "e59b258ee96bd412f3708b7462e66ed83bf37b8b939fc50cff9aa266ea39bd2b"
+  },
+  {
+   "i": 129,
+   "file": "seg129.mp4",
+   "url": "/_blob/76173c8cbd00bd2d555a2f1d8f7a19ea",
+   "id": "76173c8cbd00bd2d555a2f1d8f7a19ea",
+   "start": 774.541667,
+   "dur": 6.0,
+   "size": 1451793,
+   "sha256": "03f9e4c560aa5b7e1fd5b8682160929a10dd7265550f963d8724ecdf69f94fc2"
+  },
+  {
+   "i": 130,
+   "file": "seg130.mp4",
+   "url": "/_blob/c9936724faaf46442034604980e4e8f3",
+   "id": "c9936724faaf46442034604980e4e8f3",
+   "start": 780.541667,
+   "dur": 6.0,
+   "size": 1741945,
+   "sha256": "50732e2614c1df0dc2ae3a1f57d26efe9aeb53e162fea2404f7de043f29b3d5a"
+  },
+  {
+   "i": 131,
+   "file": "seg131.mp4",
+   "url": "/_blob/c6f6008bc93f58d257eb1e30d94e8c98",
+   "id": "c6f6008bc93f58d257eb1e30d94e8c98",
+   "start": 786.541667,
+   "dur": 6.0,
+   "size": 1668628,
+   "sha256": "a3447f9ee89a60a189c51cdc346b577c7a76bad720b13d01d469e2a1d51e7c27"
+  },
+  {
+   "i": 132,
+   "file": "seg132.mp4",
+   "url": "/_blob/78b6ffb005b29b31cd11bbd28906f58f",
+   "id": "78b6ffb005b29b31cd11bbd28906f58f",
+   "start": 792.541667,
+   "dur": 6.0,
+   "size": 2512670,
+   "sha256": "878e39761e1442ed5d9f724ace76b55985d1caa1627723b36d9f33cbcac677f2"
+  },
+  {
+   "i": 133,
+   "file": "seg133.mp4",
+   "url": "/_blob/47736b9c034a534d5b894493b78cd5ce",
+   "id": "47736b9c034a534d5b894493b78cd5ce",
+   "start": 798.541667,
+   "dur": 6.0,
+   "size": 2883082,
+   "sha256": "71db11e3909f4de147f4a1c61214ae76aa24d0a2d77a9af18c5dde0ebeef42c7"
+  },
+  {
+   "i": 134,
+   "file": "seg134.mp4",
+   "url": "/_blob/1355ff071e35f2ec2e0ec208fd5f3576",
+   "id": "1355ff071e35f2ec2e0ec208fd5f3576",
+   "start": 804.541667,
+   "dur": 6.0,
+   "size": 3030476,
+   "sha256": "f49820453df9f3d8931d34ced73434f8dd0780fee171287c95f951297a40a6fe"
+  },
+  {
+   "i": 135,
+   "file": "seg135.mp4",
+   "url": "/_blob/a75a36bd1004eaeaca9c976b6ed883c2",
+   "id": "a75a36bd1004eaeaca9c976b6ed883c2",
+   "start": 810.541667,
+   "dur": 6.0,
+   "size": 2995116,
+   "sha256": "d837b1eafd2ce1123240d80629f570bb60c3e1c23a5ebe2b7c1ae8d03139fb06"
+  },
+  {
+   "i": 136,
+   "file": "seg136.mp4",
+   "url": "/_blob/69859f8ed1f72ab24a516fad4005b6e6",
+   "id": "69859f8ed1f72ab24a516fad4005b6e6",
+   "start": 816.541667,
+   "dur": 6.0,
+   "size": 3314433,
+   "sha256": "7b91f7f00db552bd5b6dc559188ce11f7e59dc2751ebe5b24cbc31de4b569bba"
+  },
+  {
+   "i": 137,
+   "file": "seg137.mp4",
+   "url": "/_blob/705df274b25cdd7c897a8225256274e7",
+   "id": "705df274b25cdd7c897a8225256274e7",
+   "start": 822.541667,
+   "dur": 6.0,
+   "size": 3272117,
+   "sha256": "d1a49f515d5eb29339dc06b3eaeedd0b17891487e93b364cd3c6930f3063bd70"
+  },
+  {
+   "i": 138,
+   "file": "seg138.mp4",
+   "url": "/_blob/9a4a5c2c88711fe54d633c4fd932e774",
+   "id": "9a4a5c2c88711fe54d633c4fd932e774",
+   "start": 828.541667,
+   "dur": 6.0,
+   "size": 4151021,
+   "sha256": "e7909175ae95c8d4e371bf6472770f9e416446c1c22b19d2d93feabb6b878d08"
+  },
+  {
+   "i": 139,
+   "file": "seg139.mp4",
+   "url": "/_blob/a739e61656d8e68eb3e410aca8f43d94",
+   "id": "a739e61656d8e68eb3e410aca8f43d94",
+   "start": 834.541667,
+   "dur": 6.0,
+   "size": 3456633,
+   "sha256": "7743e3ab5cf278b519afbdbe832ea76ec713eb09f7f5adbac853068672650a54"
+  },
+  {
+   "i": 140,
+   "file": "seg140.mp4",
+   "url": "/_blob/3f1d9299beb6d56ddba76832739605ed",
+   "id": "3f1d9299beb6d56ddba76832739605ed",
+   "start": 840.541667,
+   "dur": 6.0,
+   "size": 2686852,
+   "sha256": "76656dcf99aa074a7b91b042c25e4967517b26a9dc1b97cd1a8094d94fce3fe2"
+  },
+  {
+   "i": 141,
+   "file": "seg141.mp4",
+   "url": "/_blob/e4a2bd5c1f60b739320c98773e9f4b5c",
+   "id": "e4a2bd5c1f60b739320c98773e9f4b5c",
+   "start": 846.541667,
+   "dur": 6.0,
+   "size": 2574981,
+   "sha256": "d1eaadde8c4ba54d8cc3bfbfba748e84e9bc47bb1056f8301dd58b56a9e4679e"
+  },
+  {
+   "i": 142,
+   "file": "seg142.mp4",
+   "url": "/_blob/124dd8b4c7950b4991983a683397e97f",
+   "id": "124dd8b4c7950b4991983a683397e97f",
+   "start": 852.541667,
+   "dur": 6.0,
+   "size": 2523069,
+   "sha256": "2f3d1433738868fe6bb8ccac292a37c0977e982114fd24c43bd4facd320176bb"
+  },
+  {
+   "i": 143,
+   "file": "seg143.mp4",
+   "url": "/_blob/2b34c039925c09ec4e298a11a539f0bf",
+   "id": "2b34c039925c09ec4e298a11a539f0bf",
+   "start": 858.541667,
+   "dur": 6.0,
+   "size": 2157052,
+   "sha256": "82d3e23ab191f7a9676ba96ddcb928c67a3f1958e617ca927eeb71699d9cf0e0"
+  },
+  {
+   "i": 144,
+   "file": "seg144.mp4",
+   "url": "/_blob/b4aca6e48650d41d66c79f6c333022f4",
+   "id": "b4aca6e48650d41d66c79f6c333022f4",
+   "start": 864.541667,
+   "dur": 6.0,
+   "size": 3212510,
+   "sha256": "aba6bc1a94901b148862c481e2f66c747c92bb7821544c871183a886f0d3989b"
+  },
+  {
+   "i": 145,
+   "file": "seg145.mp4",
+   "url": "/_blob/80a7a52801fd93508a552e62a1517b38",
+   "id": "80a7a52801fd93508a552e62a1517b38",
+   "start": 870.541667,
+   "dur": 6.0,
+   "size": 6255003,
+   "sha256": "b2fafa9c791d95e6389e63d0125fe5f0955dfc6580cd1e9a667dbea0d617cae8"
+  },
+  {
+   "i": 146,
+   "file": "seg146.mp4",
+   "url": "/_blob/b5969dfd8f6d2b06b68a499289312601",
+   "id": "b5969dfd8f6d2b06b68a499289312601",
+   "start": 876.541667,
+   "dur": 6.0,
+   "size": 1661993,
+   "sha256": "7439560f7c68720b68317cce10634bdfa28c7c54683c2330ae8a17d6e4591564"
+  },
+  {
+   "i": 147,
+   "file": "seg147.mp4",
+   "url": "/_blob/88befa35d5bf8c93d1152292f62890a8",
+   "id": "88befa35d5bf8c93d1152292f62890a8",
+   "start": 882.541667,
+   "dur": 6.0,
+   "size": 1120654,
+   "sha256": "29025daaa8754db5bdd2ff71325e6859fdd985f62933fd0c7ff0ef1bdbe6f215"
+  },
+  {
+   "i": 148,
+   "file": "seg148.mp4",
+   "url": "/_blob/3c4de6cb6d593a74805fe51def0953f0",
+   "id": "3c4de6cb6d593a74805fe51def0953f0",
+   "start": 888.541667,
+   "dur": 6.0,
+   "size": 1621221,
+   "sha256": "23d8947bc1046146eb08f6bdd86899fbd7f295a6dc09c0ef1ab9422ffd84efd9"
+  },
+  {
+   "i": 149,
+   "file": "seg149.mp4",
+   "url": "/_blob/364d241629d8fe7cf13bfd2a954881dc",
+   "id": "364d241629d8fe7cf13bfd2a954881dc",
+   "start": 894.541667,
+   "dur": 6.0,
+   "size": 1938303,
+   "sha256": "5820884df8a49e6a48bbb1797fdcff9c83c3b1d9e80093b86bec6832b5cc4b1f"
+  },
+  {
+   "i": 150,
+   "file": "seg150.mp4",
+   "url": "/_blob/2e219ea592003232218f12c1e16e6edd",
+   "id": "2e219ea592003232218f12c1e16e6edd",
+   "start": 900.541667,
+   "dur": 6.0,
+   "size": 2126277,
+   "sha256": "37491d8c747a8d20924e1f25e2cb3c56dd869534672644a72e97940fb49969a1"
+  },
+  {
+   "i": 151,
+   "file": "seg151.mp4",
+   "url": "/_blob/167e7d8383282050140e2ecd691c20ae",
+   "id": "167e7d8383282050140e2ecd691c20ae",
+   "start": 906.541667,
+   "dur": 6.0,
+   "size": 2427558,
+   "sha256": "5d7e28209c63586ffa6eb1da1e374a2cbd84a634a1f640a0f24f020bdc2ba058"
+  },
+  {
+   "i": 152,
+   "file": "seg152.mp4",
+   "url": "/_blob/bc77bacaa11bd18c7d575587189090e6",
+   "id": "bc77bacaa11bd18c7d575587189090e6",
+   "start": 912.541667,
+   "dur": 6.0,
+   "size": 1826239,
+   "sha256": "70a935ba8453bfe384468574e15cc63a85e79346d22b5b107d68c38775f51efe"
+  },
+  {
+   "i": 153,
+   "file": "seg153.mp4",
+   "url": "/_blob/12f844d22ff00ed87f47ccc6c7123ffa",
+   "id": "12f844d22ff00ed87f47ccc6c7123ffa",
+   "start": 918.541667,
+   "dur": 6.0,
+   "size": 2797224,
+   "sha256": "2076a9ed179b835f99de17e6c1ec079236f882c8fae28a9a620eab22ad5505d6"
+  },
+  {
+   "i": 154,
+   "file": "seg154.mp4",
+   "url": "/_blob/3878e1c6b8b9760471d33b89107bc32a",
+   "id": "3878e1c6b8b9760471d33b89107bc32a",
+   "start": 924.541667,
+   "dur": 6.0,
+   "size": 2822587,
+   "sha256": "ea03bf259e80d78e9596d0f9e60c72444a0419671bc63a4cd2a763c5ceb67f5d"
+  },
+  {
+   "i": 155,
+   "file": "seg155.mp4",
+   "url": "/_blob/9feedc4346f70322cec6763790de36f4",
+   "id": "9feedc4346f70322cec6763790de36f4",
+   "start": 930.541667,
+   "dur": 6.0,
+   "size": 3552903,
+   "sha256": "8ce26372a031da9720d76f2217c5c5ee70b90e5bc4fbdb834f46c439f98c20fd"
+  },
+  {
+   "i": 156,
+   "file": "seg156.mp4",
+   "url": "/_blob/70a80582109101540152b84d6531e35f",
+   "id": "70a80582109101540152b84d6531e35f",
+   "start": 936.541667,
+   "dur": 6.0,
+   "size": 3013142,
+   "sha256": "920e1cbf446b587069d3f26cda2237dd4494ba8b644aba589a25790e1cbaf784"
+  },
+  {
+   "i": 157,
+   "file": "seg157.mp4",
+   "url": "/_blob/2c5c8fd8dec47f553f9960cb95f0d9a4",
+   "id": "2c5c8fd8dec47f553f9960cb95f0d9a4",
+   "start": 942.541667,
+   "dur": 6.0,
+   "size": 2903802,
+   "sha256": "a62b1435dcd45808e2a80b7d0e5363e33cab0704cadf538f37fab925becafdbe"
+  },
+  {
+   "i": 158,
+   "file": "seg158.mp4",
+   "url": "/_blob/552ec2e8f357a3db21847ce9b99d3529",
+   "id": "552ec2e8f357a3db21847ce9b99d3529",
+   "start": 948.541667,
+   "dur": 6.0,
+   "size": 2437424,
+   "sha256": "2bf86857c91948335814855c74f11c1cac4297df14bbf5742cc6e08dda4e42cb"
+  },
+  {
+   "i": 159,
+   "file": "seg159.mp4",
+   "url": "/_blob/7ae851f4a5c5a5c2df7f539e10f7b270",
+   "id": "7ae851f4a5c5a5c2df7f539e10f7b270",
+   "start": 954.541667,
+   "dur": 6.0,
+   "size": 1918475,
+   "sha256": "5fa817c29da9a9f2b8a942175306fbf68c6bc055fe63274ed34a4007ec84263d"
+  },
+  {
+   "i": 160,
+   "file": "seg160.mp4",
+   "url": "/_blob/259e58e91c8ee9ffc4d214de5a8e8a93",
+   "id": "259e58e91c8ee9ffc4d214de5a8e8a93",
+   "start": 960.541667,
+   "dur": 6.0,
+   "size": 1976244,
+   "sha256": "e2e3f3184fe89730b520a9936dee5cd9974e489a2f4e3734c0385aa313debecb"
+  },
+  {
+   "i": 161,
+   "file": "seg161.mp4",
+   "url": "/_blob/de12411731a6e883fb2e42d2eca53869",
+   "id": "de12411731a6e883fb2e42d2eca53869",
+   "start": 966.541667,
+   "dur": 6.0,
+   "size": 1336795,
+   "sha256": "d5c6bfd3fc5aeb454b9da976b92aa05ee652f02f33e6f1b91c85dbcef947ef60"
+  },
+  {
+   "i": 162,
+   "file": "seg162.mp4",
+   "url": "/_blob/6d1973a8b4faa5a0fa4138adc757d82b",
+   "id": "6d1973a8b4faa5a0fa4138adc757d82b",
+   "start": 972.541667,
+   "dur": 6.0,
+   "size": 2252278,
+   "sha256": "d7ed47c703b99e21355af90f0df7d2c04974c9f1870fc56f8cad1cef75515678"
+  },
+  {
+   "i": 163,
+   "file": "seg163.mp4",
+   "url": "/_blob/7c2c5b9ff1a8c759d6a0b37a30e26577",
+   "id": "7c2c5b9ff1a8c759d6a0b37a30e26577",
+   "start": 978.541667,
+   "dur": 6.0,
+   "size": 2345059,
+   "sha256": "3d9a7e4f9a232ca86b24f32586991085b28b3a8f9a4cab7882477fb3ab5d6753"
+  },
+  {
+   "i": 164,
+   "file": "seg164.mp4",
+   "url": "/_blob/24701389a1513a93820b3cd3ea780e6d",
+   "id": "24701389a1513a93820b3cd3ea780e6d",
+   "start": 984.541667,
+   "dur": 6.0,
+   "size": 2231707,
+   "sha256": "5577b589043461ece84b5647f670387ea78bed632a8c00cf2318c3e7f70f7e46"
+  },
+  {
+   "i": 165,
+   "file": "seg165.mp4",
+   "url": "/_blob/6bbbfdb51e64ad0af2df93e01b29cff4",
+   "id": "6bbbfdb51e64ad0af2df93e01b29cff4",
+   "start": 990.541667,
+   "dur": 6.0,
+   "size": 2202361,
+   "sha256": "40d14d350c9b12508ab2c75eef8ff715ce1d0999512e02fea287b4a979225262"
+  },
+  {
+   "i": 166,
+   "file": "seg166.mp4",
+   "url": "/_blob/30f2c2160c94285b900197164b8a1b43",
+   "id": "30f2c2160c94285b900197164b8a1b43",
+   "start": 996.541667,
+   "dur": 6.0,
+   "size": 2242243,
+   "sha256": "ce83cd13f09cdd20b96158b5618962fefba495c6c1319235baf0aa59cd38254a"
+  },
+  {
+   "i": 167,
+   "file": "seg167.mp4",
+   "url": "/_blob/02ec2b1863aff252a8b1d6730c36ac38",
+   "id": "02ec2b1863aff252a8b1d6730c36ac38",
+   "start": 1002.541667,
+   "dur": 5.875,
+   "size": 1652013,
+   "sha256": "dcf4a4efa458263251b153741c42bba9ec18aecd9d3ec4767d16b7f6e9d61c09"
+  },
+  {
+   "i": 168,
+   "file": "seg168.mp4",
+   "url": "/_blob/a82ecdc931b90a56b181870fee0f3539",
+   "id": "a82ecdc931b90a56b181870fee0f3539",
+   "start": 1008.416667,
+   "dur": 6.0,
+   "size": 3013304,
+   "sha256": "3a1e93c3da46374333f01df5ad775501fbdf4cfaf7e42c4d6d6d7a54a6769133"
+  },
+  {
+   "i": 169,
+   "file": "seg169.mp4",
+   "url": "/_blob/481a4f4730f65ffa369f478bbecbd9d9",
+   "id": "481a4f4730f65ffa369f478bbecbd9d9",
+   "start": 1014.416667,
+   "dur": 6.0,
+   "size": 2112228,
+   "sha256": "01e5b1cba4cea6e1c78604fabf34d892b5a331af3d2965b7f4e9f7ddbb65dda6"
+  },
+  {
+   "i": 170,
+   "file": "seg170.mp4",
+   "url": "/_blob/5d70c637700f10c25b92b1d667e111a3",
+   "id": "5d70c637700f10c25b92b1d667e111a3",
+   "start": 1020.416667,
+   "dur": 6.0,
+   "size": 1024441,
+   "sha256": "db77d15128e051b6f754fd14e98beb0a70ea814e6df8de15b70cf950f6105496"
+  },
+  {
+   "i": 171,
+   "file": "seg171.mp4",
+   "url": "/_blob/4fc5032ba1144d143e2efa9ddf473864",
+   "id": "4fc5032ba1144d143e2efa9ddf473864",
+   "start": 1026.416667,
+   "dur": 6.0,
+   "size": 939896,
+   "sha256": "ddf74e8faaa9eb5cb3108aa541ed312f189aa80a6d3dcb25d99ca091fc7349fa"
+  },
+  {
+   "i": 172,
+   "file": "seg172.mp4",
+   "url": "/_blob/1672c8fbd4553084b09ebc05c7dad297",
+   "id": "1672c8fbd4553084b09ebc05c7dad297",
+   "start": 1032.416667,
+   "dur": 5.916667,
+   "size": 1097090,
+   "sha256": "aba113e517fd7823d8a65f7ed9b2d9f9c736d6d64f51bbe1df6445186c276c09"
+  },
+  {
+   "i": 173,
+   "file": "seg173.mp4",
+   "url": "/_blob/a9e9dc1758fa3d404afe6bdc159cc01c",
+   "id": "a9e9dc1758fa3d404afe6bdc159cc01c",
+   "start": 1038.333334,
+   "dur": 5.708333,
+   "size": 1015101,
+   "sha256": "ac0d795448588cdbfb72edb6645578f31f52f0e2e775bdb852cd3c12845ef3b1"
+  },
+  {
+   "i": 174,
+   "file": "seg174.mp4",
+   "url": "/_blob/d3774a0a2855631b95b93440fb4158af",
+   "id": "d3774a0a2855631b95b93440fb4158af",
+   "start": 1044.041667,
+   "dur": 6.0,
+   "size": 1238973,
+   "sha256": "d8238c7a218be03d19f2fa80633f0c7a37b0a8b550dcd5ecd0a9eea5754bcca4"
+  },
+  {
+   "i": 175,
+   "file": "seg175.mp4",
+   "url": "/_blob/6bafa8fadecfe4ccf86f64f89cf1cda1",
+   "id": "6bafa8fadecfe4ccf86f64f89cf1cda1",
+   "start": 1050.041667,
+   "dur": 6.0,
+   "size": 888632,
+   "sha256": "c3cee48eac506fa98037ad3cde08dc36aa129c2da87f83c68599f9cdc35e62ce"
+  },
+  {
+   "i": 176,
+   "file": "seg176.mp4",
+   "url": "/_blob/4f7b0451df09d565d4f66c3020e033e9",
+   "id": "4f7b0451df09d565d4f66c3020e033e9",
+   "start": 1056.041667,
+   "dur": 6.0,
+   "size": 1431699,
+   "sha256": "af73b4993552760ffc3acfbd586184c82f6d9c98e361e08f9dcf8edd0a5a9ded"
+  },
+  {
+   "i": 177,
+   "file": "seg177.mp4",
+   "url": "/_blob/72e33679947083f5cced9e087ee01502",
+   "id": "72e33679947083f5cced9e087ee01502",
+   "start": 1062.041667,
+   "dur": 7.291667,
+   "size": 1643542,
+   "sha256": "270e61770819d5fa7c0d0c2d0abd24a6c840dfc3cd6044725d32bbcb72b3e08c"
+  },
+  {
+   "i": 178,
+   "file": "seg178.mp4",
+   "url": "/_blob/6ac75b87b11c47f7bc25fbf3dc4a7659",
+   "id": "6ac75b87b11c47f7bc25fbf3dc4a7659",
+   "start": 1069.333334,
+   "dur": 6.0,
+   "size": 1229107,
+   "sha256": "d7735a85e439f5817fd2f2f4582ca8798d4f8e7b288a50e1078d9fea78a3f640"
+  },
+  {
+   "i": 179,
+   "file": "seg179.mp4",
+   "url": "/_blob/9b187b125a97ff1d720114b535dd5ae0",
+   "id": "9b187b125a97ff1d720114b535dd5ae0",
+   "start": 1075.333334,
+   "dur": 6.0,
+   "size": 1289332,
+   "sha256": "ca2df93e24f21c14979e2154940bd89b341555aec54aea0871da7f39bbda9f68"
+  },
+  {
+   "i": 180,
+   "file": "seg180.mp4",
+   "url": "/_blob/0bde43f71b3f88b8ea64cf43aaa187ce",
+   "id": "0bde43f71b3f88b8ea64cf43aaa187ce",
+   "start": 1081.333334,
+   "dur": 0.666667,
+   "size": 101795,
+   "sha256": "202725653e6ee1098876017a42cec2a9a90bb6fe5957197c5446973cd661faf0"
+  }
+ ],
+ "init": {
+  "url": "/_blob/250fecd0dc018e4d32bfb3ee8cf4231b",
+  "id": "250fecd0dc018e4d32bfb3ee8cf4231b",
+  "sha256": "f718281a3f72b548e0c2ccf643d802568a1b552e626e42fbc7e39af161b49e05"
+ },
+ "source": {
+  "filename": "final_r.mp4",
+  "sha256": "2982639574d8e6cff1a8e44e0a9a433e2e6051086da3eb29830f0405ce071694",
+  "size": 358081096,
+  "duration": 1082.0
+ },
+ "subs": [
+  {
+   "id": "01-01",
+   "t0": 0.5,
+   "t1": 7.35,
+   "text": "ある朝。まるロボは、遠くの町に住む友だちに、メッセージを送ることにしました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-02",
+   "t0": 8.25,
+   "t1": 12.71,
+   "text": "送るのは、ネジのスタンプ。まるロボの、お気に入りです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-03",
+   "t0": 13.31,
+   "t1": 16.01,
+   "text": "続けて、まるロボの写真も1枚。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-04",
+   "t0": 16.81,
+   "t1": 22.56,
+   "text": "スマホの画面の上を、ぴょん、ぴょん。送信のボタンへ……えいっ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-05",
+   "t0": 23.56,
+   "t1": 24.78,
+   "text": "……もう、届いたようです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-06",
+   "t0": 25.58,
+   "t1": 28.98,
+   "text": "相手が読んだという印まで、すぐに付きました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-01",
+   "t0": 29.98,
+   "t1": 36.31,
+   "text": "送信を押してから、相手に届くまで。かかる時間は、0.2秒ほどです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-02",
+   "t0": 37.14,
+   "t1": 40.21,
+   "text": "まばたき1回くらいの、ほんの一瞬ですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-03",
+   "t0": 40.81,
+   "t1": 44.2,
+   "text": "でも、友だちが住んでいるのは、遠くの町。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-04",
+   "t0": 44.8,
+   "t1": 49.19,
+   "text": "そんなに遠くまで、言葉は、いったいどこを通っているのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-05",
+   "t0": 49.99,
+   "t1": 54.6,
+   "text": "しかも、写真は、小さなかけらに分かれて運ばれます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-06",
+   "t0": 55.2,
+   "t1": 57.95,
+   "text": "その数、2,000個ほどになることも。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-07",
+   "t0": 58.85,
+   "t1": 63.16,
+   "text": "ばらばらに運ばれるのに、着いたときには元どおりの写真。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-08",
+   "t0": 63.76,
+   "t1": 66.05,
+   "text": "いったい、どうやって元にもどるのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-09",
+   "t0": 66.85,
+   "t1": 70.13,
+   "text": "答えは、ふだんは見えない所にあります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-01",
+   "t0": 71.13,
+   "t1": 73.59,
+   "text": "もしも、送ったメッセージに乗れたら？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-02",
+   "t0": 74.19,
+   "t1": 77.89,
+   "text": "まるロボと一緒に、0.2秒の旅に出てみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-03",
+   "t0": 78.79,
+   "t1": 82.19,
+   "text": "ここからは、時間を、うんとゆっくりにします。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-04",
+   "t0": 82.79,
+   "t1": 88.17,
+   "text": "右上の時計を見てください。いまは、0.000秒。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-05",
+   "t0": 88.77,
+   "t1": 92.61,
+   "text": "時計の数字は、0.2秒で届く場合の目安です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-06",
+   "t0": 93.41,
+   "t1": 96.76,
+   "text": "では、もう一度、送信……えいっ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-07",
+   "t0": 97.66,
+   "t1": 101.28,
+   "text": "まるロボの体が、ぐんぐん小さくなっていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-01",
+   "t0": 102.88,
+   "t1": 108.94,
+   "text": "ここは、スマホの中。まるロボは、部品よりも小さくなりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-02",
+   "t0": 109.84,
+   "t1": 115.63,
+   "text": "見てください。ネジのスタンプが、光る粒の列に、ほどけていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-03",
+   "t0": 116.83,
+   "t1": 119.39,
+   "text": "いったい、何が起きているのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-04",
+   "t0": 119.99,
+   "t1": 125.53,
+   "text": "じつは、スマホの中で計算する部品は、数字しか扱えません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-05",
+   "t0": 126.13,
+   "t1": 130.04,
+   "text": "そこで、文字も絵も、まず数字に置きかえるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-06",
+   "t0": 130.94,
+   "t1": 137.69,
+   "text": "例えば、文字の「あ」。「あ」には、12354という番号が決まっています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-07",
+   "t0": 138.29,
+   "t1": 144.45,
+   "text": "「い」は、12356。文字の1つ1つに、番号があるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-08",
+   "t0": 145.55,
+   "t1": 149.73,
+   "text": "では、絵は？　絵は、とても細かい点に分けます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-09",
+   "t0": 150.88,
+   "t1": 155.61,
+   "text": "そして、1つ1つの点の色を、数字で表しているのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-10",
+   "t0": 156.51,
+   "t1": 164.11,
+   "text": "この光る粒の1つ1つが、その数字。スタンプは、数字の長い列になりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-11",
+   "t0": 164.71,
+   "t1": 169.72,
+   "text": "数字にしておけば、電波にも光にも変えて、遠くまで運べます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-12",
+   "t0": 170.32,
+   "t1": 175.12,
+   "text": "つまり、メッセージは、数字の並びになって旅をするのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-01",
+   "t0": 176.02,
+   "t1": 180.35,
+   "text": "でも、この数字の列を、そのまま流すわけではありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-02",
+   "t0": 181.25,
+   "t1": 187.09,
+   "text": "見てください。数字の列が、小さな箱に、すっと入りました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-03",
+   "t0": 188.69,
+   "t1": 191.99,
+   "text": "これが、メッセージを運ぶ「包み」です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-04",
+   "t0": 192.59,
+   "t1": 194.85,
+   "text": "実際には、パケットと呼ばれています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-05",
+   "t0": 195.45,
+   "t1": 198.9,
+   "text": "では、なぜ、わざわざ包みに入れるのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-06",
+   "t0": 199.9,
+   "t1": 204.32,
+   "text": "その答えは、包みの外に付いた、この札にあります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-01",
+   "t0": 205.22,
+   "t1": 208.83,
+   "text": "包みの外の札を、1枚ずつ見てみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-02",
+   "t0": 209.63,
+   "t1": 215.51,
+   "text": "1枚目は、あて先。この包みを、どこへ届けるかです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-03",
+   "t0": 216.11,
+   "t1": 220.15,
+   "text": "手紙の封筒の表に書く、住所のようなものですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-04",
+   "t0": 220.75,
+   "t1": 225.85,
+   "text": "ただし、ここに書いてあるのは、友だちのスマホではありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-05",
+   "t0": 226.45,
+   "t1": 230.46,
+   "text": "まず向かうのは、遠くの大きな建物です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-06",
+   "t0": 231.26,
+   "t1": 235.57,
+   "text": "2枚目は、送り主。だれが送ったか、です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-07",
+   "t0": 236.17,
+   "t1": 239.08,
+   "text": "封筒のうらに書く、自分の住所と同じ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-08",
+   "t0": 239.68,
+   "t1": 244.27,
+   "text": "届かなかったときの知らせは、この札を見て、送り主に返されます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-09",
+   "t0": 245.07,
+   "t1": 252.14,
+   "text": "そして3枚目は、番号。この包みが、何番目の包みかを書いておきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-10",
+   "t0": 252.74,
+   "t1": 254.68,
+   "text": "なぜ、番号まで付けるのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-11",
+   "t0": 255.28,
+   "t1": 261.19,
+   "text": "この番号は、旅の最後で、とても大事な役目をします。覚えておいてくださいね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-12",
+   "t0": 261.99,
+   "t1": 269.73,
+   "text": "このように札を付けておけば、途中の機械も、包みをどこへ送ればよいか分かるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-01",
+   "t0": 270.63,
+   "t1": 275.72,
+   "text": "ところで、1つの包みには、どれくらい入るのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-02",
+   "t0": 276.32,
+   "t1": 280.49,
+   "text": "日本語の文字なら、およそ480文字ほど。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-03",
+   "t0": 281.09,
+   "t1": 284.98,
+   "text": "原稿用紙なら、1枚とちょっとくらいの量です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-04",
+   "t0": 285.58,
+   "t1": 290.72,
+   "text": "ネジのスタンプは小さいので、1つの包みに、すっぽり入りました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-05",
+   "t0": 291.62,
+   "t1": 295.63,
+   "text": "まるロボも、この包みに、ぎゅっとしがみつきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-01",
+   "t0": 296.63,
+   "t1": 298.24,
+   "text": "では、出発です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-02",
+   "t0": 299.14,
+   "t1": 303.41,
+   "text": "包みは、スマホのアンテナから、電波になって飛び出しました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-03",
+   "t0": 305.01,
+   "t1": 310.4,
+   "text": "町の上の空へ。まるロボ、わくわくしているようです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-04",
+   "t0": 311.0,
+   "t1": 313.29,
+   "text": "さあ、空の長い旅が……",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-05",
+   "t0": 314.09,
+   "t1": 314.37,
+   "text": "……あれ？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-06",
+   "t0": 315.27,
+   "t1": 317.72,
+   "text": "もう、近くのアンテナに着いてしまいました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-07",
+   "t0": 318.32,
+   "t1": 322.73,
+   "text": "スマホから、近くのアンテナまでは、数百mから数kmほど。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-08",
+   "t0": 323.33,
+   "t1": 326.22,
+   "text": "時計は、まだ0.03秒です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-09",
+   "t0": 327.12,
+   "t1": 329.91,
+   "text": "まるロボ、拍子ぬけして、ころん。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-10",
+   "t0": 331.11,
+   "t1": 336.0,
+   "text": "空の旅は、もう終わり？　では、この先はどこへ？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-01",
+   "t0": 336.9,
+   "t1": 341.22,
+   "text": "包みは、アンテナの柱の中を、すとんと下りていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-02",
+   "t0": 341.82,
+   "t1": 344.46,
+   "text": "柱の根元から、さらに下へ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-03",
+   "t0": 345.06,
+   "t1": 348.54,
+   "text": "地面の下には、細い管の束が通っていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-04",
+   "t0": 349.14,
+   "t1": 352.63,
+   "text": "その中の1本に、ぐっと寄ってみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-05",
+   "t0": 353.23,
+   "t1": 355.62,
+   "text": "とても細い、ガラスの線です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-06",
+   "t0": 356.22,
+   "t1": 362.2,
+   "text": "といっても細さが分かりにくいので、髪の毛を1本、横に並べてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-07",
+   "t0": 362.8,
+   "t1": 365.45,
+   "text": "……ほとんど同じくらいの細さです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-08",
+   "t0": 366.05,
+   "t1": 372.05,
+   "text": "これが、光の線。実際には、光ファイバーと呼ばれています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-09",
+   "t0": 372.65,
+   "t1": 376.34,
+   "text": "でも、なぜ電波のまま、空を飛んでいかないのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-10",
+   "t0": 376.94,
+   "t1": 383.37,
+   "text": "例えば、家のWi-Fi。箱から遠い部屋ほど、つながりにくくなりますよね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-11",
+   "t0": 383.97,
+   "t1": 387.74,
+   "text": "このように、電波は、遠くへ行くほど弱くなります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-12",
+   "t0": 388.34,
+   "t1": 393.49,
+   "text": "そのため、たくさんの包みを、まとめて遠くへ運ぶのは得意ではありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-13",
+   "t0": 394.09,
+   "t1": 401.36,
+   "text": "そこで、光の線の出番です。1本でとてもたくさんの包みを、遠くまで運べます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-14",
+   "t0": 401.96,
+   "t1": 405.86,
+   "text": "スマホは、電波でつながっている。そう思いがちですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-15",
+   "t0": 406.46,
+   "t1": 414.34,
+   "text": "でも、電波で飛ぶのは最初の少しだけ。旅のほとんどは、地面の下の光の線なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-01",
+   "t0": 415.24,
+   "t1": 419.1,
+   "text": "包みは、光になって、ガラスの中へ飛びこみました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-02",
+   "t0": 419.7,
+   "t1": 424.84,
+   "text": "見てください。光が、ガラスの壁ではね返りながら、進んでいきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-03",
+   "t0": 425.44,
+   "t1": 430.66,
+   "text": "右へ、左へ。まるロボ、目が回ってしまったようです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-04",
+   "t0": 431.26,
+   "t1": 433.97,
+   "text": "どうして、光は外へ逃げないのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-05",
+   "t0": 434.57,
+   "t1": 441.03,
+   "text": "光の線のガラスは、光が壁に当たると、内側へはね返るように作られています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-06",
+   "t0": 441.63,
+   "t1": 446.64,
+   "text": "だから線が曲がっていても、光は外へもれずに、中を進めるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-07",
+   "t0": 447.24,
+   "t1": 450.37,
+   "text": "では、どれくらいの速さで進むのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-08",
+   "t0": 450.97,
+   "t1": 455.66,
+   "text": "光の線の中の速さは、1秒に、およそ20万km。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-09",
+   "t0": 456.26,
+   "t1": 459.75,
+   "text": "地球を、1秒で5周するほどの速さです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-10",
+   "t0": 460.35,
+   "t1": 464.9,
+   "text": "じつは、これでも、空気の中の光より少し遅いのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-11",
+   "t0": 465.5,
+   "t1": 468.19,
+   "text": "それでも、とてつもない速さですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-01",
+   "t0": 469.09,
+   "t1": 472.1,
+   "text": "やがて、大きな建物が見えてきました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-02",
+   "t0": 472.7,
+   "t1": 478.01,
+   "text": "たくさんのアンテナからの線を、まとめている、携帯の会社の建物です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-03",
+   "t0": 478.61,
+   "t1": 482.59,
+   "text": "包みは、その中を、すうっと通りぬけていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-04",
+   "t0": 483.19,
+   "t1": 485.45,
+   "text": "ここまでの旅を、まとめてみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-05",
+   "t0": 486.05,
+   "t1": 489.71,
+   "text": "スマホから、電波で、近くのアンテナへ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-06",
+   "t0": 490.31,
+   "t1": 494.95,
+   "text": "アンテナから光の線で、携帯の会社の建物へ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-07",
+   "t0": 495.55,
+   "t1": 498.82,
+   "text": "ここまでで、0.045秒ほどです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-01",
+   "t0": 499.72,
+   "t1": 504.12,
+   "text": "その先で、光の線が、いくつにも分かれていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-02",
+   "t0": 504.72,
+   "t1": 508.32,
+   "text": "分かれ道ごとに、箱のような機械が待っています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-03",
+   "t0": 508.92,
+   "t1": 511.53,
+   "text": "この機械は、何をしているのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-04",
+   "t0": 512.13,
+   "t1": 519.58,
+   "text": "よく見ると、機械は包みの札だけを読んでいます。1枚目の、あて先の札です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-05",
+   "t0": 520.18,
+   "t1": 524.5,
+   "text": "道の分かれ目にある、行き先の看板のような役目ですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-06",
+   "t0": 525.1,
+   "t1": 528.5,
+   "text": "あて先を見て、「この包みは、こっちの道」。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-09",
+   "t0": 529.1,
+   "t1": 535.67,
+   "text": "この箱が、道案内の機械です。実際には、ルーターと呼ばれています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-10",
+   "t0": 536.27,
+   "t1": 540.69,
+   "text": "家でWi-Fiに使う箱も、じつは、この仲間なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-01",
+   "t0": 541.59,
+   "t1": 545.84,
+   "text": "まるロボが、機械の上の地図を、そっとのぞいてみました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-02",
+   "t0": 546.44,
+   "t1": 549.25,
+   "text": "友だちの町までの道が、描いてあるはず……",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-03",
+   "t0": 549.85,
+   "t1": 554.19,
+   "text": "……あれ？　地図には、となりの道しか描いてありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-04",
+   "t0": 554.79,
+   "t1": 561.25,
+   "text": "次の機械に着いたら、もう一度のぞいてみます。……やっぱり、となりの道だけ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-05",
+   "t0": 561.85,
+   "t1": 564.26,
+   "text": "その次の機械も、同じでした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-06",
+   "t0": 564.86,
+   "t1": 569.64,
+   "text": "じつは、全部の道を知っている機械は、1つもないのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-07",
+   "t0": 570.24,
+   "t1": 576.93,
+   "text": "それぞれの機械が知っているのは、「このあて先なら、次はとなりのあの機械」だけ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-08",
+   "t0": 577.53,
+   "t1": 584.13,
+   "text": "ちょうど、バケツリレーのように。となりへ、またそのとなりへと手わたしていくのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-09",
+   "t0": 584.73,
+   "t1": 592.19,
+   "text": "1台1台は、となりへ渡すだけ。それでも包みは、少しずつあて先に近づいていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-01",
+   "t0": 593.09,
+   "t1": 598.07,
+   "text": "おや？　次の機械の前に、何かが並んでいます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-02",
+   "t0": 598.67,
+   "t1": 603.27,
+   "text": "ほかの人たちが送った、たくさんの包みの行列でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-03",
+   "t0": 603.87,
+   "t1": 608.39,
+   "text": "機械は、包みを1つずつ、順番に送り出します。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-04",
+   "t0": 608.99,
+   "t1": 612.45,
+   "text": "だから、混んでいると、ここで待つことになるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-05",
+   "t0": 613.05,
+   "t1": 619.03,
+   "text": "まるロボ、じれったそうに足ぶみ。時計の数字だけが、進んでいきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-06",
+   "t0": 619.63,
+   "t1": 622.35,
+   "text": "ここで、ふしぎなことがありますね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-07",
+   "t0": 622.95,
+   "t1": 627.67,
+   "text": "光の線の中は、1秒に地球5周の速さでした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-08",
+   "t0": 628.27,
+   "t1": 634.25,
+   "text": "東京から大阪まで走っても、およそ0.0025秒しかかかりません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-09",
+   "t0": 634.85,
+   "t1": 639.8,
+   "text": "それなのに、メッセージの旅には、0.2秒ほどかかります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-10",
+   "t0": 640.4,
+   "t1": 643.75,
+   "text": "光の線の時間だけでは、ぜんぜん足りません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-11",
+   "t0": 644.35,
+   "t1": 648.33,
+   "text": "いったい、残りの時間は、どこで使われているのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-12",
+   "t0": 648.93,
+   "t1": 651.28,
+   "text": "旅の時間を、分けてみました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-13",
+   "t0": 651.88,
+   "t1": 655.28,
+   "text": "光の線を走る時間は、ほんの少し。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-14",
+   "t0": 655.88,
+   "t1": 664.21,
+   "text": "多いのは、電波のやりとりや、機械の前で待つ時間。そして機械の中で調べる時間です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-15",
+   "t0": 664.81,
+   "t1": 672.76,
+   "text": "電車にたとえると、走っている時間は短く、乗りかえで待つ時間が長い。そんな感じですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-16",
+   "t0": 673.36,
+   "t1": 681.65,
+   "text": "道そのものは、とても速い。時間がかかるのは、電波と機械を乗りかえる所だったのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-01",
+   "t0": 682.55,
+   "t1": 688.94,
+   "text": "光の線をいくつも乗りついで、包みは、ひときわ大きな建物に着きました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-02",
+   "t0": 689.54,
+   "t1": 693.96,
+   "text": "メッセージのアプリの会社の、コンピューターが並ぶ建物です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-03",
+   "t0": 694.56,
+   "t1": 702.43,
+   "text": "思い出してください。1枚目の、あて先の札。書いてあったのは、この建物でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-04",
+   "t0": 703.03,
+   "t1": 706.78,
+   "text": "なぜ、友だちのスマホへ、まっすぐ行かないのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-05",
+   "t0": 707.38,
+   "t1": 713.46,
+   "text": "ここでは、包みがだれあての物かを見て、相手あての箱に入れておくのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-06",
+   "t0": 714.06,
+   "t1": 720.44,
+   "text": "アプリの会社は、友だちのスマホへ知らせを届ける道を、ふだんから用意しています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-07",
+   "t0": 721.04,
+   "t1": 726.02,
+   "text": "そして、包みのあて先の札を、友だちのスマホに付けかえます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-08",
+   "t0": 726.62,
+   "t1": 732.18,
+   "text": "新しい札を付けて、包みは、友だちのスマホへ向けて送り出されました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-01",
+   "t0": 733.08,
+   "t1": 738.69,
+   "text": "ところで、地下鉄や山の中で、メッセージが届かないことはありませんか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-02",
+   "t0": 739.29,
+   "t1": 743.57,
+   "text": "そして、電波の届く所に出たとたん、まとめて届く。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-03",
+   "t0": 744.17,
+   "t1": 748.67,
+   "text": "じつは、そのあいだ、包みはこの箱の中で待っていたのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-04",
+   "t0": 749.27,
+   "t1": 753.04,
+   "text": "友だちのスマホがつながったら、そこで送り出されます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-05",
+   "t0": 753.64,
+   "t1": 757.92,
+   "text": "この建物が、届くまで包みをあずかってくれていたわけです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-01",
+   "t0": 758.82,
+   "t1": 763.42,
+   "text": "ところで、旅の途中には、たくさんの機械がありました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-02",
+   "t0": 764.02,
+   "t1": 769.23,
+   "text": "包みの中身は、だれかにのぞかれないのか。少し心配になりますね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-03",
+   "t0": 769.83,
+   "t1": 773.07,
+   "text": "まるロボが、包みの中をのぞきこんでみると……",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-04",
+   "t0": 773.67,
+   "t1": 775.03,
+   "text": "……中は、見えません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-05",
+   "t0": 775.63,
+   "t1": 780.13,
+   "text": "このように、包みの中身には、鍵がかかっていることが多いのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-06",
+   "t0": 780.73,
+   "t1": 783.68,
+   "text": "途中の機械が読むのは、外の札だけ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-07",
+   "t0": 784.28,
+   "t1": 787.99,
+   "text": "どこまで鍵をかけるかは、アプリによって、ちがいます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-01",
+   "t0": 788.89,
+   "t1": 793.66,
+   "text": "そのときです。うしろから、ゴゴゴ……という音が。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-02",
+   "t0": 794.26,
+   "t1": 798.87,
+   "text": "振り返ると、橙色の包みが、ずらりと追いかけてきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-03",
+   "t0": 799.47,
+   "t1": 802.98,
+   "text": "冒頭で、続けて送った、まるロボの写真です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-04",
+   "t0": 803.58,
+   "t1": 807.09,
+   "text": "でも、なぜ、こんなにたくさんの包みになったのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-05",
+   "t0": 807.69,
+   "t1": 814.96,
+   "text": "例えば、3メガの写真。日本語の文字にすると、およそ100万文字ぶんの大きさです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-06",
+   "t0": 815.56,
+   "t1": 820.09,
+   "text": "1つの包みに入るのは、480文字ほどでしたね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-07",
+   "t0": 820.69,
+   "t1": 825.36,
+   "text": "だから写真は、包みに入る大きさに、細かく分けて運ぶのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-08",
+   "t0": 825.96,
+   "t1": 828.37,
+   "text": "その数、およそ2,000個。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-09",
+   "t0": 828.97,
+   "t1": 833.39,
+   "text": "冒頭で言った、写真の「かけら」は、この包みのことでした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-10",
+   "t0": 833.99,
+   "t1": 837.76,
+   "text": "まるロボ、包みの波にのまれて、もみくちゃです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-01",
+   "t0": 838.66,
+   "t1": 844.57,
+   "text": "分かれ道に来ると、写真の包みの一部が、別の道へ進んでいきました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-02",
+   "t0": 845.17,
+   "t1": 848.55,
+   "text": "包みは、別々の道を通ることもあるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-03",
+   "t0": 849.15,
+   "t1": 854.23,
+   "text": "見てください。こちらの道は空いていて、あちらの道は混んでいます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-04",
+   "t0": 854.83,
+   "t1": 859.87,
+   "text": "空いた道の包みは先に、混んだ道の包みは、あとから着く。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-05",
+   "t0": 860.47,
+   "t1": 864.24,
+   "text": "つまり、着く順番が、入れかわることもあるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-06",
+   "t0": 864.84,
+   "t1": 869.05,
+   "text": "ばらばらになった写真は、ちゃんと元にもどるのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-01",
+   "t0": 869.95,
+   "t1": 872.46,
+   "text": "包みたちは、また光の線へ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-02",
+   "t0": 873.06,
+   "t1": 879.12,
+   "text": "友だちの町の、携帯の会社の建物を通って、友だちの近くのアンテナへ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-03",
+   "t0": 879.72,
+   "t1": 885.82,
+   "text": "携帯の会社は、友だちのスマホが、いまどのアンテナの近くにいるかを知っています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-04",
+   "t0": 886.42,
+   "t1": 891.89,
+   "text": "スマホは、電源が入っていれば、自分の場所をアンテナに知らせているからです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-05",
+   "t0": 892.49,
+   "t1": 895.72,
+   "text": "最後は、また電波に乗って、ひとっ飛び。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-06",
+   "t0": 896.32,
+   "t1": 902.87,
+   "text": "時計は、0.185秒。友だちのスマホに、到着です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-01",
+   "t0": 903.77,
+   "t1": 906.77,
+   "text": "スマホの中で、包みのふたが開きます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-02",
+   "t0": 907.37,
+   "t1": 910.24,
+   "text": "中から出てきたのは、数字の列。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-03",
+   "t0": 910.84,
+   "t1": 915.61,
+   "text": "その数字を、また絵にもどすと……ネジのスタンプになりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-04",
+   "t0": 916.21,
+   "t1": 923.29,
+   "text": "時計は0.200秒。スタンプの0.2秒の旅は、ここでゴールです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-01",
+   "t0": 924.19,
+   "t1": 931.74,
+   "text": "では、写真の包みは？　包みの数が多いぶん、全部そろうまでには少しかかります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-02",
+   "t0": 932.34,
+   "t1": 935.02,
+   "text": "着いた順番は、やっぱり、ばらばらです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-03",
+   "t0": 935.62,
+   "t1": 941.58,
+   "text": "ここで役に立つのが、3枚目の札。出発のときに付けた、番号です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-04",
+   "t0": 942.18,
+   "t1": 949.57,
+   "text": "見てください。番号を見て、1番・2番・3番と、順番に並べ直しています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-05",
+   "t0": 950.17,
+   "t1": 952.71,
+   "text": "番号は、このためだったのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-06",
+   "t0": 953.31,
+   "t1": 956.82,
+   "text": "……おや？　1か所だけ、すき間があいています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-07",
+   "t0": 957.42,
+   "t1": 963.87,
+   "text": "番号が1つ、とんでいる。包みが1つ、まだ届いていないようです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-08",
+   "t0": 964.47,
+   "t1": 966.17,
+   "text": "すると、どうするのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-09",
+   "t0": 966.77,
+   "t1": 973.13,
+   "text": "「この番号を、もう1回送って」。そんな知らせが、来た道へ送り返されました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-10",
+   "t0": 973.73,
+   "t1": 977.4,
+   "text": "少しおくれて、最後の1つが、到着。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-11",
+   "t0": 978.0,
+   "t1": 983.89,
+   "text": "おくれたといっても、時間にすれば0.03秒ほど。ほんの少しです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-12",
+   "t0": 984.49,
+   "t1": 989.79,
+   "text": "写真が、元どおりにそろいました。まるロボ、ほっとしたようです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-13",
+   "t0": 990.39,
+   "t1": 996.34,
+   "text": "冒頭のふしぎ、ばらばらの写真が元どおりになるわけは、この番号でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "23-01",
+   "t0": 997.24,
+   "t1": 1000.66,
+   "text": "まるロボが、画面の内側から、外を見上げると……",
+   "who": "ナレーション"
+  },
+  {
+   "id": "23-02",
+   "t0": 1001.26,
+   "t1": 1003.63,
+   "text": "友だちが、にっこり笑っていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "23-03",
+   "t0": 1004.23,
+   "t1": 1007.55,
+   "text": "お気に入りのスタンプを、喜んでもらえたようですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-01",
+   "t0": 1008.45,
+   "t1": 1012.24,
+   "text": "では、同じ旅を、本当の速さで見てみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-02",
+   "t0": 1012.84,
+   "t1": 1014.27,
+   "text": "送信を押して……",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-03",
+   "t0": 1014.87,
+   "t1": 1015.72,
+   "text": "……もう、届きました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-04",
+   "t0": 1016.32,
+   "t1": 1018.68,
+   "text": "カメラを、ずっと高く上げてみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-05",
+   "t0": 1019.28,
+   "t1": 1025.87,
+   "text": "まるロボの町から、地面の下の光の線を通って、アプリの会社の建物へ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-06",
+   "t0": 1026.47,
+   "t1": 1029.81,
+   "text": "そこから、また光の線で、友だちの町へ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "24-07",
+   "t0": 1030.41,
+   "t1": 1035.47,
+   "text": "ほんの一瞬のあいだに、こんなに長い道のりを旅していたのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-01",
+   "t0": 1036.37,
+   "t1": 1041.45,
+   "text": "メッセージは、なぜ一瞬で、遠くの友だちに届くのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-02",
+   "t0": 1042.05,
+   "t1": 1048.86,
+   "text": "それは、言葉を数字にして包みに入れ、光の速さの線で運んでいるからです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-03",
+   "t0": 1049.46,
+   "t1": 1055.93,
+   "text": "空を飛ぶのは、最初と最後の少しだけ。旅のほとんどは、地面の下でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-04",
+   "t0": 1056.53,
+   "t1": 1064.76,
+   "text": "道案内の機械は、だれも全部の道を知りません。それでも、となりへ渡していけば届きます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-05",
+   "t0": 1065.36,
+   "t1": 1070.01,
+   "text": "ばらばらに着いても、番号があれば、元どおりにもどせるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-06",
+   "t0": 1070.61,
+   "t1": 1073.9,
+   "text": "一瞬の裏には、長い旅があります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "25-07",
+   "t0": 1074.5,
+   "t1": 1080.53,
+   "text": "次にメッセージを送るときは、足もとの光の線を、思い出してみてください。",
+   "who": "ナレーション"
+  }
+ ],
+ "notes": "本番です。最初から最後まで、PC で細かく描いた絵（1920×1080）で組みました。中身（台詞・声・字幕・札・音）は承認ずみの v10 と同じで、変わったのは 3D の絵だけです。",
+ "based_on": "MARU-MESSAGE-v10"
+}
