@@ -847,6 +847,7 @@ def b_xray(cl):
                 return pts_[i].lerp(pts_[i + 1], max(0.0, min(1.0, (d_ - Ls_[i]) / max(1e-6, Ls_[i + 1] - Ls_[i]))))
     for k in range(16):
         o = sphere(am, (0, 0, 0), 0.09, seg=8)
+        vis(o, PL.T_X_AIR - 0.5, e("11-04") + 0.8)   # v2 の点検：11-08 で皮を消すと、光らない白い玉が出口の道に並んで見えた
         for j in range(0, 80):
             t = PL.T_X_AIR - 0.5 + j * 0.1; u = ((t - PL.T_X_AIR) * 0.45 + k / 16.0) % 1.0
             key(o, "location", t, tuple(along_o(u) + Vector((0.25 * u * math.sin(k * 2.1), 0, 0))), "LINEAR")
@@ -855,8 +856,21 @@ def b_xray(cl):
     px8 = poo((0, 0, 0), 3.2, "poo_x8"); poo_vis(px8, s("11-08") - 0.3, e("11-08") + 0.8)
     rt_ = ROUTE8(y); at_route = route8; T_d = e("11-08") + 0.2
     # 確認役（11-08）：ウンチとまるロボが青緑の線の前のもやの中を動き、管の「中」を進むように見えなかった → その文の間だけ、道に太い透けた管をかぶせる
-    sm_ = alpha_mat("route8_sleeve", "#8FE3DA", 0.22, emit=0.15)
+    sm_ = alpha_mat("route8_sleeve", "#8FE3DA", 0.12)   # v2 の点検：0.22＋光で、白いもやになった → 薄く・光なし
+    # v2 の点検（11-08）：カメラが機体の皮（半径 2 m）の外で、白い皮と窓ごしに見て、もやで何も見えなかった
+    #   → その文の間だけ、皮と窓を消し・トイレの箱を薄くする（便器・管・タンク・床は残す）
+    for nm_, a0_, a1_ in (("x_skin", 0.42, 0.0), ("x_win", 0.7, 0.0), ("x_lav", 0.55, 0.12)):
+        m_ = bpy.data.materials.get(nm_)
+        if m_: alpha_set(m_, s("11-08") - 0.40, a0_); alpha_set(m_, s("11-08") - 0.31, a1_); alpha_set(m_, e("11-08") + 0.8, a1_); alpha_set(m_, e("11-08") + 1.0, a0_)
     for o in line_tube("route8_sleeve", [tuple(p_ + Vector((0, 0.25, -0.1))) for p_ in rt_], sm_, r=0.42): vis(o, s("11-08") - 0.3, e("11-08") + 0.8); o["hollow"] = 1
+    # v2 の点検：管の中をカメラが追うと、まわりが一色で、進んでいるのが分からなかった → 透けた管に 0.7 m ごとの輪（流れていく目印）
+    rm_ = alpha_mat("route8_ring", "#BFF3EC", 0.3, emit=0.3)   # 試しの絵：0.55・太さ 0.018 では、輪がまるロボを横切って目立った → 細く薄く
+    for i_ in range(len(rt_) - 1):
+        a_, b_ = rt_[i_] + Vector((0, 0.25, -0.1)), rt_[i_ + 1] + Vector((0, 0.25, -0.1)); d_ = b_ - a_
+        for j_ in range(1, max(1, int(d_.length / 0.7)) + 1):
+            o = add(bpy.ops.mesh.primitive_torus_add, rm_, tuple(a_.lerp(b_, j_ / (int(d_.length / 0.7) + 1))), major_radius=0.42, minor_radius=0.008)
+            o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d_.normalized()); o["hollow"] = 1
+            vis(o, s("11-08") - 0.3, e("11-08") + 0.8)
     fl_m = bpy.data.materials.get("x_floor")
     if fl_m: alpha_set(fl_m, s("11-08") - 0.4, 0.35); alpha_set(fl_m, s("11-08") - 0.2, 0.08); alpha_set(fl_m, e("11-08") + 0.8, 0.08); alpha_set(fl_m, e("11-08") + 1.0, 0.35)
     M8 = MaruR(tuple(rt_[0]), face=0.0, s=0.42); track("maru8", M8.body, 0.06)
@@ -864,15 +878,15 @@ def b_xray(cl):
     for j in range(0, 70):
         t_ = s("11-08") - 0.5 + j * 0.1
         key(px8, "location", t_, tuple(at_route(t_) + Vector((0, 0.25, -0.18))), "LINEAR")
-    x80 = at_route(s("11-08") - 0.5, 0.6) + Vector((0, 0.25, -0.18))
+    x80 = at_route(s("11-08") - 0.5, -1.0) + Vector((0, 0.25, -0.18))
     M8.at(-100.0, loc=tuple(x80), face=90.0)
-    M8.carry(s("11-08") - 0.5, T_d + 0.5, lambda t_: tuple(at_route(t_, 0.6) + Vector((0, 0.25, -0.18)) - x80))
+    M8.carry(s("11-08") - 0.5, T_d + 0.5, lambda t_: tuple(at_route(t_, -1.0) + Vector((0, 0.25, -0.18)) - x80))
     track("poo_x8", px8, 0.4)
     bm_ = bw.data.materials[0]
     for k, (m_, t_) in enumerate([(bm_, PL.T_X_ROUTE), (pmat, PL.T_X_ROUTE + 1.0), (tm, PL.T_X_ROUTE + 2.0)]):
         if m_ is bm_:
             continue
-        emit_set(m_, t_, 5.0)
+        emit_set(m_, t_, 5.0 if m_ is not tm else 1.2)   # v2 の点検：タンクが 5.0 で白くとんで、形が見えなかった
     return None
 
 
@@ -1034,10 +1048,13 @@ def route8(t_, lag=0.0):
         for i in range(1, len(rt_)): Ls[i] = Ls[i - 1] + (rt_[i] - rt_[i - 1]).length
         p0 = route8(t_)
         d0 = next((Ls[i] + (p0 - rt_[i]).length for i in range(len(rt_) - 1) if (p0 - rt_[i]).length + (rt_[i + 1] - p0).length <= (rt_[i + 1] - rt_[i]).length + 1e-4), 0.0)
-        d = max(0.0, d0 - lag)
+        d = d0 - lag
+        if d < 0: return rt_[0] + Vector((0, 0, -d))
+        # v2 の点検：①道の始めで 2 つが重なり、ウンチがまるロボの体に入った ②穴の上で待たせると、ウンチが管を速く進む間に
+        #   まるロボが 0.6 m の縦の管を 0.1 秒で落ちた（ワープ）→ まるロボが先を行く（lag=-1.0。0.6 では下りてくるウンチがまるロボの頭に当たった）。はじめは管の曲がり角で待ち、ウンチが下りてくると一緒に進む
         for i in range(len(rt_) - 1):
             if d <= Ls[i + 1]: return rt_[i].lerp(rt_[i + 1], (d - Ls[i]) / max(1e-6, Ls[i + 1] - Ls[i]))
-        return rt_[-1]
+        return rt_[-1] + (rt_[-1] - rt_[-2]).normalized() * (d - Ls[-1])   # 先を行く（lag が負）ときは、タンクの奥まで進む
     T_a, T_b, T_c = wp("11-08", "便器の") + 0.1, wp("11-08", "細い管") - 0.1, wp("11-08", "後ろの") - 0.1
     T_d = e("11-08") + 0.2
     if t_ <= T_a: return rt_[0]
@@ -1048,9 +1065,10 @@ def route8(t_, lag=0.0):
 
 def cam8(t):
     """11-08 のカメラ：ウンチとまるロボのまん中を追い、文の終わりに引いてタンクを見せる"""
-    c_ = (route8(t) + route8(t, 0.6)) / 2
-    k = max(0.0, min(1.0, (t - (e("11-08") - 0.9)) / 0.9))
-    return (tuple(c_ + Vector((-0.1 - 1.2 * k, 1.85 + 0.3 * k, 0.05 + 0.4 * k))), tuple(c_ + Vector((0.0 - 0.6 * k, 0.25, -0.2))))
+    c_ = (route8(t) + route8(t, -1.0)) / 2
+    k = max(0.0, min(1.0, (t - (e("11-08") - 2.3)) / 2.1)); k = k * k * (3 - 2 * k)   # 試しの絵：引きが遅いと、タンクが画面の左から大きくかぶさった（1.5 秒でもまだ大きい → 2.1 秒）
+    # v2 の点検：引きが足りず、タンク（長さ 1.8 m）の白い壁しか映らなかった → タンク全体が入るまで引く
+    return (tuple(c_ + Vector((-0.1 + 0.9 * k, 1.85 + 2.2 * k, 0.05 + 0.5 * k))), tuple(c_ + Vector((0.0 + 0.9 * k, 0.25, -0.2))))
 
 
 def X_OUT_PTS(y):
