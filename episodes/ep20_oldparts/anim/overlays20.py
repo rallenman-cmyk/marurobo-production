@@ -141,17 +141,17 @@ def ev_list():
     # ---- 6章（絵コンテ表 ../絵コンテ_6章.md）
     F6 = (PL.T_BRK1, wp("17-01", "遠すぎる") - 0.1, wp("18-01", "熱く") - 0.1)
     add(wp("15-02", "ちゃんと動く") - 0.1, e("15-02") + 0.4, "bubble", dict(pos=(980, 420), icon="?"))
-    add(wp("15-04", "3つ") - 0.1, e("15-04") + 0.4, "reasons", dict(fills=F6, hi=None))
-    add(wp("16-01", "1つ目") - 0.1, e("16-01") + 0.4, "reasons", dict(fills=F6, hi=0))
+    add(wp("15-04", "3つ") - 0.1, e("16-01") + 0.4, "reasons", dict(fills=F6, hi=0))   # 確認役：15-04 と 16-01 の間で一度消えて出直した → 出したまま（1 つ目は「切れて」で入る）
     add(PL.T_BRK1 + 0.1, s("16-02") - 0.05, "ring", dict(obj="dead_T1", r=40, col=(226, 58, 48), w=6))
     add(s("16-02") + 0.05, e("16-02") + 0.4, "pip", dict(clip="B04g3", play=PL.T_CUT - 0.9, play_end=251.7, pos=(1050, 330), crop=(0.28, 0.25, 0.72, 1.0), tag=("切れる", GREY), tsize=48))   # 組み立てた動画：筒が小さくて切れるのが見えない → 筒の所を切り抜いて大きく
     add(s("16-03") + 0.05, e("16-03") + 0.4, "ring", dict(obj="dead_T1", r=34, col=(226, 58, 48), w=6))
     add(wp("16-03", "1〜2日に1本") - 0.1, e("16-03") + 0.4, "tag", dict(text="1 台で 1〜2 日に 1 本", pos=(400, 150), size=52, bg=YEL))
     add(s("16-04") + 0.05, PL.T_FIX1 - 0.05, "ring", dict(obj="dead_T1", r=40, col=(226, 58, 48), w=6))
     add(PL.T_DOTS6, PL.T_DOTS6_END, "skydots", dict(t0=PL.T_DOTS6, rate=PL.DOTS6_RATE))
-    add(wp("16-06", "1秒に") - 0.1, e("16-06") + 0.4, "tag", dict(text="1 秒に 6〜13 本", pos=(980, 240), size=60, bg=YEL))   # 四角を左へ寄せたので右の空いた所
+    add(wp("16-06", "1秒に") - 0.1, e("16-06") + 0.4, "tag", dict(text="1 秒に 6〜13 本", pos=(980, 245), size=60, bg=YEL))   # 四角を左へ寄せたので右の空いた所
+    add(PL.T_DOTS6 + 0.3, e("16-07") + 0.4, "tag", dict(text="● ＝ 切れた所", pos=(170, 150), size=40, bg=WHITE))   # 確認役：黒い点が何か分からない
     add(s("16-07") + 0.05, e("16-07") + 0.4, "clock6", dict(pos=(175, 300), t_tick=PL.T_TICK6))
-    add(s("16-06") + 0.15, e("16-07") + 0.3, "pip", dict(clip="P16m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
+    add(s("16-06") + 0.15, e("16-07") + 0.3, "pip", dict(clip="P16m", live=True, crop=(0.30, 0.12, 0.78, 0.95), h=210, pos=(1140, 435)))   # 確認役：まるロボが枠の外で、反応が見えない → まるロボの所を切り抜く
     add(s("16-08") + 0.05, PL.T_FIX2 - 0.05, "ring", dict(obj="dead_T2", r=40, col=(226, 58, 48), w=6))
     for k_, t_ in enumerate(PL.T_BRK_MANY):   # 組み立てた動画：小さく細い輪が 0.85 秒で消え、何本切れたか分からなかった → 大きく太く、文の終わりまで残す
         add(t_ + 0.05, e("16-09" if k_ < 5 else "16-10") + 0.3, "ring", dict(obj="dead_%d" % k_, r=40, col=(226, 58, 48), w=7))
@@ -160,17 +160,17 @@ def ev_list():
     add(wp("17-03", "合図") - 0.1, PL.T_SIG_B - 0.1, "arrowtag2", dict(text="合図", obj="sig_a", pos=(330, 160), size=52, bg=YEL))
     add(s("17-04") + 0.05, PL.T_SIG_C - 0.05, "bubble", dict(obj="demo2", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
     add(PL.T_DIAG6, e("17-10") + 0.4, "diag", dict(dot=(PL.T_DOT7_0, PL.T_DOT7_1)))
-    add(wp("17-06", "約19キロメートル") - 0.1, e("17-08") + 0.4, "tag", dict(text="ななめに 約 19 km", pos=(990, 245), size=56, bg=YEL))   # 四角を左へ寄せたので右の空いた所
-    add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(880, 330), size=52, bg=WHITE))   # 組み立てた動画：上の札が右上の札をよけて下がり、2 つが重なった → 上の札を下げ、この札を左へ・小さく
-    add(s("17-05") + 0.15, s("17-11") - 0.1, "pip", dict(clip="P17m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
-    add(wp("17-09", "それだけ") - 0.1, e("17-09") + 0.4, "bubble", dict(pos=(170, 420), icon="?"))   # 組み立てた動画：右上の札をよけて四角の上へずれた → 小窓の上
-    add(s("17-10") + 0.05, e("17-10") + 0.4, "cmp17", dict(t_n=wp("17-10", "何十万回") - 0.1))
-    add(s("17-11") + 0.05, e("17-11") + 0.4, "bubble", dict(obj="demo2", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
+    add(wp("17-06", "約19キロメートル") - 0.1, wp("17-08", "約0.00006秒") - 0.15, "tag", dict(text="ななめに 約 19 km", pos=(990, 245), size=56, bg=YEL))   # 四角を左へ寄せたので右の空いた所
+    add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(990, 245), size=60, bg=WHITE))   # 確認役のあと：小窓を大きくしたので、「ななめに」の札と入れかえる   # 組み立てた動画：上の札が右上の札をよけて下がり、2 つが重なった → 上の札を下げ、この札を左へ・小さく
+    add(s("17-05") + 0.15, s("17-11") - 0.1, "pip", dict(clip="P17m", live=True, crop=(0.30, 0.12, 0.78, 0.95), h=210, pos=(1140, 435)))
+    add(wp("17-09", "それだけ") - 0.1, e("17-09") + 0.4, "bubble", dict(pos=(960, 470), icon="?"))   # 確認役：誰の「？」か分からない → 小窓のまるロボのとなり   # 組み立てた動画：右上の札をよけて四角の上へずれた → 小窓の上
+    add(s("17-10") + 0.05, e("17-10") + 0.4, "cmp17", dict(t_n=wp("17-10", "何十万回") - 0.1, t_s=wp("17-10", "その間に") - 0.05))
+    add(s("17-11") + 0.05, e("17-11") + 0.4, "bubble", dict(obj="demo1", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
     add(wp("18-01", "3つ目") - 0.1, e("18-01") + 0.4, "reasons", dict(fills=F6, hi=2))
     add(wp("18-01", "熱く") - 0.1, s("18-02") - 0.05, "bubble", dict(obj="maru_top", icon="sweat", dx=150, side=True))   # 組み立てた動画：18-02 の小窓にかかった → 小窓が出るまで
     add(s("18-02") + 0.05, e("18-02") + 0.4, "pip", dict(clip="B04f", play=PL.T_ACHI - 0.9, play_end=236.3, pos=(1050, 330), crop=(0.18, 0.0, 0.72, 0.95), tag=("熱い", RED), tsize=48))   # 組み立てた動画：小さくて「あちっ」が見えない → まるロボと筒を切り抜いて大きく
     add(PL.T_HEAT6, e("18-04") + 0.4, "heat6", {})
-    add(s("18-03") + 0.15, e("18-04") + 0.3, "pip", dict(clip="P17m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
+    add(s("18-03") + 0.15, e("18-04") + 0.3, "pip", dict(clip="P17m", live=True, crop=(0.30, 0.12, 0.78, 0.95), h=210, pos=(1140, 435)))
     add(wp("18-04", "使った電気") - 0.1, e("18-04") + 0.4, "tag", dict(text="使った電気 → ほとんど 熱に", pos=(420, 150), size=52, bg=WHITE))
     add(wp("18-04", "ストーブ") - 0.1, e("18-04") + 0.4, "stove", dict(pos=(260, 400)))
     add(s("18-05") - 0.05, e("18-05") + 0.5, "big3", dict(ts=(wp("18-05", "切れる") - 0.05, wp("18-05", "遠い") - 0.05, wp("18-05", "熱い") - 0.05), t_end=wp("18-05", "作れても") - 0.1))
@@ -232,7 +232,8 @@ def sfx_list():
     L.append((PL.T_BACK5, "twinkle", 0.2))
     # 6章
     L.append((wp("15-04", "3つ") - 0.1, "pop", 0.2))
-    for i_, w_ in enumerate(("1つ目", "2つ目", "3つ目")): L.append((wp(("16-01", "17-01", "18-01")[i_], w_) - 0.1, "pop", 0.2))
+    for i_, w_ in ((1, "2つ目"), (2, "3つ目")): L.append((wp(("16-01", "17-01", "18-01")[i_], w_) - 0.1, "pop", 0.2))   # 1 つ目は 15-04 の札のまま（音を重ねない）
+    L.append((PL.T_FIELD6, "rise", 0.18))   # 15-01：四角がぱっと光る（ぶうん）
     L.append((s("16-02") + 0.05, "pop", 0.18)); L.append((wp("16-03", "1〜2日に1本") - 0.1, "pop", 0.2))
     import random as _r; _rr = _r.Random(6); t_ = PL.T_DOTS6
     while t_ < PL.T_DOTS6_END:                                   # 空から：切れるのは 1 秒に 9.5 か所（音は 1 秒に 3 つほどに減らして、小さく）
@@ -925,7 +926,8 @@ def cmp17_sprite(t, p, t0):
         qx, qy = 750 - 32 + rr.random() * 64, 100 + rr.random() * 110
         d.ellipse((qx - 6, qy - 6, qx + 6, qy + 6), fill=YEL)
     if t >= p["t_n"]: D.ctext(d, (750, 288), "何十万 回", f2, RED)
-    else: D.ctext(d, (750, 288), "{:,} 回".format(int(min(1.0, (t - t0) / max(0.1, p["t_n"] - t0)) ** 2 * 280000)), f2, NAVY)
+    elif t >= p["t_s"]: D.ctext(d, (750, 288), "{:,} 回".format(int(min(1.0, (t - p["t_s"]) / max(0.1, p["t_n"] - p["t_s"])) ** 2 * 280000)), f2, NAVY)   # 確認役：「何十万回」と言う前から大きな数が見えた → 「その間に」から数えはじめる
+    else: D.ctext(d, (750, 288), "？ 回", f2, NAVY)
     return im
 
 
@@ -1068,7 +1070,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if fr is None: continue
             if "crop" in p or "zoom" in p:
                 W0, H0 = fr.size; c0 = p.get("crop") or p["zoom"]; fr = fr.crop((int(c0[0] * W0), int(c0[1] * H0), int(c0[2] * W0), int(c0[3] * H0)))
-            sc_ = min(p.get("w", 384) / fr.size[0], p.get("w", 384) * 9 / 16 / fr.size[1]) if "crop" not in p else 300 / fr.size[1]
+            sc_ = min(p.get("w", 384) / fr.size[0], p.get("w", 384) * 9 / 16 / fr.size[1]) if "crop" not in p else p.get("h", 300) / fr.size[1]
             im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             _paste(base, card, p["pos"][0], p["pos"][1], k, a)
@@ -1207,7 +1209,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             base.alpha_composite(lay)
         elif kind == "cmp17":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
-            _paste(base, cmp17_sprite(t, p, t0), 490, 340, k, a)   # tag_overlap_check：右の札が右下の小窓にかかった → 左へ
+            _paste(base, cmp17_sprite(t, p, t0), 490, 360, k, a)   # tag_overlap_check：右の札が右下の小窓にかかった → 左へ
         elif kind == "heat6":                     # 18-03〜18-04：光る四角の上で空気がゆらぐ（橙のうすい波線が上へのぼる）
             fn = _sq_map(where, t)
             if fn is None: continue
@@ -1229,7 +1231,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 kk, _ = _pop(t, tt, t1)
                 spr, off = tag_sprite(R6[i][0], 72, R6[i][1], WHITE); _paste(base, spr, 250 + i * 0, 150 + i * 120, kk, a)
             if t >= p["t_end"]:
-                spr, off = tag_sprite("作れても 使えない", 60, YEL); _paste(base, spr, 300, 500,   # 組み立てた動画：まん中ではまるロボの足にかかった → 左の札の下
+                spr, off = tag_sprite("作れても 使えない", 54, YEL); _paste(base, spr, 240, 505,   # 組み立てた動画：まん中ではまるロボの足にかかった → 左の札の下
                                                                                   _pop(t, p["t_end"], t1)[0], a)
         elif kind == "livepip":                   # 右下の小窓：地上のまるロボ（そのときの絵）
             fr = frame_of(p["clip"], t) if frame_of else None
