@@ -699,6 +699,7 @@ def b_xray(cl):
     cyl(om, (tx + 0.5, y - 0.7, tz + 0.95), 0.05, 1.4, rot=(R(90), 0, 0))
     track("x_tank", tank, 0.0); track("x_lav", lv, 0.0); track("x_pipe_mid", bw, -0.5)
     track("x_nose", empty((PL.FUS_X0 - 3.0, y, 1.0)), 0.0); track("x_tail", empty((PL.FUS_X1 + 5.5, y, 1.0)), 0.0)   # 09-09 の物さし（機体の前と後ろ）
+    track("x_front", empty((PL.FUS_X0 + 1.0, y, 1.0)), 0.0); track("x_back", empty((PL.FUS_X1 - 1.0, y, 1.0)), 0.0)   # 札「前」「後ろ」（物さしの印は機体の外で、09-02 の画面の外だった）
     # 光る順：09-02 管 → 10-06 タンク → 11-04 出口から外へ白い線 → 11-08 便器・管・タンクの順に
     emit_set(pmat, PL.T_X_PIPE0, 0.4); emit_set(pmat, PL.T_X_PIPE0 + 0.8, 5.0); emit_set(pmat, PL.T_X_PIPE1 + 1.0, 0.6)
     tm = tank.data.materials[0]

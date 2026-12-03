@@ -52,8 +52,8 @@ def ev_list():
     # ---- 2章
     add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
     add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
-    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_nose", dx=150, dy=-80, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
-    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_tail", dx=-200, dy=-80, size=48, bg=YEL))
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_front", dx=60, dy=-90, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
+    add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=-60, dy=-90, size=48, bg=YEL))
     add(PL.T_BIG - 0.05, PL.T_BIG + 0.9, "speed", {})                                              # 確認役：「ビュンッ」で止まった管が映るだけ → 速さの線
     add(wp("09-05", "ゆっくり") - 0.1, s("09-06") - 0.05, "tag", dict(text="ゆっくり", pos=(150, 70), size=48, bg=WHITE))
     add(s("09-06") - 0.05, e("09-07") + 0.3, "tag", dict(text="本当の速さ", pos=(170, 70), size=48, bg=YEL))
