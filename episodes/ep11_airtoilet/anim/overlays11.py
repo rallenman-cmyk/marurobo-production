@@ -123,7 +123,7 @@ def ev_list():
               bands=[(0.0, 2.0, wp("20-04", "約2秒") - 0.1, e("20-04") + 0.3), (2.0, 6.0, PL.T_RUN20, e("20-16") + 0.3), (0.0, 6.0, s("20-18") + 0.2, e("20-18") + 0.3)])
     add(s("20-01") + 0.1, s("20-07") - 0.05, "clockbar2", CK)
     add(s("20-10") - 0.1, e("20-19") + 0.4, "clockbar2", CK)
-    add(wp("20-04", "約2秒") - 0.1, e("20-04") + 0.3, "tag", dict(text="約 2 秒", pos=(1070, 300), size=56, bg=YEL))
+    add(s("20-04") - 0.35, e("20-04") + 0.3, "tag", dict(text="約 2 秒", pos=(1070, 300), size=56, bg=YEL))
     add(s("20-06") + 0.2, e("20-06") + 0.3, "bubble", dict(obj="maru4_top", icon="?", pos=(880, 420)))   # 札の重なりの点検：頭の上だと時計の帯に重なった → 頭の右・帯の下（頭のてっぺんが画面の外なので場所で決める）
     add(wp("20-07", "吸いこむ力") - 0.1, e("20-09") + 0.3, "tag", dict(text="吸いこむ力をためる", pos=(640, 90), size=52, bg=YEL))
     add(s("20-08") - 0.05, e("20-08") + 0.3, "livepip", dict(clip="F20m"))
@@ -163,7 +163,7 @@ def sfx_list():
     L.append((s("17-06") + 0.6, "pop", 0.2)); L.append((s("17-06") + 1.6, "pop", 0.2)); L.append((s("17-06") + 2.6, "pop", 0.2))
     L.append((s("17-07") + 0.3, "pop", 0.2)); L.append((s("17-09") + 0.2, "rattle", 0.2))
     L.append((s("18-06") + 0.1, "pop", 0.2)); L.append((wp("19-03", "ボタンを") + 0.2, "pi", 0.2))                  # 5章
-    L.append((wp("20-04", "約2秒") - 0.1, "pop", 0.2)); L.append((wp("20-15", "4秒") - 0.2, "pop", 0.2)); L.append((s("20-18") + 0.2, "pop", 0.25))
+    L.append((s("20-04") - 0.35, "pop", 0.2))   # 点検：声の頭「約」と重なり、聞き取りが「ぎゃく」と聞いた → 文の前の間で鳴らす; L.append((wp("20-15", "4秒") - 0.2, "pop", 0.2)); L.append((s("20-18") + 0.2, "pop", 0.25))
     for w_ in ("力を", "便器を", "吸い出して"): L.append((wp("20-19", w_) - 0.1, "pop", 0.2))
     L.append((PL.T_SENSOR21 + 0.1, "pop", 0.2)); L.append((s("21-06") + 0.2, "pop", 0.2))
     return L
@@ -413,12 +413,12 @@ def old_card(t, t0, p):
     D.ctext(d, (200 * ss, 316 * ss), "洗う液", D.font(32 * ss), WHITE)
     # ポンプ（丸）と こす網（あみ）
     d.ellipse((350 * ss, 280 * ss, 410 * ss, 340 * ss), fill=(190, 196, 206), outline=NAVY, width=4 * ss)
-    D.ctext(d, (380 * ss, 360 * ss), "ポンプ", D.font(24 * ss), NAVY)
+    D.ctext(d, (380 * ss, 368 * ss), "ポンプ", D.font(34 * ss), NAVY)   # 390px の点検：24 では読めなかった
     d.rectangle((355 * ss, 150 * ss, 405 * ss, 200 * ss), fill=(250, 250, 250), outline=NAVY, width=3 * ss)
     for k in range(1, 5):
         d.line(((355 + k * 10) * ss, 150 * ss, (355 + k * 10) * ss, 200 * ss), fill=(120, 130, 145), width=2 * ss)
         d.line((355 * ss, (150 + k * 10) * ss, 405 * ss, (150 + k * 10) * ss), fill=(120, 130, 145), width=2 * ss)
-    D.ctext(d, (440 * ss, 175 * ss), "こす", D.font(26 * ss), NAVY)
+    D.ctext(d, (450 * ss, 175 * ss), "こす", D.font(34 * ss), NAVY)
     # 管：便器 → タンク（下）、タンク → ポンプ → 網 → 便器のふち（上）
     path = [(200, 240), (200, 252), (310, 310), (350, 310), (380, 280), (380, 200), (380, 150), (380, 90), (290, 90)]
     d.line([(x * ss, y * ss) for x, y in path[2:]], fill=BLUE, width=8 * ss)

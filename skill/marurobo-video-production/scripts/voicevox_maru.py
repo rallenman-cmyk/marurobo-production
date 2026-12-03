@@ -16,7 +16,7 @@ ENGINE = "http://localhost:50021"
 
 def tweak_query(q, tw):
     """文ごとの細かい直し（stage/voice/tobari/tweak.json の 1 文分）。2026-11-30 20本目で足した。
-    pauses：読点などの間の長さ（秒）を順に。null はそのまま／mora：[句の番号, 音の番号, "vowel_length" か "consonant_length" か "pitch", かける数（pitch は足す数）]／pitch：全体の高さ（pitchScale）／no_q：問いの上がる音を付けない句の番号"""
+    pauses：読点などの間の長さ（秒）を順に。null はそのまま／mora：[句の番号, 音の番号, "vowel_length" か "consonant_length" か "pitch", かける数（pitch は足す数）]／pitch：全体の高さ（pitchScale）／no_q：問いの上がる音を付けない句の番号／voiced：無声の音を声にする [句, 音]"""
     if not tw: return q
     i = 0
     for ap in q["accent_phrases"]:
@@ -28,6 +28,15 @@ def tweak_query(q, tw):
         m = q["accent_phrases"][a]["moras"][b]
         if f == "pitch": m[f] += v
         elif m.get(f): m[f] *= v
+    # 2026-12-03 11本目：無声になる音（かなの「_シ」など）を声にする。voiced：[[句の番号, 音の番号], ...]。
+    #   「こしては」の「シ」がささやき声になり、聞き取りが 3 回とも「こうして」と聞いた（字幕の頭のずれに数えられた）
+    for a, b in tw.get("voiced", []):
+        ms_ = q["accent_phrases"][a]["moras"]; m = ms_[b]
+        if m.get("vowel"): m["vowel"] = m["vowel"].lower()
+        if not m.get("pitch"):
+            nb = [x["pitch"] for x in (ms_[b - 1] if b > 0 else None, ms_[b + 1] if b + 1 < len(ms_) else None) if x and x.get("pitch")]
+            m["pitch"] = sum(nb) / len(nb) if nb else 5.6
+        if not m.get("vowel_length") or m["vowel_length"] < 0.04: m["vowel_length"] = 0.05
     if "pitch" in tw: q["pitchScale"] = tw["pitch"]
     for a in tw.get("no_q", []):   # 20本目 6章：問いの句（is_interrogative）の終わりに足される上がる音（「それだけえ？」）をなくす。上げたいときは mora の pitch で
         q["accent_phrases"][a]["is_interrogative"] = False
