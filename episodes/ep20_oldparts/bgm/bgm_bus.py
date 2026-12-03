@@ -19,6 +19,8 @@ def _looped(path, sr):
     """曲を 1 本の長い流れにする：頭はそのまま、5 秒〜(終わり-8 秒) を 2 秒重ねながら 6 回くり返す（16本目：S は S12〜S29 と長く、4 回では 7 秒足りなかった）"""
     x = _load0(path, sr)
     a, e, k = int(5 * sr), len(x) - int(8 * sr), int(2 * sr)
+    if os.path.basename(path).startswith("bgm_d"):   # 6章 v7 の点検（通しを聞かせた・BGM だけを測った）：曲 D は 0〜20 秒が静かな前奏・166 秒から終わりへ小さくなる。
+        a, e = int(20 * sr), int(165 * sr)            #   5 秒から〜終わり 8 秒前をくり返すと、753〜770 秒で 10 dB 静かになった。曲 D が初めてくり返すのは 6章（それより前の章の音は変わらない）
     body = x[a:e]; out = x[:e].copy()
     for _ in range(6):
         o = out.copy(); o[-k:] = o[-k:] * np.linspace(1, 0, k) + body[:k] * np.linspace(0, 1, k)

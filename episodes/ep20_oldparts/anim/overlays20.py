@@ -160,10 +160,10 @@ def ev_list():
     add(wp("17-03", "合図") - 0.1, PL.T_SIG_B - 0.1, "arrowtag2", dict(text="合図", obj="sig_a", pos=(330, 160), size=52, bg=YEL))
     add(s("17-04") + 0.05, PL.T_SIG_C - 0.05, "bubble", dict(obj="demo2", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
     add(PL.T_DIAG6, e("17-10") + 0.4, "diag", dict(dot=(PL.T_DOT7_0, PL.T_DOT7_1)))
-    add(wp("17-06", "約19キロメートル") - 0.1, e("17-08") + 0.4, "tag", dict(text="ななめに 約 19 km", pos=(990, 230), size=56, bg=YEL))   # 四角を左へ寄せたので右の空いた所
-    add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(990, 315), size=60, bg=WHITE))
+    add(wp("17-06", "約19キロメートル") - 0.1, e("17-08") + 0.4, "tag", dict(text="ななめに 約 19 km", pos=(990, 245), size=56, bg=YEL))   # 四角を左へ寄せたので右の空いた所
+    add(wp("17-08", "約0.00006秒") - 0.1, e("17-09") + 0.4, "tag", dict(text="約 0.00006 秒", pos=(880, 330), size=52, bg=WHITE))   # 組み立てた動画：上の札が右上の札をよけて下がり、2 つが重なった → 上の札を下げ、この札を左へ・小さく
     add(s("17-05") + 0.15, s("17-11") - 0.1, "pip", dict(clip="P17m", live=True, pos=(1115, 455), w=300, zoom=(0.17, 0.06, 0.87, 0.76)))
-    add(wp("17-09", "それだけ") - 0.1, e("17-09") + 0.4, "bubble", dict(pos=(1115, 300), icon="?", side=True, dy=0))   # 組み立てた動画：右上の札をよけて四角の上へずれた → 小窓の上
+    add(wp("17-09", "それだけ") - 0.1, e("17-09") + 0.4, "bubble", dict(pos=(170, 420), icon="?"))   # 組み立てた動画：右上の札をよけて四角の上へずれた → 小窓の上
     add(s("17-10") + 0.05, e("17-10") + 0.4, "cmp17", dict(t_n=wp("17-10", "何十万回") - 0.1))
     add(s("17-11") + 0.05, e("17-11") + 0.4, "bubble", dict(obj="demo2", icon="…", side=True, dy=-60))   # 組み立てた動画：右上の数の札をよけて、まん中のボタンの上へずれた → 右のボタンの真上（横の置き方）
     add(wp("18-01", "3つ目") - 0.1, e("18-01") + 0.4, "reasons", dict(fills=F6, hi=2))
@@ -1207,7 +1207,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             base.alpha_composite(lay)
         elif kind == "cmp17":
             base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
-            _paste(base, cmp17_sprite(t, p, t0), 560, 340, k, a)
+            _paste(base, cmp17_sprite(t, p, t0), 490, 340, k, a)   # tag_overlap_check：右の札が右下の小窓にかかった → 左へ
         elif kind == "heat6":                     # 18-03〜18-04：光る四角の上で空気がゆらぐ（橙のうすい波線が上へのぼる）
             fn = _sq_map(where, t)
             if fn is None: continue

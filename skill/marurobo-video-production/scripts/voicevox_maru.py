@@ -16,7 +16,7 @@ ENGINE = "http://localhost:50021"
 
 def tweak_query(q, tw):
     """文ごとの細かい直し（stage/voice/tobari/tweak.json の 1 文分）。2026-11-30 20本目で足した。
-    pauses：読点などの間の長さ（秒）を順に。null はそのまま／mora：[句の番号, 音の番号, "vowel_length" か "consonant_length" か "pitch", かける数（pitch は足す数）]／pitch：全体の高さ（pitchScale）"""
+    pauses：読点などの間の長さ（秒）を順に。null はそのまま／mora：[句の番号, 音の番号, "vowel_length" か "consonant_length" か "pitch", かける数（pitch は足す数）]／pitch：全体の高さ（pitchScale）／no_q：問いの上がる音を付けない句の番号"""
     if not tw: return q
     i = 0
     for ap in q["accent_phrases"]:
@@ -29,6 +29,8 @@ def tweak_query(q, tw):
         if f == "pitch": m[f] += v
         elif m.get(f): m[f] *= v
     if "pitch" in tw: q["pitchScale"] = tw["pitch"]
+    for a in tw.get("no_q", []):   # 20本目 6章：問いの句（is_interrogative）の終わりに足される上がる音（「それだけえ？」）をなくす。上げたいときは mora の pitch で
+        q["accent_phrases"][a]["is_interrogative"] = False
     return q
 
 
