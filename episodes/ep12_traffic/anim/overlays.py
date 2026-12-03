@@ -139,6 +139,9 @@ def ev_list():
     add(wp("28-04", "誰の物") - 0.1, e("28-04") + 0.3, "tag", dict(text="誰の物か分からない形に", obj="hub8", dy=-150, size=50, bg=WHITE))
     add(wp("28-05", "2025") - 0.1, e("28-05") + 0.4, "card25", dict())
     add(wp("28-06", "高速") - 0.1, s("28-07") - 0.15, "card20", dict())
+    # 8章：まとめのカード（左を暗くして、問いと答え 3 つを言葉の時刻に）。30-01 のカットの替わり目で消す
+    add(wp("29-01", "まとめ") - 0.1, s("30-01") - 0.05, "sum8", dict())
+    add(wp("30-01", "1台") + 0.1, e("30-01") + 0.3, "ring", dict(obj="k_pt1", r=40, col=YEL))   # 30-01：1 台の点（上がっていく点についていく）
     add(s("28-07") + 0.05, wp("28-07", "色が") + 0.35, "pip_clip", dict(clip="TEX:nav_grey", src_t=0, hold=True))   # 替わる所で小窓が消えないよう、次の小窓が出きるまで残す（4章と同じ）
     add(wp("28-07", "色が") - 0.07, e("28-07") + 0.4, "pip_clip", dict(clip="TEX:nav_field_col", src_t=0, hold=True))
     add(s("18-05") + 0.55, s("18-05") + 2.3, "puff", dict(obj="maru_top", dx=110, dy=10))   # v4 の確認役 3・4 回目：ほっとしたのが動きだけでは弱い → 息をつく小さな雲（吐く所から）
@@ -204,6 +207,10 @@ def sfx_list():
     L.append((wp("28-05", "2025") - 0.1, "pop", 0.3))
     L.append((wp("28-06", "20万") - 0.1, "chime", 0.25))
     L.append((wp("28-07", "色が") - 0.07, "swish", 0.25))
+    # 8章：まとめの札 4 枚・30-01 の点
+    L.append((wp("29-01", "なぜ") - 0.1, "pop", 0.3)); L.append((wp("29-02", "スマホ") - 0.1, "pop", 0.28))
+    L.append((wp("29-03", "誰の物か") - 0.1, "pop", 0.28)); L.append((wp("29-04", "これまで") - 0.1, "pop", 0.28))
+    L.append((wp("30-01", "1台") + 0.1, "pi", 0.3))
     # 夜の虫の声（crickets）は鳴らさない（v7 のコメント「キラキラみたいな流れ続けてる SE いらない」）
     ev_list()
     return [(MOVED.get(round(t_, 2), t_), k_, g_) for t_, k_, g_ in L]   # 12本目 v1 の点検：札を遅らせたのに音だけ先に鳴っていた
@@ -372,6 +379,38 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             D.ctext(dd_, (W_ / 2, 60), "2025年4月から　本格的に", D.font(50), NAVY)
             D.ctext(dd_, (W_ / 2, 150), "感知器 ＋ 走る車のデータ", D.font(48), (47, 160, 150))
             _paste(base, im_, 640, 170, k, a)
+        elif kind == "sum8":                                  # 8章 29-01〜29-04：まとめ。左を暗くし（右のまるロボは暗くしない）、問いの札と答えの札 3 枚
+            ua_ = min(1.0, max(0.0, (t - t0) / 0.5)) * a
+            grad_ = Image.linear_gradient("L").rotate(90, expand=True).resize((1280, 720))   # 左が白（255）→ 右が黒（0）
+            grad_ = grad_.point(lambda v: int(max(0, (v - 70)) / 185 * 175 * ua_))           # 左 175 → x≒900 で 0
+            dk_ = Image.composite(Image.new("RGBA", (1280, 720), (8, 14, 30, 255)), Image.new("RGBA", (1280, 720), (0, 0, 0, 0)), grad_)
+            base.alpha_composite(dk_)
+            rows_ = ((wp("29-01", "なぜ") - 0.1, "なぜ渋滞が分かる？", 56, YEL, 118, None),
+                     (wp("29-02", "スマホ") - 0.1, "走るスマホの点の速さ", 46, WHITE, 238, "dots"),
+                     (wp("29-03", "誰の物か") - 0.1, "誰の物か分からない形", 46, WHITE, 340, "anon"),
+                     (wp("29-04", "これまで") - 0.1, "これまでの流れ＋道のつながり", 42, WHITE, 442, "net"))
+            for (ta_, txt_, sz_, bg_, cy_, ic_) in rows_:
+                if t < ta_: continue
+                kr_ = D.ease_out_back((t - ta_) / 0.3) if t - ta_ < 0.3 else 1.0
+                f_ = D.font(sz_); tw_ = int(ImageDraw.Draw(Image.new("RGBA", (4, 4))).textlength(txt_, font=f_))
+                iw_ = 78 if ic_ else 0; W_ = tw_ + iw_ + 56; H_ = sz_ + 40
+                im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+                dd_.rounded_rectangle([0, 0, W_ - 1, H_ - 1], radius=H_ // 2, fill=bg_ + (250,))
+                if ic_:
+                    cx_, cy2_ = 28 + 32, H_ / 2
+                    if ic_ == "dots":                          # 道の上の点（灰色）と、自分の点（青緑）
+                        for (ox_, oy_) in ((-22, -10), (-4, 12), (16, -12), (26, 10)): dd_.ellipse([cx_ + ox_ - 8, cy2_ + oy_ - 8, cx_ + ox_ + 8, cy2_ + oy_ + 8], fill=(154, 164, 178, 255))
+                        dd_.ellipse([cx_ - 11, cy2_ - 11, cx_ + 11, cy2_ + 11], fill=(47, 217, 200, 255))
+                    elif ic_ == "anon":                        # 字のない人の印（丸い頭と低い肩の半円・SKILL ⑱）を灰色に、点の上で
+                        dd_.ellipse([cx_ - 11, cy2_ - 24, cx_ + 11, cy2_ - 2], fill=(170, 178, 190, 255))
+                        dd_.pieslice([cx_ - 24, cy2_ - 2, cx_ + 24, cy2_ + 42], 180, 360, fill=(170, 178, 190, 255))
+                        dd_.line([cx_ - 26, cy2_ + 18, cx_ + 26, cy2_ - 26], fill=(226, 58, 48, 255), width=6)
+                    else:                                      # 重なる線（これまで）と、つながった網
+                        for j_ in range(3): dd_.rounded_rectangle([cx_ - 30 + 6 * j_, cy2_ - 20 + 9 * j_, cx_ + 10 + 6 * j_, cy2_ - 13 + 9 * j_], radius=3, fill=(226, 58, 48, 255))
+                        dd_.rectangle([cx_ - 6, cy2_ + 4, cx_ + 26, cy2_ + 24], outline=(47, 160, 150, 255), width=4)
+                        dd_.line([cx_ + 10, cy2_ + 4, cx_ + 10, cy2_ + 24], fill=(47, 160, 150, 255), width=4)
+                D.ctext(dd_, (iw_ + 28 + tw_ / 2, H_ / 2), txt_, f_, NAVY)
+                _paste(base, im_, 40 + W_ / 2, cy_, max(0.05, kr_), a)
         elif kind == "card20":                                # 7章 28-06：分かる道のカード
             W_, H_ = 820, 210; im_ = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
             hc_ = H_ if t >= wp("28-06", "20万") - 0.5 else 112
