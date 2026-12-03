@@ -178,25 +178,35 @@ def ev_list():
     add(s("19-02") + 0.05, e("19-02") + 0.4, "pip", dict(clip="N01d", src=e("01-09") - 0.5, pos=(210, 150), tag=("スマホの頭脳の中", TEAL), tsize=40))
     F7 = (wp("19-05", "合図は") - 0.1, wp("19-06", "熱も") - 0.1, wp("19-07", "切れる") - 0.1)   # 裏返す時刻：遠い・熱い・切れる（言った文の、その言葉の時）
     add(wp("19-04", "3つのわけ") - 0.1, e("19-08") + 0.4, "flip7", dict(ts=F7, t_fast=PL.T_FAST7))
-    add(PL.T_SMALL7 - 0.05, e("19-05") + 0.4, "tag", dict(text="近い", obj="near7__c", dy=75, size=48, bg=TEAL, fg=WHITE))   # 小窓（右上）の下なので、2 つの下
-    add(s("19-05") + 0.05, e("19-05") + 0.4, "tag", dict(text="遠い", obj="far7__c", dy=-120, size=48, bg=BLUE6, fg=WHITE))
+    add(PL.T_SMALL7 - 0.05, e("19-05") + 0.4, "tag", dict(text="すぐとなり", obj="near7__c", dy=-95, size=48, bg=TEAL, fg=WHITE))   # 確認役 v8 の 2：札の下に小さなボタンが隠れた・左の札と同じ言葉 → ボタンの上に、間の言葉で
+    add(s("19-05") + 0.7, e("19-05") + 0.4, "tag", dict(text="はなれている", obj="far7__c", dy=-120, size=48, bg=BLUE6, fg=WHITE))   # 確認役 v8 の 23：場面の替わる途中に出て、機械の中のまるロボの目に重なった → 替わり終わってから
     add(PL.T_HOT7, e("19-06") + 0.4, "heat7", dict(obj="tube7_top"))
-    add(s("19-05") + 0.15, e("19-08") + 0.3, "pip", dict(clip="P19m", live=True, crop=(0.30, 0.12, 0.78, 0.95), h=210, pos=(1140, 288)))   # 試しの絵：右下では模型が小さくしか入らない → 右上の数の札の下
-    add(wp("19-09", "小さくする") - 0.1, e("19-09") + 0.4, "tag", dict(text="小さく → 速く", pos=(400, 150), size=56, bg=YEL))
+    for t0_, t1_, dxn in ((s("19-06") + 0.7, s("19-07") - 0.05, 170), (s("19-07") + 0.05, e("19-07") + 0.4, -170)):   # 確認役 v8 の 3：どちらが昔か今か分からない → 札。熱のゆらぎ（筒の上）・左の札・右上の小窓をよけて、筒の左下・点の横に
+        add(t0_, t1_, "tag", dict(text="昔のスイッチ", obj="tube7", dx=-220, dy=-60, size=46, bg=WHITE))
+        add(t0_, t1_, "tag", dict(text="今のスイッチ", obj="now7", dx=dxn, dy=0, size=46, bg=TEAL, fg=WHITE))
+    add(s("19-05") + 0.7, e("19-08") + 0.3, "pip", dict(clip="P19m", live=True, crop=PIP7_CROP, h=230, pos=(1150, 300)))   # 確認役 v8 の 7：顔が 390px で 12px → 顔のまわりを切り抜いて大きく（P19m は顔の寄り）
+    add(wp("19-09", "小さくする") - 0.1, PL.T_FASTW7, "tag", dict(text="小さく", pos=(400, 150), size=56, bg=WHITE))
+    add(PL.T_FASTW7, e("19-09") + 0.4, "tag", dict(text="小さく → 速く", pos=(400, 150), size=56, bg=YEL))   # 確認役 v8 の 8：「速く」の 1.2 秒前に出た → 「速く」の声の頭で替える
     add(s("20-01") + 0.45, s("20-06") + 0.3, "tl7", {})   # flash_check：機械の中から空へ溶けて替わる途中に出ていた → 溶け終わってから
     add(s("20-01") + 0.45, s("20-06") + 0.3, "sw7", {})   # flash_check：機械の中から空へ溶けて替わる途中に出ていた → 溶け終わってから
-    add(wp("21-01", "この先") - 0.1, e("21-01") + 0.4, "bubble", dict(pos=(220, 330), icon="?"))   # 語り手の問い：画面のすみ（一覧：右上の札をよけて、まるロボの頭の横へずれた）
-    add(PL.T_LIMIT7 - 0.05, e("21-02") + 0.4, "tag", dict(text="限界", obj="limit7", dy=-110, size=56, bg=RED, fg=WHITE))
+    add(wp("21-01", "この先") - 0.1, e("21-01") + 0.4, "bubble", dict(pos=(200, 190), icon="?"))   # 語り手の問い：画面のすみ（一覧：右上の札をよけて、まるロボの頭の横へずれた）
+    add(PL.T_BOX7 + 0.4, PL.T_LIMIT7 - 0.05, "tag", dict(text="今のスイッチの模型", obj="box7", dy=-105, size=46, bg=TEAL, fg=WHITE))   # 確認役 v8 の 16：青緑の箱が何か分からない
+    add(PL.T_LIMIT7 - 0.05, e("21-02") + 0.4, "tag", dict(text="限界", obj="limit7_top", dy=-60, size=56, bg=RED, fg=WHITE))   # 確認役 v8 の 15：札は赤い線（壁）の上
     add(PL.T_ATOM7, e("21-03") + 0.4, "tag", dict(text="原子（とても小さな粒）", pos=(430, 150), size=50, bg=WHITE))
     add(PL.T_ROW7 - 0.05, e("21-04") + 0.4, "span7", dict(a="row7_a", b="row7_b", t_end=PL.T_ROW7_1, text="粒 数十個ほど"))
-    add(PL.T_OFF7, e("21-05") + 0.4, "tag", dict(text="オフ", obj="gate7", dy=-110, size=52, bg=LGREY))
+    add(PL.T_NARROW7 - 0.05, PL.T_ROW7, "tag", dict(text="いちばん細い所", obj="neck7", dy=-120, size=50, bg=YEL))   # 確認役 v8 の 9：どこか分からない → 細い所を枠で光らせて札
+    add(PL.T_OFF7, e("21-05") + 0.4, "tag", dict(text="オフ（閉じた門）", obj="gate7_top", dy=-70, size=48, bg=WHITE))   # 確認役 v8 の 10：灰色の棒が何か分からない → 閉じた門の形と札
+    add(s("21-03") + 0.7, e("21-06") + 0.3, "pip", dict(clip="P21m", live=True, crop=PIP7_CROP, h=230, pos=(1150, 300)))   # 確認役 v8 の 10：97〜120 秒まるロボが出ない → 小窓
+    add(PL.T_ONE7 + 0.3, e("21-06") + 0.4, "tag", dict(text="粒（原子）", obj="one7", dy=-110, size=48, bg=WHITE))   # 確認役 v8 の 17
     add(PL.T_X7 - 0.05, e("21-06") + 0.4, "x7", dict(obj="one7"))
     add(PL.T_STACK7[0], e("21-07") + 0.4, "tag", dict(text="積み上げる", pos=(330, 110), size=52, bg=TEAL, fg=WHITE))
     add(PL.T_ARR7, e("21-07") + 0.4, "tag", dict(text="並べ方を くふう", pos=(330, 205), size=52, bg=TEAL, fg=WHITE))
-    add(s("22-02") + 0.05, e("22-02") + 0.4, "pip", dict(clip="D12a2", src=s("12-02") + 2.5, pos=(210, 160), w=320, tag=("東京の真ん中", ORANGE), tsize=44))
-    add(wp("22-02", "まともに") - 0.1, e("22-02") + 0.4, "tag", dict(text="動かない", pos=(210, 400), size=52, bg=GREY, fg=WHITE))   # 一覧：小窓の札に重なった → 下へ
+    add(PL.T_STACK7[0] + 0.1, e("21-07") + 0.4, "tag", dict(text="スイッチの板", obj="plates7", dy=-95, size=44, bg=WHITE))   # 確認役 v8 の 11：板がスイッチと分からない
+    add(s("22-02") + 0.05, e("22-02") + 0.4, "pip", dict(clip="G15a", src=PL.T_FIELD6 + 1.5, pos=(250, 190), w=420, tag=("東京の真ん中", ORANGE), tsize=44))   # 確認役 v8 の 12：灰色の四角は 20章の橙とつながらず、小さくて地図に見えない → 光る橙の四角（6章の空）を大きく
+    add(wp("22-02", "まともに") - 0.1, e("22-02") + 0.4, "tag", dict(text="動かない", pos=(250, 470), size=52, bg=GREY, fg=WHITE))   # 一覧：小窓の札に重なった → 下へ
     add(wp("22-03", "持ち運ぶ") - 0.1, e("22-03") + 0.4, "tag", dict(text="持ち運ぶため", pos=(300, 150), size=50, bg=WHITE))
     add(wp("22-03", "速くする") - 0.1, e("22-03") + 0.4, "tag", dict(text="速くするため", pos=(300, 260), size=56, bg=YEL))
+    add(PL.T_TOWN7, PL.T_FADE7 + 1.6, "town7", dict(obj="phone7_scr", t0=PL.T_TOWN7, t1=PL.T_TOWN7 + 1.5))   # 確認役 v8 の 13：「町 1 つ分」と結びつく物がない → スマホに橙の四角（空から見た町）をうっすら
     add(PL.T_FADE7, T.END + 0.5, "fade7", dict(t0=PL.T_FADE7, t1=T.END))
     return E
 
@@ -275,12 +285,12 @@ def sfx_list():
     # 7章・まとめ
     L.append((s("19-02") + 0.05, "pop", 0.18)); L.append((wp("19-04", "3つのわけ") - 0.1, "pop", 0.2))
     for t_ in (wp("19-05", "合図は") - 0.1, wp("19-06", "熱も") - 0.1, wp("19-07", "切れる") - 0.1): L.append((t_ + 0.1, "paper", 0.16))   # 札が裏返る
-    L.append((PL.T_HOT7 + 0.1, "swish", 0.13)); L.append((PL.T_FAST7, "pop", 0.2))
-    L.append((wp("19-09", "小さくする") - 0.1, "pi", 0.2))
+    L.append((PL.T_HOT7 + 0.1, "start", 0.12)); L.append((PL.T_FAST7, "pop", 0.2))   # 確認役 v8 の 24：熱の「ごおお」がない → 低いうなり
+    L.append((wp("19-09", "小さくする") - 0.1, "pop", 0.16)); L.append((PL.T_FASTW7, "pi", 0.2))   # 確認役 v8 の 8：ピッは「速く」の声の頭
     L.append((s("20-01") + 0.05, "zoom", 0.2))
     for t_ in PL.T_SH + [PL.T_VIRUS7]: L.append((t_, "pop", 0.18))
     L.append((wp("21-01", "この先") - 0.1, "pop", 0.18)); L.append((PL.T_ATOM7, "pop_many", 0.2))
-    L.append((PL.T_OFF7, "pop", 0.16)); L.append((PL.T_X7, "x_mark", 0.22))
+    L.append((PL.T_NARROW7, "pop", 0.16)); L.append((PL.T_OFF7, "pop", 0.16)); L.append((PL.T_X7, "x_mark", 0.22))
     L.append((PL.T_ARR7, "pop", 0.16))
     L.append((s("22-02") + 0.05, "pop", 0.18)); L.append((wp("22-02", "まともに") - 0.1, "pop", 0.18))
     L.append((wp("22-03", "持ち運ぶ") - 0.1, "pop", 0.18)); L.append((wp("22-03", "速くする") - 0.1, "pi", 0.2))
@@ -968,68 +978,89 @@ def cmp17_sprite(t, p, t0):
 
 
 # ---------------------------------------------------------------- 7章の部品（絵コンテ表 ../絵コンテ_7章.md）
-R7 = (("切れる", GREY, "ほとんど切れない"), ("遠い", BLUE6, "近い"), ("熱い", RED, "熱も少ない"))   # 18-05 と同じ並び・色。裏返すと青緑（今のスイッチの色）
+R7 = (("遠い", BLUE6, "近い"), ("熱い", RED, "熱も少ない"), ("切れる", NAVY, "ほとんど切れない"))   # 確認役 v8 の 18：言う順（遠い・熱い・切れる）に上から並べる。「切れる」の灰色は消えた札に見えた → 紺。裏返すと青緑（今のスイッチの色）
 def flip7_row(i, flipped):
+    """左の札 1 行。裏返すと「元の言葉（線で消す）→ 新しい言葉（青緑）」を 1 行で（確認役 v8 の 18：消した元の字が 390px で 5px → 同じ大きさの字で）"""
     key = ("flip7", i, flipped)
     if key not in _cache:
         old, col, new = R7[i]
         if not flipped:
             _cache[key] = tag_sprite(old, 64, col, WHITE)
         else:
+            fs = 46
             def dr(d, W_, H_, ss, img):
-                f1 = D.font(34 * ss); f2 = D.font(44 * ss)
-                D.ctext(d, (W_ / 2, 30 * ss), old, f1, (150, 158, 170))
-                bb = d.textbbox((0, 0), old, font=f1); wd = (bb[2] - bb[0]) / 2 + 6 * ss
-                d.line((W_ / 2 - wd, 31 * ss, W_ / 2 + wd, 31 * ss), fill=(150, 158, 170), width=4 * ss)
-                d.rounded_rectangle((14 * ss, 58 * ss, W_ - 14 * ss, 118 * ss), 30 * ss, fill=(18, 150, 140))
-                D.ctext(d, (W_ / 2, 88 * ss), new, f2, WHITE)
-            _cache[key] = D.card(430, 132, draw=dr)
+                f1 = D.font(fs * ss); cy = H_ / 2
+                bo = d.textbbox((0, 0), old, font=f1); wo = bo[2] - bo[0]
+                bn = d.textbbox((0, 0), new, font=f1); wn = bn[2] - bn[0]
+                x = 22 * ss
+                d.text((x - bo[0], cy - (bo[3] + bo[1]) / 2), old, font=f1, fill=col)
+                d.line((x - 4 * ss, cy + 2 * ss, x + wo + 4 * ss, cy + 2 * ss), fill=col, width=5 * ss)
+                x += wo + 14 * ss
+                d.polygon([(x, cy - 13 * ss), (x, cy + 13 * ss), (x + 22 * ss, cy)], fill=NAVY)
+                x += 36 * ss
+                d.rounded_rectangle((x, cy - 40 * ss, x + wn + 44 * ss, cy + 40 * ss), 40 * ss, fill=(18, 150, 140))
+                d.text((x + 22 * ss - bn[0], cy - (bn[3] + bn[1]) / 2), new, font=f1, fill=WHITE)
+            f_ = D.font(fs); wo_ = f_.getlength(old); wn_ = f_.getlength(new)
+            _cache[key] = D.card(int(22 + wo_ + 14 + 36 + wn_ + 44 + 22), 104, draw=dr)
     return _cache[key]
+
+
+ICON7 = ["tube", "bean", "ic", "sand", "none", "virus"]
+NAMES7 = {"tube": "昔のスイッチ", "bean": "豆つぶほど", "ic": "小さな板に たくさん", "sand": "砂つぶより 小さく", "none": "目に見えない", "virus": "ウイルスより 小さい"}
+
+
+def _draw7(d, kind, cx, cy, ss):
+    """20：スイッチ 1 つの形（ss は大きさ。字は書かない＝確認役 v8 の 6：390px で 4px の字はやめ、名前は図の下の大きな札に）"""
+    if kind == "tube":
+        d.rounded_rectangle((cx - 34 * ss, cy - 95 * ss, cx + 34 * ss, cy + 50 * ss), 34 * ss, fill=(226, 232, 238), outline=(150, 158, 170), width=max(1, int(4 * ss)))
+        d.line((cx - 12 * ss, cy + 30 * ss, cx - 12 * ss, cy - 40 * ss, cx + 12 * ss, cy - 40 * ss, cx + 12 * ss, cy + 30 * ss), fill=ORANGE, width=max(1, int(6 * ss)))
+        d.rectangle((cx - 44 * ss, cy + 50 * ss, cx + 44 * ss, cy + 80 * ss), fill=(40, 44, 52))
+    elif kind == "bean":
+        d.rectangle((cx - 4 * ss, cy + 20 * ss, cx + 4 * ss, cy + 75 * ss), fill=(150, 158, 170))
+        for ox in (-22, 22): d.line((cx + ox * ss * 0.4, cy + 20 * ss, cx + ox * ss, cy + 75 * ss), fill=(150, 158, 170), width=max(1, int(7 * ss)))
+        d.chord((cx - 34 * ss, cy - 40 * ss, cx + 34 * ss, cy + 40 * ss), 180, 360, fill=(30, 33, 40)); d.rectangle((cx - 34 * ss, cy - 1 * ss, cx + 34 * ss, cy + 22 * ss), fill=(30, 33, 40))
+    elif kind == "ic":
+        for k_ in range(5):
+            for sx in (-1, 1): d.rectangle((cx + sx * 62 * ss - 8 * ss, cy - 52 * ss + k_ * 26 * ss - 4 * ss, cx + sx * 62 * ss + 8 * ss, cy - 52 * ss + k_ * 26 * ss + 4 * ss), fill=(170, 176, 186))
+        d.rounded_rectangle((cx - 56 * ss, cy - 66 * ss, cx + 56 * ss, cy + 66 * ss), 8 * ss, fill=(30, 33, 40))
+        for i in range(6):
+            for j in range(6): d.ellipse((cx + (-40 + 16 * i) * ss - 4 * ss, cy + (-40 + 16 * j) * ss - 4 * ss, cx + (-40 + 16 * i) * ss + 4 * ss, cy + (-40 + 16 * j) * ss + 4 * ss), fill=TEAL)
+    elif kind == "sand":                          # 砂つぶ（大きな薄茶の形）の上に、1 つのスイッチの点（板の点と同じ大きさ）
+        d.polygon([(cx + x * ss, cy + y * ss) for x, y in ((-70, -10), (-40, -55), (20, -60), (70, -20), (60, 45), (-10, 60), (-60, 40))], fill=(214, 190, 140))
+        d.ellipse((cx - 5 * ss, cy - 5 * ss, cx + 5 * ss, cy + 5 * ss), fill=TEAL)
+        d.ellipse((cx - 18 * ss, cy - 18 * ss, cx + 18 * ss, cy + 18 * ss), outline=TEAL, width=max(1, int(3 * ss)))
+    elif kind == "none":
+        r_ = 60 * ss
+        for a_ in range(0, 360, 20): d.arc((cx - r_, cy - r_, cx + r_, cy + r_), a_, a_ + 10, fill=(150, 158, 170), width=max(1, int(5 * ss)))
+    elif kind == "virus":                         # ウイルス（とげのある丸）の上に、もっと小さな点（砂つぶの時より小さく）
+        r_ = 56 * ss
+        for a_ in range(0, 360, 30):
+            aa = math.radians(a_); d.line((cx + r_ * math.cos(aa), cy + r_ * math.sin(aa), cx + (r_ + 18 * ss) * math.cos(aa), cy + (r_ + 18 * ss) * math.sin(aa)), fill=(90, 160, 70), width=max(1, int(6 * ss)))
+            d.ellipse((cx + (r_ + 18 * ss) * math.cos(aa) - 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) - 7 * ss, cx + (r_ + 18 * ss) * math.cos(aa) + 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) + 7 * ss), fill=(90, 160, 70))
+        d.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), fill=(130, 196, 100))
+        d.ellipse((cx + 20 * ss - 2.2 * ss, cy - 14 * ss - 2.2 * ss, cx + 20 * ss + 2.2 * ss, cy - 14 * ss + 2.2 * ss), fill=TEAL)
+        d.ellipse((cx + 20 * ss - 11 * ss, cy - 14 * ss - 11 * ss, cx + 20 * ss + 11 * ss, cy - 14 * ss + 11 * ss), outline=(18, 120, 110), width=max(1, int(3 * ss)))
 
 
 def _icon7(kind):
-    """20：右の図（スイッチ 1 つの形）。白い板の上に絵と短い名前"""
+    """20：右の図。前の形を左に薄く残し、右に今の形を小さく（確認役 v8 の 6：同じ大きさでは小さくなるのが見えない）。名前は別の札（図の下）"""
     key = ("sw7", kind)
     if key in _cache: return _cache[key]
-    names = {"tube": "昔のスイッチ", "bean": "豆つぶほど", "ic": "小さな板に たくさん", "sand": "砂つぶより 小さく", "none": "目に見えない", "virus": "ウイルスより 小さい"}
+    i = ICON7.index(kind); prev = ICON7[i - 1] if i > 0 else None
     def dr(d, W_, H_, ss, img):
-        cx, cy = W_ / 2, 140 * ss
-        if kind == "tube":
-            d.rounded_rectangle((cx - 34 * ss, cy - 95 * ss, cx + 34 * ss, cy + 50 * ss), 34 * ss, fill=(226, 232, 238), outline=(150, 158, 170), width=4 * ss)
-            d.line((cx - 12 * ss, cy + 30 * ss, cx - 12 * ss, cy - 40 * ss, cx + 12 * ss, cy - 40 * ss, cx + 12 * ss, cy + 30 * ss), fill=ORANGE, width=6 * ss)
-            d.rectangle((cx - 44 * ss, cy + 50 * ss, cx + 44 * ss, cy + 80 * ss), fill=(40, 44, 52))
-        elif kind == "bean":
-            d.rectangle((cx - 4 * ss, cy + 20 * ss, cx + 4 * ss, cy + 75 * ss), fill=(150, 158, 170))
-            for ox in (-22, 22): d.line((cx + ox * ss * 0.4, cy + 20 * ss, cx + ox * ss, cy + 75 * ss), fill=(150, 158, 170), width=7 * ss)
-            d.chord((cx - 34 * ss, cy - 40 * ss, cx + 34 * ss, cy + 40 * ss), 180, 360, fill=(30, 33, 40)); d.rectangle((cx - 34 * ss, cy - 1 * ss, cx + 34 * ss, cy + 22 * ss), fill=(30, 33, 40))
-        elif kind == "ic":
-            for k_ in range(5):
-                for sx in (-1, 1): d.rectangle((cx + sx * 62 * ss - 8 * ss, cy - 52 * ss + k_ * 26 * ss - 4 * ss, cx + sx * 62 * ss + 8 * ss, cy - 52 * ss + k_ * 26 * ss + 4 * ss), fill=(170, 176, 186))
-            d.rounded_rectangle((cx - 56 * ss, cy - 66 * ss, cx + 56 * ss, cy + 66 * ss), 8 * ss, fill=(30, 33, 40))
-            for i in range(6):
-                for j in range(6): d.ellipse((cx + (-40 + 16 * i) * ss - 4 * ss, cy + (-40 + 16 * j) * ss - 4 * ss, cx + (-40 + 16 * i) * ss + 4 * ss, cy + (-40 + 16 * j) * ss + 4 * ss), fill=TEAL)
-        elif kind == "sand":
-            d.polygon([(cx - 80 * ss + x * ss, cy + y * ss) for x, y in ((0, -10), (30, -40), (70, -34), (84, 0), (60, 34), (16, 30))], fill=(214, 190, 140))
-            D.ctext(d, (cx - 40 * ss, cy + 66 * ss), "砂つぶ", D.font(28 * ss), (120, 100, 70))
-            d.ellipse((cx + 56 * ss - 5 * ss, cy - 5 * ss, cx + 56 * ss + 5 * ss, cy + 5 * ss), fill=TEAL)
-            d.ellipse((cx + 56 * ss - 22 * ss, cy - 22 * ss, cx + 56 * ss + 22 * ss, cy + 22 * ss), outline=TEAL, width=3 * ss)
-        elif kind == "none":
-            r_ = 60 * ss
-            for a_ in range(0, 360, 20): d.arc((cx - r_, cy - r_, cx + r_, cy + r_), a_, a_ + 10, fill=(150, 158, 170), width=5 * ss)
-        elif kind == "virus":
-            vx, r_ = cx - 30 * ss, 48 * ss
-            for a_ in range(0, 360, 30):
-                aa = math.radians(a_); d.line((vx + r_ * math.cos(aa), cy + r_ * math.sin(aa), vx + (r_ + 18 * ss) * math.cos(aa), cy + (r_ + 18 * ss) * math.sin(aa)), fill=(90, 160, 70), width=6 * ss)
-                d.ellipse((vx + (r_ + 18 * ss) * math.cos(aa) - 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) - 7 * ss, vx + (r_ + 18 * ss) * math.cos(aa) + 7 * ss, cy + (r_ + 18 * ss) * math.sin(aa) + 7 * ss), fill=(90, 160, 70))
-            d.ellipse((vx - r_, cy - r_, vx + r_, cy + r_), fill=(130, 196, 100))
-            D.ctext(d, (vx, cy + 92 * ss), "ウイルス", D.font(28 * ss), (70, 120, 50))
-            sx_ = cx + 90 * ss
-            d.ellipse((sx_ - 5 * ss, cy - 5 * ss, sx_ + 5 * ss, cy + 5 * ss), fill=TEAL); d.ellipse((sx_ - 20 * ss, cy - 20 * ss, sx_ + 20 * ss, cy + 20 * ss), outline=TEAL, width=3 * ss)
-            D.ctext(d, (sx_, cy + 52 * ss), "今の", D.font(26 * ss), (18, 140, 130)); D.ctext(d, (sx_, cy + 82 * ss), "スイッチ", D.font(26 * ss), (18, 140, 130))
-        nm = names[kind]
-        D.ctext(d, (W_ / 2, 285 * ss), nm, D.font((40 if len(nm) <= 7 else 34) * ss), NAVY)
-    _cache[key] = D.card(330, 330, draw=dr)
+        cy = H_ / 2 + 10 * ss
+        if prev is None:
+            _draw7(d, kind, W_ / 2, cy, ss); return
+        lay = Image.new("RGBA", img.size, (0, 0, 0, 0)); _draw7(ImageDraw.Draw(lay), prev, 95 * ss, cy, ss * 0.95)
+        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * 0.33))); img.alpha_composite(lay)
+        ax = 190 * ss
+        d.polygon([(ax - 10 * ss, cy - 16 * ss), (ax - 10 * ss, cy + 16 * ss), (ax + 14 * ss, cy)], fill=NAVY)
+        _draw7(d, kind, 280 * ss, cy, ss * (1.0 if kind in ("sand", "virus") else 0.62))   # 砂つぶ・ウイルスは比べる相手なので大きく（点が小さい）
+    _cache[key] = D.card(380, 250, draw=dr)
     return _cache[key]
+
+
+PIP7_CROP = (0.25, 0.0, 0.75, 1.0)   # 7章の小窓（P19m・P21m は顔の寄りで描く）の切り抜き
 
 
 def tl7_u(t):
@@ -1343,14 +1374,11 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                                                                                   _pop(t, p["t_end"], t1)[0], a)
         # ---- 7章
         elif kind == "flip7":                     # 19-04〜19-08：左の 3 つの札（18-05 と同じ）。言った文で 1 つずつ裏返す。19-08 で「だから 速い」
-            order = (1, 2, 0)                     # 裏返す順：遠い・熱い・切れる（p["ts"] の順）
-            for i in range(3):
-                fl = None
-                for j, oi in enumerate(order):
-                    if oi == i: fl = p["ts"][j]
+            for i in range(3):                    # 上から 遠い・熱い・切れる（言う順。p["ts"] の順）
+                fl = p["ts"][i]
                 spr = flip7_row(i, t >= fl)[0]
                 kk = _pop(t, fl, t1)[0] if t >= fl else k
-                _paste(base, spr, 195, 150 + i * 112, kk * 0.8, a)   # 目じるし：模型が大きく入るよう、札を 0.8 倍に
+                _paste(base, spr, 20 + spr.width * 0.4, 150 + i * 100, kk * 0.8, a)   # 目じるし：模型が大きく入るよう、札を 0.8 倍に。左はしをそろえる
             if t >= p["t_fast"]:
                 spr, off = tag_sprite("だから 速い", 56, YEL); _paste(base, spr, 195, 495, _pop(t, p["t_fast"], t1)[0], a)
         elif kind == "heat7":                     # 19-06：昔のスイッチの上の熱のゆらぎ（橙の波線が上へ）
@@ -1378,7 +1406,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             for tt, kk2 in ((PL.T_SH[0], "bean"), (PL.T_SH[1], "ic"), (PL.T_SH[2], "sand"), (PL.T_SH[3], "none"), (PL.T_VIRUS7, "virus")):
                 if t >= tt: kd = kk2; tch = tt
             kk = _pop(t, tch, t1)[0] if kd != "tube" else k
-            spr = _icon7(kd); _paste(base, spr[0], 1080 + spr[1][0] + spr[0].width / 2, 365 + spr[1][1] + spr[0].height / 2, kk, a)
+            spr = _icon7(kd); _paste(base, spr[0], 1060 + spr[1][0] + spr[0].width / 2, 330 + spr[1][1] + spr[0].height / 2, kk, a)
+            spl, off = tag_sprite(NAMES7[kd], 50, YEL); _paste(base, spl, min(1060, 1265 - spl.width / 2), 500, kk, a)   # 確認役 v8 の 6：名前は図の下の大きな札
         elif kind == "span7":                     # 21-04：光る 1 列の両はしに矢印と「粒 数十個ほど」
             qa, qb = where(p["a"], t), where(p["b"], t)
             if qa is None or qb is None: continue
@@ -1395,6 +1424,13 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             dd.rectangle((x - 12, y - 6, x + 12, y + 6), fill=(47, 200, 186, al))
             r_ = 48 * k
             dd.line((x - r_, y - r_, x + r_, y + r_), fill=(226, 58, 48, al), width=7); dd.line((x - r_, y + r_, x + r_, y - r_), fill=(226, 58, 48, al), width=7)
+        elif kind == "town7":                     # 22-04：スマホの画面に、空から見た町の橙の四角をうっすら（言い終わりにかけて）
+            q = where(p["obj"], t)
+            if q is None: continue
+            u = min(1.0, max(0.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"]))) * a
+            lay = Image.new("RGBA", base.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(lay); h_ = p.get("half", 120)
+            dd.rectangle((q[0] - h_, q[1] - h_, q[0] + h_, q[1] + h_), fill=(255, 154, 60, int(70 * u)), outline=(255, 154, 60, int(200 * u)), width=6)
+            base.alpha_composite(lay)
         elif kind == "fade7":                     # 動画の終わり：絵を暗く
             u = min(1.0, max(0.0, (t - p["t0"]) / max(0.1, p["t1"] - p["t0"])))
             base.alpha_composite(Image.new("RGBA", base.size, (0, 0, 0, int(255 * u))))

@@ -302,6 +302,19 @@ def _seen1(src, t):
     k = (t - CL[nm][0]) * lg["fps"]; pts = lg["track"][src]
     q = min(pts, key=lambda p: abs(p[0] - k))
     return 0 <= q[1] <= 1280 and 0 <= q[2] <= 720 and q[3] > 0
+_LIVEPIP = [(t0_, t1_, p_["clip"]) for t0_, t1_, k_, p_ in OV.ev_list() if k_ == "pip" and p_.get("live")]
+def _seen_pip(src, t):
+    """20本目 7章（確認役 v8 の 7）：小窓（live）に映るまるロボの音は鳴らす。小窓が出ている時刻で、小窓のクリップの画面の中にあるか"""
+    if not src.startswith("maru"): return False
+    for t0_, t1_, cl_ in _LIVEPIP:
+        if not (t0_ + 0.3 <= t < t1_ - 0.2): continue
+        lg = LOG.get(cl_)
+        if not lg or cl_ not in CL: continue
+        for s_ in (src + "_f", src):
+            if s_ not in lg["track"]: continue
+            k = (t - CL[cl_][0]) * lg["fps"]; q = min(lg["track"][s_], key=lambda p: abs(p[0] - k))
+            if 0 <= q[1] <= 1280 and 0 <= q[2] <= 720 and q[3] > 0: return True
+    return False
 DROP = []
 _SHOWN_END = {nm: (CL[ORDER[i + 1]][2] if i + 1 < len(ORDER) else CL[nm][1]) for i, nm in enumerate(ORDER)}   # 映る範囲＝始まり〜次のカットの始まり
 for nm in ORDER:
@@ -315,7 +328,7 @@ for nm in ORDER:
         if nm in PIP_ONLY or not (CL[nm][2] - 0.05 <= t < _SHOWN_END[nm] + 0.05): continue
         if kind == "street": continue                                   # 町の音は鳴らさない（SKILL §3。前に描いたカットの記録に残っている分も）
         if (round(t, 2), kind) in EV: continue
-        if src and not _seen(src, t): DROP.append((round(t, 2), kind)); EV[(round(t, 2), kind)] = 0.0; continue
+        if src and not _seen(src, t) and not _seen_pip(src, t): DROP.append((round(t, 2), kind)); EV[(round(t, 2), kind)] = 0.0; continue
         EV[(round(t, 2), kind)] = gain * (TYPE_GAIN if kind == "key" and src.startswith("typist") else 1.0)
 # 17本目 v1 の点検：まるロボの電子音（beep_）が 1 秒の中に同じ種類で重なったら、大きい 1 つだけ鳴らす（首振りが自分で鳴らす音と、場面で足した音が重なっていた）
 _bp = sorted(k for k in EV if k[1].startswith("beep_") and EV[k] > 0)

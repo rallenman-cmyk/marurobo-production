@@ -8,6 +8,7 @@ if ! docker info >/dev/null 2>&1; then
   (dockerd >/tmp/dockerd.log 2>&1 &)
   for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 1; done
 fi
+docker image inspect voicevox/voicevox_engine:cpu-latest >/dev/null 2>&1 || { docker pull voicevox/voicevox_engine:cpu-latest || { docker pull mirror.gcr.io/voicevox/voicevox_engine:cpu-latest && docker tag mirror.gcr.io/voicevox/voicevox_engine:cpu-latest voicevox/voicevox_engine:cpu-latest; }; }   # 2026-12-03：docker.io が 429（取りすぎ）で止まった → mirror.gcr.io から取る
 docker run -d --rm --name voicevox -p 50021:50021 voicevox/voicevox_engine:cpu-latest >/dev/null
 for i in $(seq 1 60); do curl -s -m 3 localhost:50021/version && echo " で動いた" && exit 0; sleep 3; done
 echo "エンジンが起きない（docker logs voicevox を見る）"; exit 1
