@@ -220,6 +220,10 @@ def make11(kind, sr):
         n = int(0.5 * sr); tt = np.arange(n) / sr; f = 2200 * np.exp(-tt * 5) + 300
         x = np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 6) * 0.4 + _n(0.5, sr, 1500, 8000, a=0.01, d=0.25)[:n] * np.exp(-tt * 5)
         return 0.45 * x / (np.abs(x).max() + 1e-9)
+    if kind == "pshu":                    # 3章 14-06：風船の口から空気が出る（プシュー。高さが下がる息の音 1.3 秒）
+        n = int(1.3 * sr); tt = np.arange(n) / sr; env = np.minimum(1, tt / 0.05) * np.exp(-tt / 0.7)
+        x = _n(1.3, sr, 1500, 7000, a=0.02, d=1.1)[:n] * env + 0.3 * np.sin(2 * np.pi * np.cumsum(500 * np.exp(-tt * 1.2) + 150) / sr) * env
+        return 0.35 * x / (np.abs(x).max() + 1e-9)
     if kind == "koron":                   # タンクの底に着く「ころん」（やわらかく低め）
         return 0.3 * _mx(_n(0.06, sr, 200, 1500, a=0.001, d=0.03), 0.6 * _t(380, 300, 0.16, sr, a=0.001, d=0.08))
     return None
