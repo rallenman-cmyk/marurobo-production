@@ -863,6 +863,14 @@ def b_xray(cl):
         m_ = bpy.data.materials.get(nm_)
         if m_: alpha_set(m_, s("11-08") - 0.40, a0_); alpha_set(m_, s("11-08") - 0.31, a1_); alpha_set(m_, e("11-08") + 0.8, a1_); alpha_set(m_, e("11-08") + 1.0, a0_)
     for o in line_tube("route8_sleeve", [tuple(p_ + Vector((0, 0.25, -0.1))) for p_ in rt_], sm_, r=0.42): vis(o, s("11-08") - 0.3, e("11-08") + 0.8); o["hollow"] = 1
+    # v2 の点検：管の中をカメラが追うと、まわりが一色で、進んでいるのが分からなかった → 透けた管に 0.7 m ごとの輪（流れていく目印）
+    rm_ = alpha_mat("route8_ring", "#BFF3EC", 0.55, emit=0.6)
+    for i_ in range(len(rt_) - 1):
+        a_, b_ = rt_[i_] + Vector((0, 0.25, -0.1)), rt_[i_ + 1] + Vector((0, 0.25, -0.1)); d_ = b_ - a_
+        for j_ in range(1, max(1, int(d_.length / 0.7)) + 1):
+            o = add(bpy.ops.mesh.primitive_torus_add, rm_, tuple(a_.lerp(b_, j_ / (int(d_.length / 0.7) + 1))), major_radius=0.42, minor_radius=0.018)
+            o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d_.normalized()); o["hollow"] = 1
+            vis(o, s("11-08") - 0.3, e("11-08") + 0.8)
     fl_m = bpy.data.materials.get("x_floor")
     if fl_m: alpha_set(fl_m, s("11-08") - 0.4, 0.35); alpha_set(fl_m, s("11-08") - 0.2, 0.08); alpha_set(fl_m, e("11-08") + 0.8, 0.08); alpha_set(fl_m, e("11-08") + 1.0, 0.35)
     M8 = MaruR(tuple(rt_[0]), face=0.0, s=0.42); track("maru8", M8.body, 0.06)
