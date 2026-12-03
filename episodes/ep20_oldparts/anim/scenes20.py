@@ -1577,7 +1577,7 @@ def ch7(M, gl, ph):
     for (i, j, zl), o in neck.items():
         if abs(i + 0.5) > 4.0:
             dt_ = 0.09 * (nx // 2 - int(abs(i + 0.5)))                   # 確認役 v8 の 2 回目 F：内側から消えて穴に見えた → 両はしから 1 列ずつ
-            key(o, "scale", PL.T_THIN7 + dt_, (1, 1, 1)); key(o, "scale", PL.T_THIN7 + dt_ + 0.2, (0.001,) * 3); vis(o, None, PL.T_THIN7 + dt_ + 0.25)   # 3 回目：消えた粒が細かい点の模様に残った
+            key(o, "scale", PL.T_THIN7 + dt_, (1, 1, 1)); key(o, "scale", PL.T_THIN7 + dt_ + 0.2, (0.001,) * 3); hide_key(o, PL.T_THIN7 + dt_ + 0.25, True)   # 3 回目：消えた粒が細かい点の模様に残った（vis を使うと -100 秒の印を上書きして、粒の模型が 21-03 より前から映った）
     ev(PL.T_THIN7 + 0.1, "pop_many", 0.15, "neck7")
     gm_ = _m("gate7", "#8A94A6", rough=0.4, metal=0.3)               # 確認役 v8 の 10：「オフ」の灰色の棒が何か分からない → 首をふさぐ閉じた門（2 本の柱と、間の格子の板）
     gate = _empty_fast((ax0, ay0, 0.0), "gate7")
