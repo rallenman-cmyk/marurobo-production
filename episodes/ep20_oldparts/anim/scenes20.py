@@ -1400,8 +1400,8 @@ def ch7(M, gl, ph):
         o = dsrc.copy(); bpy.context.scene.collection.objects.link(o); o.location = (NX7 - 0.135 + i * 0.03, NY7 - 0.135 + j * 0.03, 0.03); o.hide_render = False
         o.material_slots[0].link = "OBJECT"; o.material_slots[0].material = gd[rnd.randrange(4)]
         grid.append(o)
-    for o in [big7] + grid: vis(o, PL.T_FAST7, None)
-    for o in (plate7, dot7): vis(o, None, PL.T_FAST7)
+    for o in [big7] + grid: vis(o, s("19-08") + 0.15, None)       # 3 回目：19-08 の頭 1.3 秒、小さな点だけ → 文の頭から板（ちかちかは「速く」から）
+    for o in (plate7, dot7): vis(o, None, s("19-08") + 0.15)
     for i, m_ in enumerate(gd):
         t_ = PL.T_FAST7 + 0.05 * i; on = True
         while t_ < e("19-08") + 0.8:
@@ -1431,7 +1431,7 @@ def ch7(M, gl, ph):
         prev = S3
         for t_, sd in zip(PL.T_SH, PL.SH_SIDE):
             pts += [(t_, prev), (t_ + 0.6, sd)]; prev = sd
-        pts += [(PL.T_DESC7, prev), (PL.T_DESC7 + 1.5, 150.0), (PL.T_DESC7 + 2.6, 4.0), (PL.T_DESC7 + 3.3, 0.6), (PL.T_LAND7 - 0.5, 0.14)]   # 確認役 v8 の 2 回目 1：下りきってから 1.6 秒、まるロボの半分ほどの橙の板が床に残った → 下りきる前に玉の大きさへ   # 描いた絵：下りきる前（911.7 秒）に足もとで 1.5 m ほどの敷物に見えた → 先に小さく
+        pts += [(PL.T_DESC7, prev), (PL.T_DESC7 + 1.5, 40.0), (PL.T_DESC7 + 2.6, 2.0), (PL.T_DESC7 + 3.3, 0.5), (PL.T_LAND7 - 0.5, 0.14)]   # 3 回目：下りはじめに四角が 3 倍に見えた → 画面の大きさ（一辺÷カメラの距離）がいつも小さくなるよう   # 確認役 v8 の 2 回目 1：下りきってから 1.6 秒、まるロボの半分ほどの橙の板が床に残った → 下りきる前に玉の大きさへ   # 描いた絵：下りきる前（911.7 秒）に足もとで 1.5 m ほどの敷物に見えた → 先に小さく
         cxy0 = PL.SQ_C; cxy1 = PL.P_TILE7
         for t_, sd in pts:
             u = max(0.0, min(1.0, 1.0 - math.log(max(sd, 1.0)) / math.log(S3)))   # 小さくなるほど、まるロボの前へ寄る
@@ -1441,11 +1441,11 @@ def ch7(M, gl, ph):
             key(field, "location", t_, (x_, y_, 0.03))
         hide_key(field, PL.T_LAND7 - 0.45, True)
         # 光の玉：四角が縮みきった所から出て、まるロボの横で上がり、頭のスマホへ入る（体を通りぬけない）。組み立てた動画：頭より高く上げると右上の数の札の裏を通った → 札の下（proj7：y 231）
-        bm = glow_obj_mat("ball7", "#FF9A3C", 3.5)                    # 確認役 v8 の 2 回目 1：白っぽく小さく、床の上で 7px → 四角と同じ橙で大きく
+        bm = glow_obj_mat("ball7", "#FFA040", 6.0)                    # 確認役 v8 の 2 回目 1：白っぽく小さく、床の上で 7px → 四角と同じ橙で大きく
         bm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = srgb("#FF9A3C")
-        ball = sphere(bm, (cxy1[0], cxy1[1], 0.05), 0.055, seg=16)
+        ball = sphere(bm, (cxy1[0], cxy1[1], 0.07), 0.07, seg=16)   # 3 回目：390px で 15px・床に溶けた → 大きく明るく
         key(ball, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(ball, "scale", PL.T_LAND7 - 0.55, (0.001,) * 3); key(ball, "scale", PL.T_LAND7 - 0.4, (1, 1, 1))   # 四角が縮みきる所で玉に替わる（床の上で待つ）
-        for t_, (x_, y_, z_) in ((PL.T_LAND7 - 0.55, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7 + 0.75, (PL.P7[0] + 0.33, PL.P7[1] + 0.3, 0.47)), (PL.T_IN7, (PL.P7[0], PL.P7[1], 0.5))):
+        for t_, (x_, y_, z_) in ((PL.T_LAND7 - 0.55, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7, (cxy1[0], cxy1[1], 0.05)), (PL.T_BALL7 + 1.2, (PL.P7[0] + 0.33, PL.P7[1] + 0.3, 0.47)), (PL.T_IN7, (PL.P7[0], PL.P7[1], 0.5))):
             key(ball, "location", t_, (x_, y_, z_))
         key(ball, "scale", PL.T_IN7 - 0.1, (1, 1, 1)); key(ball, "scale", PL.T_IN7 + 0.05, (0.001,) * 3)
         vis(ball, None, PL.T_IN7 + 0.08)                         # 描いた絵：消す印だけを打ち、玉がはじめからずっと消えていた
@@ -1488,7 +1488,7 @@ def ch7(M, gl, ph):
     a2 = anc((0.3, 0.8, 0.12), (R(-22), 0, R(168)))           # 顔の前を伝って下りる（probe7：0.62 では体に 4 点入った）
     hug = anc((0.42, 0.46, -0.3), (R(-14), 0, R(192)))           # 体の前の下・横寄りで、上のはしが体にもたれて立つ（画面がこちら）。描いた絵：まん中・少し横では、上からのカメラで上のはしが目の下にかかった → 体の前の横（probe7：すき間 1 cm）
     t0_ = PL.T_HUG7_0
-    for tgt, t_a, t_b in ((a1, t0_, t0_ + 0.6), (a2, t0_ + 0.6, t0_ + 1.1), (hug, t0_ + 1.1, PL.T_HUG7_1)):   # 確認役 v8 の 2 回目 4：0.25 秒でぱっと回った → ゆっくり
+    for tgt, t_a, t_b in ((a1, t0_, t0_ + 0.9), (a2, t0_ + 0.9, t0_ + 1.5), (hug, t0_ + 1.5, PL.T_HUG7_1)):   # 確認役 v8 の 2 回目 4：0.25 秒でぱっと回った → ゆっくり
         c_ = ph.constraints.new("COPY_TRANSFORMS"); c_.target = tgt
         c_.influence = 0.0; c_.keyframe_insert("influence", frame=f(-100.0)); c_.keyframe_insert("influence", frame=f(t_a))
         c_.influence = 1.0; c_.keyframe_insert("influence", frame=f(t_b))
@@ -1524,14 +1524,14 @@ def ch7(M, gl, ph):
     rm7 = glow_obj_mat("limit7", "#D81E14", 1.2)
     WX = BX0 - 0.28 * lim - 0.012                                    # 赤い線（限界）：限界の大きさの箱の左はしのすぐ左に立つ細い線（試しの絵：大きな板では箱の手前をふさいだ）
     fr7 = _empty_fast((WX, my, 0.0), "limit7_root")
-    cube(rm7, (0.0, 0.0, 0.11), (0.012, 0.012, 0.22), parent=fr7)   # 立てた細い棒（描いた絵：0.2 m の板では、寄ったカットで大きな赤い板に見えた）
-    cube(rm7, (0.0, 0.0, 0.002), (0.012, 0.26, 0.004), parent=fr7)  # 床の上の赤い線（箱の奥行きより長く）
+    cube(rm7, (0.0, 0.0, 0.13), (0.028, 0.028, 0.26), parent=fr7)   # 3 回目：引きの絵で 390px 1.5px → 太く   # 立てた細い棒（描いた絵：0.2 m の板では、寄ったカットで大きな赤い板に見えた）
+    cube(rm7, (0.0, 0.0, 0.002), (0.028, 0.3, 0.004), parent=fr7)  # 床の上の赤い線（箱の奥行きより長く）
     vis(fr7, PL.T_SHR7[0] - 0.3, PL.T_ATOM7 + 0.35)                 # 縮みはじめる前から立てておく（そこへ近づく）
     track("box7", _empty_fast((mx, my, 0.0), "box7_c"), 0.09); track("limit7", fr7, 0.0); track("limit7_top", fr7, 0.3)
     # 21-03〜21-06：粒の模型（大きく見せる所。まるロボから 1.6 m 右の床。首の所を大きくした物）
     ax0, ay0 = mx - 1.9, my - 0.4
     am = _sm("atom7", "#7FD8F0", 0.15)
-    nx, ny = 28, 13                                                 # 首の幅（y）を 28 個・長さ（x）13 個。両はしに広い台（確認役 v8 の 9：細い所が分かるよう、台を首の 2.5 倍の幅に）
+    nx, ny = 20, 31                                                 # 首の幅（y）を 28 個・長さ（x）13 個。両はしに広い台（確認役 v8 の 9：細い所が分かるよう、台を首の 2.5 倍の幅に）
     D_ = 0.045
     atoms = []
     asrc = sphere(am, (0, 0, -50), D_ * 0.48, seg=10); asrc.hide_render = True
@@ -1546,8 +1546,8 @@ def ch7(M, gl, ph):
             for zl in (0, 1):
                 o = atom(ax0 + j * D_, ay0 + (i + 0.5) * D_, D_ * 0.5 + zl * D_ * 0.86, nm="nk_%d_%d_%d" % (i, j, zl)); neck[(i, j, zl)] = o
     for side in (-1, 1):
-        for i in range(-nx // 2 - 21, nx // 2 + 21):                  # 台は首より広く（首が「いちばん細い所」に見えるように）
-            for j in range(7, 13):
+        for i in range(-nx // 2 - 16, nx // 2 + 16):                  # 台は首より広く（首が「いちばん細い所」に見えるように）
+            for j in range(ny // 2 + 1, ny // 2 + 7):
                 for zl in (0, 1):
                     atom(ax0 + side * j * D_, ay0 + (i + 0.5) * D_, D_ * 0.5 + zl * D_ * 0.86, nm="pd_%d_%d_%d_%d" % (side, i, j, zl))
     vis(aroot, PL.T_ATOM7 - 0.05, PL.T_SINK7)
@@ -1570,24 +1570,25 @@ def ch7(M, gl, ph):
         emit_set(lit_m[k2], t_, 9.0)                                   # 確認役 v8 の 2 回目 9：光る列が薄い
         fac_keys(lit_m[k2].node_tree.nodes["Principled BSDF"].inputs["Base Color"], [(t_ - 0.05, (*srgb("#7FD8F0")[:3], 1.0)), (t_, (*srgb("#FFD23A")[:3], 1.0))])
         if k2 % 4 == 0: ev(t_, "pi", 0.08, "")
-    for m_ in lit_m: emit_set(m_, PL.T_THIN7, 0.0)
-    for m_ in lit_m: fac_keys(m_.node_tree.nodes["Principled BSDF"].inputs["Base Color"], [(PL.T_THIN7 - 0.05, (*srgb("#FFD23A")[:3], 1.0)), (PL.T_THIN7, (*srgb("#7FD8F0")[:3], 1.0))])
+    for m_ in lit_m: emit_set(m_, s("21-05") - 0.2, 0.0)              # 3 回目 E：次のカットの頭まで光る列が残った
+    for m_ in lit_m: fac_keys(m_.node_tree.nodes["Principled BSDF"].inputs["Base Color"], [(s("21-05") - 0.25, (*srgb("#FFD23A")[:3], 1.0)), (s("21-05") - 0.2, (*srgb("#7FD8F0")[:3], 1.0))])
     track("row7_a", row[0], 0.03); track("row7_b", row[-1], 0.03); track("neck7", neck[(0, 0, 1)], 0.03)
     # 21-05：首の両はしの粒が消えて、もっと細く（28 → 8 個）。「オフ」の板（灰）が首の上に。黄色い点が通りぬける
     for (i, j, zl), o in neck.items():
         if abs(i + 0.5) > 4.0:
             dt_ = 0.09 * (nx // 2 - int(abs(i + 0.5)))                   # 確認役 v8 の 2 回目 F：内側から消えて穴に見えた → 両はしから 1 列ずつ
-            key(o, "scale", PL.T_THIN7 + dt_, (1, 1, 1)); key(o, "scale", PL.T_THIN7 + dt_ + 0.2, (0.001,) * 3)
+            key(o, "scale", PL.T_THIN7 + dt_, (1, 1, 1)); key(o, "scale", PL.T_THIN7 + dt_ + 0.2, (0.001,) * 3); vis(o, None, PL.T_THIN7 + dt_ + 0.25)   # 3 回目：消えた粒が細かい点の模様に残った
     ev(PL.T_THIN7 + 0.1, "pop_many", 0.15, "neck7")
-    gm_ = _m("gate7", "#5B6270", rough=0.4, metal=0.3)               # 確認役 v8 の 10：「オフ」の灰色の棒が何か分からない → 首をふさぐ閉じた門（2 本の柱と、間の格子の板）
+    gm_ = _m("gate7", "#8A94A6", rough=0.4, metal=0.3)               # 確認役 v8 の 10：「オフ」の灰色の棒が何か分からない → 首をふさぐ閉じた門（2 本の柱と、間の格子の板）
     gate = _empty_fast((ax0, ay0, 0.0), "gate7")
     for sy in (-1, 1): cube(gm_, (0.0, sy * D_ * 5.2, D_ * 2.2), (D_ * 0.9, D_ * 0.9, D_ * 4.4), parent=gate)
     for zl in range(4): cube(gm_, (0.0, 0.0, D_ * (0.7 + zl * 1.0)), (D_ * 0.4, D_ * 9.6, D_ * 0.3), parent=gate)
     for yl in range(-4, 5): cube(gm_, (0.0, yl * D_ * 1.1, D_ * 2.0), (D_ * 0.3, D_ * 0.25, D_ * 3.6), parent=gate)
+    gate.scale = (1.6, 1.0, 1.8)                                    # 3 回目：暗い細い板に見えた → 明るく、高く・厚く
     key(gate, "location", -100.0, (ax0, ay0, -D_ * 5.0), "CONSTANT"); key(gate, "location", PL.T_OFF7 - 0.05, (ax0, ay0, -D_ * 5.0)); key(gate, "location", PL.T_OFF7 + 0.35, (ax0, ay0, 0.0))   # 床からせり上がって閉まる
     vis(gate, PL.T_OFF7 - 0.1, s("21-06") - 0.2)                    # flash_check：次の粒のカット（門のすぐそばのカメラ）の頭に、門の大写しが 0.1 秒映った → 替わる前に消す
     # 通しの聞き取り（v8）：門の「ガシャン」が「オフ」の声に重なった → 鳴らさない（「オフ」の札の音だけ）
-    track("gate7", gate, 0.03); track("gate7_top", gate, D_ * 4.6)
+    track("gate7", gate, 0.03); track("gate7_top", gate, D_ * 8.2)
     lk = glow_obj_mat("leak7", "#FFD23A", 6.0)
     o = sphere(lk, (ax0 - 0.5, ay0, D_ * 1.6), 0.032, seg=12)       # 確認役 v8 の 10：ばらばらの点がかぎに見えた → 1 つをゆっくり（門の左から右へ、すりぬける）
     t_ = PL.T_LEAK7
@@ -1613,8 +1614,8 @@ def ch7(M, gl, ph):
         plane(tp_m, (0, 0, 0.0245), (0.19, 0.19), parent=pr)
         z1 = 0.03 * k2
         # 確認役 v8 の 11：空から落ちてくるように見えた → 横からすべりこんで、そっと置く（床の近く）
-        key(pr, "location", -100.0, (mx - 0.3, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.22, (mx - 0.3, my, z1 + 0.04)); key(pr, "location", t_ - 0.04, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")
-        vis(pr, t_ - 0.24, PL.T_SINK7 + 1.0)
+        key(pr, "location", -100.0, (mx - 0.3, my, z1 + 0.04), "CONSTANT"); key(pr, "location", t_ - 0.45, (mx - 0.3, my, z1 + 0.04)); key(pr, "location", t_ - 0.08, (mx, my, z1 + 0.025)); key(pr, "location", t_, (mx, my, z1), "LINEAR")
+        vis(pr, t_ - 0.47, PL.T_SINK7 + 1.0)
         ev(t_, "koto", 0.3, "plates7")   # 組み立て：目じるしのない名前で、映っていないとされ鳴らなかった
         plates.append(pr)
     vis(broot, PL.T_BOX7 - 0.05, PL.T_ATOM7 + 0.35)                 # 粒の模型（大きな物）に替わるつなぎの中で消す（目じるし：粒のカットの上のはしに箱が映った）
@@ -1754,8 +1755,8 @@ def cam_ff7(t):
     """20-01〜20-07（切らない）：南の斜め上から、縮む光る四角を追って下り、まるロボの頭の上のスマホの前へ。
     まん中（見る点）は、四角のまん中からまるロボの前へ。高さ・距離は対数でなめらかに"""
     R_ = _logh([(PL.T_SKY7, 29500.0), (PL.T_DESC7, 29500.0),
-                (PL.T_DESC7 + 1.5, 1500.0), (PL.T_DESC7 + 3.0, 60.0), (PL.T_LAND7 - 1.0, 4.0), (PL.T_LAND7 + 0.5, 1.25)], t)   # 確認役 v8 の 2 回目 O：最後の寄りが 1 コマで大きく進んだ → 1.5 秒かけて   # 確認役 v8 の 5：下りながら寄ると、縮む合間に四角が大きくなって見えた → 20-05 まで止める。v8 の 1：最後の寄りが 1 コマで飛んだ → 1.4 秒かけて
-    el = 28.0 + (62.0 - 28.0) * _ss(PL.T_DESC7, PL.T_DESC7 + 1.5, t) - (62.0 - 14.0) * _ss(PL.T_DESC7 + 3.0, PL.T_LAND7, t)
+                (PL.T_DESC7 + 1.5, 1500.0), (PL.T_DESC7 + 2.6, 100.0), (PL.T_LAND7 - 0.8, 5.0), (PL.T_LAND7 + 0.5, 1.25)], t)   # 確認役 v8 の 2 回目 O：最後の寄りが 1 コマで大きく進んだ → 1.5 秒かけて   # 確認役 v8 の 5：下りながら寄ると、縮む合間に四角が大きくなって見えた → 20-05 まで止める。v8 の 1：最後の寄りが 1 コマで飛んだ → 1.4 秒かけて
+    el = 28.0 + (62.0 - 28.0) * _ss(PL.T_DESC7, PL.T_DESC7 + 1.5, t) - (62.0 - 14.0) * _ss(PL.T_DESC7 + 2.5, PL.T_LAND7 + 0.5, t)   # 3 回目：地平が急に出た → ゆっくり起こす
     az = -35.0 + (14.0 + 35.0) * _ss(PL.T_DESC7, PL.T_LAND7, t)
     u = _ss(PL.T_DESC7 + 1.0, PL.T_LAND7, t)
     gx = PL.SQ_C[0] + (PL.P7[0] - PL.SQ_C[0]) * u; gy = PL.SQ_C[1] + (PL.P7[1] - 0.1 - PL.SQ_C[1]) * u
@@ -1918,15 +1919,15 @@ CUTS = [
     ("H19d", b_floor, s("19-04") - 0.05, C((PL.MC_X + 2.7, PL.P7[1] + 1.6, 0.6), (PL.MX6 + 0.25, PL.P7[1], 0.34), 30, (PL.MC_X + 2.8, PL.P7[1] + 1.4, 0.58)), "B"),   # 目じるし：まるロボが x 500 で左の札にかかった → 右へ   # 前：うなずく。左に 3 つの札
     ("H19e", b_floor, s("19-05") - 0.05, C((PL.P_DEMO7[0] - 0.95, PL.P_DEMO7[1] - 2.6, 2.3), (PL.P_DEMO7[0] - 0.95, PL.P_DEMO7[1] - 0.3, 0.2), 30, (PL.P_DEMO7[0] - 0.94, PL.P_DEMO7[1] - 2.52, 2.24)), "B"),   # 白い床：奥に遠い 2 つ・手前に近い 2 つ（確認役 v8 の 2。proj7：遠い列 x 548〜932・y 343、近い列 x 712〜805・y 457。左の札・右上の小窓・字幕をよける）
     ("H19f", b_floor, s("19-06") - 0.05, C((PL.P_CMP7[0] - 0.42, PL.P_CMP7[1] - 0.78, 0.42), (PL.P_CMP7[0] + 0.02, PL.P_CMP7[1], 0.05), 30, (PL.P_CMP7[0] - 0.4, PL.P_CMP7[1] - 0.74, 0.41)), "B"),   # 確認役 v8 の 3：昔の筒を手前に大きく、今のスイッチ（点）は奥に小さく。2 回目 G：2 行の字幕が筒の台にかかった → 見る点を下げて上へ
-    ("H19g", b_floor, s("19-07") - 0.05, C((PL.P_CMP7[0] + 0.12, PL.P_CMP7[1] - 0.7, 0.3), (PL.P_CMP7[0] - 0.18, PL.P_CMP7[1] - 0.08, 0.12), 30, (PL.P_CMP7[0] + 0.1, PL.P_CMP7[1] - 0.65, 0.29)), "B"),   # 確認役 v8 の 3：筒に寄る（右前から）。2 回目 H：左の札が筒にかかった → 筒を右へ（x 約 710）
-    ("H19h", b_floor, s("19-08") - 0.05, C((PL.P_CMP7[0] + 0.13, PL.P_CMP7[1] + 0.12 - 0.75, 0.6), (PL.P_CMP7[0] + 0.13, PL.P_CMP7[1] + 0.12, 0.0), 30, (PL.P_CMP7[0] + 0.14, PL.P_CMP7[1] + 0.12 - 0.68, 0.55)), "B"),   # 今のスイッチ（奥の点）の所の 10×10 の板。確認役 v8 の 2 回目 I：左の札が板の左の列にかかった → 板を右へ
+    ("H19g", b_floor, s("19-07") - 0.05, C((PL.P_CMP7[0] + 0.12, PL.P_CMP7[1] - 0.7, 0.3), (PL.P_CMP7[0] - 0.13, PL.P_CMP7[1] - 0.08, 0.08), 30, (PL.P_CMP7[0] + 0.1, PL.P_CMP7[1] - 0.65, 0.29), (PL.P_CMP7[0] - 0.13, PL.P_CMP7[1] - 0.08, 0.08)), "B"),   # 3 回目：今のスイッチが右はしで切れた・字幕が筒の台にふれた → 内側・上へ   # 確認役 v8 の 3：筒に寄る（右前から）。2 回目 H：左の札が筒にかかった → 筒を右へ（x 約 710）
+    ("H19h", b_floor, s("19-08") - 0.05, C((PL.P_CMP7[0] + 0.08, PL.P_CMP7[1] + 0.12 - 0.75, 0.6), (PL.P_CMP7[0] + 0.08, PL.P_CMP7[1] + 0.12, 0.0), 30, (PL.P_CMP7[0] + 0.09, PL.P_CMP7[1] + 0.12 - 0.68, 0.55)), "B"),   # 3 回目 I：左の札がまだ板の角に 20px → もっと右へ   # 今のスイッチ（奥の点）の所の 10×10 の板。確認役 v8 の 2 回目 I：左の札が板の左の列にかかった → 板を右へ
     ("H19i", b_floor, s("19-09") - 0.05, C((PL.MC_X + 3.2, PL.P7[1] + 1.25, 0.42), (PL.MX6, PL.P7[1], 0.38), 30, (PL.MC_X + 3.15, PL.P7[1] + 1.15, 0.42)), "B"),   # 前：うなずく
     ("P19m", b_floor, s("19-05") + 0.1, C((PL.MX6 - 0.12, PL.P7[1] + 0.95, 0.4), (PL.MX6, PL.P7[1], 0.3), 42), "B"),   # 小窓だけ：模型の間のまるロボ。確認役 v8 の 7：顔が 390px で 12px・横向き → 正面から顔の寄り（小窓で顔のまわりを切り抜く）
     ("P21m", b_floor, s("21-03") + 0.1, C((PL.P7[0] + 0.12, PL.P7[1] - 0.95, 0.42), (PL.P7[0], PL.P7[1], 0.32), 34), "B"),   # 小窓だけ：粒の模型の間のまるロボ（確認役 v8 の 10：97〜120 秒まるロボが出ない）
     ("H20a", b_floor, s("20-01") - 0.05, CF(cam_ff7, lambda t: 28.0, dt=0.05), "B"),   # 空 → 下りて、まるロボの頭のスマホ（切らない）
     ("H20b", b_floor, s("20-08") - 0.05, C((PL.P7[0] + 0.25, PL.P7[1] - 1.35, 0.9), (PL.P7[0], PL.P7[1] - 0.15, 0.22), 30, (PL.P7[0] + 0.2, PL.P7[1] - 1.28, 0.86)), "B"),   # 前の上：スマホを抱える。確認役 v8 の 4：スマホの下が字幕に重なった → 上から見下ろして、頭（y 118）から床の近くのスマホ（下のはし y 518）まで入れる（proj7）
     ("H21a", b_floor, s("21-01") - 0.05, C((PL.P7[0] + 0.55, PL.P7[1] - 1.75, 0.62), (PL.P7[0] - 0.3, PL.P7[1] - 0.5, 0.28), 26, (PL.P7[0] + 0.48, PL.P7[1] - 1.68, 0.6), (PL.P7[0] - 0.33, PL.P7[1] - 0.55, 0.27)), "B"),   # 確認役 v8 の 16：まるロボが遠い → 寄る（proj7：アンテナの先 y 113＝右上の数の札の下・箱の下 y 504）
-    ("H21b", b_floor, s("21-03") - 0.05, C((PL.P_MOD7[0] - 0.6, PL.P_MOD7[1] + 0.4, 0.35), (PL.P_MOD7[0], PL.P_MOD7[1], 0.05), 30, (PL.P_MOD7[0] - 0.12, PL.P_MOD7[1] + 0.08, 0.1), (PL.P_MOD7[0], PL.P_MOD7[1], 0.05), 70, PL.T_ATOM7 - s("21-03")), "B"),   # 箱に寄る → 首の所へぐっと寄って、粒の模型へ（確認役 v8 の 2 回目 M：箱が粒になったと分からない → 箱の中へ入るように寄ってから替える）
+    ("H21b", b_floor, s("21-03") - 0.05, C((PL.P_MOD7[0] - 0.6, PL.P_MOD7[1] + 0.4, 0.35), (PL.P_MOD7[0], PL.P_MOD7[1], 0.05), 30, (PL.P_MOD7[0] - 0.3, PL.P_MOD7[1] + 0.2, 0.2), (PL.P_MOD7[0], PL.P_MOD7[1], 0.05), 45, PL.T_ATOM7 - s("21-03")), "B"),   # 箱に寄る → 首の所へぐっと寄って、粒の模型へ（確認役 v8 の 2 回目 M：箱が粒になったと分からない → 箱の中へ入るように寄ってから替える）
     ("H21c", b_floor, PL.T_ATOM7 - 0.3, C((PL.P_MOD7[0] - 1.9 + 2.0, PL.P_MOD7[1] - 0.4, 1.5), (PL.P_MOD7[0] - 1.9, PL.P_MOD7[1] - 0.4, 0.0), 30, (PL.P_MOD7[0] - 1.9 + 1.8, PL.P_MOD7[1] - 0.4, 1.35)), "B"),   # 粒の模型（大きく）。試しの絵：上のはしにまるロボの足 → まるロボの側から（まるロボはカメラのうしろ）
     ("H21d", b_floor, s("21-04") - 0.05, C((PL.P_MOD7[0] - 1.9 + 0.3, PL.P_MOD7[1] - 0.4 - 1.25, 1.1), (PL.P_MOD7[0] - 1.9, PL.P_MOD7[1] - 0.4, 0.0), 30, (PL.P_MOD7[0] - 1.9 + 0.27, PL.P_MOD7[1] - 0.4 - 1.15, 1.05)), "B"),   # 首を横切る 1 列。確認役 v8 の 2 回目 9：横からでは枠が広い面に見えた → 斜め上から（台 2 つと細い首の形が見える）
     ("H21e", b_floor, s("21-05") - 0.05, C((PL.P_MOD7[0] - 1.9 + 0.25, PL.P_MOD7[1] - 0.4 - 1.0, 0.62), (PL.P_MOD7[0] - 1.9, PL.P_MOD7[1] - 0.4, 0.03), 30, (PL.P_MOD7[0] - 1.9 + 0.22, PL.P_MOD7[1] - 0.4 - 0.94, 0.6)), "B"),   # 細くなる・閉じた門・すりぬける。描いた絵：真上からでは門が線にしか見えない → 斜め前の上から

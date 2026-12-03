@@ -989,7 +989,7 @@ def flip7_row(i, flipped):
         if not flipped:
             _cache[key] = tag_sprite(old, 64, col, WHITE)
         else:
-            fs = 46
+            fs = 52
             def dr(d, W_, H_, ss, img):
                 f1 = D.font(fs * ss); cy = H_ / 2
                 bo = d.textbbox((0, 0), old, font=f1); wo = bo[2] - bo[0]
@@ -1049,9 +1049,9 @@ def _icon7(kind):
         cy = H_ / 2 + 10 * ss
         if kind in ("sand", "virus"):                  # 比べる相手（大きく）と、その横の今のスイッチ（点と輪）
             _draw7(d, kind, 140 * ss, cy, ss)
-            x2 = 290 * ss; y2 = cy - 40 * ss; rr = (5 if kind == "sand" else 2.5) * ss
+            x2 = 290 * ss; y2 = cy - 40 * ss; rr = (9 if kind == "sand" else 3) * ss   # 3 回目：砂つぶの横とウイルスの横で点が同じ大きさに見えた → 差を大きく
             d.ellipse((x2 - rr, y2 - rr, x2 + rr, y2 + rr), fill=(18, 140, 130))
-            d.ellipse((x2 - 22 * ss, y2 - 22 * ss, x2 + 22 * ss, y2 + 22 * ss), outline=(18, 140, 130), width=int(4 * ss))
+            ro = (26 if kind == "sand" else 14) * ss; d.ellipse((x2 - ro, y2 - ro, x2 + ro, y2 + ro), outline=(18, 140, 130), width=int(4 * ss))
             D.ctext(d, (x2, cy + 18 * ss), "今の", D.font(38 * ss), (18, 140, 130)); D.ctext(d, (x2, cy + 60 * ss), "スイッチ", D.font(38 * ss), (18, 140, 130))   # 390px で読める大きさ
             return
         if prev is None:
@@ -1410,7 +1410,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             kd = "tube"
             for tt, kk2 in ((PL.T_SH[0], "bean"), (PL.T_SH[1], "ic"), (PL.T_SH[2], "sand"), (PL.T_SH[3], "none"), (PL.T_VIRUS7, "virus")):
                 if t >= tt: kd = kk2; tch = tt
-            kk = (0.85 + 0.15 * min(1.0, (t - tch) / 0.2)) if kd != "tube" else k   # flash_check：替わるたびに小さな点から大きくなり、一瞬からっぽに見えた → 0.85 倍から
+            kk = 1.0 if kd != "tube" else k   # flash_check・確認役 3 回目：替わるたびに小さく出た → そのまま入れかえる
             spr = _icon7(kd); _paste(base, spr[0], 1060, 330, kk, a)   # 確認役 v8 の 2 回目 C：替わるたびに 1 コマ、まん中寄りに小さく出た → 図の場所を中心に大きくする
             spl, off = tag_sprite(NAMES7[kd], 50, YEL); _paste(base, spl, min(1060, 1265 - spl.width / 2), 500, kk, a)   # 確認役 v8 の 6：名前は図の下の大きな札
         elif kind == "span7":                     # 21-04：光る 1 列の両はしに矢印と「粒 数十個ほど」
@@ -1429,6 +1429,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             dd.rectangle((x - 12, y - 6, x + 12, y + 6), fill=(47, 200, 186, al))
             r_ = 48 * k
             dd.line((x - r_, y - r_, x + r_, y + r_), fill=(226, 58, 48, al), width=7); dd.line((x - r_, y + r_, x + r_, y - r_), fill=(226, 58, 48, al), width=7)
+            spl, off = tag_sprite("もっと小さな スイッチ", 40, TEAL, WHITE); _paste(base, spl, x, y + 85, k, a)   # 確認役 3 回目 17：× の付いた物に名前がない
         elif kind == "town7":                     # 22-04：スマホの画面に、空から見た町の橙の四角をうっすら（言い終わりにかけて）
             q = where(p["obj"], t)
             if q is None: continue
