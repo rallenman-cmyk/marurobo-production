@@ -343,7 +343,7 @@ def lav(front_wall=True):
     rings = [(Vector((bxc, byc, top - 0.02)), 0.2 * 1.15, 0.2 * 0.95), (Vector((bxc + 0.01, byc, 0.33)), 0.19, 0.155),
              (Vector((bxc + 0.035, byc, 0.22)), 0.16, 0.14), (Vector((hx, hy, hz + 0.02)), 0.165, 0.15), (Vector((hx, hy, hz)), 0.155, 0.145), (Vector((hx, hy, hz)), 0.046, 0.046)]
     bowl = bridge_rings("bowl_in", rings, inner); bowl["hollow"] = 1
-    ho_ = cyl(mat("hole", "#07080A", rough=1.0), (hx, hy, hz - 0.05), 0.046, 0.1, verts=32); ho_["hollow"] = 1   # 穴の下の暗がり（2章でまるロボが入っていく所）
+    ho_ = cyl(mat("hole", "#07080A", rough=1.0), (hx, hy, hz - 0.3), 0.046, 0.6, verts=32); ho_["hollow"] = 1   # 穴の下の暗がり（2章でまるロボが入っていく所）。描いた絵：0.1 m では、穴へ入ったカメラ（F08c、z 0.0）が筒の下へ抜けて灰色の床が見えた → 0.6 m に
     seat = add(bpy.ops.mesh.primitive_torus_add, mat("seat_ring", "#F4F4F2", rough=0.3, coat=0.4), (bxc, byc, top), scale=(1.15, 0.95, 1.0), major_radius=0.185, minor_radius=0.022)
     lid = cube(mat("lid", "#F4F4F2", rough=0.3), (bxc + 0.21, byc, top + 0.22), (0.03, 0.36, 0.42), bevel=0.04)
     # 底のふた（銀の円板。奥（+x）のちょうつがいで、下へ回って開く）
@@ -773,7 +773,7 @@ CUTS = [
     ("F08b", b_plane, s("08-04"), C((5.74, -0.43, 0.55), (5.99, -0.24, 0.13), 30, (5.75, -0.42, 0.53)), "A"),
     ("F08c", b_plane, s("08-05"), CA(PL.T_INTO - 0.2, PL.T_INTO + 0.7, (5.86, -0.33, 0.60), (5.95, -0.22, 0.13), 26, (5.99, -0.245, 0.17), (5.99, -0.24, 0.0), 26), "A"),   # 穴の中へ（カメラも追って暗がりへ）。カメラの点検：便座の輪を突き抜けていた → 輪のまん中の上から下りる
     ("P09a", b_pipe, s("09-01") - 0.5, pipe_follow(-1.3, 0.26, -0.05, 1.2), "B"),
-    ("X09b", b_xray, s("09-02"), C((8.0, X - 34.0, 1.0), (8.0, X, 0.0), 35, (8.8, X - 33.0, 1.0)), "C"),
+    ("X09b", b_xray, s("09-02"), C((7.0, X - 30.0, 1.2), (7.0, X, 0.6), 26, (7.6, X - 29.5, 1.2)), "C"),   # 描いた絵：機体が画面の下のはしに切れていた → X09f と同じ高さ・向き
     ("P09c", b_pipe, s("09-03"), pipe_follow(PL.P_POO_GAP + 1.6, 0.2, 0.0, PL.P_POO_GAP * 0.5), "B"),
     ("P09d", b_pipe, s("09-05"), pipe_follow(-1.3, 0.12, -0.08, 1.2), "B"),
     ("P09d2", b_pipe, PL.T_BIG - 0.25, pipe_fixed(PL.T_BIG, -2.2, 2.0), "B"),
