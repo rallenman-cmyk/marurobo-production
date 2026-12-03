@@ -36,7 +36,7 @@ def tweak_query(q, tw):
         if not m.get("pitch"):
             nb = [x["pitch"] for x in (ms_[b - 1] if b > 0 else None, ms_[b + 1] if b + 1 < len(ms_) else None) if x and x.get("pitch")]
             m["pitch"] = sum(nb) / len(nb) if nb else 5.6
-        if not m.get("vowel_length") or m["vowel_length"] < 0.04: m["vowel_length"] = 0.05
+        if not m.get("vowel_length") or m["vowel_length"] < 0.06: m["vowel_length"] = 0.06   # 0.05 では聞き取りが「こうして」のまま（試しで 0.06＋前の音を 0.7 倍にして 3 回とも「こして」）
     if "pitch" in tw: q["pitchScale"] = tw["pitch"]
     for a in tw.get("no_q", []):   # 20本目 6章：問いの句（is_interrogative）の終わりに足される上がる音（「それだけえ？」）をなくす。上げたいときは mora の pitch で
         q["accent_phrases"][a]["is_interrogative"] = False
