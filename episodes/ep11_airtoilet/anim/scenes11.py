@@ -301,7 +301,8 @@ def lav(front_wall=True):
     X0, X1, Y0, Y1 = PL.LAV_X0, PL.LAV_X1, PL.LAV_Y0, PL.LAV_Y1
     wm = mat("lav_wall", "#E4D9C6", rough=0.55); fm = noise_tex_mat("lav_floor", "#8E959C", "#A3A9B0", scale=30.0)
     plane(fm, ((X0 + X1) / 2, 0, 0.004), (X1 - X0, Y1 - Y0))
-    cube(wm, (X1 + 0.04, 0, 0.9), (0.08, Y1 - Y0 + 0.16, 1.8))                        # 後ろの壁
+    bwm = alpha_mat("lav_back", "#E4D9C6", 1.0, rough=0.55)                           # 後ろの壁（5章 18-04 でうすく透ける）
+    cube(bwm, (X1 + 0.04, 0, 0.9), (0.08, Y1 - Y0 + 0.16, 1.8))                        # 後ろの壁
     for sg, yy in ((-1, Y0), (1, Y1)):
         cube(wm, ((X0 + X1) / 2, yy + sg * 0.04, 0.9), (X1 - X0 + 0.08, 0.08, 1.8))  # 横の壁
     cube(wm, ((X0 + X1) / 2, 0, PL.LAV_CEIL + 0.03), (X1 - X0 + 0.16, Y1 - Y0 + 0.16, 0.06))   # 天井
@@ -467,6 +468,8 @@ def b_plane(cl):
     poo_vis(p2, PL.T_NEWPOO - 0.05, PL.T_INTO + 0.52)
     # ---- 3章 15-02：ボタンを押すと底のふたが開く（ウンチなし。便器の寄り）
     flap_open(hinge, PL.T_FLAP15, e("15-02") + 0.6, d=0.25)
+    # ---- 4章・5章（絵コンテ ../絵コンテ_3to5.md）
+    ch45(P, hinge)
     # ---- まるロボ（台の上。0.35 倍）
     M = MaruR(PL.M_STAND, face=0.0, s=PL.M_S); track("maru", M.body, 0.06); track("maru_top", M.body, 0.09)
     M.at(-100.0, look=-12)
@@ -504,11 +507,120 @@ def b_plane(cl):
     Mw.at(PL.T_TURN4B, face=180.0, look=-10)
     Mw.gakkuri(s("13-07") + 0.2, e("13-07"))                    # 13-07 の小窓：窓の外を見て、息苦しそうにがっくり
     SEATM.append(Mw)
+    # ---- 4章から：元の大きさのまるロボ（台の上に戻る）
+    M4 = MaruR(PL.M_STAND, face=20.0, s=PL.M_S); track("maru4", M4.body, 0.06); track("maru4_top", M4.body, 0.09)
+    m4_moves(M4); M4S.append(M4)                                 # 見せる時刻は焼いたあと（after_plane）
+    ev(PL.T_M4, "shimmer", 0.35, "maru4")
     _clouds_move()
     return M
 
 
 SEATM = []
+M4S = []
+
+
+def line_tube(name, pts, m, r=0.006):
+    """折れ線の細い光の管（青緑の線）"""
+    obs_ = []
+    for i in range(len(pts) - 1):
+        a_, b_ = Vector(pts[i]), Vector(pts[i + 1]); d_ = b_ - a_
+        o = cyl(m, tuple((a_ + b_) / 2), r, d_.length + r, verts=12); o.name = "%s%d" % (name, i)
+        o.rotation_mode = "QUATERNION"; o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d_.normalized()); obs_.append(o)
+    return obs_
+
+
+def ch45(P, hinge):
+    """4章・5章のトイレ（A2）の出来事：ゴォッの音・少しの水・壁の中のコンピューター・青緑の線・時計と一緒・センサー"""
+    # 4章 16：「ゴォッ」の音（ウンチなし）。白い線が穴へ
+    flap_open(hinge, PL.T_FLUSH16, PL.T_CLOSE16, d=0.2); ev(PL.T_FLUSH16, "gooo", 0.85, "hole")
+    air_streaks(PL.T_FLUSH16, PL.T_CLOSE16, n=16, slow=1.6, name="air16")
+    # 17：家のトイレと比べる（少しの水）・空気で運ぶ（白い線と少しの水）
+    rinse(PL.T_WATER17, PL.T_WATER17 + 1.6)
+    flap_open(hinge, PL.T_FLUSH17 + 0.3, e("17-07") + 0.2, d=0.2); air_streaks(PL.T_FLUSH17 + 0.3, e("17-07"), n=14, slow=1.6, name="air17")
+    rinse(PL.T_FLUSH17, PL.T_FLUSH17 + 1.6)
+    # 5章 18：後ろの壁がうすく透けて、壁の中の小さなコンピューター
+    bwm = bpy.data.materials["lav_back"]
+    alpha_set(bwm, PL.T_WALL18, 1.0); alpha_set(bwm, PL.T_WALL18 + 1.0, 0.3)
+    bk = cube(mat("wall_in", "#2B3138", rough=0.8), (PL.LAV_X1 + 0.26, 0, 0.9), (0.02, 1.0, 1.8)); vis(bk, PL.T_WALL18 - 0.1, None)
+    px, py, pz = PL.PCB
+    brd = cube(mat("pcb", "#2E8B57", rough=0.4), (px, py, pz), (0.012, 0.18, 0.13), bevel=0.003)
+    parts_ = [brd]
+    for dy, dz, sz in ((-0.05, 0.02, (0.012, 0.05, 0.04)), (0.03, 0.03, (0.012, 0.035, 0.03)), (0.04, -0.035, (0.012, 0.05, 0.025))):
+        parts_.append(cube(mat("chip", "#15181C", rough=0.3), (px - 0.01, py + dy, pz + dz), sz, bevel=0.002))
+    led_m = glow_obj_mat("pcb_led", "#2FD9C8", 3.0)
+    parts_.append(sphere(led_m, (px - 0.012, py - 0.065, pz - 0.04), 0.006, seg=10))
+    for o in parts_: vis(o, PL.T_WALL18 - 0.1, None)
+    track("pcb", brd, 0.0)
+    for t_ in (s("18-06") + 0.1, s("19-04") + 0.5, s("20-20") + 0.4):
+        emit_set(led_m, t_, 9.0); emit_set(led_m, t_ + 0.25, 3.0); emit_set(led_m, t_ + 0.5, 9.0); emit_set(led_m, t_ + 0.75, 3.0)
+        ev(t_, "chichi", 0.3, "pcb")
+    # 19：青緑の線（ボタン → 板、板 → 水の口・底のふた）
+    bx, by, bz = PL.BUTTON; hx, hy, hz = PL.BOWL_HOLE
+    lm_b = glow_obj_mat("line_btn", "#2FD9C8", 0.0); lm_w = glow_obj_mat("line_water", "#2FD9C8", 0.0); lm_f = glow_obj_mat("line_flap", "#2FD9C8", 0.0)
+    Lb = line_tube("line_btn", [(bx + 0.01, by, bz), (px - 0.006, by, bz), (px - 0.006, py, pz + 0.05)], lm_b)
+    Lw = line_tube("line_water", [(px - 0.006, py - 0.08, pz), (px - 0.006, -0.24, pz), (px - 0.006, -0.24, 0.40), (6.13, -0.24, 0.40)], lm_w)
+    Lf = line_tube("line_flap", [(px - 0.006, py - 0.08, pz - 0.05), (px - 0.03, -0.20, pz - 0.05), (px - 0.03, -0.20, 0.08), (hx + 0.05, hy, 0.08), (hx + 0.05, hy, hz - 0.02)], lm_f)
+    for o in Lb + Lw + Lf: vis(o, s("19-01") - 0.1, None)
+    track("water_port", empty((6.12, -0.24, 0.40)), 0.0); track("flap_port", empty((hx, hy, hz)), 0.0)
+    def pulse(m_, t_, base=0.8):
+        emit_set(m_, t_, 6.0); emit_set(m_, t_ + 0.5, base)
+    emit_set(lm_b, s("19-01"), 0.8); pulse(lm_b, PL.T_SIG19 + 0.05); ev(PL.T_SIG19 + 0.05, "zoom", 0.25, "pcb")
+    emit_set(lm_w, PL.T_LINES19, 0.0); emit_set(lm_w, PL.T_LINES19 + 0.5, 4.0); emit_set(lm_w, e("19-05") + 0.5, 0.8)
+    emit_set(lm_f, PL.T_LINES19 + 0.4, 0.0); emit_set(lm_f, PL.T_LINES19 + 0.9, 4.0); emit_set(lm_f, e("19-05") + 0.5, 0.8)
+    btn_press(P, PL.T_SIG19)
+    # 20：時計と一緒に（ウンチを 1 つ置く → 0 秒 押す → 1.8 秒 水 → 2 秒 ふた・ゴォッ → 6 秒 閉じる）
+    p3 = poo(PL.POO, 1.0, "poo3")
+    key(p3, "scale", -100.0, (0.001,) * 3, "CONSTANT"); key(p3, "scale", s("20-01") + 0.2, (0.001,) * 3); key(p3, "scale", s("20-01") + 0.5, (1.12,) * 3); key(p3, "scale", s("20-01") + 0.65, (1, 1, 1))
+    ev(s("20-01") + 0.2, "pop_ui", 0.3, "poo")
+    btn_press(P, PL.T_PUSH20); pulse(lm_b, PL.T_PUSH20 + 0.05)
+    pulse(lm_w, PL.T_W20 - 0.15); rinse(PL.T_W20, PL.T_OPEN20 + 0.6)
+    pulse(lm_f, wp("20-13", "底のふたを") - 0.2, 2.5); ev(wp("20-13", "底のふたを") - 0.2, "pi", 0.2, "pcb")
+    flap_open(hinge, PL.T_OPEN20, PL.T_CLOSE20, d=0.2); ev(PL.T_OPEN20, "gooo", 0.85, "hole")
+    air_streaks(PL.T_OPEN20, PL.T_CLOSE20, n=16, slow=1.4, name="air20")
+    key(p3, "location", PL.T_OPEN20, PL.POO); poo_suck(p3, PL.T_OPEN20 + 0.05, PL.T_OPEN20 + 0.5, PL.BOWL_HOLE); poo_vis(p3, s("20-01") + 0.15, PL.T_OPEN20 + 0.52)
+    # 21：センサー（ボタンの左の小さな黒い丸い窓）→ 近づくと ゴォッ
+    sx, sy, sz = PL.SENSOR
+    sen = cyl(mat("sensor", "#14181D", rough=0.15, coat=0.6), (sx - 0.002, sy, sz), 0.035, 0.012, rot=(0, R(90), 0), verts=32)
+    sring = add(bpy.ops.mesh.primitive_torus_add, mat("sensor_ring", "#9AA5B1", metal=0.6, rough=0.3), (sx - 0.006, sy, sz), rot=(0, R(90), 0), major_radius=0.038, minor_radius=0.006)
+    for o in (sen, sring): vis(o, PL.T_SENSOR21 - 0.05, None)
+    track("sensor", empty((sx - 0.01, sy, sz)), 0.0)
+    ev(PL.T_SENSOR21, "pop_ui", 0.25, "sensor")
+    flap_open(hinge, PL.T_FLUSH21, e("21-04") + 0.4, d=0.2); ev(PL.T_FLUSH21, "gooo", 0.85, "hole")
+    air_streaks(PL.T_FLUSH21, e("21-04") + 0.2, n=14, slow=1.2, name="air21")
+    for o in Lb + Lw + Lf: pass
+    lm_s = glow_obj_mat("line_sensor", "#2FD9C8", 0.0)
+    Ls = line_tube("line_sensor", [(sx + 0.01, sy, sz), (px - 0.006, sy, sz), (px - 0.006, py - 0.05, pz + 0.05)], lm_s)
+    for o in Ls: vis(o, s("21-07") - 0.1, None)
+    for m_ in (lm_b, lm_w, lm_f, lm_s): emit_set(m_, s("21-07") + 0.3, 0.8); emit_set(m_, s("21-07") + 0.8, 5.0)
+
+
+def m4_moves(M4):
+    """4章から戻った元の大きさのまるロボの動き"""
+    M4.at(-100.0, look=-10)
+    M4.surprise(PL.T_FLUSH16 + 0.1)                              # 16-01：体をすくめる
+    M4.nod(s("16-05") + 0.4, n=2)                                 # 16-05：うんうん
+    M4.confused(s("17-01") + 0.3)                                 # 17-01：なぜ？
+    M4.at(s("17-02") + 0.3, face=10.0, look=-25)                  # 17-02〜04：便器を見る
+    M4.wobble(s("17-05") + 0.3, s("17-05") + 2.0, deg=10, period=0.45)   # 17-05：重い……おっとっと
+    M4.nod(s("17-10") + 0.3, n=1)
+    M4.confused(s("18-03") + 0.2)                                 # 18-03：あの間は？
+    M4.walk(s("18-04") + 0.1, s("18-04") + 2.1, (6.03, 0.28, 0.45))   # 18-04：壁に体を近づけて、のぞく（壁の方へ歩くので、向きは壁のまま）
+    M4.push(PL.T_SIG19 - 0.25, d=0.05)                            # 19-02：体でボタンを押す
+    M4.at(PL.T_SIG19 + 0.5, face=60.0, look=-15)                  # 19-02〜05：線を目で追う
+    M4.at(PL.T_LINES19 + 0.3, face=20.0, look=-30)
+    M4.at(s("20-01") - 0.4, loc=(6.0, 0.28, 0.45), face=90.0, look=0)
+    M4.push(PL.T_PUSH20 - 0.25, d=0.05)                           # 20-02：押した瞬間が 0 秒
+    M4.at(PL.T_PUSH20 + 0.4, face=30.0, look=-20)
+    M4.gakkuri(s("20-05") + 0.2, e("20-06"))                      # 20-05：体を縮めて、じっと待つ
+    M4.hop(s("20-08") + 1.2, h=0.18)                              # 20-08 の小窓：ためて、ぴょん
+    M4.nod(PL.T_OPEN20 + 0.5, n=2)                                # 20-14：こんどは跳ねずに、うんうん
+    M4.at(e("20-20") + 0.3, face=60.0, look=0)
+    M4.walk(PL.T_WALK21, PL.T_WALK21 + 1.8, PL.M_SENSOR)          # 21-02：センサーへそっと近づく
+    M4.jump(PL.T_FLUSH21 + 1.7, PL.M_SENSOR, apex=JUMP_APEX)      # 21-04：またびっくりして跳ねる（冒頭と同じ。天井にこつん）
+    ev(PL.T_FLUSH21 + 1.1, "bonk", 0.4, "maru4_top")
+    M4.nod(s("21-07") + 0.6, n=2)
+
+
 
 
 def _clouds_move():
@@ -549,6 +661,9 @@ def after_plane(M):
         for o in [par] + list(par.children_recursive):
             if o.type in ("MESH", "CURVE"): vis(o, PL.T_SHRINK1, PL.T_INTO + 0.55)
         if CLIPNAME.startswith(("R", "M")) or (CLIPNAME < "F07"): pass
+    for M4 in M4S:
+        for o in [M4.h.parent] + list(M4.h.parent.children_recursive):
+            if o.type in ("MESH", "CURVE"): vis(o, PL.T_M4, None)
     for Mw in SEATM:
         par = Mw.h.parent
         for o in [par] + list(par.children_recursive):
@@ -757,7 +872,7 @@ def b_air(cl):
     xs = PL.FUS_X0 + 0.5
     while xs < PL.FUS_X1 - 0.3:
         for zz in [1.0 + i * 0.42 for i in range(-4, 5)]:
-            if abs(zz - 1.0) < 1.75:
+            if abs(zz - 1.0) < 1.75 and not (PL.X_TANK[0] - 1.6 < xs < PL.X_TANK[0] + 1.6 and zz < 0.15):   # タンクの中は別に（5章 20-09）
                 ins.append(Vector((xs + rnd.uniform(-0.1, 0.1), y + rnd.uniform(-0.25, 0.25), zz + rnd.uniform(-0.1, 0.1))))
         xs += 0.42
     area_in = (PL.FUS_X1 - PL.FUS_X0) * 3.5
@@ -842,6 +957,23 @@ def b_air(cl):
         u = min(1.0, j / 12 * (L_[3] / L_[-1]) / 1.0)
         key(pb, "location", PL.T_POO15 + 2.2 * j / 12, tuple(along(u)), "LINEAR")
     track("x_poo_dot", pb, 0.2)
+    # ---- 5章 20-07〜20-09：タンクの中のつぶ → 上の出口から外へ出て、まばらに（吸いこむ力がたまる）
+    tdm = alpha_mat("tank_dots", "#FFFFFF", 1.0, emit=1.6)
+    T9 = s("20-09") + 0.6
+    for k in range(28):
+        o = sphere(tdm, (0, 0, 0), 0.075, seg=8)
+        p0 = Vector((tx + rnd.uniform(-1.1, 1.1), y + rnd.uniform(-0.2, 0.2), tz + rnd.uniform(-0.4, 0.4)))
+        for j in range(0, 70):
+            t = s("20-07") - 1.0 + j * 0.25
+            key(o, "location", t, tuple(p0 + Vector((0.04 * math.sin(t * 2.0 + k), 0, 0.04 * math.cos(t * 1.7 + k)))), "LINEAR")
+        if k % 3 != 0:   # 3 つに 2 つは出ていく
+            t0_ = T9 + 0.12 * k
+            for j, pp in enumerate((Vector((tx + 0.5, y, tz + 0.3)), Vector((tx + 0.5, y, tz + 0.95)), Vector((tx + 0.5, y - 2.4, tz + 0.95)), Vector((tx + 0.5 + rnd.uniform(-1.5, 1.5), y - 4.5, tz + 1.4 + rnd.uniform(-0.5, 0.8))))):
+                key(o, "location", t0_ + 0.5 * (j + 1), tuple(pp), "LINEAR")
+            vis(o, s("20-07") - 1.0, t0_ + 2.2)
+        else:
+            vis(o, s("20-07") - 1.0, None)
+    track("x_tank_c", empty((tx, y, tz)), 0.0)
     return None
 
 
@@ -955,12 +1087,50 @@ CUTS = [
     ("X15c", b_air, s("15-03"), C((12.0, X - 19.0, 0.6), (12.5, X - 1.5, -0.2), 30), "C"),
     ("X15d", b_air, s("15-04"), C((12.0, X - 19.0, 0.6), (12.5, X - 1.5, -0.2), 30, (11.5, X - 17.5, 0.6), (12.5, X - 1.5, -0.2)), "C"),
     ("X15e", b_air, s("15-06"), C((11.0, X - 21.0, 1.6), (12.0, X - 1.5, 0.0), 30), "C"),
+    # ---- 4章
+    ("F16a", b_plane, s("16-01") - 0.4, C((4.95, -0.15, 0.95), (5.92, 0.02, 0.42), 28), "A"),            # 戻るまるロボと便器
+    ("F16b", b_plane, s("16-02"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),                   # 便器の中：白い線が穴へ
+    ("F16c", b_plane, s("16-03"), C((5.86, -0.33, 0.60), (5.98, -0.24, 0.13), 30), "A"),                   # 穴の寄り（便座の輪のまん中の上から）
+    ("F16d", b_plane, s("16-04"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),                     # まるロボの寄り（左上に小窓）
+    ("F17a", b_plane, s("17-01"), C((4.95, -0.15, 0.95), (5.92, 0.02, 0.42), 28), "A"),
+    ("F17b", b_plane, s("17-02"), C((5.15, 0.25, 0.85), (5.80, -0.55, 0.30), 30), "A"),                    # 便器を画面の左へ（右半分は家のトイレ）
+    ("F17b2", b_plane, s("17-04"), C((5.35, 0.05, 0.95), (5.85, -0.55, 0.28), 30), "A"),                  # 12 秒をこえないよう割る（便器の寄り：ふちの少しの水）
+    ("F17c", b_plane, s("17-05"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),                     # まるロボの寄り（右に天びん・飛行機）
+    ("F17d", b_plane, s("17-07"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),
+    ("F17e", b_plane, s("17-08"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),                     # 昔のトイレの小窓
+    ("F17f", b_plane, s("17-10"), C((4.95, -0.15, 0.95), (5.92, 0.02, 0.42), 28), "A"),
+    # ---- 5章
+    ("F18a", b_plane, s("18-01"), C((4.95, -0.25, 1.0), (6.0, 0.15, 0.50), 28), "A"),                     # まるロボ・ボタン・便器（左上に小窓）
+    ("F18a2", b_plane, s("18-03"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),                   # 首をかしげるまるロボの寄り
+    ("F18b", b_plane, s("18-04"), CA(s("18-04") + 0.3, s("18-06"), (5.30, 0.05, 0.95), (6.18, 0.25, 0.66), 30, (5.92, 0.12, 0.70), (6.30, 0.20, 0.62), 38), "A"),   # 壁の中へ寄る
+    ("F19a", b_plane, s("19-01"), C((5.45, -0.05, 0.92), (6.22, 0.22, 0.64), 30), "A"),                    # ボタンと壁の中の板
+    ("F19a2", b_plane, s("19-02"), C((5.30, 0.05, 0.88), (6.20, 0.24, 0.64), 30), "A"),                   # 押す → 板へ光が走る
+    ("F19a4", b_plane, s("19-03"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),                   # まるロボの寄り（右上にリモコンの小窓）
+    ("F19a3", b_plane, s("19-04"), C((5.55, 0.05, 0.85), (6.28, 0.18, 0.62), 32), "A"),                   # 板の寄り（コンピューターの仕事）
+    ("F19b", b_plane, s("19-05") - 0.2, C((5.20, -0.15, 1.05), (6.08, -0.05, 0.38), 28), "A"),            # 線が水の口と底のふたへ
+    ("F20a", b_plane, s("20-01"), C((5.05, -0.35, 0.95), (6.0, -0.02, 0.36), 28), "A"),                    # 時計の帯（上）と便器・ボタン
+    ("F20a2", b_plane, s("20-03"), C((5.20, -0.30, 0.90), (6.0, -0.10, 0.32), 30), "A"),                  # 0 秒のまま待つ
+    ("F20b", b_plane, s("20-05"), C((5.25, 0.42, 0.78), (5.97, 0.27, 0.58), 32), "A"),                     # じっと待つまるロボ
+    ("X20c", b_air, s("20-07"), C((17.5, X - 7.5, 0.2), (17.6, X, -0.2), 30), "C"),                        # タンクの寄り
+    ("X20c2", b_air, s("20-09"), C((17.0, X - 9.0, 0.6), (17.8, X - 1.0, 0.0), 28), "C"),                  # つぶが出口から外へ
+    ("F20m", b_plane, s("20-08") - 0.3, C((5.25, 0.42, 0.78), (5.97, 0.27, 0.62), 32), "A"),              # 小窓：ためて、ぴょん
+    ("F20d", b_plane, s("20-10"), C((5.05, -0.35, 0.95), (6.0, -0.02, 0.36), 28), "A"),
+    ("F20d2", b_plane, s("20-12"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),                 # 便器をさっと洗う水
+    ("F20e", b_plane, s("20-14") - 0.3, C((5.05, -0.35, 0.95), (6.0, -0.02, 0.36), 28), "A"),
+    ("F20f", b_plane, s("20-16"), C((5.62, -0.36, 1.05), (5.97, -0.24, 0.15), 30), "A"),                   # 便器の中が空になっていく
+    ("F20g", b_plane, s("20-17"), C((5.05, -0.35, 0.95), (6.0, -0.02, 0.36), 28), "A"),
+    ("F20g2", b_plane, s("20-18"), C((5.20, -0.30, 0.90), (6.0, -0.10, 0.32), 30), "A"),                  # 一例・順番の札
+    ("F20h", b_plane, s("20-20"), C((5.55, 0.05, 0.85), (6.28, 0.18, 0.62), 32), "A"),                     # 板の寄り
+    ("F21a", b_plane, s("21-01"), C((4.95, -0.25, 1.0), (6.05, 0.15, 0.62), 26), "A"),                    # センサーとまるロボ（跳ねて天井まで入る）
+    ("F21a2", b_plane, s("21-03") - 0.3, C((4.5, 0.42, 0.95), (6.05, 0.34, 0.88), 20), "A"),               # ゴォッ → 跳ねて天井にこつん（天井と台を 1 枚に）
+    ("F21b", b_plane, s("21-05"), C((5.25, 0.42, 0.78), (5.97, 0.20, 0.62), 32), "A"),                     # まるロボの寄り（右上に小窓）
+    ("F21c", b_plane, s("21-07"), C((5.20, -0.15, 1.05), (6.08, -0.05, 0.42), 28), "A"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("15-06") + 1.5   # 3章まで（4〜5章は足すときにのばす）
+END_T = e("21-07") + 1.5   # 5章まで（6章からは足すときにのばす）
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
-PIP_CUTS = {"F13m": (s("13-07") - 0.4, e("13-07") + 0.6)}   # 小窓だけに使うカット（始め, 終わり）
+PIP_CUTS = {"F13m": (s("13-07") - 0.4, e("13-07") + 0.6), "F20m": (s("20-08") - 0.4, e("20-08") + 0.6)}   # 小窓だけに使うカット（始め, 終わり）
 _MAIN = [c for c in CUTS if c[0] not in PIP_CUTS]
 for i, (nm, fn, tc, cm, par) in enumerate(_MAIN):
     t0 = max(0.0, tc - 0.1)
