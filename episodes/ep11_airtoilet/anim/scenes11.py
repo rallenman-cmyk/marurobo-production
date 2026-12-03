@@ -182,11 +182,11 @@ def poo(loc, s_=1.0, name="poo", sparkle=True):
     if sparkle:
         for k in range(5):
             a = 2 * math.pi * k / 5 + 0.4; rr = 0.085; z = 0.03 + 0.022 * (k % 3)
-            st = add(bpy.ops.mesh.primitive_ico_sphere_add, sm, (rr * math.cos(a), rr * math.sin(a), z), scale=(0.007, 0.007, 0.016), parent=root, subdivisions=1, radius=1.0)
+            st = sphere(sm, (rr * math.cos(a), rr * math.sin(a), z), 1.0, scale=(0.0035, 0.0035, 0.0035), parent=root, seg=10)   # 試しの絵：細長い板では、大きいウンチで白い葉っぱに見えた → 小さな光の粒
             for j in range(0, 400):
                 t = -2.0 + j * 0.25
-                sc = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(t * 5.0 + k * 1.3))
-                key(st, "scale", t, (0.007 * sc, 0.007 * sc, 0.016 * sc))
+                sc = 0.3 + 0.7 * (0.5 + 0.5 * math.sin(t * 5.0 + k * 1.3))
+                key(st, "scale", t, (0.0035 * sc,) * 3)
     return root
 
 
@@ -647,7 +647,7 @@ def b_tank(cl):
     M.drop(PL.T_LAND_MARU - 0.55, PL.T_LAND_MARU, 2.5)
     MOVES_T.append((M, PL.T_LAND_MARU - 0.56))                 # 落ちてくる前（入口の管の中）は見せない
     ev(PL.T_LAND_MARU, "koron", 0.4, "maru")
-    M.at(PL.T_LAND_MARU + 0.8, face=215.0, look=-10)               # 横のウンチを見る
+    M.at(PL.T_LAND_MARU + 0.8, face=325.0, look=-10)               # 横のウンチを見る（face＝atan2(−dx, dy)−180。試しの絵：215 では反対を向いて顔が見えなかった）
     M.sigh(PL.T_RELIEF)                                          # ほっとする
     M.at(PL.T_LOOKUP, look=15)                                   # 上を見上げる（15 度まで）
     M.at(e("11-06") + 0.3, look=0)
