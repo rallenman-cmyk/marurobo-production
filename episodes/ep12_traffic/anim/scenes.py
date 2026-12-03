@@ -1491,6 +1491,147 @@ def b_night(par):
 
 
 # ======================================================================== カット
+# ======================================================================== K：8章（29-01〜30-04）。その日の夜の町（碁盤の目）と空の地図。まるロボは角の建物の屋上
+K_XS = (-120.0, -60.0, 0.0, 60.0, 120.0)      # 縦の道（y 方向にのびる）の x
+K_YS = (-60.0, 0.0, 60.0, 120.0)              # 横の道（x 方向にのびる）の y
+K_RW = 10.0                                   # 道のはば
+K_X0, K_X1, K_Y0, K_Y1 = -150.0, 150.0, -90.0, 150.0
+K_ROOF = 12.0                                 # まるロボの建物の屋上の高さ（建物は全部 12 m まで。空の地図 18 m・カメラ 15〜16.5 m の間をあける：SKILL ㉓）
+K_MARU = (-9.0, 9.0, K_ROOF)                  # まるロボの立つ所（大通り y=0 と縦の道 x=0 の角の建物の、角から 2 m）
+K_Z = 30.0                                    # この舞台の空の地図の高さ（試しの絵：18 m では屋上のすぐ上で線が太い白い帯に、40 m では大通りから点が画面の上へ抜けた → 屋上から 18 m 上）
+
+
+def k_jam(x, y):
+    """こんでいる所：まん中の縦の道（x=0）の北半分"""
+    return abs(x) < 1.0 and y > 8.0
+
+
+def b_end(par):
+    T_BEG = s("29-01") - 2.0; T_END = e("30-04") + 5.0
+    world("#22355E", 0.8)                                                          # 試しの絵：7章の夜の明るさでは、町もまるロボも暗い紺のかたまりだった → 空を明るく
+    bpy.ops.object.light_add(type='SUN', rotation=(R(55), 0, R(150))); mo = bpy.context.object
+    mo.data.energy = 2.2; mo.data.color = srgb("#9FB6E8")[:3]; mo.data.angle = R(2)
+    # ---------------------------------------------------------------- 地面・道
+    cube(_m("k_ground", "#2B2F36", rough=0.95), ((K_X0 + K_X1) / 2, (K_Y0 + K_Y1) / 2, -0.08), (K_X1 - K_X0 + 260.0, K_Y1 - K_Y0 + 260.0, 0.1))
+    asph = noise_mat("k_asph", "#3A3D42", "#33363A", 9.0, 0.85); lane = _m("k_lane", "#BFC3C8", rough=0.6)
+    for x_ in K_XS:
+        cube(asph, (x_, (K_Y0 + K_Y1) / 2, -0.02), (K_RW, K_Y1 - K_Y0 + 60.0, 0.06)); cube(lane, (x_, (K_Y0 + K_Y1) / 2, 0.012), (0.15, K_Y1 - K_Y0 + 60.0, 0.01))
+    for y_ in K_YS:
+        cube(asph, ((K_X0 + K_X1) / 2, y_, -0.019), (K_X1 - K_X0 + 60.0, K_RW, 0.06)); cube(lane, ((K_X0 + K_X1) / 2, y_, 0.013), (K_X1 - K_X0 + 60.0, 0.15, 0.01))
+    # ---------------------------------------------------------------- 建物：暗い紺の箱と、階ごとの窓の帯（暖かい色にうすく光る）
+    rb = random.Random(808); bm = [mat("k_blk%d" % i, c_, rough=0.9) for i, c_ in enumerate(("#4A5670", "#52607A", "#44506A", "#5A6680"))]
+    wm = glow_mat("k_win", "#FFD9A0", 2.2); wm2 = glow_mat("k_win2", "#CFE4FF", 1.5)
+    xe = (K_X0 - 30.0,) + K_XS + (K_X1 + 30.0,); ye = (K_Y0 - 30.0,) + K_YS + (K_Y1 + 30.0,)
+    def bld(cx, cy, w_, d_, h_, seed_):
+        cube(bm[seed_ % 4], (cx, cy, h_ / 2), (w_, d_, h_))
+        r_ = random.Random(seed_); z_ = 2.2
+        while z_ < h_ - 1.2:
+            if r_.random() < 0.65: cube(wm if r_.random() < 0.75 else wm2, (cx, cy, z_), (w_ + 0.06, d_ + 0.06, 0.55))
+            z_ += 3.0
+    for a_, b_ in zip(xe, xe[1:]):
+        for c_, d__ in zip(ye, ye[1:]):
+            bx0, bx1, by0, by1 = a_ + K_RW / 2 + 2.0, b_ - K_RW / 2 - 2.0, c_ + K_RW / 2 + 2.0, d__ - K_RW / 2 - 2.0
+            if bx1 - bx0 < 8 or by1 - by0 < 8: continue
+            mine = (bx0 < K_MARU[0] < bx1 and by0 < K_MARU[1] < by1)
+            for kx in range(2):
+                for ky in range(2):
+                    x0_, x1_ = bx0 + (bx1 - bx0) * kx / 2 + 1.0, bx0 + (bx1 - bx0) * (kx + 1) / 2 - 1.0
+                    y0_, y1_ = by0 + (by1 - by0) * ky / 2 + 1.0, by0 + (by1 - by0) * (ky + 1) / 2 - 1.0
+                    if mine and kx == 1 and ky == 0: continue                      # まるロボの建物は別に作る
+                    h_ = rb.uniform(5.0, 11.5) if not mine else rb.uniform(5.0, 9.0)   # まるロボのまわりは低く（見上げる空の地図を隠さない）
+                    bld((x0_ + x1_) / 2, (y0_ + y1_) / 2, x1_ - x0_, y1_ - y0_, h_, rb.randint(0, 9999))
+    # まるロボの建物（角。屋上に低い手すり）
+    mx0, mx1, my0, my1 = -28.0, -7.0, 7.0, 28.0
+    bld((mx0 + mx1) / 2, (my0 + my1) / 2, mx1 - mx0, my1 - my0, K_ROOF, 4242)
+    rail = _m("k_rail", "#8E9AAA", rough=0.4, metal=0.4)
+    for (cx_, cy_, sx_, sy_) in (((mx0 + mx1) / 2, my0 + 0.1, mx1 - mx0, 0.15), ((mx0 + mx1) / 2, my1 - 0.1, mx1 - mx0, 0.15), (mx0 + 0.1, (my0 + my1) / 2, 0.15, my1 - my0), (mx1 - 0.1, (my0 + my1) / 2, 0.15, my1 - my0)):
+        cube(rail, (cx_, cy_, K_ROOF + 0.45), (sx_, sy_, 0.08))
+    for u_ in range(int(mx0) + 1, int(mx1), 2):
+        for y_ in (my0 + 0.1, my1 - 0.1): cube(rail, (u_, y_, K_ROOF + 0.22), (0.06, 0.06, 0.45))
+    for v_ in range(int(my0) + 1, int(my1), 2):
+        for x_ in (mx0 + 0.1, mx1 - 0.1): cube(rail, (x_, v_, K_ROOF + 0.22), (0.06, 0.06, 0.45))
+    bpy.ops.object.light_add(type='POINT', location=(K_MARU[0] - 3.0, K_MARU[1] + 3.0, K_ROOF + 2.4)); fl = bpy.context.object
+    fl.data.energy = 900.0; fl.data.color = (0.85, 0.92, 1.0); fl.data.shadow_soft_size = 1.5   # 屋上のまるロボに弱い白い光（夜でも白い球に見える）
+    # ---------------------------------------------------------------- 車：全部の道を流れる（こんでいる所はのろのろ）
+    PTS = []
+    def flow(axis, pos, a, b, v, gap, seed):
+        return traffic([(pos - 1.6, +1), (pos + 1.6, -1)], T_BEG - 30.0, T_END, a, b, v, gap, seed=seed, axis=axis)
+    cars = []
+    for k_, y_ in enumerate(K_YS): cars += flow("x", y_, K_X0 - 20.0, K_X1 + 20.0, 7.0, 5.5, 820 + k_)
+    for k_, x_ in enumerate(K_XS):
+        if x_ == 0.0:
+            cars += flow("y", x_, K_Y0 - 20.0, 8.0, 7.0, 5.5, 840)                    # 南半分はすいている
+        else:
+            cars += flow("y", x_, K_Y0 - 20.0, K_Y1 + 20.0, 6.0, 6.0, 850 + k_)
+    # こんでいる列（x=0 の北半分）：ぎっしり並び、1 m/秒でのろのろ
+    jam = []
+    for k in range(22):
+        for (lx, dr) in ((-1.6, +1), (1.6, -1)):
+            y0_ = 12.0 + 6.2 * k + (3.1 if dr < 0 else 0.0)
+            c_ = car_fast((lx, y0_, 0.0), 90.0 if dr > 0 else -90.0, CAR_COLS[(k * 3 + (dr > 0)) % len(CAR_COLS)], brake=True, name="kjam")
+            key(c_, "location", T_BEG, (lx, y0_, 0.0), "LINEAR"); key(c_, "location", T_END, (lx, y0_ + dr * 1.0 * (T_END - T_BEG), 0.0), "LINEAR")
+            jam.append(c_)
+    # ---------------------------------------------------------------- 空の地図（3〜7章と同じ板・ふち）
+    cx_p, cy_p = (K_X0 + K_X1) / 2, (K_Y0 + K_Y1) / 2; W_p, H_p = K_X1 - K_X0, K_Y1 - K_Y0
+    plane(mat("skyplate", "#22355A", rough=1.0, alpha=0.7, emit=0.5), (cx_p, cy_p, K_Z - 0.05), (W_p, H_p))
+    for (cx_, cy_, sx_, sy_) in ((cx_p, K_Y0, W_p + 1.5, 1.5), (cx_p, K_Y1, W_p + 1.5, 1.5), (K_X0, cy_p, 1.5, H_p + 1.5), (K_X1, cy_p, 1.5, H_p + 1.5)):
+        cube(glow_mat("plate_rim", "#9FDCFF", 2.0), (cx_, cy_, K_Z), (sx_, sy_, 0.6))
+    t1_ = wp("30-01", "1台") + 0.1                                                  # 1 台の点が上がる
+    t_m = wp("30-02", "みんな") - 0.1; t_v = wp("30-02", "見えて") - 0.2             # みんなの点が上がり始める → 線の色が変わり終わる
+    t_r = wp("30-03", "赤い線") - 0.15
+    FIRST = (-40.0, -1.6)                                                           # 1 台目の車（大通り・まるロボの建物の前）
+    def col_of(x, y):
+        if k_jam(x, y): return RED_C
+        if abs(y - 60.0) < 1.0 and -60.0 < x < 0.0: return YELLOW_C                 # こんでいる道から少しあふれる所
+        if abs(x - 60.0) < 1.0 and 60.0 < y < 120.0: return YELLOW_C
+        return GREEN_C
+    def states(x, y):
+        d_ = math.hypot(x - K_MARU[0], y - K_MARU[1]) / 200.0
+        st = [(T_BEG - 1.0, SKY_NEUTRAL)]
+        if math.hypot(x - FIRST[0], y - 0.0) < 12.0 and abs(y) < 1.0: st.append((t1_ + 2.6, GREEN_C))   # 30-01：1 台の点の所だけ（ほんの少し）
+        st.append((t_m + 2.0 + (t_v - t_m - 2.0) * min(1.0, d_), col_of(x, y)))
+        return st
+    for y_ in K_YS:                                                                 # 横の線：交差点の間ごとに 4 つに分けて色を替える
+        for a_, b_ in zip((K_X0,) + K_XS, K_XS + (K_X1,)):
+            for j in range(4):
+                u0, u1 = a_ + (b_ - a_) * j / 4, a_ + (b_ - a_) * (j + 1) / 4
+                sky_line((u0, y_), (u1, y_), 3.0, states((u0 + u1) / 2, y_), "kh%d_%d" % (int(y_), int(u0)), z=K_Z)
+    for x_ in K_XS:
+        for a_, b_ in zip((K_Y0,) + K_YS, K_YS + (K_Y1,)):
+            for j in range(4):
+                u0, u1 = a_ + (b_ - a_) * j / 4, a_ + (b_ - a_) * (j + 1) / 4
+                sky_line((x_, u0), (x_, u1), 3.0, states(x_, (u0 + u1) / 2), "kv%d_%d" % (int(x_), int(u0)), z=K_Z)
+    # 30-03：こんでいる道の赤い線が太く明るくなる
+    hl = cube(glow_mat("k_red_hl", RED_C, 9.0), (0.0, (10.0 + K_Y1) / 2, K_Z + 0.6), (5.0, K_Y1 - 10.0, 0.4)); hide_key(hl, -100.0, True); hide_key(hl, t_r, False)
+    ev(t_r, "pop", 0.25, "")
+    # ---------------------------------------------------------------- 点：30-01 は 1 台だけ → 30-02「みんな」から町じゅうの車
+    fc = car_fast((FIRST[0], FIRST[1], 0.0), 0.0, "#F2F0EA", name="kfirst")
+    key(fc, "location", T_BEG, (FIRST[0] - 4.0 * (t1_ - T_BEG), FIRST[1], 0.0), "LINEAR"); key(fc, "location", T_END, (FIRST[0] + 4.0 * (T_END - t1_), FIRST[1], 0.0), "LINEAR")
+    fp = sky_point(fc, t1_, -FIRST[1] * PT_LAT, d=3.2, z=K_Z); track("k_pt1", fp, 0.0); track("k_car1", fc, 1.0)
+    ev(t1_ + 0.1, "float", 0.25, "")
+    rr = random.Random(830); n_up = 0
+    for (c_, ta, tb, ly, dr) in cars:
+        if tb < t_m or ta > T_END: continue
+        tr_ = max(ta + 0.3, t_m + rr.uniform(0.0, 3.0))
+        if tr_ > tb - 2.5: continue
+        sky_point(c_, tr_, -ly * PT_LAT * (1 if dr > 0 else -1) * (0 if abs(ly) > 3 else 1), t_hide=tb, z=K_Z, d=3.0); n_up += 1
+    for c_ in jam:
+        sky_point(c_, t_m + rr.uniform(0.2, 3.0), 0.0, z=K_Z, d=3.0); n_up += 1
+    ev(t_m + 0.1, "low_wind", 0.2, ""); ev(t_v, "ping", 0.25, "")
+    print("8章：上がる点", n_up + 1)
+    # ---------------------------------------------------------------- まるロボ（屋上）
+    M = MaruR(K_MARU, face=MFACE(135.0), s=MS); track("maru", M.body, 0.28); track("maru_top", M.body, 0.34)
+    M.glow(T_BEG, 1.0)
+    for w_id, w_ in (("29-02", "スマホ"), ("29-03", "誰の物か"), ("29-04", "予測")):
+        M.nodbig(wp(w_id, w_) + 0.5, n=2)
+    ev(wp("29-02", "スマホ") + 0.5, "beep_happy", 0.2, "maru")
+    M.at(s("30-04") - 0.6, face=MFACE(0.0))                                         # こんでいる道（東の x=0）の赤い線の方へ向き直る
+    M.lookup(wp("30-04", "空の地図") - 0.4, T_END, deg=-18.0, gaze=26.0)
+    M.glow(wp("30-04", "いつまでも") - 0.2, 0.6, d=1.2)                             # 目を細める（光を少し下げる）
+    # 札の印（overlays.py）
+    track("k_red", empty((0.0, 80.0, K_Z)), 0.0)
+
+
 CUTS = [
     # 冒頭（A）
     ("A01", b_drive, s("01-01") - 0.5, C((-160.0, 2.0, 16.0), (-110.0, 4.0, 1.0), 30, (-145.0, 2.5, 12.0), (-95.0, 4.0, 1.0), d=5.0), "A"),
@@ -1645,6 +1786,15 @@ CUTS = [
     ("T84", b_town, s("28-05"), C((-80.0, -560.0, 480.0), (0.0, 40.0, 0.0), 26, (60.0, -560.0, 480.0), (40.0, 40.0, 0.0), d=6.0), "T"),
     ("T85", b_town, s("28-06"), C((0.0, -620.0, 540.0), (0.0, 30.0, 0.0), 26), "T"),
     ("C87", b_field, s("28-07"), C((0.5, 2.9, 0.6), (-1.6, 4.5, 0.32), 30), "C"),
+    # 8章（K：夜の町の屋上と空の地図）
+    ("K81", b_end, s("29-01"), C((-11.3, 11.1, 12.8), (-8.55, 9.45, 12.62), 40, (-11.0, 10.8, 12.78), (-8.55, 9.45, 12.62), 40, d=6.0), "K"),   # 屋上の上から、角に立つまるロボ（画面の右 1/3。左はカード）。試しの絵：6 m では小さかった → 3 m
+    ("K82", b_end, s("29-02"), C((-10.7, 11.7, 12.6), (-8.45, 9.6, 12.66), 42), "K"),
+    ("K83", b_end, s("29-03"), C((-11.8, 10.5, 12.95), (-8.6, 9.35, 12.6), 40), "K"),
+    ("K84", b_end, s("29-04"), C((-11.4, 11.1, 12.78), (-8.55, 9.45, 12.62), 38, (-11.8, 11.5, 12.8), (-8.55, 9.45, 12.62), 38, d=8.0), "K"),
+    ("K85", b_end, s("30-01"), C((-78.0, 1.5, 8.5), (-36.0, -1.0, 17.0), 24), "K"),                    # 大通りの真上の低い所から、1 台の車と、空の地図まで上がる点を 1 枚に
+    ("K86", b_end, s("30-02"), C((-175.0, -115.0, 24.0), (0.0, 30.0, 14.0), 22, (-180.0, -95.0, 24.0), (0.0, 30.0, 14.0), 22, d=7.0), "K"),
+    ("K87", b_end, s("30-03"), C((-45.0, -15.0, 22.0), (0.0, 80.0, 28.0), 26), "K"),
+    ("K88", b_end, s("30-04"), C((-12.4, 9.4, 12.55), (-7.0, 9.0, 13.2), 28, (-19.5, 10.4, 13.3), (-4.0, 9.0, 15.5), 26, d=8.0), "K"),   # 試しの絵：はじめから遠くてまるロボが小さかった・下が切れた → 背中のすぐ後ろの低い所から引く
     # 8 秒をこえる同じ絵を、文の切れ目で替える（下書きの最初の点検。決まり：同じ絵を 8 秒以上続けない）
     ("A02a", b_drive, s("02-02"), CC((0.62, -0.22, 1.16), (0.95, 0.02, 1.02), 38), "A"),
     ("A04d2", b_drive, s("04-05"), CC((0.6, 0.25, 1.15), (0.95, 0.0, 1.02), 36, (0.66, 0.18, 1.13), (0.95, 0.0, 1.02), d=4.0), "A"),
@@ -1657,7 +1807,7 @@ CUTS = [
     ("T09b", b_town, s("09-03"), C((180.0, -120.0, 200.0), (20.0, 120.0, 10.0), 26), "T"),
     ("T10b", b_town, s("10-05"), C((560.0, -300.0, 330.0), (258.0, 18.0, 0.0), 22), "T"),   # v1 点検：橋の輪が字幕の帯に重なった → 少し引いて下へ向ける（橋 y=466・トンネル y=173）
 ]
-END_T = e("28-07") + 2.0
+END_T = e("30-04") + 3.5
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 for i, (nm, fn, tc, cm, par) in enumerate(CUTS):
