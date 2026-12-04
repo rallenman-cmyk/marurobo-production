@@ -666,7 +666,9 @@ def _clouds_move():
     cl_ = next(o for o in bpy.data.objects if o.data and getattr(o.data, "materials", None) and o.data.materials and o.data.materials[0].name.startswith("clouds"))
     # 確認役で調べた：前の打ち方では、0 秒で雲の海が x 3.4 km 先にずれ、機体の下に雲がなかった（どのカットにも雲が映っていなかった）
     #   → 機体は −x へ進むので、雲は +x へ 40 m/秒。150 秒でまん中（30 km の海が、カメラのいる所をいつもおおう）
-    key(cl_, "location", -100.0, (40.0 * (-100.0 - 150.0), 0, cl_.location[2]), "LINEAR"); key(cl_, "location", 2000.0, (40.0 * (2000.0 - 150.0), 0, cl_.location[2]), "LINEAR")
+    # 確認役（30-07）：16 分のころには雲の海が 34 km 先へ流れ去り、雲が映らなかった → 10 分より後のカットは、カットの頭をまん中に（前のカットは前と同じ）
+    c0 = 150.0 if CLOCK.get("T0", 0.0) < 600 else CLOCK["T0"] + 3.0
+    key(cl_, "location", -100.0, (40.0 * (-100.0 - c0), 0, cl_.location[2]), "LINEAR"); key(cl_, "location", 2000.0, (40.0 * (2000.0 - c0), 0, cl_.location[2]), "LINEAR")
 
 
 SHRINK = []; SMALL = []; MOVES_T = []

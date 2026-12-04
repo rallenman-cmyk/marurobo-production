@@ -151,7 +151,7 @@ def ev_list():
     add(s("22-06") - 0.05, e("22-06") + 0.3, "ifframe", {})
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="機内", obj="cab14", size=46, bg=WHITE))
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="外", obj="out14", size=46, bg=WHITE))
-    add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="管", obj="x_tube", dx=-90, dy=-60, size=46, bg=YEL))   # 確認役：縦の青い棒が管だと分からなかった
+    add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="管", obj="x_tube", dx=110, dy=120, size=46, bg=YEL))   # 確認役：縦の青い棒が管だと分からなかった
     add(wp("22-06", "その流れは") - 0.1, e("22-06") + 0.3, "tag", dict(text="流れない？", pos=(640, 90), size=50, bg=YEL))   # 札の重なりの点検：右上では「機内」と重なった
     add(s("22-07") + 0.5, e("22-07") + 0.3, "bubble", dict(obj="maru4_top", icon="stay", pos=(330, 170)))   # 確認役：頭の上ではレンズに重なった → 頭の左上の空いた所
     add(wp("23-01", "どうやって") - 0.1, e("23-01") + 0.3, "qmark", dict(pos=(1160, 110)))
@@ -200,7 +200,7 @@ def ev_list():
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-09") + 0.3, "ring", dict(obj="x_scale", r=170, col=YEL))
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-10") + 0.3, "tag", dict(text="重さ", obj="x_scale", dx=-300, dy=0, size=48, bg=WHITE))
     add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_sensor", r=60, col=RED))
-    add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "tag", dict(text="センサー", obj="x_sensor", dy=-120, size=46, bg=WHITE))   # 確認役：赤い輪だけでは何か分からなかった
+    add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "tag", dict(text="センサー", obj="x_sensor", dx=-170, dy=-70, size=46, bg=WHITE))   # 確認役：赤い輪だけでは何か分からなかった
     add(wp("26-10", "ほかの見張りで") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_scale", r=170, col=TEAL))
     add(s("26-10") + 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n"))
     add(s("27-01") + 0.2, e("27-01") + 0.3, "qmark", dict(pos=(1160, 110)))
@@ -231,7 +231,7 @@ def ev_list():
     add(PL.T_FLOW30 + 0.2, e("30-05") + 0.3, "tag", dict(text="濃い", obj="x_cab15", dy=0, size=48, bg=WHITE))
     add(PL.T_FLOW30 + 0.2, e("30-05") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=60, dy=70, size=48, bg=YEL))
     for i, ob_ in enumerate(("x_lav_pcb", "alt_pcb", "x_sensor")):
-        add(PL.T_C30[i], e("30-06") + 0.3, "ring", dict(obj=ob_, r=55 if ob_ != "alt_pcb" else 70, col=TEAL))
+        add(PL.T_C30[i], e("30-06") + 0.3, "ring", dict(obj=ob_, r=40 if ob_ != "alt_pcb" else 48, col=TEAL))   # 直したあとの点検：輪どうしが重なった → 小さく
     return E
 
 
