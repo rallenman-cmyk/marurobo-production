@@ -156,15 +156,15 @@ def hankie_after(M4):
     key(hk, "location", PL.T_SLIP, tuple(p0)); key(hk, "rotation_euler", PL.T_SLIP, (0, 0, R(15)))
     c_, r_ = sph(PL.T_SLIP + 0.6)
     key(hk, "location", PL.T_SLIP + 0.6, tuple(c_ + Vector((0, -0.82, 0.57)) * (r_ + 0.006))); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(55), 0, R(15)))
-    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.07)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
+    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.08)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
     # 向き：x のまわりに + で回すと、便器がわ（−y）のはしが下がる
     # 試しの絵：60 度に立てると、上からのカメラで細い線にしか見えなかった → ふちの上に半分のって、便器の中へ少しだけ垂れる
-    key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.045)); key(hk, "rotation_euler", PL.T_HANG, (R(25), 0, R(8)))   # 当たりの点検：便座の輪に 2 cm より深く入った → 少し上・寝かせる
-    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(30), 0, R(8)))   # 少しずつすべる
+    key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.06)); key(hk, "rotation_euler", PL.T_HANG, (R(25), 0, R(8)))   # 当たりの点検：便座の輪に 2 cm より深く入った → 少し上・寝かせる
+    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.07, PL.BOWL_TOP + 0.055)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(30), 0, R(8)))   # 少しずつすべる
     # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
     # 確認役：ふちのハンカチが 0.4 秒で頭の前へ飛び、レンズを隠した（ワープ）→ ハンカチはふちに残り、まるロボがすべり寄って前の下の面で押さえる
-    key(hk, "location", PL.T_CATCH0 + 0.5, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.5, (R(30), 0, R(8)))
-    key(hk, "location", e("29-08") + 1.0, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", e("29-08") + 1.0, (R(30), 0, R(8)))
+    key(hk, "location", PL.T_CATCH0 + 0.5, (5.93, -0.07, PL.BOWL_TOP + 0.055)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.5, (R(30), 0, R(8)))
+    key(hk, "location", e("29-08") + 1.0, (5.93, -0.07, PL.BOWL_TOP + 0.055)); key(hk, "rotation_euler", e("29-08") + 1.0, (R(30), 0, R(8)))
     # 確認役 2 回目：29-07 の頭で頭の上へ戻すと、見せずにワープした → 受け止めた便器のふちに置いたまま（落ちずにすんだ）
     vis(hk, s("29-03") - 0.3, None)
     for o in hk.children: vis(o, s("29-03") - 0.3, None)
