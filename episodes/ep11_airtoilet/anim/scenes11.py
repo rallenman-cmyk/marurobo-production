@@ -88,6 +88,8 @@ def CA3(ts, locs, tgts, lens0, lens1):
 
 def vis(ob, t_show=None, t_hide=None):
     """見える・見えない。最初に -100 秒のキーを打ってから（SKILL：消す時刻だけ打つと、その前もずっと消える）"""
+    if ob.get("keep_hidden"):   # 11本目 v4 のコメント：隠したまるロボの荷台のふちを、まるロボを見せる命令がまた見せていた → いつも隠す
+        hide_key(ob, -100.0, True); return
     hide_key(ob, -100.0, t_show is not None and t_show > -100)
     if t_show is not None and t_show > -100: hide_key(ob, t_show, False)
     if t_hide is not None: hide_key(ob, t_hide, True)
