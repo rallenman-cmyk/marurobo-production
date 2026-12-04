@@ -148,12 +148,13 @@ def ev_list():
     add(wp("22-03", "空気の濃さは同じ") - 0.1, e("22-03") + 0.3, "tag", dict(text="同じ", pos=(640, 90), size=56, bg=YEL))
     add(s("22-04") + 0.05, s("22-05") - 0.1, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 0.8, pos=(270, 180), w=480, tag=("さっき", WHITE)))   # 確認役：小さくて中が読めなかった
     add(s("22-05") - 0.1, e("22-05") + 0.3, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 1.4, pos=(270, 180), w=480, tag=("濃い → うすい", WHITE)))
+    add(s("22-05") + 0.3, e("22-05") + 0.3, "parrow", dict(a=(262, 150), b=(262, 290)))   # 確認役 2 回目：小窓の中に流れの向きがなかった → 管の口から外へ向く矢印
     add(s("22-06") - 0.05, e("22-06") + 0.3, "ifframe", {})
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="機内", obj="cab14", size=46, bg=WHITE))
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="外", obj="out14", size=46, bg=WHITE))
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="管", obj="x_tube", dx=110, dy=120, size=46, bg=YEL))   # 確認役：縦の青い棒が管だと分からなかった
     add(wp("22-06", "その流れは") - 0.1, e("22-06") + 0.3, "tag", dict(text="流れない？", pos=(640, 90), size=50, bg=YEL))   # 札の重なりの点検：右上では「機内」と重なった
-    add(s("22-07") + 0.5, e("22-07") + 0.3, "bubble", dict(obj="maru4_top", icon="stay", pos=(330, 170)))   # 確認役：頭の上ではレンズに重なった → 頭の左上の空いた所
+    add(s("22-07") + 0.5, e("22-07") + 0.3, "bubble", dict(obj="maru4_top", icon="stay", pos=(170, 115)))   # 確認役 2 回目：(330,170) では体の左半分を隠した → 左上の鏡の所   # 確認役：頭の上ではレンズに重なった → 頭の左上の空いた所
     add(wp("23-01", "どうやって") - 0.1, e("23-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(PL.T_BLOWER + 0.1, e("23-03") + 0.3, "ring", dict(obj="blower", r=110, col=YEL))
     add(PL.T_BLOWER + 0.1, e("23-04") + 0.3, "tag", dict(text="空気を抜く機械", obj="blower", dy=-160, size=48, bg=YEL))
@@ -185,7 +186,7 @@ def ev_list():
     add(s("25-02") + 0.2, e("25-02") + 0.3, "wallclock", dict(pos=(1120, 150)))
     CNT = [(s("25-04") + 0.4, 0)] + [(t_, i + 1) for i, t_ in enumerate(PL.T_CNT)]
     add(s("25-04") + 0.4, e("25-04") + 0.4, "count", dict(obj="x_tank_c", dx=-330, dy=-20, keys=CNT))   # 確認役：「タンクの横」なのにタンクの上だった → 左の横（右は小窓）   # 文ごとの一覧：右では小窓の「さっき」と重なった → タンクの上
-    add(s("25-04") + 0.05, e("25-04") + 0.3, "livepip", dict(clip="F25m", tag="さっき"))   # 25-03 で押した所の、もう一度の小窓（数字は 0 から）
+    add(s("25-04") + 0.05, PL.T_CNT[2] + 0.7, "livepip", dict(clip="F25m", tag="さっき"))   # 確認役 2 回目：終わりでこちらを向き、押す所でなくなった → 3 回目を押したあとで消す   # 25-03 で押した所の、もう一度の小窓（数字は 0 から）
     add(s("25-05") - 0.1, e("25-05") + 0.3, "count", dict(obj="button", dx=0, dy=-110, keys=[(s("25-05") - 0.1, 3)]))
     add(T_SENS - 0.0, e("26-02") + 0.3, "ring", dict(obj="x_sensor", r=60, col=YEL))
     add(T_SENS - 0.0, e("26-02") + 0.3, "tag", dict(text="音で測るセンサー", obj="x_sensor", dy=-130, size=48, bg=YEL))
@@ -202,7 +203,7 @@ def ev_list():
     add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_sensor", r=60, col=RED))
     add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "tag", dict(text="センサー", obj="x_sensor", dx=-170, dy=-70, size=46, bg=WHITE))   # 確認役：赤い輪だけでは何か分からなかった
     add(wp("26-10", "ほかの見張りで") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_scale", r=170, col=TEAL))
-    add(s("26-10") + 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n"))
+    add(s("26-10") + 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n", top=True))   # 確認役 2 回目：右下では高さの板を隠した → 右上
     add(s("27-01") + 0.2, e("27-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "link", dict(a="pcb", b="flap_port", stop=0.45))   # 27-02：板から底のふたへの線が途中で止まる
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "ring", dict(obj="flap_port", r=55, col=TEAL))
@@ -220,6 +221,8 @@ def ev_list():
     # ---- 9章
     add(s("29-01") + 0.05, e("29-01") + 0.3, "pip", dict(clip="P09d", src=s("09-05") + 1.0, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
+    add(s("29-01") + 0.3, e("29-02") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))   # 確認役 2 回目：灰色の箱がトイレに見えなかった
+    add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
     add(PL.T_CLOG, e("29-06") + 0.3, "xmark", dict(obj="x_clog"))
     add(PL.T_DARK + 1.0, e("29-06") + 0.3, "tag", dict(text="一度に使えない", pos=(640, 90), size=52, bg=YEL))
@@ -871,6 +874,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "bigcard":                   # 29-07：大きな白い札
             spr, off = tag_sprite(p["text"], p.get("size", 58), WHITE)
             _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
+        elif kind == "parrow":                    # 小窓の中の矢印（決まった場所。白・紺のふち）
+            (ax, ay), (bx_, by_) = p["a"], p["b"]; u = min(1.0, (t - t0) / 0.5); x1, y1 = ax + (bx_ - ax) * u, ay + (by_ - ay) * u
+            for wdt, col in ((16, (22, 38, 74, int(255 * a))), (8, (255, 255, 255, int(255 * a)))):
+                d.line((ax, ay, x1, y1), fill=col, width=wdt)
+            ang = math.atan2(y1 - ay, x1 - ax)
+            d.polygon([(x1 + 20 * math.cos(ang), y1 + 20 * math.sin(ang)), (x1 + 22 * math.cos(ang + 2.4), y1 + 22 * math.sin(ang + 2.4)), (x1 + 22 * math.cos(ang - 2.4), y1 + 22 * math.sin(ang - 2.4))], fill=(255, 255, 255, int(255 * a)), outline=(22, 38, 74, int(255 * a)))
         elif kind == "xmark":                     # 29-06：詰まる所の ×
             q = where(p["obj"], t)
             if q is None: continue

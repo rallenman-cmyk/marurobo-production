@@ -93,8 +93,8 @@ def m4_more(M4):
         M4.push(t_ - 0.25, d=0.05)
         if i < 2: M4.hop(t_ + 0.4, h=0.1, d=0.4, sound=False)   # 確認役：0.05 では跳ねるのが見えなかった
     for t_ in PL.T_CNT: M4.push(t_ - 0.25, d=0.05)
-    M4.at(s("25-05") - 0.4, face=-55.0, look=0)
-    M4.surprise(s("25-05") + 0.3)
+    M4.at(s("25-05") + 0.05, face=-55.0, look=0)   # 確認役 2 回目：25-04 の小窓の終わりで、もうこちらを向いていた → 25-05 の絵になってから向く
+    M4.surprise(s("25-05") + 1.2)
     # 26-08・26-10 の小窓：首をかしげる・うなずく
     M4.at(s("26-08") - 0.6, loc=PL.M_STAND, face=-55.0, look=0, interp="CONSTANT")
     M4.confused(wp("26-08", "まちがえる") - 0.2)
@@ -164,10 +164,8 @@ def hankie_after(M4):
     # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
     # 確認役：ふちのハンカチが 0.4 秒で頭の前へ飛び、レンズを隠した（ワープ）→ ハンカチはふちに残り、まるロボがすべり寄って前の下の面で押さえる
     key(hk, "location", PL.T_CATCH0 + 0.5, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.5, (R(30), 0, R(8)))
-    key(hk, "location", s("29-07") - 0.3, (5.93, -0.07, PL.BOWL_TOP + 0.04), "CONSTANT"); key(hk, "rotation_euler", s("29-07") - 0.3, (R(30), 0, R(8)), "CONSTANT")
-    t = s("29-07") - 0.2
-    while t < e("29-08") + 1.0:   # 29-07 から：頭の上にもどっている（場面の切りかえで）
-        key(hk, "location", t, tuple(top_at(t)), "CONSTANT" if t == s("29-07") - 0.2 else "LINEAR"); key(hk, "rotation_euler", t, (0, 0, R(15))); t += 0.2
+    key(hk, "location", e("29-08") + 1.0, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", e("29-08") + 1.0, (R(30), 0, R(8)))
+    # 確認役 2 回目：29-07 の頭で頭の上へ戻すと、見せずにワープした → 受け止めた便器のふちに置いたまま（落ちずにすんだ）
     vis(hk, s("29-03") - 0.3, None)
     for o in hk.children: vis(o, s("29-03") - 0.3, None)
     track("hankie", hk, 0.0)
@@ -249,7 +247,8 @@ def b_ground(cl):
     key(tr, "location", PL.T_TRUCK1, (TX, TY, gz)); key(tr, "location", PL.T_LEAVE, (TX, TY, gz)); key(tr, "location", PL.T_LEAVE + 4.0, (TX + 30.0, TY, gz))
     for o in [tr] + parts: _intervals_vis(o, [(PL.T_TRUCK0 - 0.05, PL.T_LEAVE + 4.5)])
     track("truck", tr, 1.6)
-    ev(s("28-03") + 0.05, "hum", 0.25, "truck");   # 音の点検：車が来る前の 28-02（ふたの寄り）で鳴っていた → 28-03 の絵になってから ev(PL.T_TRUCK1 - 0.4, "stop", 0.25, "truck"); ev(PL.T_LEAVE, "start", 0.25, "truck")
+    ev(s("28-03") + 0.05, "hum", 0.25, "truck");   # 音の点検：車が来る前の 28-02（ふたの寄り）で鳴っていた → 28-03 の絵になってから
+    ev(PL.T_TRUCK1 - 0.4, "stop", 0.25, "truck"); ev(PL.T_LEAVE, "start", 0.25, "truck")   # 点検：この 2 つが上の説明書きの中に入っていた
     # ホース（すける）：車の巻き → 腹のふた。のびてつながり、中をウンチがころころ車へ
     reel = Vector((TX - 0.75, TY - 0.72, gz + 1.45)); hatch = Vector((hx, hy, hz - 0.03))   # 確認役：巻きの所（車輪の上）で切れて、車のタンクにつながって見えなかった → タンクの横の面から
     hpts = [tuple(reel), (TX - 0.6, TY - 1.5, gz + 0.6), (hx + 0.2, hy + 1.0, gz + 0.9), (hx + 0.05, hy + 0.25, hz - 0.45), tuple(hatch)]
@@ -271,7 +270,9 @@ def b_ground(cl):
         while t < t_end + 0.3:
             for jj in range(9):
                 u = jj / 8.0
-                key(pb, "location", t + u * T_, tuple(along(u) + Vector((0, 0, -0.09))), "LINEAR");   # ウンチの足もと＝管の中のまん中より下 key(pb, "rotation_euler", t + u * T_, (0, R(360 * u * 2), 0), "LINEAR")
+                key(pb, "location", t + u * T_, tuple(along(u) + Vector((0, 0, -0.09))), "LINEAR")   # ウンチの足もと＝管の中のまん中より下
+                key(pb, "rotation_euler", t + u * T_, (0, R(360 * u * 2), 0), "LINEAR")   # 点検：この行が上の説明書きの中に入っていた（転がらなかった）
+                key(pb, "scale", t + u * T_, (1.0 if 0.1 < u < 0.9 else 0.01,) * 3, "LINEAR")   # 確認役 2 回目：車のタンクの横の口で、ホースの外に浮いて見えた → 両はしでは小さく（ふた・車の中へ消える）
             t += T_
         poo_vis(pb, PL.T_TRANS, t_end)
         for o in [pb] + list(pb.children_recursive):   # 流れ出す前の、ホースの外（ふたの手前）に見えないよう、ふたから出たものだけ
