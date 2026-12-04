@@ -1521,7 +1521,7 @@ def ch7(M, gl, ph):
     # 箱：2 つの台を細い首でつないだ形（今のスイッチの模型。いちばん細い所＝首）。右はしが根の所
     for x_, sx_ in ((-0.05, 0.1), (-0.23, 0.1)):
         cube(bm7, (x_, 0.0, 0.05), (sx_, 0.1, 0.1), bevel=0.006, parent=broot)
-    cube(bm7, (-0.14, 0.0, 0.05), (0.09, 0.035, 0.1), parent=broot)
+    cube(bm7, (-0.14, 0.0, 0.0495), (0.09, 0.035, 0.099), parent=broot)   # 首は 1 mm 低く（台の上の面と同じ高さで重なり、点滅した：zfight_check H21b）
     sc_ = [1.0, 0.8, 0.64, 0.52]
     key(broot, "scale", -100.0, (1.6, 1.6, 0.001), "CONSTANT"); key(broot, "scale", PL.T_BOX7, (1.6, 1.6, 0.001)); key(broot, "scale", PL.T_BOX7 + 0.45, (1.6, 1.6, 1.6))
     ev(PL.T_BOX7 + 0.2, "rise", 0.2, "box7")
