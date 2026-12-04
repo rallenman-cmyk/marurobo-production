@@ -713,7 +713,7 @@ def b_floor(cl):
         ln = sz[0] if rz == 0.0 else sz[1]
         for zk in range(7):
             z = 0.25 + zk * 0.3
-            sh = cube(sh_m, (c_[0] + nv[0] * (Dp / 2 + 0.02), c_[1] + nv[1] * (Dp / 2 + 0.02), z), (sz[0] if rz == 0 else 0.06, sz[1] if rz != 0 else 0.06, 0.012), parent=cab)
+            sh = cube(sh_m, (c_[0] + nv[0] * (Dp / 2 + 0.02), c_[1] + nv[1] * (Dp / 2 + 0.02), z), (sz[0] if rz == 0 else 0.06, sz[1] - 0.002 if rz != 0 else 0.06, 0.012), parent=cab)   # 左右の棚は 2 mm 短く：口の側で板の先が側面の板の先と同じ面になり、点滅した（zfight_check B07b）
             tt = tube_simple_mesh("cabt"); tt.data.materials.clear(); tt.data.materials.append(_m("tbs_base", "#1E2024", rough=0.5)); tt.data.materials.append(gl)
             for poly in tt.data.polygons: poly.material_index = 1 if poly.center.z > 0.036 else 0
             tt.parent = cab
