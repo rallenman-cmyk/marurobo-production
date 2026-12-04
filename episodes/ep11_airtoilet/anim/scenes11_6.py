@@ -128,7 +128,7 @@ HK_CATCH = (5.90, 0.15, 0.45)   # 29-04：受け止める所（台の便器が�
 def hankie_after(M4):
     """焼いたあと：29-03〜29-08 のハンカチ（頭の上 → すべって便器のふちにぶら下がる → 体で受け止める → 頭の上にもどる）"""
     hm = mat("hankie", "#8FCBEE", rough=0.85)
-    hk = cube(hm, (0, 0, 0), (0.15, 0.15, 0.008), bevel=0.003)
+    hk = cube(hm, (0, 0, 0), (0.19, 0.19, 0.008), bevel=0.003)   # 試しの絵：0.15 m では体の横で小さく、何か分からなかった
     dm = mat("hankie_dot", "#FFFFFF", rough=0.8)
     for dx, dy in ((-0.04, -0.04), (0.04, 0.0), (-0.01, 0.045), (0.035, -0.045)):
         o = cyl(dm, (dx, dy, 0.0045), 0.012, 0.002, verts=12); o.parent = hk
@@ -141,17 +141,20 @@ def hankie_after(M4):
     p0 = top_at(PL.T_SLIP)
     key(hk, "location", PL.T_SLIP, tuple(p0)); key(hk, "rotation_euler", PL.T_SLIP, (0, 0, R(15)))
     lo, hi = maru_box(M4, PL.T_SLIP + 0.6)
-    key(hk, "location", PL.T_SLIP + 0.6, ((lo.x + hi.x) / 2, lo.y + 0.03, hi.z - 0.06)); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(-55), 0, R(15)))
-    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.05)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(-20), 0, R(10)))
-    key(hk, "location", PL.T_HANG, (5.93, -0.03, PL.BOWL_TOP + 0.02)); key(hk, "rotation_euler", PL.T_HANG, (R(-60), 0, R(8)))
-    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.05, PL.BOWL_TOP - 0.01)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(-72), 0, R(8)))   # 少しずつすべる
+    key(hk, "location", PL.T_SLIP + 0.6, ((lo.x + hi.x) / 2, lo.y + 0.03, hi.z - 0.06)); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(55), 0, R(15)))
+    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.05)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
+    # 向き：x のまわりに + で回すと、便器がわ（−y）のはしが下がる
+    # 試しの絵：60 度に立てると、上からのカメラで細い線にしか見えなかった → ふちの上に半分のって、便器の中へ少しだけ垂れる
+    key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.03)); key(hk, "rotation_euler", PL.T_HANG, (R(30), 0, R(8)))
+    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.08, PL.BOWL_TOP + 0.01)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(42), 0, R(8)))   # 少しずつすべる
     lo, hi = maru_box(M4, PL.T_CATCH1)
-    pc = Vector(((lo.x + hi.x) / 2, lo.y - 0.006, lo.z + 0.12))
-    key(hk, "location", PL.T_CATCH0 + 0.6, tuple(pc)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(-85), 0, 0))   # 体の前で押さえる
+    # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
+    pc = Vector(((lo.x + hi.x) / 2, lo.y + 0.07, hi.z - 0.05))
+    key(hk, "location", PL.T_CATCH0 + 0.6, tuple(pc)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(40), 0, 0))
     t = PL.T_CATCH0 + 0.7
     while t < s("29-07") - 0.3:
         lo, hi = maru_box(M4, t)
-        key(hk, "location", t, ((lo.x + hi.x) / 2, lo.y - 0.006, lo.z + 0.12), "LINEAR"); key(hk, "rotation_euler", t, (R(-85), 0, 0)); t += 0.2
+        key(hk, "location", t, ((lo.x + hi.x) / 2, lo.y + 0.07, hi.z - 0.05), "LINEAR"); key(hk, "rotation_euler", t, (R(40), 0, 0)); t += 0.2
     t = s("29-07") - 0.2
     while t < e("29-08") + 1.0:   # 29-07 から：頭の上にもどっている（場面の切りかえで）
         key(hk, "location", t, tuple(top_at(t)), "CONSTANT" if t == s("29-07") - 0.2 else "LINEAR"); key(hk, "rotation_euler", t, (0, 0, R(15))); t += 0.2
@@ -174,7 +177,7 @@ def queue25():
         hr = mat("qhair%d" % i, ["#2B2220", "#4A3426", "#1E1E22"][i], rough=0.7)
         sh = mat("qshirt%d" % i, ["#3E7CB1", "#B5502F", "#5E8C5A"][i], rough=0.8)
         pn = mat("qpants%d" % i, "#2E3440", rough=0.8)
-        yq = (0.08, -0.08, 0.1)[i]   # 少しずつ左右にずらす（重なって 1 人に見えないよう）
+        yq = (0.14, -0.14, 0.18)[i]   # 少しずつ左右にずらす（重なって 1 人に見えないよう）
         parts = [cube(pn, (x, -0.08, 0.42), (0.16, 0.12, 0.84), bevel=0.04), cube(pn, (x, 0.08, 0.42), (0.16, 0.12, 0.84), bevel=0.04),
                  cube(sh, (x, 0.0, 1.1), (0.24, 0.44, 0.58), bevel=0.1), sphere(sk, (x, 0.0, 1.52), 0.11, scale=(1, 0.95, 1.12), seg=24),
                  sphere(hr, (x - 0.02, 0.0, 1.55), 0.115, scale=(1, 0.98, 1.02), seg=24)]

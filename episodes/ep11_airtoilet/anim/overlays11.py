@@ -172,7 +172,7 @@ def ev_list():
               t_line=wp("24-08", "約4,900メートル") - 0.1)
     add(s("24-05") - 0.1, e("24-08") + 0.4, "altband", AB)
     add(wp("24-08", "ある機体の例") - 0.1, e("24-08") + 0.4, "tag", dict(text="ある機体の例", pos=(640, 90), size=48, bg=WHITE))
-    add(s("24-05") - 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m"))
+    add(s("24-05") - 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m", top=True))
     add(wp("24-09", "空の上では") - 0.1, e("24-09") + 0.3, "tag", dict(text="空の上：外の空気", pos=(640, 90), size=50, bg=WHITE))
     add(wp("24-09", "地上では機械が") - 0.1, e("24-09") + 0.3, "tag", dict(text="地上：機械", pos=(640, 170), size=50, bg=YEL))
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "ring", dict(obj="alt_pcb", r=95, col=TEAL))
@@ -325,9 +325,9 @@ def _q(kind):
             elif kind == "stay":   # 22-07：便器の中に、流れずに残ったウンチ（字なし）
                 d.pieslice((cx - 70 * ss, cy - 40 * ss, cx + 70 * ss, cy + 70 * ss), 0, 180, fill=(236, 240, 244), outline=NAVY, width=4 * ss)   # 便器の口（半円）
                 d.rectangle((cx - 74 * ss, cy + 8 * ss, cx + 74 * ss, cy + 18 * ss), fill=(250, 250, 250), outline=NAVY, width=3 * ss)          # ふち
-                for k_, (r_, oy) in enumerate(((24, 0), (18, -18), (11, -32))):
+                for k_, (r_, oy) in enumerate(((24, 40), (18, 22), (11, 8))):   # 試しの絵：ふちの上に浮いて見えた → 便器の中に
                     d.ellipse((cx - r_ * ss, cy + (oy - r_ * 0.6) * ss, cx + r_ * ss, cy + (oy + r_ * 0.6) * ss), fill=(201, 133, 56))
-                d.ellipse((cx + 26 * ss, cy - 46 * ss, cx + 40 * ss, cy - 32 * ss), fill=(255, 220, 90))   # きらきら
+                d.ellipse((cx + 26 * ss, cy - 14 * ss, cx + 40 * ss, cy), fill=(255, 220, 90))   # きらきら
         _cache[key] = D.bubble(190, 170, (0, 0), draw=dr, notail=True)
     return _cache[key]
 
@@ -570,7 +570,7 @@ def faucet_card(t, t0, p):
 
 def count_sprite(n, bg=WHITE):
     """流した回数の数字（白い札・数字だけ）"""
-    return tag_sprite(str(n), 64, bg)
+    return tag_sprite(str(n), 64, bg)[0]
 
 
 def altband_sprite(t, p):
@@ -746,9 +746,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             sc_ = 220 / fr.size[1]; im = fr.convert("RGBA").resize((int(fr.size[0] * sc_), int(fr.size[1] * sc_)), Image.LANCZOS)
             card = Image.new("RGBA", (im.width + 12, im.height + 12), (255, 255, 255, 255)); card.alpha_composite(im, (6, 6))
             cx_ = 10 + card.width / 2 if p.get("side") == "left" else 1270 - card.width / 2
-            _paste(base, card, cx_, SUB_TOP - 16 - card.height / 2, k, a)
+            cy_ = (16 + card.height / 2) if p.get("top") else (SUB_TOP - 16 - card.height / 2)   # top：右上（24-05〜07：右下は高さの板を隠した）
+            _paste(base, card, cx_, cy_, k, a)
             if p.get("tag"):   # 小窓の上の札（25-04「さっき」）
-                spr, off = tag_sprite(p["tag"], 40, WHITE); _paste(base, spr, cx_, SUB_TOP - 16 - card.height - 26, k, a)
+                spr, off = tag_sprite(p["tag"], 40, WHITE); _paste(base, spr, cx_, (cy_ + card.height / 2 + 26) if p.get("top") else (cy_ - card.height / 2 - 26), k, a)
         elif kind == "countbox":                  # 13-06・13-09：数える箱（同じ大きさの箱に、空気のつぶを数で）
             _paste(base, countbox_sprite(t, p), 1020, 190, k, a)
         elif kind == "arrow":                     # 物から物への矢印（白・紺のふち）と札
