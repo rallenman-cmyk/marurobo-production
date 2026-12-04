@@ -707,22 +707,26 @@ def b_floor(cl):
     bb.inputs["Base Color"].default_value = srgb("#C9D3DC"); bb.inputs["Emission Color"].default_value = srgb("#FF9A3C"); bb.inputs["Emission Strength"].default_value = 0.0
     emit_key(gl, -100.0, 0.0)
     L_ = PL.M_L; W_ = PL.M_W; H_ = PL.M_H; Dp = PL.M_DP
-    walls = [((0, -W_ / 2, H_ / 2), (L_, Dp, H_), 0.0, (0, 1)), ((-L_ / 2, 0, H_ / 2), (Dp, W_, H_), 90.0, (1, 0)), ((L_ / 2, 0, H_ / 2), (Dp, W_, H_), -90.0, (-1, 0))]
+    # 左右の壁は 1 mm 低く（角で 2 つの箱の上の面が同じ高さに重なり、点滅した：zfight_check C08d）。棚・筒の列も角で重ねない
+    walls = [((0, -W_ / 2, H_ / 2), (L_, Dp, H_), 0.0, (0, 1)), ((-L_ / 2, 0, (H_ - 0.001) / 2), (Dp, W_, H_ - 0.001), 90.0, (1, 0)), ((L_ / 2, 0, (H_ - 0.001) / 2), (Dp, W_, H_ - 0.001), -90.0, (-1, 0))]
     for (c_, sz, rz, nv) in walls:
         cube(cm_, c_, sz, parent=cab)
         ln = sz[0] if rz == 0.0 else sz[1]
         for zk in range(7):
             z = 0.25 + zk * 0.3
-            sh = cube(sh_m, (c_[0] + nv[0] * (Dp / 2 + 0.02), c_[1] + nv[1] * (Dp / 2 + 0.02), z), (sz[0] if rz == 0 else 0.06, sz[1] - 0.002 if rz != 0 else 0.06, 0.012), parent=cab)   # 左右の棚は 2 mm 短く：口の側で板の先が側面の板の先と同じ面になり、点滅した（zfight_check B07b）
+            if rz == 0:   # 奥の棚は左右の棚の間だけ・左右の棚は奥の壁の前から（角で上の面が重なった）。口の側は 1 mm 手前まで（側面の板の先と重なり、点滅した：zfight_check B07b）
+                sh = cube(sh_m, (c_[0], c_[1] + nv[1] * (Dp / 2 + 0.02), z), (L_ - Dp - 0.102, 0.06, 0.012), parent=cab)
+            else:
+                sh = cube(sh_m, (c_[0] + nv[0] * (Dp / 2 + 0.02), Dp / 4, z), (0.06, W_ - Dp / 2 - 0.002, 0.012), parent=cab)
             tt = tube_simple_mesh("cabt"); tt.data.materials.clear(); tt.data.materials.append(_m("tbs_base", "#1E2024", rough=0.5)); tt.data.materials.append(gl)
             for poly in tt.data.polygons: poly.material_index = 1 if poly.center.z > 0.036 else 0
             tt.parent = cab
             if rz == 0.0:
-                tt.location = (c_[0] - ln / 2 + 0.1, c_[1] + nv[1] * (Dp / 2 + 0.04), z + 0.006)
-                ar_ = tt.modifiers.new("a", "ARRAY"); ar_.use_relative_offset = False; ar_.use_constant_offset = True; ar_.constant_offset_displace = (0.11, 0, 0); ar_.count = int((ln - 0.2) / 0.11)
+                tt.location = (c_[0] - ln / 2 + Dp / 2 + 0.1, c_[1] + nv[1] * (Dp / 2 + 0.04), z + 0.006)     # 角では左右の列と重なって点滅した（C08d・C08e）→ 左右の壁の間だけに並べる
+                ar_ = tt.modifiers.new("a", "ARRAY"); ar_.use_relative_offset = False; ar_.use_constant_offset = True; ar_.constant_offset_displace = (0.11, 0, 0); ar_.count = int((ln - Dp - 0.2) / 0.11) + 1
             else:
-                tt.location = (c_[0] + nv[0] * (Dp / 2 + 0.04), c_[1] - ln / 2 + 0.1, z + 0.006)
-                ar_ = tt.modifiers.new("a", "ARRAY"); ar_.use_relative_offset = False; ar_.use_constant_offset = True; ar_.constant_offset_displace = (0, 0.11, 0); ar_.count = int((ln - 0.2) / 0.11)
+                tt.location = (c_[0] + nv[0] * (Dp / 2 + 0.04), c_[1] - ln / 2 + Dp / 2 + 0.2, z + 0.006)        # 奥の壁の前から・奥の列の端の筒と 1 本分あける（重なって点滅した：zfight_check C08d・C08e）
+                ar_ = tt.modifiers.new("a", "ARRAY"); ar_.use_relative_offset = False; ar_.use_constant_offset = True; ar_.constant_offset_displace = (0, 0.11, 0); ar_.count = int((ln - Dp / 2 - 0.3) / 0.11)
     # 線のたば：棚の上から立ち上がり（たて）、高さ 3.3 m の格子（天井）を渡る。3章 08-03「線のたばが、天井まで」・08-11 で黄色い光が流れる
     cab_m = bpy.data.materials.new("cable"); cab_m.use_nodes = True; bb2 = cab_m.node_tree.nodes["Principled BSDF"]
     bb2.inputs["Base Color"].default_value = srgb("#24324F"); bb2.inputs["Roughness"].default_value = 0.6   # 3 回目の確認役：黒い鉄骨に見えた → 紺の線の色

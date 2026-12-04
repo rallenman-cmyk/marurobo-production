@@ -4,7 +4,7 @@
 #   ゴミ箱は中を暗く見せる円板の上の面が、円筒のふたと同じ高さだった。
 #   blender -b --factory-startup --python zfight_check.py -- <カット> [見る時刻(カットの頭からの秒)=0.5]
 #   出力：「ZFIGHT 物 A ／ 物 B 重なった広さ(cm²) 平面」。最後に「ZFIGHT <カット> <組の数>」。0 になるまで直す
-import bpy, sys, os, math
+import bpy, sys, os, math, bisect
 from collections import defaultdict
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,9 +35,22 @@ for o in bpy.data.objects:
 pairs = defaultdict(float)
 for key, fs in groups.items():
     near = fs + groups.get((key[0], key[1], key[2] + 1), [])
-    for i in range(len(fs)):
-        for j in range(len(near)):
-            A, Bf = fs[i], near[j]
+    # 総当たりでは大きな場面（機械 1,000 台）で 40 分をこえた → 0.25 m の区画に分け、同じ区画の面どうしだけ比べる（大きすぎる面は全部と比べる）
+    CS = 0.25; cells = defaultdict(list); big = []
+    for j, Bf in enumerate(near):
+        i0, i1, k0, k1 = int(Bf[1] // CS), int(Bf[2] // CS), int(Bf[3] // CS), int(Bf[4] // CS)
+        if (i1 - i0 + 1) * (k1 - k0 + 1) > 400: big.append(j); continue
+        for iu in range(i0, i1 + 1):
+            for iv in range(k0, k1 + 1): cells[(iu, iv)].append(j)
+    for A in fs:
+        i0, i1, k0, k1 = int(A[1] // CS), int(A[2] // CS), int(A[3] // CS), int(A[4] // CS)
+        cand = set(big)
+        if (i1 - i0 + 1) * (k1 - k0 + 1) > 400: cand = range(len(near))
+        else:
+            for iu in range(i0, i1 + 1):
+                for iv in range(k0, k1 + 1): cand.update(cells.get((iu, iv), ()))
+        for j in cand:
+            Bf = near[j]
             if A[0] >= Bf[0] or abs(A[5] - Bf[5]) > 5e-5: continue     # ちがう物どうしだけ（名前の順で 1 回）。Cycles は 0.1 mm 離れていれば点滅しない（カードの表の絵・タイルの表）ので、0.05 mm 未満だけ
             w = min(A[2], Bf[2]) - max(A[1], Bf[1]); h = min(A[4], Bf[4]) - max(A[3], Bf[3])
             if w > 0.002 and h > 0.002:
