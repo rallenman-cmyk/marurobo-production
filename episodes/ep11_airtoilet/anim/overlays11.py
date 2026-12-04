@@ -146,7 +146,7 @@ def ev_list():
     add(wp("22-03", "機内も外も") - 0.1, e("22-03") + 0.3, "tag", dict(text="機内", obj="x_cabin", dy=0, size=48, bg=WHITE))
     add(wp("22-03", "機内も外も") - 0.1, e("22-03") + 0.3, "tag", dict(text="外", obj="x_out", dx=-260, dy=-40, size=48, bg=WHITE))   # 文ごとの一覧：「機内」と重なった → 左上の外の空へ
     add(wp("22-03", "空気の濃さは同じ") - 0.1, e("22-03") + 0.3, "tag", dict(text="同じ", pos=(640, 90), size=56, bg=YEL))
-    add(s("22-04") - 0.1, s("22-05") - 0.1, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 0.8, pos=(220, 150), w=384, tag=("さっき", WHITE)))
+    add(s("22-04") + 0.05, s("22-05") - 0.1, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 0.8, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(s("22-05") - 0.1, e("22-05") + 0.3, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 1.4, pos=(220, 150), w=384, tag=("濃い → うすい", WHITE)))
     add(s("22-06") - 0.05, e("22-06") + 0.3, "ifframe", {})
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="機内", obj="cab14", size=46, bg=WHITE))
@@ -159,7 +159,7 @@ def ev_list():
     add(s("23-05") + 0.2, e("23-05") + 0.3, "tag", dict(text="うすい", obj="x_tank_c", dy=-120, size=50, bg=YEL))
     add(PL.T_FLOW23 + 0.2, e("23-06") + 0.3, "tag", dict(text="濃い", obj="x_cab15", dy=0, size=48, bg=WHITE))
     add(PL.T_FLOW23 + 0.2, e("23-06") + 0.3, "tag", dict(text="うすい", obj="x_tank15", dy=-100, size=48, bg=YEL))
-    add(s("23-07") - 0.1, e("23-07") + 0.4, "pip", dict(clip="X20c2", src=s("20-09") + 2.0, pos=(220, 150), w=384, tag=("空の上", WHITE)))
+    add(s("23-07") + 0.05, e("23-07") + 0.4, "pip", dict(clip="X20c2", src=s("20-09") + 2.0, pos=(220, 150), w=384, tag=("空の上", WHITE)))
     add(wp("23-07", "地上では") - 0.1, e("23-07") + 0.4, "tag", dict(text="地上", pos=(1110, 90), size=52, bg=YEL))
     add(s("24-01") + 0.2, e("24-01") + 0.3, "tag", dict(text="空の上", pos=(1100, 90), size=52, bg=WHITE))
     add(wp("24-02", "休んでいて") - 0.1, e("24-02") + 0.3, "tag", dict(text="休み", obj="blower", dy=-170, size=50, bg=WHITE))
@@ -172,7 +172,7 @@ def ev_list():
               t_line=wp("24-08", "約4,900メートル") - 0.1)
     add(s("24-05") - 0.1, e("24-08") + 0.4, "altband", AB)
     add(wp("24-08", "ある機体の例") - 0.1, e("24-08") + 0.4, "tag", dict(text="ある機体の例", pos=(640, 90), size=48, bg=WHITE))
-    add(s("24-05") - 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m", top=True))
+    add(s("24-05") + 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m", top=True))
     add(wp("24-09", "空の上では") - 0.1, e("24-09") + 0.3, "tag", dict(text="空の上：外の空気", pos=(640, 90), size=50, bg=WHITE))
     add(wp("24-09", "地上では機械が") - 0.1, e("24-09") + 0.3, "tag", dict(text="地上：機械", pos=(640, 195), size=50, bg=YEL))   # 文ごとの一覧：上の札と重なった
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "ring", dict(obj="alt_pcb", r=95, col=TEAL))
@@ -182,29 +182,29 @@ def ev_list():
     add(s("25-02") + 0.2, e("25-02") + 0.3, "wallclock", dict(pos=(1120, 150)))
     CNT = [(s("25-04") + 0.4, 0)] + [(t_, i + 1) for i, t_ in enumerate(PL.T_CNT)]
     add(s("25-04") + 0.4, e("25-04") + 0.4, "count", dict(obj="x_tank_c", dx=0, dy=-150, keys=CNT))   # 文ごとの一覧：右では小窓の「さっき」と重なった → タンクの上
-    add(s("25-04") - 0.05, e("25-04") + 0.3, "livepip", dict(clip="F25m", tag="さっき"))   # 25-03 で押した所の、もう一度の小窓（数字は 0 から）
+    add(s("25-04") + 0.05, e("25-04") + 0.3, "livepip", dict(clip="F25m", tag="さっき"))   # 25-03 で押した所の、もう一度の小窓（数字は 0 から）
     add(s("25-05") - 0.1, e("25-05") + 0.3, "count", dict(obj="button", dx=0, dy=-110, keys=[(s("25-05") - 0.1, 3)]))
     add(T_SENS - 0.0, e("26-02") + 0.3, "ring", dict(obj="x_sensor", r=60, col=YEL))
     add(T_SENS - 0.0, e("26-02") + 0.3, "tag", dict(text="音で測るセンサー", obj="x_sensor", dy=-130, size=48, bg=YEL))
     add(s("26-03") - 0.1, e("26-03") + 0.3, "card", dict(fn="waves", pos=(1010, 220), t_water=wp("26-03", "水の中") - 0.1))
-    SON = dict(obj="sensor_gap", modes=[(s("26-04") + 0.3, "thin"), (PL.T_FULL, "thick"), (s("26-08") - 0.2, "thin"), (PL.T_WRONG, "thick")])
+    SON = dict(obj="sensor_gap", modes=[(s("26-04") + 0.3, "thin"), (PL.T_FULL, "thick"), (s("26-08"), "thin"), (PL.T_WRONG, "thick")])
     add(s("26-04") + 0.3, e("26-08") + 0.3, "sonar", SON)
     add(wp("26-04", "小さなすき間に") - 0.1, e("26-05") + 0.3, "tag", dict(text="すき間", obj="sensor_gap", dx=0, dy=-120, size=48, bg=WHITE))
     add(s("26-07") + 0.1, e("26-07") + 0.3, "tag", dict(text="いっぱい", pos=(640, 90), size=56, bg=YEL))
     add(PL.T_WRONG + 0.2, e("26-08") + 0.3, "tag", dict(text="まちがい", obj="sensor_gap", dx=0, dy=-120, size=50, bg=YEL))
-    add(s("26-08") - 0.05, e("26-08") + 0.3, "livepip", dict(clip="F26m"))
+    add(s("26-08") + 0.05, e("26-08") + 0.3, "livepip", dict(clip="F26m"))
     add(wp("26-09", "流した回数") - 0.1, e("26-10") + 0.3, "count", dict(obj="x_tank_c", dx=0, dy=-150, keys=[(wp("26-09", "流した回数") - 0.1, 3)], bg=YEL))
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-09") + 0.3, "ring", dict(obj="x_scale", r=170, col=YEL))
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-10") + 0.3, "tag", dict(text="重さ", obj="x_scale", dx=-300, dy=0, size=48, bg=WHITE))
     add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_sensor", r=60, col=RED))
     add(wp("26-10", "ほかの見張りで") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_scale", r=170, col=TEAL))
-    add(s("26-10") - 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n"))
+    add(s("26-10") + 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n"))
     add(s("27-01") + 0.2, e("27-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "link", dict(a="pcb", b="flap_port", stop=0.45))   # 27-02：板から底のふたへの線が途中で止まる
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "ring", dict(obj="flap_port", r=55, col=TEAL))
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "tag", dict(text="底のふた", obj="flap_port", dx=-190, dy=-40, size=46, bg=WHITE))
     add(PL.T_HALT27, e("27-02") + 0.4, "tag", dict(text="止める", obj="pcb", dx=-200, dy=-150, size=50, bg=YEL))   # 文ごとの一覧：線が途中で止まるだけでは分かりにくかった → 札
-    add(s("27-03") + 0.1, e("27-03") + 0.3, "card", dict(fn="crew", pos=(640, 290), t_alert=wp("27-03", "タンクがいっぱい") - 0.1))
+    add(s("27-03") + 0.1, s("27-04"), "card", dict(fn="crew", pos=(640, 290), t_alert=wp("27-03", "タンクがいっぱい") - 0.1))
     for ob_ in ("x_sensor", "x_lav_pcb", "alt_pcb"):
         add(wp("27-05", "センサーとコンピューターが") - 0.1, e("27-05") + 0.3, "ring", dict(obj=ob_, r=55 if ob_ != "alt_pcb" else 70, col=TEAL))
     # ---- 8章
@@ -212,9 +212,9 @@ def ev_list():
     add(wp("28-02", "小さなふた") - 0.1, e("28-02") + 0.3, "tag", dict(text="ふた", obj="hatch", dy=-120, size=50, bg=WHITE))
     add(wp("28-03", "専用の車") - 0.1, e("28-03") + 0.3, "tag", dict(text="専用の車", obj="truck", dy=-150, size=50, bg=YEL))
     add(s("28-06") - 0.1, e("28-06") + 0.3, "count", dict(obj="x_tank_c", dx=0, dy=-150, keys=[(s("28-06") - 0.1, 48), (PL.T_ZERO, 0)]))
-    add(s("28-07") - 0.05, e("28-07") + 0.3, "livepip", dict(clip="G28m"))
+    add(s("28-07") + 0.05, e("28-07") + 0.3, "livepip", dict(clip="G28m"))
     # ---- 9章
-    add(s("29-01") - 0.1, e("29-01") + 0.3, "pip", dict(clip="P09d", src=s("09-05") + 1.0, pos=(220, 150), w=384, tag=("さっき", WHITE)))
+    add(s("29-01") + 0.05, e("29-01") + 0.3, "pip", dict(clip="P09d", src=s("09-05") + 1.0, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
     add(PL.T_CLOG, e("29-06") + 0.3, "xmark", dict(obj="x_clog"))
@@ -223,7 +223,7 @@ def ev_list():
     # ---- まとめ
     for i, ob_ in enumerate(("x_route_in", "x_pipe30", "x_tank")):
         add(PL.T_R30[i], PL.T_R30[i] + 2.0, "ring", dict(obj=ob_, r=80 if ob_ != "x_tank" else 130, col=YEL))
-    add(s("30-03") - 0.05, e("30-03") + 0.3, "pip", dict(clip="G28d", src=wp("28-04", "タンクの中身が") + 1.2, pos=(1060, 150), w=384, tag=("専用の車", WHITE)))
+    add(s("30-03") + 0.05, e("30-03") + 0.3, "pip", dict(clip="G28d", src=wp("28-04", "タンクの中身が") + 1.2, pos=(1060, 150), w=384, tag=("専用の車", WHITE)))
     add(PL.T_FLOW30 + 0.2, e("30-05") + 0.3, "tag", dict(text="濃い", obj="x_cab15", dy=0, size=48, bg=WHITE))
     add(PL.T_FLOW30 + 0.2, e("30-05") + 0.3, "tag", dict(text="うすい", obj="x_route_out", dx=60, dy=70, size=48, bg=YEL))
     for i, ob_ in enumerate(("x_lav_pcb", "alt_pcb", "x_sensor")):

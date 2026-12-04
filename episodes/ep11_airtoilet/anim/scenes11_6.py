@@ -172,7 +172,7 @@ def hankie_after(M4):
     vis(hk, s("29-03") - 0.3, None)
     for o in hk.children: vis(o, s("29-03") - 0.3, None)
     track("hankie", hk, 0.0)
-    ev(PL.T_SLIP, "slip", 0.3, "hankie"); ev(PL.T_CATCH0 + 0.5, "beep_surprise", 0.3, "hankie")
+    ev(PL.T_SLIP, "slip", 0.3, "hankie")   # 音の点検：受け止める所の電子音は「体で受け止めました」の声と重なった → 鳴らさない（驚く音は 29-03 で鳴る）
 
 
 # ======================================================================== A1：機内（25-02 の列・座席のまるロボ）
@@ -250,7 +250,7 @@ def b_ground(cl):
     key(tr, "location", PL.T_TRUCK1, (TX, TY, gz)); key(tr, "location", PL.T_LEAVE, (TX, TY, gz)); key(tr, "location", PL.T_LEAVE + 4.0, (TX + 30.0, TY, gz))
     for o in [tr] + parts: _intervals_vis(o, [(PL.T_TRUCK0 - 0.05, PL.T_LEAVE + 4.5)])
     track("truck", tr, 1.6)
-    ev(PL.T_TRUCK0, "hum", 0.25, "truck"); ev(PL.T_TRUCK1 - 0.4, "stop", 0.25, "truck"); ev(PL.T_LEAVE, "start", 0.25, "truck")
+    ev(s("28-03") + 0.05, "hum", 0.25, "truck");   # 音の点検：車が来る前の 28-02（ふたの寄り）で鳴っていた → 28-03 の絵になってから ev(PL.T_TRUCK1 - 0.4, "stop", 0.25, "truck"); ev(PL.T_LEAVE, "start", 0.25, "truck")
     # ホース（すける）：車の巻き → 腹のふた。のびてつながり、中をウンチがころころ車へ
     reel = Vector((TX - 0.75, TY - 1.15, gz + 1.05)); hatch = Vector((hx, hy, hz - 0.03))
     hpts = [tuple(reel), (TX - 0.6, TY - 1.8, gz + 0.35), (hx + 0.2, hy + 1.0, gz + 0.9), (hx + 0.05, hy + 0.25, hz - 0.45), tuple(hatch)]
@@ -317,7 +317,7 @@ def ch6_x(y, rnd, dm, ins):
         if m_: alpha_set(m_, T6a, a0_); alpha_set(m_, T6a + 0.05, a1_); alpha_set(m_, T6b, a1_); alpha_set(m_, T6b + 0.05, a0_)
     # ---- 寄りの絵では、空気のつぶ（機内・外）を隠す（試しの絵：タンクの寄りで、0.11 m のつぶが画面いっぱいの白い六角になり、タンク・機械が読めなかった）
     #   見せるのは引きの絵（22-03〜05・23-01〜02・23-06・24-01・24-09・27-05・29-06〜・30）だけ。22-06 は小さなつぶ（下）
-    OFF = [(T6a, T6b), (s("23-03") - 0.05, s("23-06") - 0.05), (s("23-07") - 0.05, s("24-01") - 0.05), (s("24-02") - 0.05, s("24-09") - 0.05), (s("24-10") - 0.05, s("27-05") - 0.05),
+    OFF = [(T6a, T6b), (s("23-02") - 0.05, s("23-06") - 0.05), (s("23-07") - 0.05, s("24-01") - 0.05), (s("24-02") - 0.05, s("24-09") - 0.05), (s("24-10") - 0.05, s("27-05") - 0.05),
            (s("28-05") - 0.05, s("29-06") - 0.05)]
     # 見せ隠しは、変わり目ごとに「その時の決まり」で 1 回だけ打つ（試しの絵：地上の終わりの印が、寄りで隠す間の中でつぶをまた出していた）
     edges = sorted(set([a for a, b in OFF + G] + [b for a, b in OFF + G]))
@@ -503,9 +503,9 @@ def ch6_tank():
             n_ += 1
     top0, top1 = cz - 0.5, cz + 2.6 - 0.11 - 0.34 * 1.0 + 0.04
     key(fr, "location", -100.0, (0, 0, top0 - cz), "CONSTANT"); key(fr, "location", PL.T_LAYER, (0, 0, top0 - cz))
-    key(fr, "location", PL.T_FULL, (0, 0, top1 - cz)); key(fr, "location", s("26-08") - 0.25, (0, 0, top1 - cz), "CONSTANT"); key(fr, "location", s("26-08") - 0.2, (0, 0, top0 - cz))
+    key(fr, "location", PL.T_FULL, (0, 0, top1 - cz)); key(fr, "location", s("26-08") - 0.05, (0, 0, top1 - cz), "CONSTANT"); key(fr, "location", s("26-08"), (0, 0, top0 - cz))   # 一瞬の点検：0.2 秒前では、26-07 の終わりに層が下がるのが見えた
     for o in fr.children_recursive:
-        if o.type in ("MESH", "CURVE"): vis(o, PL.T_LAYER - 0.1, s("26-08") - 0.2)
+        if o.type in ("MESH", "CURVE"): vis(o, PL.T_LAYER - 0.1, s("26-08"))
     ev(PL.T_LAYER, "pop_many", 0.25, "sensor_gap")
     # 26-08：すき間に小さな灰色のよごれ
     dt = sphere(mat("dirt", "#8D9298", rough=0.9), (sx + 0.55, cy, sz - 0.075), 0.045, scale=(1.5, 1.1, 0.7), seg=16)
