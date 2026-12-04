@@ -46,8 +46,10 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 10)):
     sc.frame_set(k)
     for nm, ms in movers.items():
         pts = []
-        for m in ms:
-            mw = m.matrix_world; pts += [mw @ m.data.vertices[i].co for i in range(0, len(m.data.vertices), 3)]
+        dg = bpy.context.evaluated_depsgraph_get()
+        for m in ms:   # 11本目 6章（確認役）：形の元の頂点では、骨で前へ傾いて押す動きが入らず、レンズが壁に入っても 0 だった → 動いたあとの形の頂点
+            em = m.evaluated_get(dg); me = em.to_mesh(); mw = em.matrix_world
+            pts += [mw @ me.vertices[i].co for i in range(0, len(me.vertices), 3)]; em.to_mesh_clear()
         if not pts: continue
         if max((p - pts[0]).length for p in pts[::7]) < 0.05: continue       # 出る前・消えたあと（大きさ 0）は数えない
         lo = Vector([min(p[i] for p in pts) for i in range(3)]); hi = Vector([max(p[i] for p in pts) for i in range(3)])
