@@ -14,6 +14,7 @@ exec(open(os.path.join(HERE, "scenes20.py"), encoding="utf-8").read(), g)
 sc = bpy.context.scene; FPS = sc.render.fps; cam = sc.camera
 M = g["MARU_ALL"][0] if g["MARU_ALL"] else None
 dmin, hmax, bad, seen = 99.0, 0.0, 0, set()
+td = th = -1.0                                   # いちばん近い時・いちばん大きく映る時（秒。描いて確かめる時刻）
 obs = [ob for ob in sc.objects if ob.type == "MESH"]
 for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 4)):
     sc.frame_set(k)
@@ -25,7 +26,8 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 4)):
             top = tp.copy(); top.z += 0.5 * sz; bot = tp.copy(); bot.z -= 0.5 * sz
             a = world_to_camera_view(sc, cam, top); b = world_to_camera_view(sc, cam, bot)
             if 0 < a.z and -0.2 < (a.x + b.x) / 2 < 1.2:
-                dmin = min(dmin, d); hmax = max(hmax, abs(a.y - b.y))
+                if d < dmin: dmin, td = d, k / FPS
+                if abs(a.y - b.y) > hmax: hmax, th = abs(a.y - b.y), k / FPS
     if k % (FPS // 2): continue
     for ob in obs:
         if ob.hide_render or not ob.visible_camera: continue
@@ -41,4 +43,5 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 4)):
             if ob.name not in seen:
                 print("IN", ob.name, "%.1f秒" % (k / FPS)); seen.add(ob.name)
 print("CAMDIST %s %.2f %.2f" % (name, dmin, hmax))
+print("CAMWHEN %s 近い %.2f秒 大きい %.2f秒（カットの頭から）" % (name, td, th))
 print("CAMCHECK", name, bad)
