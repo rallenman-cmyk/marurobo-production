@@ -1,0 +1,17 @@
+{
+ "id": "20261204-121413-ep11_v2",
+ "name": "ep11_v2",
+ "kit_branch": "pc-kit/20261204-121413-ep11_v2",
+ "zip": "marurobo_ep11.zip",
+ "ps1": "run_pc_render_ep11.ps1",
+ "only": "F01b,F01c,F01d,F02a,F02b,F03a,F03b,F03c,F03e,F04a,F04c,F06a,F06d,F06e,F07a,F07b,F07c,F08a,F08b,F08c,P09a,P09c,P09d,P09d2,P09e,P10a,T10b,T10b2,T10c,T10d,T11a,T11b,X11d",
+ "kind": "fix",
+ "order": 11,
+ "frames": 5230,
+ "fresh": true,
+ "out": "render_ep11_v2",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1611\u98db\u884c\u6a5f\u30c8\u30a4\u30ec",
+ "created": "2026-12-04T12:14:13Z"
+}
