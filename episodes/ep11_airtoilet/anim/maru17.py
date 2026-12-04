@@ -33,6 +33,16 @@ class MaruR:
         z = loc[2] if len(loc) > 2 else 0.0
         self.init = dict(p=(loc[0], loc[1]), z=z, face=face)
         self.h = MRL.place(loc=(0.0, 0.0, 0.0), heading=0.0, scale=self.s, name="maru%d" % len(MARU_ALL))
+        # 11本目 v4 のコメント「まるロボの頭の上になんか棒みたいなのあるのなに」：本物の体の頭の荷台（cradle）の真鍮のふちが、
+        #   荷物（cargo）を使わない回では隠れずに残り、頭の上に浮いた 2 本の棒に見えた → 荷台の下の物（荷物の下の物は除く）を全部隠す
+        #   また、場面の「まるロボを見せる」命令（vis）が、本物の体の道具が隠した部品（荷台・受け皿・荷物）まで見せていた → 置いた時に隠れている物は全部 keep_hidden にして、vis が見せないようにする
+        for _o in [self.h.parent] + list(self.h.parent.children_recursive):
+            if _o.type in ("MESH", "CURVE") and _o.hide_render: _o["keep_hidden"] = True
+        _rg = getattr(self.h, "rig", None)
+        if _rg is not None and getattr(_rg, "cradle", None) is not None:
+            _cg = set(MRL.hier(_rg.cargo)) if getattr(_rg, "cargo", None) is not None else set()
+            for _o in MRL.hier(_rg.cradle):
+                if _o not in _cg and _o.type in ("MESH", "CURVE"): _o.hide_render = True; _o.hide_viewport = True; _o["keep_hidden"] = True
         self.body = self.h.torso; self.torso = self.h.torso
         self.root = empty((0, 0, 0)); self.root.name = "maru%d follow" % len(MARU_ALL)   # 追うカメラ用：足もとの真ん中（上下にはずまない）。bake で打つ
         self.cmds = []; self.silent = []; self.quiet = []; self.drops = []; self.carries = []; self.flips = []
