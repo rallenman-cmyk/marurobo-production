@@ -2,7 +2,9 @@
 #   行の終わりに説明書きを足したまま、その行の後ろに「; ev(...)」「; sh_key(...)」をつないだため、2 か所で扉の音と影の動きが効いていなかった。
 #   python3 comment_code_check.py <ファイル.py> ...   見つけた行を出す。0 行になるまで直す（描く前に必ず通す）
 import re, sys
-CALLS = r";\s*(sh_key|key|ev|door_key|light_key|hide_key|M\.\w+|pop_lock|track|add|L\.append|cube|cyl)\("
+#   11本目 6章（2026-12-04）：名前を並べた形では「; poo_vis(」を見のがし、3章から透かした機体に大きなウンチの印が出しっぱなしだった
+#   → 説明書きの中の「; 名前(」は、どの名前でも見つける
+CALLS = r";\s*[A-Za-z_][\w\.]*\("
 n = 0
 for p in sys.argv[1:]:
     for i, l in enumerate(open(p, encoding="utf-8"), 1):
