@@ -156,11 +156,11 @@ def hankie_after(M4):
     key(hk, "location", PL.T_SLIP, tuple(p0)); key(hk, "rotation_euler", PL.T_SLIP, (0, 0, R(15)))
     c_, r_ = sph(PL.T_SLIP + 0.6)
     key(hk, "location", PL.T_SLIP + 0.6, tuple(c_ + Vector((0, -0.82, 0.57)) * (r_ + 0.006))); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(55), 0, R(15)))
-    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.05)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
+    key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.07)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
     # 向き：x のまわりに + で回すと、便器がわ（−y）のはしが下がる
     # 試しの絵：60 度に立てると、上からのカメラで細い線にしか見えなかった → ふちの上に半分のって、便器の中へ少しだけ垂れる
-    key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.03)); key(hk, "rotation_euler", PL.T_HANG, (R(30), 0, R(8)))
-    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.08, PL.BOWL_TOP + 0.01)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(42), 0, R(8)))   # 少しずつすべる
+    key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.045)); key(hk, "rotation_euler", PL.T_HANG, (R(25), 0, R(8)))   # 当たりの点検：便座の輪に 2 cm より深く入った → 少し上・寝かせる
+    key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(30), 0, R(8)))   # 少しずつすべる
     # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
     key(hk, "location", PL.T_CATCH0 + 0.6, tuple(catch_at(PL.T_CATCH0 + 0.6))); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(37), 0, 0))
     t = PL.T_CATCH0 + 0.7
@@ -204,7 +204,7 @@ def mw_more(Mw):
     Mw.wobble(s("28-07") + 0.3, e("28-07") + 0.5, deg=12, period=0.55)
     ev(s("28-07") + 0.3, "beep_hello", 0.35, "maru_w")
     Mw.at(s("30-01") - 0.6, face=180.0, look=8, interp="CONSTANT")
-    Mw.relief(s("30-01") + 0.6, sink=0.15)
+    Mw.blink(s("30-01") + 0.7); Mw.blink(s("30-01") + 1.3)   # 当たりの点検：ほっとする（沈む）動きは 0.05 でも窓がわのひじかけに体が入った → ゆっくりまばたき
 
 
 # ======================================================================== D：空港（外）

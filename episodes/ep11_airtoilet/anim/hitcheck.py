@@ -62,7 +62,10 @@ for k in range(sc.frame_start, sc.frame_end + 1, max(1, FPS // 10)):
             for p in pts:
                 lp = inv @ p
                 if thin:
-                    if all(blo[i] + 0.003 < lp[i] < bhi[i] - 0.003 for i in range(3)): hit += 1
+                    # 11本目 6章：輪（便座）のような穴のあるうすい物は、箱の中でも穴の上の点まで数えた → 面から厚さより離れた点は数えない
+                    if all(blo[i] + 0.003 < lp[i] < bhi[i] - 0.003 for i in range(3)):
+                        ok_, loc_, nor_, _ = s.closest_point_on_mesh(lp)
+                        if ok_ and (loc_ - lp).dot(nor_) > 0 and (s.matrix_world.to_3x3() @ (loc_ - lp)).length < min(s.dimensions): hit += 1   # 面の内がわ（法線と逆）にある点だけ
                     continue
                 ok_, loc_, nor_, _ = s.closest_point_on_mesh(lp)
                 if not ok_: continue
