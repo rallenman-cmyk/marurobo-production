@@ -589,8 +589,8 @@ def altband_sprite(t, p):
             D.ctext(d, ((x1 + 95) * ss, (fy(lo) + fy(hi)) / 2 * ss), lab, D.font(36 * ss), NAVY)
     for k in range(0, 13, 2):   # 目盛り（2,000 m ごと）
         d.line(((x0 - 14) * ss, fy(k / 12.0) * ss, x0 * ss, fy(k / 12.0) * ss), fill=NAVY, width=3 * ss)
-    D.ctext(d, ((x0 + x1) / 2 * ss, (y1 + 24) * ss), "地上", D.font(28 * ss), NAVY)
-    D.ctext(d, ((x0 + x1) / 2 * ss, (y0 - 24) * ss), "高い空", D.font(28 * ss), NAVY)
+    D.ctext(d, ((x0 + x1) / 2 * ss + 20 * ss, (y1 + 26) * ss), "地上", D.font(38 * ss), NAVY)   # 幅 390 の点検：28 では小さかった
+    D.ctext(d, ((x0 + x1) / 2 * ss + 30 * ss, (y0 - 26) * ss), "高い空", D.font(38 * ss), NAVY)
     if t >= p["t_line"]:
         yl = fy(4.9 / 12.0)
         d.line(((x0 - 6) * ss, yl * ss, (x1 + 30) * ss, yl * ss), fill=(226, 58, 48), width=5 * ss)
