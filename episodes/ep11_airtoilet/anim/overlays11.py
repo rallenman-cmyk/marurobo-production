@@ -50,7 +50,7 @@ def ev_list():
     add(wp("06-06", "あの少しの") - 0.1, e("06-06") + 0.4, "clockbar", dict(t_push=None, hi=(0.0, 2.0)))
     add(PL.T_NEWPOO, e("06-07") + 0.3, "tag", dict(text="実験用のウンチ", pos=(880, 80), size=46, bg=WHITE))   # 確認役：流したはずのウンチがまた便器にあり「また？」と迷う → 札で
     # ---- 2章
-    add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(obj="hole"))
+    add(wp("08-04", "この白い線") - 0.1, e("08-04") + 0.3, "airarrow", dict(pos=(780, 120), **{"from": (240, 210)}))   # v5 のコメント：穴はふちの向こうに隠れ、矢印の先が便器に付いた → 白い線がいちばん通る所（ウンチの右上、ふちの内の暗い所。うずの点を 24 か所測ると、ふちの内の点はふちに隠れていたので、絵で決めた。F08b のカメラはほぼ止まっている）を指す。札は右下の便器の壁の上
     add(s("07-04") - 0.05, e("07-04") + 0.3, "tag", dict(text="流すボタン", pos=(640, 70), size=48, bg=WHITE))   # F07c：ボタンの寄り（まるロボがいないので、何のボタンかを札で）
     add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="前", obj="x_front", dx=-60, dy=-90, size=48, bg=WHITE))   # 確認役：透かした機体の前と後ろが分からない
     add(wp("09-02", "後ろの方") - 0.1, e("09-02") + 0.3, "tag", dict(text="後ろ", obj="x_back", dx=60, dy=-90, size=48, bg=YEL))
@@ -608,12 +608,14 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "clockbar":
             _paste(base, clockbar_sprite(t, p), 715, 115, 1.0 if p.get("t_push") is not None else k, a)   # 左上の「さっき」の札に重ねない
         elif kind == "airarrow":                  # 白い線（空気）を指す矢印（紺のふち）
-            q = where(p["obj"], t)
+            q = p["pos"] if "pos" in p else where(p["obj"], t)
             if q is None: continue
-            x0, y0 = q[0] - 260, q[1] - 170
+            ox, oy = p.get("from", (-260, -170))   # 札（矢印のもと）の、指す所からのずれ
+            x0, y0 = q[0] + ox, q[1] + oy
+            L_ = math.hypot(ox, oy); ux, uy = -ox / L_, -oy / L_      # 札 → 指す所の向き
             for wdt, col in ((16, (22, 38, 74, int(255 * a))), (8, (255, 255, 255, int(255 * a)))):
-                d.line((x0, y0, q[0] - 60, q[1] - 40), fill=col, width=wdt)
-            ang = math.atan2(130, 200); x1, y1 = q[0] - 40, q[1] - 27
+                d.line((x0, y0, q[0] - ux * 45, q[1] - uy * 45), fill=col, width=wdt)
+            ang = math.atan2(uy, ux); x1, y1 = q[0] - ux * 22, q[1] - uy * 22
             d.polygon([(x1, y1), (x1 - 30 * math.cos(ang - 0.5), y1 - 30 * math.sin(ang - 0.5)), (x1 - 30 * math.cos(ang + 0.5), y1 - 30 * math.sin(ang + 0.5))], fill=(255, 255, 255, int(255 * a)), outline=(22, 38, 74, int(255 * a)))
             spr, off = tag_sprite("空気の流れ", 46, WHITE); _paste(base, spr, x0, y0 - 36, k, a)
         elif kind == "ruler":
