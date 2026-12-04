@@ -133,34 +133,39 @@ def hankie_after(M4):
     for dx, dy in ((-0.04, -0.04), (0.04, 0.0), (-0.01, 0.045), (0.035, -0.045)):
         o = cyl(dm, (dx, dy, 0.0045), 0.012, 0.002, verts=12); o.parent = hk
     hk.rotation_mode = "XYZ"
-    def body_box(t):
+    _bo = next(o for o in [M4.h.parent] + list(M4.h.parent.children_recursive) if o.type == "MESH" and o.name.startswith("Maru body"))
+    def sph(t):   # 体の球の中心と半径（点検：体の印 M4.body は球の形ではなく、その箱の上ではハンカチが体の中に入った）
         bpy.context.scene.frame_set(int(round(f(t)))); bpy.context.view_layer.update()
-        ps_ = [M4.body.matrix_world @ Vector(c_) for c_ in M4.body.bound_box]
-        return Vector((min(p_.x for p_ in ps_), min(p_.y for p_ in ps_), min(p_.z for p_ in ps_))), Vector((max(p_.x for p_ in ps_), max(p_.y for p_ in ps_), max(p_.z for p_ in ps_)))
-    def top_at(t):   # 文ごとの一覧：アンテナの先まで入れた箱の上では、ハンカチが頭から浮いた → 体（球）の上
-        bpy.context.scene.frame_set(int(round(f(t)))); bpy.context.view_layer.update()
-        b_ = M4.body; ps_ = [b_.matrix_world @ Vector(c_) for c_ in b_.bound_box]
-        return Vector((sum(p_.x for p_ in ps_) / 8, sum(p_.y for p_ in ps_) / 8, max(p_.z for p_ in ps_) + 0.004))
+        ps_ = [_bo.matrix_world @ Vector(c_) for c_ in _bo.bound_box]; c_ = sum(ps_, Vector()) / 8
+        return c_, max((p_ - c_).length for p_ in ps_) / math.sqrt(3)
+    def top_at(t):
+        c_, r_ = sph(t); return c_ + Vector((0, 0, r_ + 0.005))
+    NC = Vector((0, -0.6, 0.8)).normalized()   # 受け止めた所：体の便器がわの上の面
+    def catch_at(t):
+        c_, r_ = sph(t); return c_ + NC * (r_ + 0.006)
+    if os.environ.get("HK_DEBUG"):
+        bpy.context.scene.frame_set(int(round(f(s("29-07") + 1.0)))); bpy.context.view_layer.update()
+        for o in [M4.h.parent] + list(M4.h.parent.children_recursive):
+            if o.type == "MESH" and not o.hide_render:
+                ps_ = [o.matrix_world @ Vector(c_) for c_ in o.bound_box]
+                print("HKDBG", o.name, o is M4.body, round(min(p_.z for p_ in ps_), 3), round(max(p_.z for p_ in ps_), 3), round(min(p_.y for p_ in ps_), 3), round(max(p_.y for p_ in ps_), 3))
     t = s("29-03") - 0.3
     while t < PL.T_SLIP:
         key(hk, "location", t, tuple(top_at(t)), "LINEAR"); key(hk, "rotation_euler", t, (0, 0, R(15))); t += 0.2
     p0 = top_at(PL.T_SLIP)
     key(hk, "location", PL.T_SLIP, tuple(p0)); key(hk, "rotation_euler", PL.T_SLIP, (0, 0, R(15)))
-    lo, hi = body_box(PL.T_SLIP + 0.6)
-    key(hk, "location", PL.T_SLIP + 0.6, ((lo.x + hi.x) / 2, lo.y + 0.03, hi.z - 0.06)); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(55), 0, R(15)))
+    c_, r_ = sph(PL.T_SLIP + 0.6)
+    key(hk, "location", PL.T_SLIP + 0.6, tuple(c_ + Vector((0, -0.82, 0.57)) * (r_ + 0.006))); key(hk, "rotation_euler", PL.T_SLIP + 0.6, (R(55), 0, R(15)))
     key(hk, "location", PL.T_SLIP + 1.2, (5.93, 0.04, PL.BOWL_TOP + 0.05)); key(hk, "rotation_euler", PL.T_SLIP + 1.2, (R(20), 0, R(10)))
     # 向き：x のまわりに + で回すと、便器がわ（−y）のはしが下がる
     # 試しの絵：60 度に立てると、上からのカメラで細い線にしか見えなかった → ふちの上に半分のって、便器の中へ少しだけ垂れる
     key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.03)); key(hk, "rotation_euler", PL.T_HANG, (R(30), 0, R(8)))
     key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.08, PL.BOWL_TOP + 0.01)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(42), 0, R(8)))   # 少しずつすべる
-    lo, hi = body_box(PL.T_CATCH1)
     # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
-    pc = Vector(((lo.x + hi.x) / 2, lo.y + 0.07, hi.z - 0.05))
-    key(hk, "location", PL.T_CATCH0 + 0.6, tuple(pc)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(40), 0, 0))
+    key(hk, "location", PL.T_CATCH0 + 0.6, tuple(catch_at(PL.T_CATCH0 + 0.6))); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(37), 0, 0))
     t = PL.T_CATCH0 + 0.7
     while t < s("29-07") - 0.3:
-        lo, hi = body_box(t)
-        key(hk, "location", t, ((lo.x + hi.x) / 2, lo.y + 0.07, hi.z - 0.05), "LINEAR"); key(hk, "rotation_euler", t, (R(40), 0, 0)); t += 0.2
+        key(hk, "location", t, tuple(catch_at(t)), "LINEAR"); key(hk, "rotation_euler", t, (R(37), 0, 0)); t += 0.2
     t = s("29-07") - 0.2
     while t < e("29-08") + 1.0:   # 29-07 から：頭の上にもどっている（場面の切りかえで）
         key(hk, "location", t, tuple(top_at(t)), "CONSTANT" if t == s("29-07") - 0.2 else "LINEAR"); key(hk, "rotation_euler", t, (0, 0, R(15))); t += 0.2
@@ -439,7 +444,7 @@ def ch6_x(y, rnd, dm, ins):
     alpha_set(cm_, PL.T_CLEAN, 0.0); alpha_set(cm_, PL.T_CLEAN + 0.8, 0.8); vis(cl_, PL.T_CLEAN, e("28-06") + 1.0)
     ev(PL.T_CLEAN + 0.1, "choro", 0.3, "x_tank_c")
     # ---- 29-02：管の横に、元の大きさのまるロボの白い影（管の太さが目の大きさくらい）
-    ghm = alpha_mat("ghost", "#FFFFFF", 0.55, emit=0.6)
+    ghm = alpha_mat("ghost", "#FFFFFF", 0.8, emit=0.8)   # 文ごとの一覧：0.55 ではうすくて分かりにくかった
     gx_, gz_ = 8.0, -0.68   # 試しの絵：管と同じ高さでは影が管に重なった → 管のすぐ下に並べる
     groot = empty((gx_, y + 0.25, gz_))
     gparts = [sphere(ghm, (gx_, y + 0.25, gz_), 0.17, seg=24), sphere(glow_obj_mat("ghost_eye", "#2FD9C8", 1.5), (gx_, y + 0.41, gz_ + 0.02), 0.055, scale=(1, 0.3, 1), seg=16)]
