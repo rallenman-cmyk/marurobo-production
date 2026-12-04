@@ -467,6 +467,10 @@ def b_plane(cl):
     flap_open(hinge, PL.T_FLUSH2, PL.T_INTO + 1.2, d=0.3)
     ev(PL.T_FLUSH2, "gooo", 0.85, "hole")
     air_streaks(PL.T_FLUSH2, PL.T_INTO + 0.6, n=18, slow=2.5, name="air2")
+    # v5 のコメント（08-04）「矢印の先が便器に付いてて空気を指してない」：矢印は底の穴（F08b ではふちの向こうに隠れる）を指していた
+    #   → 白い線のうずの上の方（ふちの内の奥、白い線がいちばん見える所）に印を置き、矢印はそこを指す（記録の点を 24 か所測って選んだ）
+    _bx, _by, _ = PL.BOWL; _u = 0.35; _a = 2 * math.pi * 8.5 / 12; _r = 0.19 * (1 - _u) + 0.04 * _u; _z = 0.40 * (1 - _u * _u) + (PL.BOWL_HOLE[2] + 0.005) * _u * _u
+    track("air_pt", empty((_bx + (PL.BOWL_HOLE[0] - _bx) * _u + _r * math.cos(_a) * 1.1, _by + (PL.BOWL_HOLE[1] - _by) * _u + _r * math.sin(_a) * 0.9, _z)), 0.0)
     key(p2, "location", PL.T_FLUSH2, PL.POO); key(p2, "rotation_euler", PL.T_FLUSH2, (0, 0, 0))
     for k in range(1, 12):   # 吸われて小さくゆれる（ゆっくりの絵）
         t = PL.T_FLUSH2 + k * (PL.T_INTO - PL.T_FLUSH2) / 12
