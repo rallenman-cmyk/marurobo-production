@@ -146,13 +146,14 @@ def ev_list():
     add(wp("22-03", "機内も外も") - 0.1, e("22-03") + 0.3, "tag", dict(text="機内", obj="x_cabin", dy=0, size=48, bg=WHITE))
     add(wp("22-03", "機内も外も") - 0.1, e("22-03") + 0.3, "tag", dict(text="外", obj="x_out", dx=-260, dy=-40, size=48, bg=WHITE))   # 文ごとの一覧：「機内」と重なった → 左上の外の空へ
     add(wp("22-03", "空気の濃さは同じ") - 0.1, e("22-03") + 0.3, "tag", dict(text="同じ", pos=(640, 90), size=56, bg=YEL))
-    add(s("22-04") + 0.05, s("22-05") - 0.1, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 0.8, pos=(220, 150), w=384, tag=("さっき", WHITE)))
-    add(s("22-05") - 0.1, e("22-05") + 0.3, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 1.4, pos=(220, 150), w=384, tag=("濃い → うすい", WHITE)))
+    add(s("22-04") + 0.05, s("22-05") - 0.1, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 0.8, pos=(270, 180), w=480, tag=("さっき", WHITE)))   # 確認役：小さくて中が読めなかった
+    add(s("22-05") - 0.1, e("22-05") + 0.3, "pip", dict(clip="E14a", src=wp("14-03", "一気に") + 1.4, pos=(270, 180), w=480, tag=("濃い → うすい", WHITE)))
     add(s("22-06") - 0.05, e("22-06") + 0.3, "ifframe", {})
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="機内", obj="cab14", size=46, bg=WHITE))
     add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="外", obj="out14", size=46, bg=WHITE))
+    add(s("22-06") + 0.3, e("22-06") + 0.3, "tag", dict(text="管", obj="x_tube", dx=-90, dy=-60, size=46, bg=YEL))   # 確認役：縦の青い棒が管だと分からなかった
     add(wp("22-06", "その流れは") - 0.1, e("22-06") + 0.3, "tag", dict(text="流れない？", pos=(640, 90), size=50, bg=YEL))   # 札の重なりの点検：右上では「機内」と重なった
-    add(s("22-07") + 0.5, e("22-07") + 0.3, "bubble", dict(obj="maru4_top", icon="stay"))
+    add(s("22-07") + 0.5, e("22-07") + 0.3, "bubble", dict(obj="maru4_top", icon="stay", pos=(330, 170)))   # 確認役：頭の上ではレンズに重なった → 頭の左上の空いた所
     add(wp("23-01", "どうやって") - 0.1, e("23-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(PL.T_BLOWER + 0.1, e("23-03") + 0.3, "ring", dict(obj="blower", r=110, col=YEL))
     add(PL.T_BLOWER + 0.1, e("23-04") + 0.3, "tag", dict(text="空気を抜く機械", obj="blower", dy=-160, size=48, bg=YEL))
@@ -173,15 +174,17 @@ def ev_list():
     add(s("24-05") - 0.1, e("24-08") + 0.4, "altband", AB)
     add(wp("24-08", "ある機体の例") - 0.1, e("24-08") + 0.4, "tag", dict(text="ある機体の例", pos=(640, 90), size=48, bg=WHITE))
     add(s("24-05") + 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m", top=True))
-    add(wp("24-09", "空の上では") - 0.1, e("24-09") + 0.3, "tag", dict(text="空の上：外の空気", pos=(640, 90), size=50, bg=WHITE))
-    add(wp("24-09", "地上では機械が") - 0.1, e("24-09") + 0.3, "tag", dict(text="地上：機械", pos=(640, 195), size=50, bg=YEL))   # 文ごとの一覧：上の札と重なった
+    # 確認役：空を飛ぶ機体の引きに 2 枚の札では「地上」と合わなかった → 高さの帯の上（高い空）と下（地上）に分けて出す
+    AB2 = dict(keys=[(s("24-09"), 0.85), (wp("24-09", "地上では機械が") - 0.1, 0.85), (wp("24-09", "地上では機械が") + 0.6, 0.1)],
+               zones=[(wp("24-09", "空の上では") - 0.1, e("24-09") + 0.3, 0.55, 1.0, LGREY, "外の空気"), (wp("24-09", "地上では機械が") - 0.1, e("24-09") + 0.3, 0.0, 0.3, TEAL, "機械")], t_line=1e9)
+    add(s("24-09") + 0.05, e("24-09") + 0.3, "altband", AB2)
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "ring", dict(obj="alt_pcb", r=95, col=TEAL))
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "tag", dict(text="高さを見るコンピューター", obj="alt_pcb", dy=-150, size=46, bg=YEL))
     # ---- 7章
     add(s("25-01") + 0.2, e("25-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(s("25-02") + 0.2, e("25-02") + 0.3, "wallclock", dict(pos=(1120, 150)))
     CNT = [(s("25-04") + 0.4, 0)] + [(t_, i + 1) for i, t_ in enumerate(PL.T_CNT)]
-    add(s("25-04") + 0.4, e("25-04") + 0.4, "count", dict(obj="x_tank_c", dx=0, dy=-150, keys=CNT))   # 文ごとの一覧：右では小窓の「さっき」と重なった → タンクの上
+    add(s("25-04") + 0.4, e("25-04") + 0.4, "count", dict(obj="x_tank_c", dx=-330, dy=-20, keys=CNT))   # 確認役：「タンクの横」なのにタンクの上だった → 左の横（右は小窓）   # 文ごとの一覧：右では小窓の「さっき」と重なった → タンクの上
     add(s("25-04") + 0.05, e("25-04") + 0.3, "livepip", dict(clip="F25m", tag="さっき"))   # 25-03 で押した所の、もう一度の小窓（数字は 0 から）
     add(s("25-05") - 0.1, e("25-05") + 0.3, "count", dict(obj="button", dx=0, dy=-110, keys=[(s("25-05") - 0.1, 3)]))
     add(T_SENS - 0.0, e("26-02") + 0.3, "ring", dict(obj="x_sensor", r=60, col=YEL))
@@ -197,13 +200,14 @@ def ev_list():
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-09") + 0.3, "ring", dict(obj="x_scale", r=170, col=YEL))
     add(wp("26-09", "タンクの重さ") - 0.1, e("26-10") + 0.3, "tag", dict(text="重さ", obj="x_scale", dx=-300, dy=0, size=48, bg=WHITE))
     add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_sensor", r=60, col=RED))
+    add(wp("26-10", "1つの見張りが") - 0.1, e("26-10") + 0.3, "tag", dict(text="センサー", obj="x_sensor", dy=-120, size=46, bg=WHITE))   # 確認役：赤い輪だけでは何か分からなかった
     add(wp("26-10", "ほかの見張りで") - 0.1, e("26-10") + 0.3, "ring", dict(obj="x_scale", r=170, col=TEAL))
     add(s("26-10") + 0.05, e("26-10") + 0.3, "livepip", dict(clip="F26n"))
     add(s("27-01") + 0.2, e("27-01") + 0.3, "qmark", dict(pos=(1160, 110)))
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "link", dict(a="pcb", b="flap_port", stop=0.45))   # 27-02：板から底のふたへの線が途中で止まる
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "ring", dict(obj="flap_port", r=55, col=TEAL))
     add(PL.T_PUSH27 + 0.6, PL.T_HALT27 + 1.2, "tag", dict(text="底のふた", obj="flap_port", dx=-190, dy=-40, size=46, bg=WHITE))
-    add(PL.T_HALT27, e("27-02") + 0.4, "tag", dict(text="止める", obj="pcb", dx=-200, dy=-150, size=50, bg=YEL))   # 文ごとの一覧：線が途中で止まるだけでは分かりにくかった → 札
+    add(PL.T_HALT27, e("27-02") + 0.4, "tag", dict(text="止める", obj="pcb", dx=160, dy=-110, size=50, bg=YEL))   # 確認役：まるロボの頭に重なった → 板の右上   # 文ごとの一覧：線が途中で止まるだけでは分かりにくかった → 札
     add(s("27-03") + 0.1, s("27-04"), "card", dict(fn="crew", pos=(640, 290), t_alert=wp("27-03", "タンクがいっぱい") - 0.1))
     for ob_ in ("x_sensor", "x_lav_pcb", "alt_pcb"):
         add(wp("27-05", "センサーとコンピューターが") - 0.1, e("27-05") + 0.3, "ring", dict(obj=ob_, r=55 if ob_ != "alt_pcb" else 70, col=TEAL))
@@ -599,10 +603,11 @@ def altband_sprite(t, p):
     for (ta, ua), (tb, ub) in zip(ks, ks[1:]):
         if t >= tb: u = ub
         elif t > ta: w_ = (t - ta) / (tb - ta); w_ = w_ * w_ * (3 - 2 * w_); u = ua + (ub - ua) * w_; break
-    yp = fy(u); xc = (x0 + x1) / 2
-    d.polygon([((xc - 30) * ss, (yp + 6) * ss), ((xc + 34) * ss, (yp - 2) * ss), ((xc + 30) * ss, (yp + 10) * ss), ((xc - 26) * ss, (yp + 14) * ss)], fill=WHITE, outline=NAVY)   # 機体の印（横向きの飛行機）
-    d.polygon([((xc - 4) * ss, (yp + 6) * ss), ((xc + 10) * ss, (yp - 14) * ss), ((xc + 16) * ss, (yp - 14) * ss), ((xc + 8) * ss, (yp + 6) * ss)], fill=WHITE, outline=NAVY)
-    d.polygon([((xc - 28) * ss, (yp + 6) * ss), ((xc - 34) * ss, (yp - 8) * ss), ((xc - 26) * ss, (yp - 8) * ss), ((xc - 18) * ss, (yp + 4) * ss)], fill=WHITE, outline=NAVY)
+    yp = fy(u); xc = (x0 + x1) / 2; q_ = 1.5   # 確認役：機体の印が小さかった → 1.5 倍
+    P_ = lambda pts: [((xc + q_ * x_) * ss, (yp + q_ * y_) * ss) for x_, y_ in pts]
+    d.polygon(P_([(-30, 6), (34, -2), (30, 10), (-26, 14)]), fill=WHITE, outline=NAVY)   # 機体の印（横向きの飛行機）
+    d.polygon(P_([(-4, 6), (10, -14), (16, -14), (8, 6)]), fill=WHITE, outline=NAVY)
+    d.polygon(P_([(-28, 6), (-34, -8), (-26, -8), (-18, 4)]), fill=WHITE, outline=NAVY)
     return im.resize((W_, H_), Image.LANCZOS)
 
 

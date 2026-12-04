@@ -74,7 +74,7 @@ def ch6_lav(P, hinge):
 def m4_more(M4):
     """6章〜9章：トイレのまるロボ（元の大きさ）の動き。21-07 の続き"""
     # 22-07：便器にウンチ。胸を張って得意げ（流れないと思っている）
-    M4.at(s("22-07") - 0.5, loc=PL.M_STAND, face=20.0, look=-10, interp="CONSTANT")
+    M4.at(s("22-07") - 0.5, loc=(5.91, 0.29, 0.45), face=20.0, look=-10, interp="CONSTANT")   # 確認役：x 5.95 から前へ傾いて押すと、レンズが壁に入った → 4 cm 手前
     M4.lean(s("22-07") + 0.4, s("22-07") + 0.9, -12.0, hold=e("22-07") - s("22-07") - 0.8)
     M4.at(s("22-08") + 0.1, face=90.0, look=0)                    # 22-08：ボタンの方へ
     M4.push(PL.T_PUSH22 - 0.25, d=0.05)
@@ -88,10 +88,10 @@ def m4_more(M4):
     M4.at(PL.T_SPIN2 - 0.5, look=-24)
     M4.at(wp("24-07", "高く上がって") + 0.4, look=24)
     # 25-03：面白がって 3 回押す（あいだに小さく跳ねる）→ 25-04 の小窓：数字と同じ時刻に押す → 25-05：ぴたっと止まる
-    M4.at(s("25-03") - 0.6, loc=(6.0, 0.28, 0.45), face=90.0, look=0, interp="CONSTANT")
+    M4.at(s("25-03") - 0.6, loc=(5.92, 0.28, 0.45), face=90.0, look=0, interp="CONSTANT")   # 確認役：x 6.0 ではレンズが壁に入った
     for i, t_ in enumerate(PL.T_PUSH25):
         M4.push(t_ - 0.25, d=0.05)
-        if i < 2: M4.hop(t_ + 0.4, h=0.05, d=0.35, sound=False)
+        if i < 2: M4.hop(t_ + 0.4, h=0.1, d=0.4, sound=False)   # 確認役：0.05 では跳ねるのが見えなかった
     for t_ in PL.T_CNT: M4.push(t_ - 0.25, d=0.05)
     M4.at(s("25-05") - 0.4, face=-55.0, look=0)
     M4.surprise(s("25-05") + 0.3)
@@ -100,7 +100,7 @@ def m4_more(M4):
     M4.confused(wp("26-08", "まちがえる") - 0.2)
     M4.nod(wp("26-10", "ほかの見張りで") + 0.1, n=2)
     # 27-01：ボタンの前（ボタンが見えるよう一歩さがる）→ 27-02：寄って押す（流れない）→ 27-04：目を細めて、そっとさがる
-    M4.at(s("27-01") - 0.5, loc=(6.0, 0.28, 0.45), face=90.0, look=0, interp="CONSTANT")
+    M4.at(s("27-01") - 0.5, loc=(5.93, 0.28, 0.45), face=90.0, look=0, interp="CONSTANT")
     _c0, _c1 = s("27-01") - 0.45, PL.T_PUSH27 - 0.3
     M4.carry(_c0, _c1, lambda t_, a_=_c0, b_=_c1: (-0.14 * min(1.0, max(0.0, (t_ - a_) / 0.4), max(0.0, min(1.0, (b_ - t_) / 0.4))), 0.0, 0.0))
     M4.push(PL.T_PUSH27 - 0.25, d=0.05)
@@ -122,7 +122,7 @@ def m4_more(M4):
     M4.at(s("29-08") + 1.0, face=-30.0, look=5)                   # 29-08：こちらを向く（0.3 では 0.6 秒おくれた）
 
 
-HK_CATCH = (5.90, 0.15, 0.45)   # 29-04：受け止める所（台の便器がわのはし）
+HK_CATCH = (5.90, 0.12, 0.45)   # 29-04：受け止める所（台の便器がわのはし）
 
 
 def hankie_after(M4):
@@ -162,10 +162,9 @@ def hankie_after(M4):
     key(hk, "location", PL.T_HANG, (5.93, -0.05, PL.BOWL_TOP + 0.045)); key(hk, "rotation_euler", PL.T_HANG, (R(25), 0, R(8)))   # 当たりの点検：便座の輪に 2 cm より深く入った → 少し上・寝かせる
     key(hk, "location", PL.T_CATCH0 + 0.2, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.2, (R(30), 0, R(8)))   # 少しずつすべる
     # 体で受け止める：前へ傾いた体の、便器がわの上の面にかぶさる（試しの絵：体の横に立てると、カメラから細い線にしか見えなかった）
-    key(hk, "location", PL.T_CATCH0 + 0.6, tuple(catch_at(PL.T_CATCH0 + 0.6))); key(hk, "rotation_euler", PL.T_CATCH0 + 0.6, (R(37), 0, 0))
-    t = PL.T_CATCH0 + 0.7
-    while t < s("29-07") - 0.3:
-        key(hk, "location", t, tuple(catch_at(t)), "LINEAR"); key(hk, "rotation_euler", t, (R(37), 0, 0)); t += 0.2
+    # 確認役：ふちのハンカチが 0.4 秒で頭の前へ飛び、レンズを隠した（ワープ）→ ハンカチはふちに残り、まるロボがすべり寄って前の下の面で押さえる
+    key(hk, "location", PL.T_CATCH0 + 0.5, (5.93, -0.07, PL.BOWL_TOP + 0.04)); key(hk, "rotation_euler", PL.T_CATCH0 + 0.5, (R(30), 0, R(8)))
+    key(hk, "location", s("29-07") - 0.3, (5.93, -0.07, PL.BOWL_TOP + 0.04), "CONSTANT"); key(hk, "rotation_euler", s("29-07") - 0.3, (R(30), 0, R(8)), "CONSTANT")
     t = s("29-07") - 0.2
     while t < e("29-08") + 1.0:   # 29-07 から：頭の上にもどっている（場面の切りかえで）
         key(hk, "location", t, tuple(top_at(t)), "CONSTANT" if t == s("29-07") - 0.2 else "LINEAR"); key(hk, "rotation_euler", t, (0, 0, R(15))); t += 0.2
@@ -182,13 +181,13 @@ def queue25():
         if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith(("skin", "hair", "shirt")):
             o.hide_render = True
     rnd = random.Random(25)
-    for i, x in enumerate((4.85, 4.25, 3.65)):
+    for i, x in enumerate((4.95, 4.15, 3.35)):   # 確認役：2 人しか見えず頭が重なった → 間をあける
         root = empty((0.0, 0.0, 0.0))
         sk = mat("qskin%d" % i, rnd.choice(["#F1C7A5", "#E3B48E", "#C99572"]), rough=0.6)
         hr = mat("qhair%d" % i, ["#2B2220", "#4A3426", "#1E1E22"][i], rough=0.7)
         sh = mat("qshirt%d" % i, ["#3E7CB1", "#B5502F", "#5E8C5A"][i], rough=0.8)
         pn = mat("qpants%d" % i, "#2E3440", rough=0.8)
-        yq = (0.14, -0.14, 0.18)[i]   # 少しずつ左右にずらす（重なって 1 人に見えないよう）
+        yq = (0.2, -0.2, 0.26)[i]   # 少しずつ左右にずらす（重なって 1 人に見えないよう）
         parts = [cube(pn, (x, -0.08, 0.42), (0.16, 0.12, 0.84), bevel=0.04), cube(pn, (x, 0.08, 0.42), (0.16, 0.12, 0.84), bevel=0.04),
                  cube(sh, (x, 0.0, 1.1), (0.24, 0.44, 0.58), bevel=0.1), sphere(sk, (x, 0.0, 1.52), 0.11, scale=(1, 0.95, 1.12), seg=24),
                  sphere(hr, (x - 0.02, 0.0, 1.55), 0.115, scale=(1, 0.98, 1.02), seg=24)]
@@ -201,7 +200,7 @@ def queue25():
 def mw_more(Mw):
     """座席の窓のまるロボ：28-07 で体をふって車を見送る・30-01 で満足そうに目を細める"""
     Mw.at(s("28-07") - 0.6, face=180.0, look=-6, interp="CONSTANT")
-    Mw.wobble(s("28-07") + 0.3, e("28-07") + 0.5, deg=12, period=0.55)
+    Mw.wobble(s("28-07") + 0.3, e("28-07") + 0.5, deg=22, period=0.6)   # 確認役：12 度ではアンテナがゆれるだけに見えた
     ev(s("28-07") + 0.3, "beep_hello", 0.35, "maru_w")
     Mw.at(s("30-01") - 0.6, face=180.0, look=8, interp="CONSTANT")
     Mw.blink(s("30-01") + 0.7); Mw.blink(s("30-01") + 1.3)   # 当たりの点検：ほっとする（沈む）動きは 0.05 でも窓がわのひじかけに体が入った → ゆっくりまばたき
@@ -211,12 +210,12 @@ def mw_more(Mw):
 def b_ground(cl):
     sky_world(1.15)
     gz = PL.GROUND_Z
-    plane(noise_tex_mat("tarmac", "#7A8087", "#8C9299", scale=80.0), (0, 0, gz), (900, 900))
+    # 確認役：青灰色のまだらが海に見え、後ろの建物の屋根のふちが大きなつばさに見えた → 灰色の地面・黄色の線を太く・建物は遠くに低く
+    plane(noise_tex_mat("tarmac", "#8B8B86", "#97968F", scale=80.0, rough=1.0), (0, 0, gz), (900, 900))
     ym = mat("ground_line", "#F2C230", rough=0.6)
-    plane(ym, (6.0, 7.2, gz + 0.01), (120, 0.25)); plane(ym, (6.0, 1.6, gz + 0.01), (120, 0.18))
+    for yy_ in (7.2, 12.0, 1.6): plane(ym, (6.0, yy_, gz + 0.01), (160, 0.45))
     bm = mat("terminal", "#C7D0D9", rough=0.5); gm = mat("terminal_glass", "#3B5876", rough=0.1)
-    cube(bm, (10.0, -62.0, gz + 7.0), (170, 18, 14)); cube(gm, (10.0, -52.9, gz + 8.0), (166, 0.2, 5.0))
-    cube(mat("terminal_roof", "#9AA6B2", rough=0.5), (10.0, -62.0, gz + 14.3), (172, 20, 0.6))
+    cube(bm, (10.0, -150.0, gz + 5.0), (220, 18, 10)); cube(gm, (10.0, -140.9, gz + 6.0), (216, 0.2, 4.0))
     ac = empty((0, 0, 0)); ac.name = "ac_root"
     airliner(parent=ac)
     gm_ = mat("gear", "#3A3F45", metal=0.5, rough=0.4); tm_ = mat("tire", "#1A1C1F", rough=0.8)
@@ -252,8 +251,8 @@ def b_ground(cl):
     track("truck", tr, 1.6)
     ev(s("28-03") + 0.05, "hum", 0.25, "truck");   # 音の点検：車が来る前の 28-02（ふたの寄り）で鳴っていた → 28-03 の絵になってから ev(PL.T_TRUCK1 - 0.4, "stop", 0.25, "truck"); ev(PL.T_LEAVE, "start", 0.25, "truck")
     # ホース（すける）：車の巻き → 腹のふた。のびてつながり、中をウンチがころころ車へ
-    reel = Vector((TX - 0.75, TY - 1.15, gz + 1.05)); hatch = Vector((hx, hy, hz - 0.03))
-    hpts = [tuple(reel), (TX - 0.6, TY - 1.8, gz + 0.35), (hx + 0.2, hy + 1.0, gz + 0.9), (hx + 0.05, hy + 0.25, hz - 0.45), tuple(hatch)]
+    reel = Vector((TX - 0.75, TY - 0.72, gz + 1.45)); hatch = Vector((hx, hy, hz - 0.03))   # 確認役：巻きの所（車輪の上）で切れて、車のタンクにつながって見えなかった → タンクの横の面から
+    hpts = [tuple(reel), (TX - 0.6, TY - 1.5, gz + 0.6), (hx + 0.2, hy + 1.0, gz + 0.9), (hx + 0.05, hy + 0.25, hz - 0.45), tuple(hatch)]
     hm = alpha_mat("hose", "#BFD3E2", 0.38, rough=0.2)
     hs = seg_line("hose", hpts, hm, 0.13, PL.T_HOSE, PL.T_HOSE + 1.0)
     for o in hs: o["hollow"] = 1; _intervals_vis(o, [(o["t_show"], PL.T_LEAVE - 0.6)])
@@ -267,12 +266,12 @@ def b_ground(cl):
                 return P_[i].lerp(P_[i + 1], max(0.0, min(1.0, (d_ - L_[i]) / max(1e-6, L_[i + 1] - L_[i]))))
     T_ = 2.4; t_end = e("28-04") + 1.0
     for k in range(6):
-        pb = poo((0, 0, 0), 1.05, "poo_h%d" % k, sparkle=False)
+        pb = poo((0, 0, 0), 1.6, "poo_h%d" % k, sparkle=False)   # 確認役：1.05 では数ピクセルでウンチと分からなかった
         t = PL.T_TRANS - T_ * k / 6.0; j = 0
         while t < t_end + 0.3:
             for jj in range(9):
                 u = jj / 8.0
-                key(pb, "location", t + u * T_, tuple(along(u) + Vector((0, 0, -0.04))), "LINEAR"); key(pb, "rotation_euler", t + u * T_, (0, R(360 * u * 2), 0), "LINEAR")
+                key(pb, "location", t + u * T_, tuple(along(u) + Vector((0, 0, -0.09))), "LINEAR");   # ウンチの足もと＝管の中のまん中より下 key(pb, "rotation_euler", t + u * T_, (0, R(360 * u * 2), 0), "LINEAR")
             t += T_
         poo_vis(pb, PL.T_TRANS, t_end)
         for o in [pb] + list(pb.children_recursive):   # 流れ出す前の、ホースの外（ふたの手前）に見えないよう、ふたから出たものだけ
@@ -318,7 +317,9 @@ def ch6_x(y, rnd, dm, ins):
     # ---- 寄りの絵では、空気のつぶ（機内・外）を隠す（試しの絵：タンクの寄りで、0.11 m のつぶが画面いっぱいの白い六角になり、タンク・機械が読めなかった）
     #   見せるのは引きの絵（22-03〜05・23-01〜02・23-06・24-01・24-09・27-05・29-06〜・30）だけ。22-06 は小さなつぶ（下）
     OFF = [(T6a, T6b), (s("23-02") - 0.05, s("23-06") - 0.05), (s("23-07") - 0.05, s("24-01") - 0.05), (s("24-02") - 0.05, s("24-09") - 0.05), (s("24-10") - 0.05, s("27-05") - 0.05),
-           (s("28-05") - 0.05, s("29-06") - 0.05)]
+           (s("28-05") - 0.05, s("29-07") - 0.05),
+           # 確認役：引きの絵でも、輪で指す物（センサー・板・トイレ・管）がつぶに埋もれた → 27-05・29-06・30-02・30-06 も隠す（30-05 の濃い・うすいは見せる）
+           (s("27-05") - 0.05, s("28-01") - 0.05), (s("30-02") - 0.05, s("30-05") - 0.05), (s("30-06") - 0.05, s("30-07") + 5.0)]
     # 見せ隠しは、変わり目ごとに「その時の決まり」で 1 回だけ打つ（試しの絵：地上の終わりの印が、寄りで隠す間の中でつぶをまた出していた）
     edges = sorted(set([a for a, b in OFF + G] + [b for a, b in OFF + G]))
     on_g = lambda t: any(a <= t < b for a, b in G); off_ = lambda t: any(a <= t < b for a, b in OFF)
@@ -466,7 +467,7 @@ def ch6_x(y, rnd, dm, ins):
     dkm = alpha_mat("lav_dark", "#0B1016", 0.0)
     for i, lxx in enumerate(lav_xs):
         o = cube(dkm if i == 0 else alpha_mat("lav_dark%d" % i, "#0B1016", 0.0), (lxx, y + 0.02, 0.75), (1.0, 1.06, 1.56)); vis(o, PL.T_DARK - 0.1, e("29-06") + 1.0)
-        m_ = o.data.materials[0]; alpha_set(m_, PL.T_DARK + 0.4 * i, 0.0); alpha_set(m_, PL.T_DARK + 0.4 * i + 0.3, 0.7)
+        m_ = o.data.materials[0]; alpha_set(m_, PL.T_DARK + 0.4 * i, 0.0); alpha_set(m_, PL.T_DARK + 0.4 * i + 0.3, 0.85)
         ev(PL.T_DARK + 0.4 * i, "putsu", 0.25, "x_clog")
     track("x_lav_c", empty((lx, y, 1.6)), 0.0)
     # 29-01〜29-05：管を細く（文ごとの一覧：0.09 m の管が影のまるロボより太く見え、「細い」に見えなかった）。トイレ → タンクの道だけ、その間は 0.35 倍
