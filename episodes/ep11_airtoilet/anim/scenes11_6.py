@@ -93,8 +93,8 @@ def m4_more(M4):
         M4.push(t_ - 0.25, d=0.05)
         if i < 2: M4.hop(t_ + 0.4, h=0.1, d=0.4, sound=False)   # 確認役：0.05 では跳ねるのが見えなかった
     for t_ in PL.T_CNT: M4.push(t_ - 0.25, d=0.05)
-    M4.at(s("25-05") + 0.05, face=-55.0, look=0)   # 確認役 2 回目：25-04 の小窓の終わりで、もうこちらを向いていた → 25-05 の絵になってから向く
-    M4.surprise(s("25-05") + 1.2)
+    M4.at(s("25-05") + 1.0, face=-55.0, look=0)   # 確認役 2 回目：25-04 の小窓の終わりで、もうこちらを向いていた → 25-05 の絵になってから向く（向き直りは約 1 秒前から始まる）
+    M4.surprise(s("25-05") + 1.8)
     # 26-08・26-10 の小窓：首をかしげる・うなずく
     M4.at(s("26-08") - 0.6, loc=PL.M_STAND, face=-55.0, look=0, interp="CONSTANT")
     M4.confused(wp("26-08", "まちがえる") - 0.2)
@@ -331,6 +331,8 @@ def ch6_x(y, rnd, dm, ins):
                 if t_ < s("21-07"): continue
                 hid = off_(t_ + 1e-3) or (o.name.startswith("dots_g") and not on_g(t_ + 1e-3)) or (o.name.startswith("dots_out") and on_g(t_ + 1e-3))
                 hide_key(o, t_, hid)
+    # 確認役 2 回目（30-05）：後ろ半分でも、機内のつぶにまぎれて流れが見えなかった → その文の間だけ、機内のつぶをうすく（ぎっしりは見える）
+    alpha_set(dm, s("30-05") - 0.06, 1.0); alpha_set(dm, s("30-05") - 0.05, 0.3); alpha_set(dm, e("30-05") + 0.5, 0.3); alpha_set(dm, s("30-06") - 0.06, 1.0)
     # ---- 15章のつぶの流れ（便器 → 管 → タンク → 外）は、流れを言う間だけ（23-06・30-05）
     for o in bpy.data.objects:
         if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name == "route_flow":
