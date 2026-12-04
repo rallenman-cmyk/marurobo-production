@@ -287,12 +287,10 @@ def ch6_x(y, rnd, dm, ins):
                 outs_g.append(p_)
             zz += 0.42
         xs += 0.42
+    dmo = bpy.data.materials.get("dots_o")   # 試しの絵：外も 0.11 の明るいつぶにすると、機体の形が消えた → 外は空の上と同じ少し暗い色・0.09 m（数は機内と同じ間かく）
     for k in range(3):
-        o = dot_cloud("dots_g%d" % k, outs_g[k::3], 0.11, dm); _intervals_vis(o, G)
+        o = dot_cloud("dots_g%d" % k, outs_g[k::3], 0.09, dmo)
         for a, b in G: jiggle(o, a - 0.5, b + 0.5, ph=k * 1.3)
-    for o in bpy.data.objects:
-        if o.name.startswith("dots_out"):
-            for a, b in G: hide_key(o, a, True); hide_key(o, b, False)
     # 22-06：地上の実験の管の寄り（もしもの絵）。小さなつぶ（14章の寄りと同じ 0.04 m）で、機内も外も同じ間かく・流れない
     T6a, T6b = s("22-06") - 0.25, e("22-06") + 0.8
     dms = bpy.data.materials.get("dots_s")
@@ -300,7 +298,6 @@ def ch6_x(y, rnd, dm, ins):
         o = dot_cloud("dots_gs%d" % k, [p_ for p_ in ins[k::3] if p_.x < 2.0] + [p_ for p_ in outs_g[k::3] if -12 < p_.x < 2.0 and -6 < p_.z < 5], 0.04, dms)
         _intervals_vis(o, [(T6a, T6b)]); jiggle(o, T6a - 0.5, T6b + 0.5, ph=k * 1.1)
     for o in bpy.data.objects:
-        if o.name.startswith(("dots_in", "dots_g")) and not o.name.startswith("dots_gs"): hide_key(o, T6a, True); hide_key(o, T6b, False)
         if o.name in ("x_tube",) or (o.data and getattr(o.data, "materials", None) and o.data.materials and o.data.materials[0] and o.data.materials[0].name in ("x_tube", "x_tube_rim")):
             hide_key(o, T6a, False); hide_key(o, T6b, True)
     for nm_, a0_, a1_ in (("x_floor", 0.35, 0.85), ("x_win", 0.7, 0.0), ("x_skin", 0.18, 0.1)):
@@ -308,11 +305,18 @@ def ch6_x(y, rnd, dm, ins):
         if m_: alpha_set(m_, T6a, a0_); alpha_set(m_, T6a + 0.05, a1_); alpha_set(m_, T6b, a1_); alpha_set(m_, T6b + 0.05, a0_)
     # ---- 寄りの絵では、空気のつぶ（機内・外）を隠す（試しの絵：タンクの寄りで、0.11 m のつぶが画面いっぱいの白い六角になり、タンク・機械が読めなかった）
     #   見せるのは引きの絵（22-03〜05・23-01〜02・23-06・24-01・24-09・27-05・29-06〜・30）だけ。22-06 は小さなつぶ（下）
-    OFF = [(s("23-03") - 0.05, s("23-06") - 0.05), (s("23-07") - 0.05, s("24-01") - 0.05), (s("24-02") - 0.05, s("24-09") - 0.05), (s("24-10") - 0.05, s("27-05") - 0.05),
+    OFF = [(T6a, T6b), (s("23-03") - 0.05, s("23-06") - 0.05), (s("23-07") - 0.05, s("24-01") - 0.05), (s("24-02") - 0.05, s("24-09") - 0.05), (s("24-10") - 0.05, s("27-05") - 0.05),
            (s("28-05") - 0.05, s("29-06") - 0.05)]
+    # 見せ隠しは、変わり目ごとに「その時の決まり」で 1 回だけ打つ（試しの絵：地上の終わりの印が、寄りで隠す間の中でつぶをまた出していた）
+    edges = sorted(set([a for a, b in OFF + G] + [b for a, b in OFF + G]))
+    on_g = lambda t: any(a <= t < b for a, b in G); off_ = lambda t: any(a <= t < b for a, b in OFF)
     for o in bpy.data.objects:
         if o.name.startswith(("dots_in", "dots_out", "dots_g")) and not o.name.startswith("dots_gs"):
-            for a, b in OFF: hide_key(o, a, True); hide_key(o, b, not any(a2 <= b < b2 for a2, b2 in G) if o.name.startswith("dots_g") else (any(a2 <= b < b2 for a2, b2 in G) if o.name.startswith("dots_out") else False))
+            if o.name.startswith("dots_g"): hide_key(o, -100.0, True)
+            for t_ in edges:
+                if t_ < s("21-07"): continue
+                hid = off_(t_ + 1e-3) or (o.name.startswith("dots_g") and not on_g(t_ + 1e-3)) or (o.name.startswith("dots_out") and on_g(t_ + 1e-3))
+                hide_key(o, t_, hid)
     # ---- 15章のつぶの流れ（便器 → 管 → タンク → 外）は、流れを言う間だけ（23-06・30-05）
     for o in bpy.data.objects:
         if o.type == "MESH" and o.data.materials and o.data.materials[0] and o.data.materials[0].name == "route_flow":
@@ -429,13 +433,12 @@ def ch6_x(y, rnd, dm, ins):
     ev(PL.T_CLEAN + 0.1, "choro", 0.3, "x_tank_c")
     # ---- 29-02：管の横に、元の大きさのまるロボの白い影（管の太さが目の大きさくらい）
     ghm = alpha_mat("ghost", "#FFFFFF", 0.55, emit=0.6)
-    gx_ = 8.6
-    groot = empty((gx_, y + 0.25, -0.35))
-    gparts = [sphere(ghm, (gx_, y + 0.25, -0.35), 0.17, seg=24), cyl(ghm, (gx_, y + 0.25, -0.12), 0.008, 0.12),
-              sphere(ghm, (gx_, y + 0.25, -0.05), 0.022, seg=12), sphere(glow_obj_mat("ghost_eye", "#2FD9C8", 1.5), (gx_, y + 0.41, -0.33), 0.055, scale=(1, 0.3, 1), seg=16)]
+    gx_, gz_ = 8.0, -0.68   # 試しの絵：管と同じ高さでは影が管に重なった → 管のすぐ下に並べる
+    groot = empty((gx_, y + 0.25, gz_))
+    gparts = [sphere(ghm, (gx_, y + 0.25, gz_), 0.17, seg=24), sphere(glow_obj_mat("ghost_eye", "#2FD9C8", 1.5), (gx_, y + 0.41, gz_ + 0.02), 0.055, scale=(1, 0.3, 1), seg=16)]
     for o in gparts: o.parent = groot; o.matrix_parent_inverse = groot.matrix_world.inverted(); vis(o, PL.T_GHOST - 0.05, e("29-02") + 0.8)
     _pop_in(groot, PL.T_GHOST)
-    track("x_ghost", groot, 0.0); track("x_pipe29", empty((gx_ - 1.0, y, -0.35)), 0.0)
+    track("x_ghost", groot, 0.0); track("x_pipe29", empty((gx_ + 0.6, y, -0.35)), 0.0)
     ev(PL.T_GHOST, "pop_ui", 0.3, "x_ghost")
     # ---- 29-06：前の方のトイレ 2 つと管 → 1 か所に × → トイレが 3 つ順に暗くなる
     pmat_ = glow_obj_mat("x_pipe6", "#2FD9C8", 3.0)
