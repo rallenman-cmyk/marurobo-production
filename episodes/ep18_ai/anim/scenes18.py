@@ -419,7 +419,7 @@ def b_field(cl):
     field_world()
     sm = tower_mat()
     dai = cube(sm, (PL.DAI[0], PL.DAI[1], PL.DAI_SZ[2] / 2), PL.DAI_SZ, bevel=0.04)
-    track("dai", dai, 0.0); track("dai_base", empty((PL.DAI[0] + 0.55, PL.DAI[1] - 0.55, 0.0)), 0.25); track("dai_top", empty((PL.DAI[0], PL.DAI[1], PL.DAI_SZ[2])), 0.3)
+    track("dai", dai, 0.0); track("dai_base", empty((PL.DAI[0] - 0.55, PL.DAI[1] - 0.55, 0.0)), 0.25); track("dai_top", empty((PL.DAI[0], PL.DAI[1], PL.DAI_SZ[2])), 0.3)   # 下書き v1：台の右前（まるロボのそば）だと、札がまるロボの体と目にかかった → 左前
     gm_ = bpy.data.materials.new("dai_glow"); gm_.use_nodes = True; b_ = gm_.node_tree.nodes["Principled BSDF"]
     b_.inputs["Base Color"].default_value = srgb(STONE); b_.inputs["Emission Color"].default_value = srgb("#FFE2A8"); emit_key(gm_, -100.0, 0.0)
     gl = cube(gm_, (PL.DAI[0], PL.DAI[1], PL.DAI_SZ[2] + 0.005), (PL.DAI_SZ[0] - 0.02, PL.DAI_SZ[1] - 0.02, 0.01))
@@ -510,10 +510,11 @@ def b_field(cl):
     for rb, _ in A5:
         for o in [rb] + list(rb.children_recursive): vis(o, PL.T_RISE[5] + PL.RISE_D)
     # 09-05：組み立てがどんどん速くなる（台の上のロボが跳ねる間が短く）
-    t_ = s("09-05") + 0.1; dtb = 0.3
+    t_ = s("09-05") + 0.1; dtb = 0.4; n_ = 0
     while t_ < e("09-05") + 0.3:
         for rb, _ in A5[:-1]: bob(rb, t_, h=0.04, d=min(0.2, dtb * 0.8), z0=h5 + 0.06 + 0.12)
-        ev(t_, "tap", 0.18, ""); t_ += dtb; dtb = max(0.12, dtb * 0.85)
+        if n_ % 2 == 0: ev(t_, "tap", 0.16, "")                              # 下書き v1：6 秒で 60 回鳴ってうるさかった → 跳ねる 2 回に 1 回だけ、間は 0.2 秒より短くしない
+        t_ += dtb; dtb = max(0.2, dtb * 0.88); n_ += 1
     track("top", A5[1][0], 0.2)
     p5 = person((x5 - r5 - 1.2, y5 - 1.6, 0.0), face=150, name="p5")
     for o in [p5] + list(p5.children_recursive): vis(o, s("09-10") - 0.3)
@@ -628,7 +629,7 @@ CUTS = [
     ("B06d", b_field, s("06-08"), C((1.2, -3.0, 0.8), (-0.7, 0.0, 0.4), 25), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B06e", b_field, s("06-09"), C((-0.8, -4.6, 1.05), (-0.8, 0.3, 0.75), 35), "B"),
     ("B07", b_field, s("07-01"), C((-3.2, -6.0, 1.6), (2.4, 4.0, 1.2), 26, (-3.0, -5.8, 1.6)), "B"),
-    ("B07b", b_field, s("07-03") - 1.2, C((-2.0, -3.4, 0.9), (2.4, 4.0, 1.8), 26), "B"),
+    ("B07b", b_field, s("07-03") - 1.2, C((0.6, -3.6, 1.0), (2.6, 4.2, 1.6), 26), "B"),   # 下書き v1：建つ塔がまるロボの体のうしろに隠れた
     ("B07c", b_field, s("07-03a"), C((4.6, 0.6, 1.8), (1.6, 2.6, 0.7), 30), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B07d", b_field, s("07-04"), C((4.8, 0.4, 1.4), (2.6, 3.6, 0.8), 32), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B07e", b_field, s("07-06"), C((1.5, -3.6, 0.8), (1.0, 6.5, 2.4), 22), "B"),   # 点検：本を取りに走るまるロボがカメラの横 2 m を通った
@@ -646,7 +647,8 @@ CUTS = [
     ("B08k", b_field, s("08-14"), C((3.0, -2.6, 1.4), (1.35, -0.35, 0.2), 26), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09", b_field, s("09-01"), C((-3.0, -14.0, 2.5), (5.0, 9.0, 5.0), 22, (-2.8, -13.4, 2.5)), "B"),
     ("B09b", b_field, s("09-03") - 1.2, C((-1.5, -4.5, 0.6), (16.5, 21.0, 9.0), 20), "B"),   # 試しの絵で置き直した
-    ("B09c", b_field, s("09-04"), CA(s("09-04"), s("09-04") + 1.5, (T5[0] - 6.0, T5[1] - 9.0, 18.0), (T5[0], T5[1], 20.0), 24, (T5[0] - 2.6, T5[1] - 3.4, T5[2] + 1.6), (T5[0], T5[1], T5[2] + 0.2), 30), "B"),
+    # 点検（下書き v1d）：塔の胴から上まで 0.3 秒で上がり、目で追えなかった → はじめから塔の上を遠くから見て、2.6 秒かけて近づく
+    ("B09c", b_field, s("09-04"), CA(s("09-04") + 0.2, s("09-04") + 2.8, (T5[0] - 7.0, T5[1] - 10.0, T5[2] - 1.0), (T5[0], T5[1], T5[2] - 0.6), 26, (T5[0] - 2.6, T5[1] - 3.4, T5[2] + 1.6), (T5[0], T5[1], T5[2] + 0.2), 30), "B"),
     ("B09d", b_field, s("09-06"), C((16.5, 15.2, 1.6), (14.2, 20.2, 2.0), 28), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09e", b_field, s("09-08"), C((-4.0, -16.0, 3.0), (6.0, 12.0, 8.0), 22), "B"),
     ("B09f", b_field, s("09-10"), C((8.6, 22.6, 1.8), (11.3, 19.4, 0.9), 30), "B"),   # カメラの点検（--camcheck）で置き直した
@@ -695,7 +697,7 @@ for i, (nm, fn, tc, cm, par) in enumerate(_MAIN):
     CLIPS[nm] = (fn, t0, t1, cm, par)
 # 小窓だけのクリップ（05-01・09-04 の「冒頭の」組み立て）
 CLIPS["E01c_pip"] = (b_phone, PL.T_BUILD + 0.2, PL.T_NEXT2 + 1.0, C((FA.x + 1.6, FA.y - 3.2, FA.z + 2.2), (FA.x + 1.6, FA.y, FA.z + 0.2), 32), "E")
-CLIPS["B09b_pip"] = (b_phone, PL.T_NEXT1, PL.T_NEXT2 + 1.4, C((FA.x + 2.2, FA.y - 4.5, FA.z + 2.0), (FA.x + 2.6, FA.y, FA.z + 0.2), 30), "E")
+CLIPS["B09b_pip"] = (b_phone, PL.T_NEXT1, PL.T_NEXT1 + 6.5, C((FA.x + 2.2, FA.y - 4.5, FA.z + 2.0), (FA.x + 2.6, FA.y, FA.z + 0.2), 30), "E")   # 下書き v1：09-04 の小窓の長さ（5 秒）に足りなかった
 NO_SOUND = ["E01c_pip", "B09b_pip"]
 
 

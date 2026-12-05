@@ -660,7 +660,7 @@ QR回は動画の直しが 154 件、うち 8 件は直したあとに戻され�
 **Gemini**
 1. 絵：**サムネなどの絵に Gemini は絶対に使わない**（2026-11-25 ユーザー「サムネはジェミニ絶対使わないようにして」）。絵は Lovart（`lovart.py`）で描く。案は少なめに頼み、使ったクレジットを報告する。
 2. 声：**新しい回は Gemini を使わず VOICEVOX（`voicevox_maru.py`、無料）で作る**（2026-11-29）。前の回の声を直すときだけ Gemini：`tts_batch_maru.py`（まとめて頼む方式。料金はふつうの半分）で 1 文ずつ作る。読み違えた文は、その文だけ `--only=` で頼み直す（5 文まとめて作り直さない）。`make_narration.py`・`gemini_tts*.py` は急ぎの 1〜2 文だけ。
-3. 聞き取りの確かめ：`transcribe.py` は gemini-3.5-flash-lite で（型番を書かなければこれになる）。
+3. **聞き取りの確かめは Whisper（無料・作業場所で動く）でする（2026-12-05 ユーザー「聞き取りは今後ウィスパーでやって」。Gemini の前払いが 402 でなくなった）。** 声の読み・字幕 1 枚ずつ・通しの聞き取りは、`scripts/whisper_hear.py`（faster-whisper）で書き起こし、ひらがなに直して比べる。Gemini の聞き取り（`transcribe.py`・各回の `sub_hear.py`・`kana_hear.py`）は使わない。
 4. 記録：Gemini の道具はどれも、使うたびに `logs/gemini_usage.jsonl` に書く（`gemini_log.py`）。作業の区切りで、この記録をリポジトリに入れて push する。報告に「Gemini を何に何回使ったか」（`python3 gemini_log.py sum`）を書く。
 5. 失敗（402・絵が返らない）のとき、黙って頼み直さない。報告する。
 

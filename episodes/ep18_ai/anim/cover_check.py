@@ -52,14 +52,16 @@ def one(ev):
     OV.EVENTS = [ev]
     n = hit = 0; t = t0 + 0.3
     while t < t1 - 0.2:
-        pts = [q for q in (where("maru_c", t), where("maru_top", t)) if q is not None and 0 <= q[0] <= 1280 and 0 <= q[1] <= 720]
+        # 18本目：maru_top は吹き出し用で頭より約 0.5 m 上（絵で見て、上の札が当たっていないのに数えた）→ 頭のてっぺんの印 "maru" で見る
+        pts = [q for q in (where("maru_c", t), where("maru", t)) if q is not None and 0 <= q[0] <= 1280 and 0 <= q[1] <= 720]
         if pts:
             im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
             OV.draw(t, im, where)
             A = np.asarray(im.getchannel("A")) > 100      # 20本目：point(lambda) が遅く 20 分かかった → numpy で
             ys, xs = np.nonzero(A); bb = (xs.min(), ys.min(), xs.max(), ys.max()) if len(xs) else None
             n += 1
-            if bb and any(bb[0] <= m[0] <= bb[2] and bb[1] <= m[1] <= bb[3] for m in pts): hit += 1
+            # 18本目：1 つの札だけ描いても、ほかの物（塔の札など）も描かれて、四角が画面の半分になり、離れていても数えた → まるロボの点のまわり ±15 画素に、本当に描かれた所があるかで見る
+            if bb and any(A[max(0, int(m[1]) - 15):int(m[1]) + 15, max(0, int(m[0]) - 15):int(m[0]) + 15].any() for m in pts): hit += 1
         t += 0.25
     return ("COVER %-9s %7.1f〜%7.1f  まるロボが隠れる %d/%d（%s）" % (kind, t0, t1, hit, n, clip_at(t0))) if hit else None
 

@@ -1,3 +1,7 @@
+# 18本目：字幕 1 枚ずつの聞き取りを Whisper でする（2026-12-05 ユーザー「聞き取りは今後ウィスパーでやって」。Gemini の 402 で止まった）
+#   前の作り（Gemini で読みを作り、聞き取り、合わない字幕を選ばせる）は sub_hear_gemini_before_whisper.py に残した。
+#   読み（yomi）：字幕の字を pykakasi でひらがなにした物。聞き取り（heard）：Whisper の書き起こしを同じ pykakasi でひらがなにした物
+#   （漢字の読み方が 2 通りある字も、両方に同じ直し方をするので比べられる）。合わない字幕は、もう 1 回聞き直していちばん合う方を使う
 # 20本目：16本目の sub_hear.py（合わない字幕だけ、台本の読みと聞こえた読みを選ばせる作りがある）を写した。声は tobari
 # 字幕 1 枚ぶんの声を書き起こして、その字幕の読みと合っているかを確かめる（7本目 anim/sub_hear.py を 9本目用に。2026-11-21 v2 の点検）
 #   関所（pre_upload_gate.py）が、字幕 1 枚ずつの聞き取りを求める。切る所がずれていると、前の字幕の終わりの言葉や、
@@ -11,7 +15,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
 SUBP = sys.argv[2] if len(sys.argv) > 2 else os.path.join(H, "subs_events.json")
-KEY = os.environ["GEMINI_API_KEY"]
+KEY = os.environ.get("GEMINI_API_KEY", "")   # Whisper にしてからは使わない
 VD = os.path.join(os.environ["MARU_WORK"], "stage", "voice", "tobari")
 P = json.load(open(os.path.join(H, "..", "voice", "placement.json"), encoding="utf-8"))
 SC = {x["no"]: x for x in json.load(open(os.path.join(H, "..", "voice", "script_v1_0.json"), encoding="utf-8"))}
@@ -39,9 +43,12 @@ def call(parts, js=False):
     return None
 
 
+RAW = {}
+
+
 def hear(x, sr):
-    return call([{"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(wav_bytes(x, sr)).decode()}},
-                 {"text": "この音声を、聞こえた音のとおりに、すべてひらがなで書き起こしてください。漢字・カタカナ・英字は使わない（英字の読みもひらがなで）。書き起こしだけを出力。"}]) or "（聞き取り失敗）"
+    r = WH.text(x, sr); RAW[id(x)] = r
+    return _ref(r)
 
 
 def choose(x, sr, yomi, wrong):
@@ -75,25 +82,25 @@ for m, (a, c, t) in enumerate(SUBS):
     jobs.append(dict(at=round(a, 2), text=t.replace("\\N", ""), lines=[p["no"] for p in ls],
                      seg=tr[int(max(0, a - 0.15) * sr):int(min(nx, c + 0.3) * sr)]))   # 頭は 0.15 秒前から（0.05 秒では「ぺ」の破裂が欠けて「でた」と聞こえた）
 print("聞き取る字幕", len(jobs), "枚", flush=True)
-CACHE = os.path.join(os.environ["MARU_WORK"], "sub_yomi_cache9.json")
-YC = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
-need = [j for j in jobs if j["text"] not in YC]
-for k in range(0, len(need), 40):
-    ch = need[k:k + 40]
-    items = [dict(card=j["text"], line_tts="".join(SC[n]["tts"] for n in j["lines"])) for j in ch]
-    for _ in range(3):
-        r = call([{"text": "次の JSON の各項目について、card（字幕）を、ナレーターが読むとおりにすべてひらがなで書いてください。"
-                   "line_tts は文全体の読み方の手がかりです（数字・英字の読みはこれに従う）。句読点・記号は書かない。"
-                   "出力は、入力と同じ順のひらがなの文字列の JSON 配列だけ。\n" + json.dumps(items, ensure_ascii=False)}], js=True)
-        try:
-            r = json.loads(r)
-            if len(r) == len(ch): break
-        except Exception: r = None
-    if not r: raise SystemExit("読みが作れない")
-    for j, y in zip(ch, r): YC[j["text"]] = y
-json.dump(YC, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-with ThreadPoolExecutor(4) as ex:
-    heard = list(ex.map(lambda j: hear(j["seg"], sr), jobs))
+sys.path.insert(0, os.path.join(H, "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
+import whisper_hear as WH
+sys.path.insert(0, os.path.join(H, "..", "voice"))
+from yomi18 import yomi as _yomi
+
+
+import yomi18 as _Y
+
+
+def _ref(s):
+    """読み：声を作ったときの読ませ方の表（数字・英字・札など）で直してから、ひらがなに。字幕と聞き取り（Whisper の漢字まじりの文）の両方に同じ直し方をする
+    （下書き v1：字幕だけ直すと、Whisper の「2027年」「札」と形がちがって合わないとした。どちらも直さないと「1本」の数字が消えて合わないとした）"""
+    s = s.replace("ヶ", "か").replace("ヵ", "か")   # 下書き v1e：Whisper は「2ヶ月」と書き、読みの表の「2か月」に当たらず「ゖがつ」になって合わないとした（表より先に直す）
+    for a_, b_ in sorted(_Y.WORD, key=lambda x: -len(x[0])): s = s.replace(a_, b_)
+    return WH.kana(s.replace(" ", ""))
+
+
+YC = {j["text"]: _ref(j["text"]) for j in jobs}
+heard = [hear(j["seg"], sr) for j in jobs]
 bad = []; res = []
 for j, h in zip(jobs, heard):
     ref = norm(YC[j["text"]])
@@ -110,14 +117,13 @@ for j, h in zip(jobs, heard):
         if sc is None or edge(norm(h)) == 2: break
         h2 = hear(j["seg"], sr)
         if edge(norm(h2)) > edge(norm(h)): h, sc = h2, difflib.SequenceMatcher(None, ref, norm(h2)).ratio()
-    r_ = dict(at=j["at"], text=j["text"], yomi=YC[j["text"]], heard=h, score=sc)
+    r_ = dict(at=j["at"], text=j["text"], yomi=YC[j["text"]], heard=h, score=sc, heard_raw=RAW.get(id(j["seg"])))
     if sc is not None and sc < 0.8:
         # 2026-11-28（16本目 本番。ユーザーの選択「合わない字幕だけ聞き直す」）：書き起こしは短い言葉（「え？」「たったったっ」）で
         #   言葉を足す・数を多く書くので、408 枚を通すたびに毎回ちがう 2 枚ほどが合わないと出た。合わない字幕だけ、
         #   台本の読みと聞き取りの答えを並べて「どれか」を選ばせ（並べる順は毎回まぜる。位置で答える癖があるため）、
         #   3 回のうち 2 回以上で台本の読みを選べば合格にする。選んだ結果は choice に残す（score は書き起こしの値のまま）
-        r_["choice"] = choose(j["seg"], sr, YC[j["text"]], [h])
-        r_["confirmed"] = sum(r_["choice"]) >= 2
+        r_["confirmed"] = False          # Whisper にしてから、選ばせる確かめ（Gemini）は使わない。合わない字幕は一覧に出して、声を聞いて確かめる
     res.append(r_)
     if sc is not None and sc < 0.8 and not r_.get("confirmed"): bad.append(res[-1])
 print("読みと合わない字幕（似ている度 0.8 未満）：", len(bad), "枚 ／ 比べられない：", sum(1 for r in res if r["score"] is None), "枚")
