@@ -91,3 +91,28 @@ ground(); dirt(); grain(); sky_win(); tv_now()
 ruler("ruler.png", 300, 5, 10, W=8192)              # 30cm の定規：1mm ごとの目もり（5mm・1cm で長く）。試しの絵：100 本しかなく 3mm ごとだった
 ruler("ruler_m.png", 100, 5, 10, col=(210, 176, 120))  # 1m の定規：1cm ごと（5cm・10cm で長く）
 print("ok", OUT)
+
+
+def screen4():
+    """3章の方眼紙にぬる、例のゲームの 1 画面（横 256 × たて 240。色は 4 色だけ：空色・白・緑・茶）。字・本物のゲームの形なし"""
+    SKY, WH, GR, BR = (126, 200, 240), (248, 248, 248), (79, 168, 74), (168, 114, 74)
+    W, H = 256, 240; im = Image.new("RGB", (W, H), SKY); d = ImageDraw.Draw(im)
+    def puff(cx, cy, w, h, col):   # 5 つのこぶの形（雲・草むら。例のゲームと同じ形）
+        for dx, dy, rr in ((-0.38, 0.15, 0.55), (-0.18, -0.15, 0.7), (0.05, -0.25, 0.8), (0.27, -0.1, 0.7), (0.43, 0.15, 0.52)):
+            x, y, R_ = cx + dx * w, cy + dy * h, rr * h * 0.6
+            d.ellipse((x - R_, y - R_, x + R_, y + R_), fill=col)
+    for cx, cy in ((48, 40), (150, 28), (220, 56)): puff(cx, cy, 44, 18, WH)
+    gy = 200
+    d.rectangle((0, gy, W, H), fill=BR)
+    for x in range(0, W, 16): d.line((x, gy + 4, x, H), fill=(150, 100, 64) if False else BR)
+    d.rectangle((0, gy, W, gy + 4), fill=GR)
+    for cx in (30, 180): puff(cx, gy - 8, 44, 18, GR)
+    for k in range(3): d.rectangle((112 + k * 16, 136, 112 + k * 16 + 14, 150), fill=BR)   # 宙に浮いた茶色の四角（足場）
+    d.rectangle((112, 136, 160, 137), fill=WH)
+    d.ellipse((72, gy - 16, 86, gy - 2), fill=WH)          # 主人公（白い丸）。目は空色
+    d.ellipse((81, gy - 12, 85, gy - 8), fill=SKY)     # 目は右へ寄せる（まるロボの横顔。まん中だと輪に見えた）
+    im.save(os.path.join(OUT, "screen4.png"))
+
+
+screen4()
+print("ok screen4")
