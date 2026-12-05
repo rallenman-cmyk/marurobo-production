@@ -45,7 +45,9 @@ def num_yomi(t):
     for a, b in (("万", "まん"), ("億", "おく"), ("千", "せん"), ("百", "ひゃく")): t = t.replace(a, b)
     return t
 kata2hira = lambda s: "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
+FIXY = (("1つ", "ひとつ"), ("一つ", "ひとつ"), ("kW", "きろわっと"), ("キロワット", "きろわっと"), ("砂粒", "すなつぶ"), ("砂つぶ", "すなつぶ"))   # 1 回目の関所の測り：読みの作り方で「いちつ」「さりゅう」となり、頭・終わりのずれに数えられた（字幕と聞き取りの両方に同じ直しをする）
 def hira(t):
+    for a_, b_ in FIXY: t = t.replace(a_, b_)
     return "".join(kata2hira(x["hira"]) for x in KK.convert(num_yomi(t)))
 # sub_hear.py と同じ比べ方（助詞の「は・を・へ」、のばす音、終わりの小さな「っ」）
 norm = lambda s: re.sub(r"っ$", "", re.sub(r"[^ぁ-ゖ]", "", kata2hira(s)).translate(str.maketrans("はをへ", "わおえ")))
@@ -67,6 +69,13 @@ def hear(seg, temp=0.0):
     ss, _ = WM.transcribe(to16k(seg), language="ja", beam_size=5, temperature=temp, condition_on_previous_text=False, vad_filter=False)
     return "".join(s.text for s in ss).strip() or "（聞き取り失敗）"
 
+if os.environ.get("RESCORE"):   # 前の聞き取り（heard_raw）を使い、読みと似ている度だけ作り直す（Whisper は回さない）
+    res = json.load(open(os.environ["RESCORE"], encoding="utf-8"))
+    for r_ in res:
+        r_["yomi"] = hira(r_["text"]); r_["heard"] = hira(r_["heard_raw"])
+        r_["score"] = difflib.SequenceMatcher(None, norm(r_["yomi"]), norm(r_["heard"])).ratio()
+    json.dump(res, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    print("作り直した", len(res), "枚 ／ 0.8 未満", sum(1 for r_ in res if r_["score"] < 0.8)); sys.exit(0)
 SUBS = sorted(tuple(s) for s in json.load(open(SUBP, encoding="utf-8")))
 res, bad = [], []
 for m, (a, c, t) in enumerate(SUBS):
