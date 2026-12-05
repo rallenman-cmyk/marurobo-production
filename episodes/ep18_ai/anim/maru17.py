@@ -272,6 +272,10 @@ class MaruR:
                 key(par, "location", tt, self.off(tt), "LINEAR")
         for ob_, t0_, t1_, off_ in getattr(self, "follows", []):
             fs_ = [fr for fr in frames if t0_ - 1e-6 <= fr["t"] <= t1_ + 1e-6]
+            if not fs_ and t1_ < frames[0]["t"]:
+                # 18本目 v1f：カットの 2 秒前からしか動きを計算しないので、それより前に運び終えた物（本）はキーが打たれず、
+                #   最初の置き場に残った（まるロボから 1.4 m はなれて置かれていた）→ 運ぶ間だけ、別に計算してキーを打つ
+                fs_ = [fr for fr in mm.simulate(p, fps=FPS, t_end=t1_ + 0.05, t_start=max(0.0, t0_ - 0.05)) if t0_ - 1e-6 <= fr["t"] <= t1_ + 1e-6]
             z_ = ob_.location.z
             for k_, fr in enumerate(fs_):
                 x, y, _ = fr["root"]

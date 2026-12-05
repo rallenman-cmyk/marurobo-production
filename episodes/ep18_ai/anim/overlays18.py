@@ -48,8 +48,8 @@ def ev_list():
     add(s("04-09") + 0.3, e("04-09") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     add(PL.T_RING0, e("05-04") + 0.4, "cycle", dict(t_laps=PL.T_RING_LAPS))
     add(s("05-01") + 0.1, e("05-01") + 0.3, "pipmov", dict(clip="E01c_pip", src0=PL.T_BUILD + 0.2, pos=(1080, 200), w=300))
-    add(PL.T_RING2, PL.T_RING_OFF, "cycle", dict(t_laps=[PL.T_RING2 + 0.3 + 0.35 * k for k in range(12)], glow=True))
-    add(wp("05-08", "速さそのもの") - 0.1, e("05-08") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(900, 250), size=52, bg=YEL))   # 試しの画面：輪の図に重なった → 下へ。確認役（v1e）：下ではまるロボの頭にかかった → 輪の右
+    add(PL.T_RING2, PL.T_RING_OFF, "cycle", dict(t_laps=[PL.T_RING2 + 0.3 + 0.35 * k for k in range(12)], glow=True, pos=(640, 215)))   # 下書き v1g：左では 05-07 のまるロボの頭にかかった → 右
+    add(wp("05-08", "速さそのもの") - 0.1, e("05-08") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(260, 450), size=52, bg=YEL))   # 試しの画面：輪の図に重なった → 下へ。確認役（v1e）：下ではまるロボの頭にかかった → 輪の右
     # ---- 2章
     for a_, b_, tx in ((s("06-01"), s("07-01") - 0.05, "2025年"), (s("07-01"), s("08-01") - 0.05, "2026年のはじめ"), (s("08-01"), s("08-07") - 0.05, "2027年1月"),
                        (s("08-07"), s("09-01") - 0.05, "2027年3月"), (s("09-01"), B_END, "2027年6月")):
@@ -500,7 +500,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             pp = dict(p); pp["t0"] = t0
             _paste(base, pic_sprite(p["kind"], t, pp), cx, cy, k, a)
         elif kind == "cycle":
-            _paste(base, cycle_sprite(t, p["t_laps"], p.get("glow", False)), 380, 230, k, a)   # 下書き v1：まん中だと、まるロボの頭にかかった → 左へ
+            _paste(base, cycle_sprite(t, p["t_laps"], p.get("glow", False)), *p.get("pos", (380, 230)), k, a)   # 下書き v1：まん中だと、まるロボの頭にかかった → 左へ
         elif kind == "cal":
             _paste(base, cal_sprite(t, p), p["pos"][0], p["pos"][1], k, a)
         elif kind == "eq":
