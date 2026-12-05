@@ -180,7 +180,7 @@ def phone_world():
 
 
 def b_phone(cl):
-    """冒頭 S01〜S03：暗い所のスマホ → 画面の中の小さな工場 → 札 → 題 → 塔の影 → まるロボ → 画面へ跳びこむ"""
+    """冒頭 S01〜S03：暗い所のスマホ → 画面の中の小さな工場 → 札 → 題 → 工場の組み立てが速くなる → まるロボ → 画面へ跳びこむ"""
     global E_SCR
     phone_world()
     px, py, pz = PL.PHONE
@@ -194,11 +194,6 @@ def b_phone(cl):
     E_SCR = plane(sm, (0, -PL.PHONE_T / 2 - 0.002, 0), (PL.PHONE_W - 0.03, PL.PHONE_H - 0.04), rot=(R(90), 0, 0), parent=root)
     track("phone", root, 0.0); track("phone_top", root, PL.PHONE_H / 2 + 0.08); track("phone_scr", E_SCR, 0.0)
     ev(PL.T_Q, "pop_ui", 0.25, "phone"); ev(PL.T_A, "pop_ui", 0.25, "phone")
-    # 02-02：スマホの奥に、高い塔の影が一瞬（下から上へすっと伸びる。はっきり見せない）
-    sh = cyl(_m("e_shadow", "#1A2440", rough=0.9), (1.2, 7.0, 0.0), 0.9, 1.0, verts=8)
-    key(sh, "scale", -100.0, (1, 1, 0.01), "CONSTANT"); key(sh, "scale", PL.T_SHADOW0, (1, 1, 0.01)); key(sh, "scale", PL.T_SHADOW0 + 0.9, (1, 1, 9.0))
-    key(sh, ("location", 2), PL.T_SHADOW0, 0.0); key(sh, ("location", 2), PL.T_SHADOW0 + 0.9, 4.5)
-    vis(sh, PL.T_SHADOW0, PL.T_SHADOW1); ev(PL.T_SHADOW0, "low_wind", 0.25, "")
     # 画面の中の小さな工場（離れた所。カメラで切りかえて入る）
     fx, fy, fz = PL.FAC
     gm = bpy.data.materials.new("fac_floor"); gm.use_nodes = True; nt = gm.node_tree; b = nt.nodes["Principled BSDF"]
@@ -220,6 +215,19 @@ def b_phone(cl):
     dts = [1.6, PL.T_NEXT1 - PL.T_BUILD - 1.6 + 1.4, 1.4, 1.0, 0.7, 0.5, 0.35, 0.3]
     A1 = assembly((fx, fy, fz), 9, PL.T_BUILD, dts, r=PL.FAC_ROBOT_S, spacing=1.2, name="fac")
     track("fac", A1[1][0], 0.3); track("fac0", A1[0][0], 0.3)
+    # 02-02（下書き v1 のコメント「高くなってても、賢さを高さで表すって分かってないから別の表現に」）：
+    #   塔の影をやめ、冒頭の工場で、ロボがロボを組み立てる手がだんだん速くなる絵（ユーザーの選択）。
+    #   手前に 2 列目を作り、組み立ての時間を 1.0 秒 → 0.1 秒へ縮める。01-03〜01-05 のカットに映らないよう、02-02 の直前まで隠す
+    _before = set(bpy.data.objects)
+    dts2 = [1.0, 0.75, 0.55, 0.42, 0.32, 0.25, 0.2, 0.16, 0.13, 0.11, 0.1]
+    A2 = assembly((fx, fy - 2.0, fz), 12, PL.T_FAST0, dts2, r=PL.FAC_ROBOT_S, spacing=1.0, name="fac2", step_sound=0.18)
+    for o_ in set(bpy.data.objects) - _before:
+        if o_.type == "MESH": hide_key(o_, -100.0, True); hide_key(o_, PL.T_FAST_SHOW, False)
+    track("fac2", A2[1][0], 0.3)
+    # 試しの絵：右の奥のロボが暗く、組み上がるのが見えにくかった → 02-02 の間だけ右に明かりを足す（01-03〜01-05 のカットの明るさは変えない）
+    bpy.ops.object.light_add(type='AREA', location=(fx + 9.0, fy - 5.0, fz + 4.0)); l2 = bpy.context.object; l2.data.size = 4.0; l2.rotation_euler = (R(40), 0, R(-15))
+    l2.data.energy = 0.0; l2.data.keyframe_insert("energy", frame=f(PL.T_FAST_SHOW - 0.1))
+    l2.data.energy = 380.0; l2.data.keyframe_insert("energy", frame=f(PL.T_FAST_SHOW))
     return None
 
 
@@ -616,7 +624,7 @@ CUTS = [
     ("E01f", b_phone, s("01-05"), CA(PL.T_OUT0, PL.T_OUT1, (FA.x + 4.0, FA.y - 5.0, FA.z + 2.6), (FA.x + 4.6, FA.y, FA.z + 0.2), 28, (FA.x + 4.0, FA.y - 14.0, FA.z + 6.0), (FA.x + 4.6, FA.y, FA.z + 0.2), 28), "E"),
     ("E01g", b_phone, PL.T_OUT1 - 0.05, C((0.0, -2.6, 1.35), (0.0, 0.0, 1.25), 35, (0.0, -2.4, 1.32)), "E"),
     ("E02", b_phone, s("02-01") - 0.1, C((-0.2, -3.0, 1.2), (0.0, 0.0, 1.2), 35, (-0.15, -2.8, 1.2)), "E"),
-    ("E02b", b_phone, s("02-02"), C((0.0, -2.8, 0.55), (0.3, 3.0, 2.6), 30), "E"),
+    ("E02b", b_phone, s("02-02"), CA(PL.T_FAST0, PL.T_FAST0 + 4.2, (FA.x + 1.2, FA.y - 6.0, FA.z + 2.2), (FA.x + 1.5, FA.y - 2.0, FA.z + 0.3), 30, (FA.x + 7.5, FA.y - 7.8, FA.z + 3.0), (FA.x + 7.5, FA.y - 2.0, FA.z + 0.3), 28), "E"),   # v1 のコメント：塔の影をやめ、工場の 2 列目の組み立てがだんだん速くなる
     ("E02c", b_phone, s("02-03"), C((0.35, -1.6, 1.05), (0.0, 0.0, 1.0), 38), "E"),
     ("E02d", b_phone, s("02-04"), C((-0.3, -2.9, 1.15), (-0.1, 0.0, 1.1), 35), "E"),
     ("E03", b_phone, s("03-01"), C((-0.3, -2.9, 1.15), (-0.1, 0.0, 1.1), 35, (-0.25, -2.75, 1.15)), "E"),

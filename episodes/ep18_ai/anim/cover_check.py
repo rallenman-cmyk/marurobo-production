@@ -26,8 +26,8 @@ def clip_at(t):
     return cur or ORDER[0]
 
 
-def where(name, t):
-    nm = clip_at(t)
+def where(name, t, clip=None):
+    nm = clip or clip_at(t)
     if nm not in LOG or name not in LOG[nm]["track"]: return None
     tr = LOG[nm]["track"][name]
     if not tr: return None
