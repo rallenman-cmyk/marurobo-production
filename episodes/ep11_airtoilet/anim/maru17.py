@@ -33,6 +33,16 @@ class MaruR:
         z = loc[2] if len(loc) > 2 else 0.0
         self.init = dict(p=(loc[0], loc[1]), z=z, face=face)
         self.h = MRL.place(loc=(0.0, 0.0, 0.0), heading=0.0, scale=self.s, name="maru%d" % len(MARU_ALL))
+        # 11本目 v4 のコメント「まるロボの頭の上になんか棒みたいなのあるのなに」：本物の体の頭の荷台（cradle）の真鍮のふちが、
+        #   荷物（cargo）を使わない回では隠れずに残り、頭の上に浮いた 2 本の棒に見えた → 荷台の下の物（荷物の下の物は除く）を全部隠す
+        #   また、場面の「まるロボを見せる」命令（vis）が、本物の体の道具が隠した部品（荷台・受け皿・荷物）まで見せていた → 置いた時に隠れている物は全部 keep_hidden にして、vis が見せないようにする
+        for _o in [self.h.parent] + list(self.h.parent.children_recursive):
+            if _o.type in ("MESH", "CURVE") and _o.hide_render: _o["keep_hidden"] = True
+        _rg = getattr(self.h, "rig", None)
+        if _rg is not None and getattr(_rg, "cradle", None) is not None:
+            _cg = set(MRL.hier(_rg.cargo)) if getattr(_rg, "cargo", None) is not None else set()
+            for _o in MRL.hier(_rg.cradle):
+                if _o not in _cg and _o.type in ("MESH", "CURVE"): _o.hide_render = True; _o.hide_viewport = True; _o["keep_hidden"] = True
         self.body = self.h.torso; self.torso = self.h.torso
         self.root = empty((0, 0, 0)); self.root.name = "maru%d follow" % len(MARU_ALL)   # 追うカメラ用：足もとの真ん中（上下にはずまない）。bake で打つ
         self.cmds = []; self.silent = []; self.quiet = []; self.drops = []; self.carries = []; self.flips = []
@@ -125,6 +135,7 @@ class MaruR:
     def nod(self, t, n=2): self.cmds.append((t, "nod", dict(n=n)))
     def shake(self, t): self.cmds.append((t, "shake", {}))
     def gakkuri(self, t0, t1): self.cmds.append((t0, "gakkuri", dict(t1=t1)))
+    def crouch(self, t, d=0.5): self.cmds.append((t, "crouch", dict(d=d)))   # 11本目 20-08：跳ぶ前に体を縮めて力をためる（確認役 2 回目：ためる所がなかった）
     def tired(self, t0, t1): self.cmds.append((t0, "tired", dict(t1=t1)))   # 11本目 13-07：息苦しい（顔は前のまま、目を細め、少し沈む）
     def relief(self, t, sink=0.28): self.cmds.append((t, "relief", dict(sink=sink)))   # 11本目：12本目 maru12 から写した（ライブラリの sigh は、あとのまばたきで目が点になり驚いた顔に見えた。確認役）
     def dizzy(self, t0, t1, period=0.55): self.cmds.append((t0, "dizzy", dict(t1=t1, period=period)))   # 11本目：12本目から写した（09-08「目がぐるぐる」が、ゆれるだけで目が回らなかった。確認役）  # 20本目：12本目 maru12 から写した。0.7 秒で大きく沈んで前へ倒れ、t1 まで止める
@@ -232,6 +243,10 @@ class MaruR:
                     "pitch": 26.0 * k, "lift": -0.30 * k, "gaze_pitch": -30.0 * k, "ant": 30.0 * k, "light": -0.4 * k, "iris": -0.15 * k})(
                     mm.env(u, t0_, 0.7, max(0.01, t1_ - t0_ - 0.7), 0.7)))
                 self.quiet.append((t0_, t1_ + 0.8))
+            elif kind == "crouch":                         # 体を縮める（沈んで前へ少し）→ 跳ぶ直前にもどる
+                t0_, d_ = t, a["d"]
+                p.layer(t0_, t0_ + d_ + 0.15, lambda u, t0_=t0_, d_=d_: (lambda k: {"lift": -0.12 * k, "pitch": 10.0 * k, "ant": 18.0 * k})(
+                    min(1.0, max(0.0, (u - t0_) / (0.6 * d_))) * (1.0 if u <= t0_ + d_ else max(0.0, 1 - (u - t0_ - d_) / 0.15))))
             elif kind == "tired":                          # 11本目 13-07 の確認役：gakkuri は前へ倒れて小窓で顔が隠れた → 顔は前のまま、目を細めて（iris）少し沈み、アンテナが垂れる
                 t0_, t1_ = t, a["t1"]; p.no_blink.append((t0_ - 0.2, t1_ + 0.8))
                 p.layer(t0_, t1_ + 0.8, lambda u, t0_=t0_, t1_=t1_: (lambda k: {

@@ -1,0 +1,297 @@
+# 21本目（昔のゲームの小ささ）：3D の上に重ねる 2D（札・題・01-03 の 3 つの絵・05-04 の階段の図・小窓・数の札）
+#   20本目の overlays20.py の作りを写した。一覧 EVENTS：(始め, 終わり, 種類, 中身)。時刻は声の時刻（言葉に合わせる所は wp。plan21.py と同じ時刻）
+#   決まり：札の答えは、その言葉を言う瞬間に出す。字幕の帯（y 560 より下）に置かない。下の字幕と同じことを上に書かない（単語・数字・ラベルだけ）
+#   字の大きさ：数字は 56 以上、ほかは 44〜48（1280×720）。3D の中に字を書かないので、字は全部ここ
+#   色（最後まで同じ）：つぶ・データの札は青緑の地に白い字／数は黄色の地／ふつうの名前は白い地に紺の字
+import os, sys, math
+from PIL import Image, ImageDraw
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "ep04_robot", "look"))
+import design as D
+import timing as T
+import plan21 as PL
+s, e, w, wp = T.s, T.e, T.w, T.wp
+YEL = (255, 201, 40); NAVY = D.NAVY; WHITE = (255, 255, 255); TEAL = (33, 168, 160); LGREY = (214, 219, 226); ORANGE = D.ORANGE
+SUB_TOP = 560
+TEX21 = os.environ.get("TEX21") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex21")
+_cache = {}
+EVENTS = None
+
+
+def sepia(im): return im
+
+
+# ---------------------------------------------------------------- 一覧
+def ev_list():
+    E = []
+    add = lambda *a: E.append(a)
+    # ---- 冒頭：部屋
+    add(PL.T_DATA3[0] - 0.05, PL.T_DATA_IN + 0.6, "data3", {})
+    add(PL.T_DATA_IN + 0.5, e("01-04") + 0.4, "tag", dict(text="データ", obj="a_data", dy=-30, size=56, bg=TEAL, fg=WHITE))
+    add(wp("01-06", "アルファベット") - 0.1, e("01-06") + 0.4, "tag", dict(text="1 つぶ ＝ アルファベット 1 文字分のデータ", pos=(640, 96), size=46, bg=TEAL, fg=WHITE))
+    add(PL.T_DROP1 + 0.05, e("01-06") + 0.4, "ring", dict(obj="grain1", r=34))
+    add(s("02-06") + 0.3, e("02-06") + 0.4, "tag", dict(text="今のゲーム 1 本", pos=(640, 96), size=56, bg=YEL))
+    add(wp("03-02", "40年") - 0.1, e("03-02") + 0.4, "tag", dict(text="40 年ほど前のゲーム", obj="tv_top", dy=-36, size=48))
+    add(wp("03-05", "8つ") - 0.1, e("03-05") + 0.4, "tag", dict(text="世界は 8 つ", pos=(250, 96), size=56, bg=YEL))
+    add(PL.T_TITLE0, PL.T_TITLE1, "title", {})
+    add(s("03-08") + 0.2, e("03-08") + 0.3, "bubble", dict(obj="console_top", icon="?"))
+    # ---- 1章：つぶの物さし
+    add(PL.T_GRAIN + 0.05, e("04-03") + 0.4, "ring", dict(obj="grain", r=46))
+    add(PL.T_GRAIN + 0.05, e("04-03") + 0.4, "tag", dict(text="1 つぶ", obj="grain", dy=-110, size=56, bg=TEAL, fg=WHITE))
+    add(wp("04-04", "1ミリ") - 0.1, e("04-04") + 0.4, "tag", dict(text="1 ミリ", obj="grain", dy=-110, size=60, bg=YEL))
+    add(wp("05-01", "1,000つぶ") - 0.1, wp("05-01", "1センチ") - 0.1, "tag", dict(text="1,000 つぶ", obj="cube1cm", dy=-120, size=56, bg=TEAL, fg=WHITE))
+    add(wp("05-01", "1センチ") - 0.1, e("05-01") + 0.4, "tag", dict(text="1 センチ", obj="cube1cm", dy=-120, size=60, bg=YEL))
+    add(wp("05-02", "1キロバイト") - 0.1, e("05-02") + 0.4, "tag", dict(text="1,000 つぶ ＝ 1 キロバイト", pos=(640, 96), size=52, bg=TEAL, fg=WHITE))
+    add(wp("05-03", "キロは") - 0.1, e("05-03") + 0.4, "tag", dict(text="キロ ＝ 1,000", pos=(640, 96), size=60, bg=YEL))
+    add(PL.T_STAIRS[0] - 0.05, e("05-05") + 0.3, "stairs", {})
+    add(wp("05-05", "10億") - 0.1, e("05-05") + 0.3, "tag", dict(text="10 億つぶ", pos=(250, 96), size=60, bg=TEAL, fg=WHITE))
+    add(s("05-07") - 0.05, e("05-07") + 0.4, "tag", dict(text="1 ギガ ＝ 1m のサイコロ", obj="cube1m_top", dy=-60, size=52, bg=YEL))
+    add(PL.T_BOARD + 0.2, e("05-08") + 0.4, "tag", dict(text="1 メートル", obj="board_top", dy=-50, size=52))
+    add(wp("06-01", "約100ギガ") - 0.1, e("06-01") + 0.4, "tag", dict(text="今のゲーム 1 本 約 100 ギガ（例）", pos=(560, 96), size=46, bg=YEL))
+    add(s("06-01") + 0.1, e("06-01") + 0.4, "pip", dict(clip="A02e", t=PL.T_RAIN1 - 0.2, pos=(1090, 250), w=300))
+    add(PL.T_CLASS + 0.1, e("06-02") + 0.4, "tag", dict(text="教室", obj="cls", dy=-40, size=56))
+    add(PL.T_D1 - 0.05, e("06-08") + 0.4, "counter", {})
+    add(wp("06-06", "教室の半分") - 0.1, e("06-06") + 0.4, "tag", dict(text="教室の半分", obj="cls", dy=-40, size=56, bg=YEL))
+    add(wp("06-07", "1,000億") - 0.1, e("06-07") + 0.4, "tag", dict(text="1,000 億つぶ", pos=(440, 96), size=60, bg=TEAL, fg=WHITE))
+    add(s("06-08") - 0.05, e("06-08") + 0.4, "tag", dict(text="今のゲーム 1 本", obj="cubes_top", dy=-60, size=52, bg=YEL))
+    # ---- 2章：写真・動画・昔のゲーム
+    add(wp("07-02", "写真1枚") - 0.1, e("07-03") + 0.4, "tag", dict(text="写真 1 枚 約 3 メガ（例）", pos=(640, 96), size=48))
+    add(wp("07-02", "写真1枚") - 0.1, e("07-02") + 0.4, "icon", dict(kind="photo", pos=(1080, 250)))
+    add(wp("07-03", "300万") - 0.1, e("07-06") + 0.4, "tag", dict(text="300 万つぶ", obj="photo", dy=-80, size=52, bg=TEAL, fg=WHITE))
+    add(wp("07-05", "3リットル") - 0.1, e("07-06") + 0.4, "tag", dict(text="3 リットル", obj="bottles", dy=-70, size=52, bg=YEL))
+    add(wp("08-01", "動画") - 0.1, e("08-02") + 0.4, "tag", dict(text="動画 1 分 約 170 メガ（例）", pos=(640, 96), size=48))
+    add(wp("08-02", "1秒に30枚") - 0.1, e("08-02") + 0.4, "flip30", dict(pos=(1080, 270)))
+    add(s("08-04") + 0.5, e("08-04") + 0.4, "tag", dict(text="約 170 リットル", obj="tub", dy=-60, size=52, bg=YEL))
+    add(wp("09-02", "40年") - 0.1, e("09-02") + 0.4, "pip", dict(img="game_still.png", pos=(1060, 210), w=330))
+    add(wp("09-02", "40年") - 0.1, e("09-02") + 0.4, "tag", dict(text="40 年ほど前のゲーム", pos=(1060, 96), size=44))
+    add(s("09-04") + 0.1, e("09-04") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
+    add(e("09-07") - 0.1, e("09-07") + 1.5, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("09-10", "約40キロバイト") - 0.1, e("09-11") + 0.4, "tag", dict(text="約 40 キロバイト", pos=(640, 96), size=60, bg=YEL))
+    add(wp("09-11", "約4万つぶ") - 0.1, e("09-12") + 0.4, "tag", dict(text="約 4 万つぶ", obj="old_top", dy=-70, size=52, bg=TEAL, fg=WHITE))
+    add(PL.T_SUCK8 - 0.05, PL.T_SUCK8 + 1.6, "suck8", {})
+    add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "tag", dict(text="昔のゲーム", obj="old_top", dy=-70, size=56, bg=ORANGE, fg=WHITE))
+    add(wp("10-02", "写真1枚") - 0.1, e("10-03") + 0.4, "tag", dict(text="写真 1 枚", obj="photo", dy=-70, size=48))
+    add(wp("10-03", "75本") - 0.1, e("10-03") + 0.5, "tag", dict(text="昔のゲーム 75 本", obj="g75", dy=-90, size=56, bg=YEL))
+    add(wp("10-06", "約250万倍") - 0.05, e("10-07") + 0.4, "tag", dict(text="約 250 万倍", pos=(640, 100), size=84, bg=YEL))
+    add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "arrowtag2", dict(text="昔のゲーム 1 本", obj="old", pos=(330, 250), size=44, bg=ORANGE))
+    add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "tag", dict(text="今のゲーム 1 本", obj="cubes_top", dy=-50, size=44, bg=YEL))
+    add(wp("10-08", "どうして") - 0.1, e("10-08") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    return E
+
+
+def sfx_list():
+    """札・図に合わせて鳴らす音：(時刻, 種類, 大きさ)。3D の物が鳴らす音（ぽとん・ドスン・コトッ）は scenes21.py の記録から"""
+    L = []
+    for t_ in PL.T_DATA3: L.append((t_, "pop", 0.22))
+    L.append((PL.T_DATA_IN, "shimmer", 0.2)); L.append((wp("01-06", "アルファベット") - 0.1, "pop", 0.2))
+    L.append((s("02-06") + 0.3, "pop", 0.2)); L.append((wp("03-05", "8つ") - 0.1, "pop", 0.22)); L.append((PL.T_TITLE0, "jaan", 0.28))
+    L.append((PL.T_GRAIN + 0.05, "pop", 0.18)); L.append((wp("04-04", "1ミリ") - 0.1, "pi", 0.2))
+    L.append((wp("05-01", "1センチ") - 0.1, "pi", 0.2)); L.append((wp("05-02", "1キロバイト") - 0.1, "pop", 0.2))
+    for t_ in PL.T_STAIRS: L.append((t_, "pop", 0.2))
+    L.append((s("05-07") - 0.05, "pop", 0.2)); L.append((wp("06-01", "約100ギガ") - 0.1, "pop", 0.2))
+    L.append((wp("06-06", "教室の半分") - 0.1, "pi", 0.22)); L.append((wp("06-07", "1,000億") - 0.1, "pop", 0.2))
+    L.append((wp("07-02", "写真1枚") - 0.1, "pop", 0.2)); L.append((wp("07-05", "3リットル") - 0.1, "pi", 0.2))
+    L.append((wp("08-01", "動画") - 0.1, "pop", 0.2)); L.append((wp("08-02", "1秒に30枚") - 0.1, "paper", 0.18))
+    L.append((s("08-04") + 0.5, "pop", 0.2)); L.append((wp("09-02", "40年") - 0.1, "pop_ui", 0.2))
+    L.append((wp("09-10", "約40キロバイト") - 0.1, "pi", 0.22)); L.append((wp("09-11", "約4万つぶ") - 0.1, "pop", 0.2))
+    L.append((PL.T_SUCK8, "suck", 0.2)); L.append((wp("10-01", "昔のゲーム") - 0.1, "pop", 0.2))
+    L.append((wp("10-03", "75本") - 0.1, "pi", 0.22)); L.append((wp("10-06", "約250万倍") - 0.05, "jaan", 0.25))
+    return L
+
+
+# ---------------------------------------------------------------- 絵の部品
+def _pop(t, t0, t1):
+    k = D.ease_out_back((t - t0) / 0.3) if t - t0 < 0.3 else 1.0
+    a = 1.0 if t1 - t > 0.2 else max(0.0, (t1 - t) / 0.2)
+    return max(0.05, k), a
+
+
+def _paste(base, spr, cx, cy, k=1.0, a=1.0):
+    if k != 1.0:
+        spr = spr.resize((max(1, int(spr.width * k)), max(1, int(spr.height * k))), Image.LANCZOS)
+    if a < 1.0:
+        al = spr.getchannel("A").point(lambda v: int(v * a)); spr = spr.copy(); spr.putalpha(al)
+    base.alpha_composite(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)))
+
+
+def tag_sprite(text, size=48, bg=WHITE, fg=None):
+    key = ("tag", text, size, bg, fg)
+    if key not in _cache: _cache[key] = D.pill(text, size, fg=fg or NAVY, bg=bg)
+    return _cache[key]
+
+
+def bubble_sprite(kind):
+    key = ("bub", kind)
+    if key not in _cache:
+        def dr(d, cx, cy, ss, img):
+            f = D.font(80 * ss); D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+        _cache[key] = D.bubble(120, 110, (0, 0), draw=dr, notail=True)
+    return _cache[key]
+
+
+def title_sprite():
+    key = ("title",)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(60 * ss)
+            D.ctext(d, (W_ / 2, H_ * 0.33), "昔のゲームは、なぜ", f, NAVY)
+            a_, b_ = "写真 1 枚", "より小さい？"
+            fa = D.font(60 * ss); wa, wb = d.textlength(a_, font=fa), d.textlength(b_, font=fa); x0 = W_ / 2 - (wa + wb) / 2
+            D.ctext(d, (x0 + wa / 2, H_ * 0.69), a_, fa, (214, 150, 0)); D.ctext(d, (x0 + wa + wb / 2, H_ * 0.69), b_, fa, NAVY)
+        _cache[key] = D.card(820, 250, draw=dr)[0]
+    return _cache[key]
+
+
+def icon_sprite(kind, sz=150):
+    """字のない小さな絵：picture（額の絵）・music（音符）・rule（矢印と丸の図）・photo（スマホの写真）"""
+    key = ("icon", kind, sz)
+    if key in _cache: return _cache[key]
+    S2 = sz * 2; im = Image.new("RGBA", (S2, S2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((8, 8, S2 - 8, S2 - 8), radius=36, fill=(255, 255, 255, 245), outline=(22, 38, 74, 255), width=6)
+    if kind == "picture":
+        d.rectangle((50, 60, S2 - 50, S2 - 70), fill=(150, 205, 240)); d.polygon([(50, S2 - 70), (120, 130), (170, 190), (210, 150), (S2 - 50, S2 - 70)], fill=(80, 150, 90))
+        d.ellipse((S2 - 110, 80, S2 - 70, 120), fill=(255, 210, 80))
+    elif kind == "music":
+        for ox in (90, 180):
+            d.ellipse((ox - 30, 190, ox + 14, 228), fill=D.ORANGE); d.line((ox + 12, 210, ox + 12, 90), fill=D.ORANGE, width=10)
+        d.line((102, 92, 192, 72), fill=D.ORANGE, width=14)
+    elif kind == "rule":
+        d.ellipse((60, 110, 120, 170), fill=(47, 200, 186)); d.ellipse((S2 - 120, 110, S2 - 60, 170), fill=(255, 201, 40))
+        d.line((125, 140, S2 - 130, 140), fill=NAVY, width=10); d.polygon([(S2 - 125, 140), (S2 - 150, 122), (S2 - 150, 158)], fill=NAVY)
+        d.rectangle((120, 200, S2 - 120, 220), fill=NAVY)
+    elif kind == "photo":
+        d.rounded_rectangle((90, 40, S2 - 90, S2 - 40), radius=20, fill=(30, 34, 42))
+        d.rectangle((102, 62, S2 - 102, S2 - 62), fill=(150, 205, 240)); d.polygon([(102, S2 - 62), (140, 170), (170, 200), (190, 180), (S2 - 102, S2 - 62)], fill=(80, 150, 90))
+    im = im.resize((sz, sz), Image.LANCZOS); _cache[key] = im
+    return im
+
+
+def stairs_sprite(t):
+    """05-04：キロ → メガ → ギガ の階段（言う順に 1 段ずつ上がる。「× 1,000」）"""
+    W_, H_ = 840, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = D.font(44); fs = D.font(30)
+    names = ["キロ", "メガ", "ギガ"]
+    for i, nm in enumerate(names):
+        if t < PL.T_STAIRS[i] - 0.05: break
+        x0, y0 = 20 + i * 320, H_ - 90 - i * 100   # 試しの絵：「× 1,000」が段に重なった → 段の間をあけ、札は段と段の間（同じ高さ）に置く
+        d.rounded_rectangle((x0, y0, x0 + 155, y0 + 74), radius=16, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=4)
+        D.ctext(d, (x0 + 77, y0 + 37), nm, f, NAVY)
+        if i:   # 試しの絵：細いだいだいの字が下の段に重なって読めなかった → 黄色の札にして、段と段の間（左下）に置く
+            sp_, _o = tag_sprite("× 1,000", 26, YEL); im.alpha_composite(sp_, (int(x0 - 85 - sp_.width / 2), int(y0 + 37 - sp_.height / 2)))
+    return im
+
+
+def counter_sprite(n):
+    key = ("cnt", n)
+    if key not in _cache: _cache[key] = D.pill("1m のサイコロ  %d 個" % n, 46, fg=NAVY, bg=YEL)[0]
+    return _cache[key]
+
+
+def flip30_sprite(t, t0):
+    """08-02：写真の絵が 30 枚、ぱらぱらと重なる"""
+    n = max(1, min(30, int((t - t0) / 0.06) + 1))
+    im = Image.new("RGBA", (300, 320), (0, 0, 0, 0))   # 試しの絵：260 では「30 枚」の札の下が切れた
+    ph = icon_sprite("photo", 150)
+    for k in range(min(n, 12)):
+        im.alpha_composite(ph, (20 + k * 9, 20 + k * 6))
+    d = ImageDraw.Draw(im); spr, off = tag_sprite("%d 枚" % n, 40, YEL)
+    im.alpha_composite(spr, (150 - spr.width // 2, 248))
+    return im
+
+
+def pip_sprite(img_or_frame, w_):
+    """小窓（白いふち・丸い角）"""
+    im = img_or_frame.convert("RGB"); h_ = int(w_ * im.height / im.width); im = im.resize((w_, h_), Image.LANCZOS)
+    out = Image.new("RGBA", (w_ + 16, h_ + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+    d.rounded_rectangle((0, 0, w_ + 15, h_ + 15), radius=18, fill=(255, 255, 255, 255))
+    m = Image.new("L", (w_, h_), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w_ - 1, h_ - 1), radius=12, fill=255)
+    out.paste(im, (8, 8), m)
+    return out
+
+
+def _img(name):
+    if name not in _cache: _cache[name] = Image.open(os.path.join(TEX21, name)).convert("RGB")
+    return _cache[name]
+
+
+# ---------------------------------------------------------------- 描く
+def draw(t, base, where, frame_of=None, fontdir=None):
+    global EVENTS
+    if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
+    if EVENTS is None: EVENTS = ev_list()
+    for t0, t1, kind, p in EVENTS:
+        if not (t0 <= t < t1): continue
+        k, a = _pop(t, t0, t1)
+        if kind == "tag":
+            if "pos" in p: cx, cy = p["pos"]
+            else:
+                q = where(p["obj"], t)
+                if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue
+                cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
+            cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
+            _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
+        elif kind == "arrowtag2":                 # 札を決まった所に置き、矢印で物を指す
+            q = where(p["obj"], t); (x0, y0) = p["pos"]
+            if q is not None:
+                d = ImageDraw.Draw(base); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 34 * math.cos(ang), q[1] - 34 * math.sin(ang)
+                d.line((x0, y0 + 30, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
+                d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", ORANGE), WHITE)
+            _paste(base, spr, x0 + (off[0] + spr.width / 2), y0 + (off[1] + spr.height / 2), k, a)
+        elif kind == "ring":
+            q = where(p["obj"], t)
+            if q is None: continue
+            d = ImageDraw.Draw(base); r = p["r"]
+            d.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), outline=(255, 255, 255, int(235 * a)), width=6)
+        elif kind == "bubble":
+            q = p["pos"] if "pos" in p else where(p["obj"], t)
+            if q is None or not (-60 <= q[0] <= 1340): continue
+            spr, off = bubble_sprite(p["icon"])
+            cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
+            if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:      # 頭の上が画面の外のときは頭の横（右）へ（20本目の決まり）
+                cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
+            _paste(base, spr, cx, cy, k, a)
+        elif kind == "title":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
+            _paste(base, title_sprite(), 640, 150, k, a)
+        elif kind == "data3":                     # 01-03：絵・音楽・決まり（言う順に出る）→ 01-04：1 つにまとまってゲーム機へ
+            q = where("a_data", t)
+            if q is None: continue
+            u = min(1.0, max(0.0, (t - PL.T_DATA_IN) / 0.6))
+            for i, (kd, nm) in enumerate((("picture", "絵"), ("music", "音楽"), ("rule", "決まり"))):
+                if t < PL.T_DATA3[i] - 0.05: continue
+                kk, _ = _pop(t, PL.T_DATA3[i] - 0.05, t1)
+                bx, by = q[0] + (i - 1) * 190, max(120, q[1] - 90)
+                cx, cy = bx + (q[0] - bx) * u, by + (q[1] + 60 - by) * u
+                sc = kk * (1.0 - 0.8 * u)
+                _paste(base, icon_sprite(kd, 150), cx, cy, sc, a * (1 - 0.6 * u))
+                if u < 0.05:
+                    spr, off = tag_sprite(nm, 40); _paste(base, spr, bx, by + 100, kk, a)
+        elif kind == "stairs":
+            _paste(base, stairs_sprite(t), 820, 250, 1.0, a)   # 幅 720 にしたので、右はしが切れないよう左へ
+        elif kind == "icon":
+            _paste(base, icon_sprite(p["kind"], 170), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "flip30":
+            _paste(base, flip30_sprite(t, t0), p["pos"][0], p["pos"][1], 1.0, a)
+        elif kind == "counter":
+            n = sum(1 for tt in PL.cube_times() if tt <= t)
+            if n:
+                cs_ = counter_sprite(n); _paste(base, cs_, min(1040, 1260 - cs_.width / 2), 96, 1.0, a)   # 試しの絵：「100 個」で右はしが切れた
+        elif kind == "pip":
+            if "img" in p: im = _img(p["img"])
+            else:
+                im = frame_of(p["clip"], p["t"]) if frame_of else None
+                if im is None: continue
+            _paste(base, pip_sprite(im, p["w"]), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "suck8":                     # 09-12：8 つの丸と音符が、小さな山へ吸いこまれる
+            q = where("old", t)
+            if q is None: continue
+            u = min(1.0, max(0.0, (t - t0) / 1.4)); d = ImageDraw.Draw(base)
+            for i in range(9):
+                ang = 2 * math.pi * i / 9; R0 = 230 * (1 - u)
+                x, y = q[0] + R0 * math.cos(ang), q[1] - 60 * (1 - u) + R0 * 0.55 * math.sin(ang)
+                r = 18 * (1 - 0.7 * u)
+                col = (255, 214, 72, int(255 * a * (1 - u * 0.5))) if i < 8 else (255, 138, 42, int(255 * a))
+                d.ellipse((x - r, y - r, x + r, y + r), fill=col, outline=(22, 38, 74, int(200 * a)), width=3)
