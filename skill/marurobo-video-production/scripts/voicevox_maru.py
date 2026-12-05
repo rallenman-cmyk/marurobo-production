@@ -47,6 +47,11 @@ def synth(text, style, speed, tw=None):
     q = json.load(urllib.request.urlopen(urllib.request.Request(
         ENGINE + "/audio_query?" + urllib.parse.urlencode({"text": text, "speaker": style}), method="POST"), timeout=120))
     q["speedScale"] = speed
+    if tw and tw.get("accent"):   # 2026-12-05 21本目：句の高さの下がる所を替える。accent：[[句の番号, 下がる音の番号], ...]（「いちもじぶん」が「いちも・じぶん（自分）」に聞こえた）
+        for a_, v_ in tw["accent"]: q["accent_phrases"][a_]["accent"] = v_
+        q["accent_phrases"] = json.load(urllib.request.urlopen(urllib.request.Request(
+            ENGINE + "/mora_pitch?speaker=%d" % style, data=json.dumps(q["accent_phrases"]).encode(),
+            headers={"Content-Type": "application/json"}, method="POST"), timeout=120))
     q = tweak_query(q, tw)
     wav = urllib.request.urlopen(urllib.request.Request(
         ENGINE + "/synthesis?speaker=%d" % style, data=json.dumps(q).encode(),

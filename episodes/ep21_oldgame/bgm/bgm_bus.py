@@ -25,7 +25,7 @@ def _looped(path, sr):
     if False:   # 20本目の曲 D だけの決まり（この回は使わない）   # 6章 v7 の点検（通しを聞かせた・BGM だけを測った）：曲 D は 0〜20 秒が静かな前奏・166 秒から終わりへ小さくなる。
         a, e = int(20 * sr), int(165 * sr)            #   5 秒から〜終わり 8 秒前をくり返すと、753〜770 秒で 10 dB 静かになった。曲 D が初めてくり返すのは 6章（それより前の章の音は変わらない）
     body = x[a:e]; out = x[:e].copy()
-    for _ in range(6):
+    while len(out) < 1300 * sr:   # 21本目：曲 G は 2章のあと（S04〜最後まで約 1,030 秒）で 6 回では足りなかった → 1,300 秒になるまでくり返す
         o = out.copy(); o[-k:] = o[-k:] * np.linspace(1, 0, k) + body[:k] * np.linspace(0, 1, k)
         out = np.concatenate([o, body[k:]])
     return out

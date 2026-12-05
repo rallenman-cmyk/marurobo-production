@@ -44,7 +44,7 @@ def ev_list():
     add(wp("05-01", "1センチ") - 0.1, e("05-01") + 0.4, "tag", dict(text="1 センチ", obj="cube1cm", dy=-120, size=60, bg=YEL))
     add(wp("05-02", "1キロバイト") - 0.1, e("05-02") + 0.4, "tag", dict(text="1,000 つぶ ＝ 1 キロバイト", pos=(640, 96), size=52, bg=TEAL, fg=WHITE))
     add(wp("05-03", "キロは") - 0.1, e("05-03") + 0.4, "tag", dict(text="キロ ＝ 1,000", pos=(640, 96), size=60, bg=YEL))
-    add(PL.T_STAIRS[0] - 0.05, e("05-05") + 0.3, "stairs", {})
+    add(PL.T_STAIRS[0] - 0.05, s("05-05") + 0.2, "stairs", {})   # 下書き v1 の点検：05-05 で空に集まるつぶ（10 億）を階段の図がかくした → 05-05 の頭で消す
     add(wp("05-05", "10億") - 0.1, e("05-05") + 0.3, "tag", dict(text="10 億つぶ", pos=(250, 96), size=60, bg=TEAL, fg=WHITE))
     add(s("05-07") - 0.05, e("05-07") + 0.4, "tag", dict(text="1 ギガ ＝ 1m のサイコロ", obj="cube1m_top", dy=-60, size=52, bg=YEL))
     add(PL.T_BOARD + 0.2, e("05-08") + 0.4, "tag", dict(text="1 メートル", obj="board_top", dy=-50, size=52))
@@ -52,14 +52,14 @@ def ev_list():
     add(s("06-01") + 0.1, e("06-01") + 0.4, "pip", dict(clip="A02e", t=PL.T_RAIN1 - 0.2, pos=(1090, 250), w=300))
     add(PL.T_CLASS + 0.1, e("06-02") + 0.4, "tag", dict(text="教室", obj="cls", dy=-40, size=56))
     add(PL.T_D1 - 0.05, e("06-08") + 0.4, "counter", {})
-    add(wp("06-06", "教室の半分") - 0.1, e("06-06") + 0.4, "tag", dict(text="教室の半分", obj="cls", dy=-40, size=56, bg=YEL))
+    add(wp("06-06", "教室の半分") - 0.1, e("06-06") + 0.4, "tag", dict(text="教室の半分", obj="cls", dy=-40, size=56, bg=YEL, miny=200))
     add(wp("06-07", "1,000億") - 0.1, e("06-07") + 0.4, "tag", dict(text="1,000 億つぶ", pos=(440, 96), size=60, bg=TEAL, fg=WHITE))
     add(s("06-08") - 0.05, e("06-08") + 0.4, "tag", dict(text="今のゲーム 1 本", obj="cubes_top", dy=-60, size=52, bg=YEL))
     # ---- 2章：写真・動画・昔のゲーム
     add(wp("07-02", "写真1枚") - 0.1, e("07-03") + 0.4, "tag", dict(text="写真 1 枚 約 3 メガ（例）", pos=(640, 96), size=48))
     add(wp("07-02", "写真1枚") - 0.1, e("07-02") + 0.4, "icon", dict(kind="photo", pos=(1080, 250)))
-    add(wp("07-03", "300万") - 0.1, e("07-06") + 0.4, "tag", dict(text="300 万つぶ", obj="photo", dy=-80, size=52, bg=TEAL, fg=WHITE))
-    add(wp("07-05", "3リットル") - 0.1, e("07-06") + 0.4, "tag", dict(text="3 リットル", obj="bottles", dy=-70, size=52, bg=YEL))
+    add(wp("07-03", "300万") - 0.1, s("07-06") - 0.05, "tag", dict(text="300 万つぶ", obj="photo", dy=-80, size=52, bg=TEAL, fg=WHITE, miny=200))
+    add(wp("07-05", "3リットル") - 0.1, s("07-06") - 0.05, "tag", dict(text="3 リットル", obj="bottles", dy=-70, size=52, bg=YEL))
     add(wp("08-01", "動画") - 0.1, e("08-02") + 0.4, "tag", dict(text="動画 1 分 約 170 メガ（例）", pos=(640, 96), size=48))
     add(wp("08-02", "1秒に30枚") - 0.1, e("08-02") + 0.4, "flip30", dict(pos=(1080, 270)))
     add(s("08-04") + 0.5, e("08-04") + 0.4, "tag", dict(text="約 170 リットル", obj="tub", dy=-60, size=52, bg=YEL))
@@ -68,7 +68,7 @@ def ev_list():
     add(s("09-04") + 0.1, e("09-04") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     add(e("09-07") - 0.1, e("09-07") + 1.5, "bubble", dict(obj="maru_top", icon="!"))
     add(wp("09-10", "約40キロバイト") - 0.1, e("09-11") + 0.4, "tag", dict(text="約 40 キロバイト", pos=(640, 96), size=60, bg=YEL))
-    add(wp("09-11", "約4万つぶ") - 0.1, e("09-12") + 0.4, "tag", dict(text="約 4 万つぶ", obj="old_top", dy=-70, size=52, bg=TEAL, fg=WHITE))
+    add(wp("09-11", "約4万つぶ") - 0.1, e("09-12") + 0.4, "tag", dict(text="約 4 万つぶ", obj="old_top", dy=-70, size=52, bg=TEAL, fg=WHITE, miny=200))
     add(PL.T_SUCK8 - 0.05, PL.T_SUCK8 + 1.6, "suck8", {})
     add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "tag", dict(text="昔のゲーム", obj="old_top", dy=-70, size=56, bg=ORANGE, fg=WHITE))
     add(wp("10-02", "写真1枚") - 0.1, e("10-03") + 0.4, "tag", dict(text="写真 1 枚", obj="photo", dy=-70, size=48))
@@ -191,12 +191,12 @@ def counter_sprite(n):
 def flip30_sprite(t, t0):
     """08-02：写真の絵が 30 枚、ぱらぱらと重なる"""
     n = max(1, min(30, int((t - t0) / 0.06) + 1))
-    im = Image.new("RGBA", (300, 320), (0, 0, 0, 0))   # 試しの絵：260 では「30 枚」の札の下が切れた
+    im = Image.new("RGBA", (300, 350), (0, 0, 0, 0))   # 試しの絵：260 では「30 枚」の札の下が切れた。札の絵はかげの余白を入れて 144 の高さがある → 350
     ph = icon_sprite("photo", 150)
     for k in range(min(n, 12)):
         im.alpha_composite(ph, (20 + k * 9, 20 + k * 6))
     d = ImageDraw.Draw(im); spr, off = tag_sprite("%d 枚" % n, 40, YEL)
-    im.alpha_composite(spr, (150 - spr.width // 2, 248))
+    im.alpha_composite(spr, (150 - spr.width // 2, 270 - spr.height // 2))
     return im
 
 
@@ -228,7 +228,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             else:
                 q = where(p["obj"], t)
                 if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue
-                cx, cy = q[0] + p.get("dx", 0), min(max(70, q[1] + p.get("dy", -120)), SUB_TOP - 60)
+                cx, cy = q[0] + p.get("dx", 0), min(max(p.get("miny", 70), q[1] + p.get("dy", -120)), SUB_TOP - 60)   # miny：上の札（数・題）に重ねない（下書き v1 の点検で 3 か所重なった）
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
             cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
             _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
