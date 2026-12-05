@@ -119,6 +119,10 @@ _nm0 = lambda s: re.sub(r"[^ぁ-ゖ]", "", _k2h(s)).translate(str.maketrans("は
 
 
 def _edge(y, g):
+    # 2026-12-05（21本目 下書き v1。ユーザーの選択「道具を書きどおりに直す」）：上の説明の「っ・のばす音の 1 字はゆるす」が、作りでは効いていなかった。
+    #   2 字以上の一致だけを見るので、頭の 1 字のあとの「っ」（読み「あっまるろぼ」・聞き取り「あまるろぼ」／読み「どすん」・聞き取り「どっすん」）で、
+    #   頭の 1 字と「っ」の 2 字が「抜けた・入った」と数えた。聞き取りは小さい「っ」を書いたり書かなかったりする → 比べる前に両方から「っ」を消す
+    y, g = y.replace("っ", ""), g.replace("っ", "")
     bl = [m for m in _dl.SequenceMatcher(None, y, g, autojunk=False).get_matching_blocks() if m.size >= 2]
     if not bl: return []
     a0, b0 = bl[0].a, bl[0].b; a1, b1 = bl[-1].a + bl[-1].size, bl[-1].b + bl[-1].size
