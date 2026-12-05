@@ -70,10 +70,11 @@ def ev_list():
     add(wp("09-10", "約40キロバイト") - 0.1, e("09-11") + 0.4, "tag", dict(text="約 40 キロバイト", pos=(640, 96), size=60, bg=YEL))
     add(wp("09-11", "約4万つぶ") - 0.1, e("09-12") + 0.4, "tag", dict(text="約 4 万つぶ", obj="old_top", dy=-70, size=52, bg=TEAL, fg=WHITE, miny=200))
     add(PL.T_SUCK8 - 0.05, PL.T_SUCK8 + 1.6, "suck8", {})
-    add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "tag", dict(text="昔のゲーム", obj="old_top", dy=-70, size=56, bg=ORANGE, fg=WHITE))
+    add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "arrowtag2", dict(text="昔のゲーム", obj="old_top", pos=(300, 260), size=56, bg=ORANGE))   # 下書き v1 の見直し：山の上に置くと、まるロボの体にかぶった → 左に置いて矢印で山を指す
     add(wp("10-02", "写真1枚") - 0.1, e("10-03") + 0.4, "tag", dict(text="写真 1 枚", obj="photo", dy=-70, size=48))
     add(wp("10-03", "75本") - 0.1, e("10-03") + 0.5, "tag", dict(text="昔のゲーム 75 本", obj="g75", dy=-90, size=56, bg=YEL))
     add(wp("10-06", "約250万倍") - 0.05, e("10-07") + 0.4, "tag", dict(text="約 250 万倍", pos=(640, 100), size=84, bg=YEL))
+    add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "ring", dict(obj="old", r=22))   # 下書き v1 の見直し：遠くて山が見えず、矢印がおふろを指して見えた → 山の所を丸で囲む
     add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "arrowtag2", dict(text="昔のゲーム 1 本", obj="old", pos=(330, 250), size=44, bg=ORANGE))
     add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "tag", dict(text="今のゲーム 1 本", obj="cubes_top", dy=-50, size=44, bg=YEL))
     add(wp("10-08", "どうして") - 0.1, e("10-08") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
@@ -169,16 +170,16 @@ def icon_sprite(kind, sz=150):
 
 def stairs_sprite(t):
     """05-04：キロ → メガ → ギガ の階段（言う順に 1 段ずつ上がる。「× 1,000」）"""
-    W_, H_ = 840, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    W_, H_ = 800, 420; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     f = D.font(44); fs = D.font(30)
     names = ["キロ", "メガ", "ギガ"]
     for i, nm in enumerate(names):
         if t < PL.T_STAIRS[i] - 0.05: break
-        x0, y0 = 20 + i * 320, H_ - 90 - i * 100   # 試しの絵：「× 1,000」が段に重なった → 段の間をあけ、札は段と段の間（同じ高さ）に置く
+        x0, y0 = 20 + i * 300, H_ - 90 - i * 150   # 試しの絵：「× 1,000」が段に重なった → 段の間をあけ、札は段と段の間（同じ高さ）に置く
         d.rounded_rectangle((x0, y0, x0 + 155, y0 + 74), radius=16, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=4)
         D.ctext(d, (x0 + 77, y0 + 37), nm, f, NAVY)
         if i:   # 試しの絵：細いだいだいの字が下の段に重なって読めなかった → 黄色の札にして、段と段の間（左下）に置く
-            sp_, _o = tag_sprite("× 1,000", 26, YEL); im.alpha_composite(sp_, (int(x0 - 85 - sp_.width / 2), int(y0 + 37 - sp_.height / 2)))
+            sp_, _o = tag_sprite("× 1,000", 44, YEL); im.alpha_composite(sp_, (int(x0 - 92 - sp_.width / 2), int(y0 + 112 - sp_.height / 2)))   # 幅 390px の点検：26 では読めなかった → 44（決まりの大きさ）。段の左下の間に置く
     return im
 
 
@@ -270,7 +271,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 if u < 0.05:
                     spr, off = tag_sprite(nm, 40); _paste(base, spr, bx, by + 100, kk, a)
         elif kind == "stairs":
-            _paste(base, stairs_sprite(t), 820, 250, 1.0, a)   # 幅 720 にしたので、右はしが切れないよう左へ
+            _paste(base, stairs_sprite(t), 860, 260, 1.0, a)   # 下書き v1 の見直し：「キロ」がまるロボの頭にかぶった → 幅 800 にして右へ（右はしは 1260）
         elif kind == "icon":
             _paste(base, icon_sprite(p["kind"], 170), p["pos"][0], p["pos"][1], k, a)
         elif kind == "flip30":

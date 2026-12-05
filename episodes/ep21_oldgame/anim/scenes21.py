@@ -124,11 +124,21 @@ def img_tex_mat(name, img, scale=(1, 1, 1), rough=0.5, coords="UV", emit=0.0):
     return m
 
 
-def cone_pile(name, loc, r, h, m, t0=None, t1=None):
-    """つぶの山（かたむき 30 度の円すい。底が地面）。t0〜t1 で 0 から大きくなる（ふって積もる）"""
-    bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r, radius2=r * 0.04, depth=h, location=(0, 0, 0))
-    ob = bpy.context.object; ob.name = name; ob.data.materials.append(m)
-    for v in ob.data.vertices: v.co.z += h / 2          # 底を原点に
+def cone_pile(name, loc, r, h, m, t0=None, t1=None, dome=False):
+    """つぶの山（かたむき 30 度の円すい。底が地面）。t0〜t1 で 0 から大きくなる（ふって積もる）。
+    dome：半分の楕円の丸い山（下書き v1 の見直し：41 立方 cm の円すいは幅 8 cm で、たまご（長さ 5.7 cm）より大きく見えた）"""
+    if dome:
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=20, radius=1.0, location=(0, 0, 0))
+        ob = bpy.context.object; ob.name = name; ob.data.materials.append(m)
+        import bmesh as _bm
+        bm = _bm.new(); bm.from_mesh(ob.data)
+        _bm.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS")
+        bm.to_mesh(ob.data); bm.free()
+        for v in ob.data.vertices: v.co.x *= r; v.co.y *= r; v.co.z *= h
+    else:
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=r, radius2=r * 0.04, depth=h, location=(0, 0, 0))
+        ob = bpy.context.object; ob.name = name; ob.data.materials.append(m)
+        for v in ob.data.vertices: v.co.z += h / 2          # 底を原点に
     bpy.ops.object.shade_smooth()
     ob.location = (loc[0], loc[1], loc[2] if len(loc) > 2 else 0.0)
     if t0 is not None:
@@ -402,6 +412,9 @@ def b_game(cl):
     game_world()
     gm = grain_mat("g_grain", 0.32)
     gm_big = grain_mat("g_grain_big", 0.32)
+    # 下書き v1 の見直し：空で集まるサイコロの底が、地面の緑を映して緑に見えた（地面のサイコロと色がちがう）→ 模様の色で少し光らせる
+    _b = gm_big.node_tree.nodes["Principled BSDF"]; _tx = [n_ for n_ in gm_big.node_tree.nodes if n_.type == "TEX_IMAGE"][0]
+    gm_big.node_tree.links.new(_tx.outputs["Color"], _b.inputs["Emission Color"]); _b.inputs["Emission Strength"].default_value = 0.45
     M = MaruR(PL.G_LAND, face=0.0, s=PL.MS); track("maru", M.body, 0.25); track("maru_top", M.body, 0.32)
     # 04-01：空から降りて着く
     M.drop(PL.T_ENTER + 0.05, PL.T_FALL1, 6.0)   # 下書き v1：G04 の頭（T_ENTER）で、まるロボがもう地面に立っていた → 画面に入ったときから空にいて、ふわっと降りる
@@ -517,8 +530,8 @@ def b_game(cl):
     track("bottles", empty(((PL.BOTTLES[0][0] + PL.BOTTLES[1][0]) / 2, PL.BOTTLES[0][1], 0)), PL.BOT_H + 0.06)
     M.nod(s("07-05") + 0.6, n=1); M.hop(s("07-06") + 0.5)
     # ---- 08 動画 1 分（170 リットル）・おふろ
-    M.walk(s("08-01") - 0.4, e("08-01") + 0.4, PL.P_M8)
-    M.at(e("08-01") + 1.5, face=FACE(PL.VIDEO[0] - PL.P_M8[0], PL.VIDEO[1] - PL.P_M8[1]))
+    M.walk(s("08-01") - 0.9, s("08-01") + 1.2, (-0.42, 0.62, 0.0)); M.walk(s("08-01") + 1.2, e("08-01") + 1.2, PL.P_M8)   # 下書き v1 の見直し：まっすぐ歩くと、ペットボトルに体が入りこんだ → ボトルの右を回る
+    M.at(e("08-01") + 2.6, face=FACE(PL.VIDEO[0] - PL.P_M8[0], PL.VIDEO[1] - PL.P_M8[1]))
     vp = cone_pile("video", PL.VIDEO, PL.VIDEO_R, PL.VIDEO_H, gm, PL.T_V0, PL.T_V1)
     rain("rain_v", (PL.VIDEO[0] - 0.45, PL.VIDEO[1] - 0.45, PL.VIDEO[0] + 0.45, PL.VIDEO[1] + 0.45), 3.5, 3.5, 2500, 0.01, gm, PL.T_V0, PL.T_V1 - 0.3, z_floor=0.1, seed=10)
     track("video", vp, PL.VIDEO_H + 0.1); ev(PL.T_V0 + 0.2, "sand_heavy", 0.3, "video")
@@ -545,7 +558,7 @@ def b_game(cl):
     # ---- 09 昔のゲーム（4 万つぶ）・探す・たまご
     M.walk(s("09-01") - 0.3, e("09-01") + 0.4, PL.P_M9)
     M.at(s("09-02") + 0.9, face=FACE(0.3, 0.6)); M.at(s("09-03") - 0.1, look=16)
-    old = cone_pile("old", PL.OLD, PL.OLD_R, PL.OLD_H, gm, PL.T_OLD - 0.05, PL.T_OLD + 0.35)
+    old = cone_pile("old", PL.OLD, PL.OLD_R, PL.OLD_H, gm, PL.T_OLD - 0.05, PL.T_OLD + 0.35, dome=True)
     track("old", old, 0.05); track("old_top", old, 0.09); ev(PL.T_OLD, "sand_soft", 0.18, "")
     M.confused(s("09-04") + 0.3); M.at(e("09-04") + 0.1, look=0)
     M.walk(s("09-05") + 0.1, s("09-06") + 0.3, PL.P_S1)              # 0.4 倍は 0.9 m に約 4.6 秒（予定の記録）→ 探す所は 1 回だけ歩く
@@ -564,7 +577,7 @@ def b_game(cl):
     G75 = PL.grid75(); n75 = len(G75)
     for k, p in enumerate(G75):
         t = PL.T_G75_0 + (PL.T_G75_1 - PL.T_G75_0) * k / (n75 - 1)
-        cone_pile("g75_%d" % k, p, PL.OLD_R, PL.OLD_H, gm, t, t + 0.12)
+        cone_pile("g75_%d" % k, p, PL.OLD_R, PL.OLD_H, gm, t, t + 0.12, dome=True)
     track("g75", empty((PL.GRID75["x0"] + PL.GRID75["d"] * 7, PL.GRID75["y0"] + PL.GRID75["d"] * 2, 0)), 0.08)
     ev(PL.T_G75_0, "pop_many", 0.25, ""); ev(PL.T_G75_1 + 0.1, "pop", 0.35, "")
     M.walk(s("10-02") + 0.2, s("10-03") + 0.2, PL.P_M10)   # 10-02・10-03 は写真の山の方を映す（まるロボは映らない）間に、たまごの左へ
@@ -627,12 +640,12 @@ CUTS = [
     ("G07", b_game, s("07-01"), C((0.2, -2.7, 1.15), (-0.8, 0.3, 0.2), 30, (0.15, -2.55, 1.1)), "G"),
     ("G07a", b_game, s("07-02"), C((0.2, -1.9, 0.75), (-0.7, 0.25, 0.2), 30), "G"),
     ("G07b", b_game, s("07-03"), C((-0.3, -1.2, 0.6), (-0.9, 0.3, 0.1), 30), "G"),   # 下書き v1：まるロボの体が右はしに黒くはみ出た → 引いて、まるロボと写真の山を両方入れる
-    ("G07c", b_game, s("07-04"), C((-1.5, -0.4, 0.32), (-0.98, 0.38, 0.1), 34), "G"),
-    ("G07d", b_game, s("07-06"), C((0.35, -1.65, 0.72), (-0.8, 0.3, 0.15), 30), "G"),
+    ("G07c", b_game, s("07-04"), C((-1.62, -0.32, 0.34), (-1.12, 0.40, 0.1), 34), "G"),   # 下書き v1：右はしに、まるロボの体（目のふち）が黒くかかった → 左へ向ける
+    ("G07d", b_game, s("07-06"), C((-0.72, 1.48, 0.76), (-0.8, 0.2, 0.1), 30), "G"),   # 下書き v1 の見直し：まるロボがペットボトルをかくした → 奥から、写真の山・ボトル・まるロボを横に並べて撮る
     ("G08", b_game, s("08-01"), C((0.7, -1.8, 1.25), (-1.3, 1.3, 0.3), 28), "G"),
     ("G08a", b_game, s("08-02"), C((-0.2, -0.95, 0.8), (-1.5, 1.4, 0.3), 28), "G"),
     ("G08b", b_game, s("08-03"), C((1.0, 0.1, 1.45), (-1.2, 1.7, 0.2), 28), "G"),
-    ("G08c", b_game, s("08-04"), C((0.25, 0.75, 1.35), (-0.55, 1.85, 0.2), 30), "G"),
+    ("G08c", b_game, s("08-04"), C((0.55, 0.55, 1.5), (-0.45, 1.85, 0.15), 30), "G"),   # 下書き v1 の見直し：まるロボと山が左はしで切れた → おふろに向け、まるロボは画面の外に
     ("G09", b_game, s("09-01"), C((1.6, -2.8, 1.5), (-0.6, 1.0, 0.2), 28), "G"),
     ("G09b", b_game, s("09-03"), C((1.45, 0.25, 0.70), (0.05, 0.85, 0.12), 30), "G"),   # 下書き v1：まるロボが手前で、小さな山（さら……）が見えなかった → 横から、山とまるロボを入れる
     ("G09c", b_game, s("09-05"), C((0.7, -1.4, 2.4), (0.05, 1.2, 0.0), 30), "G"),
@@ -643,7 +656,7 @@ CUTS = [
     ("G09g", b_game, s("09-12"), C((1.25, 0.15, 0.55), (0.25, 1.1, 0.12), 32), "G"),
     ("G09h", b_game, s("10-01"), C((-0.6, 0.2, 0.55), (0.2, 1.05, 0.1), 32), "G"),
     ("G10", b_game, s("10-02"), C((-1.3, -1.35, 1.35), (-1.3, -0.1, 0.0), 30), "G"),
-    ("G10a", b_game, s("10-03"), C((-1.3, -0.95, 0.75), (-1.3, -0.25, 0.0), 30), "G"),
+    ("G10a", b_game, s("10-03"), C((-1.3, -1.55, 1.35), (-1.3, 0.0, 0.0), 30), "G"),   # 下書き v1 の見直し：近くて、手前の小さな山が写真の山と同じ大きさに見え、写真の山も切れた → 上から引いて両方を入れる
     ("G10b", b_game, s("10-04"), CA(PL.T_PULL0, PL.T_PULL1, (0.40, 0.60, 0.75), (0.155, 1.02, 0.02), 45, (3.6, -11.0, 5.0), (4.0, 3.0, 0.8), 26, clip=0.01, clip1=0.3), "G"),   # 下書き v1：引く道がまるロボの横を通り、体が大写しでちらついた → たまごの手前の上（0.75 m）から引き、まるロボから離れていく（まるロボはたまごの奥に小さく映る）
     ("G10b2", b_game, s("10-07"), C((2.2, -9.0, 3.6), (3.2, 3.0, 0.6), 26, (2.1, -8.6, 3.5)), "G"),
     ("G10c", b_game, s("10-08"), C((1.3, 0.3, 0.6), (0.25, 1.1, 0.15), 30), "G"),
