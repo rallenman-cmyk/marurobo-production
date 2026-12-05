@@ -392,9 +392,9 @@ def cloud(loc, s_, col, name="cloud"):
 def game_world():
     world("#8CCBF2", 0.95)
     gm_ = img_tex_mat("g_ground", "ground.png", scale=(1, 1, 1), rough=0.85, coords="Object")
-    gr = plane(gm_, (0, 0, 0), (400, 400))
+    gr = plane(gm_, (0, 0, 0), (600, 600))   # 3章：3 枚の方眼紙が x 233 m まで届くので 400 → 600（1m の目盛りは同じ）
     # 地面の模様は 1m ごと：物の座標で貼る（plane の大きさを scale で持つので、世界の 1m に合わせる）
-    mp = next(n for n in gm_.node_tree.nodes if n.type == 'MAPPING'); mp.inputs["Scale"].default_value = (400, 400, 1)
+    mp = next(n for n in gm_.node_tree.nodes if n.type == 'MAPPING'); mp.inputs["Scale"].default_value = (600, 600, 1)
     bpy.ops.object.light_add(type='SUN', rotation=(R(40), 0, R(32))); s_ = bpy.context.object
     s_.data.energy = 3.4; s_.data.color = srgb("#FFF6EA")[:3]; s_.data.angle = R(5)
     rnd = random.Random(21)
@@ -589,7 +589,143 @@ def b_game(cl):
     M.at(PL.T_PULL1 + 1.6, face=FACE(1.0, 0.1)); M.at(PL.T_PULL1 + 4.4, face=FACE(PL.OLD[0] - PL.P_M10[0], PL.OLD[1] - PL.P_M10[1]))
     M.at(PL.T_PULL1 + 4.6, look=-10)
     M.confused(wp("10-08", "どうして") + 0.3)
+    build_ch3(M, gm)
     return M
+
+
+def sheet_mat(name, k):
+    """方眼紙の画面（3章）。UV のマス（256 × 240）ごとに、ぬったか（番号 < ぬった数）で、例のゲームの絵か白いマスかを選ぶ。
+    ref：お手本の絵の濃さ（12-01〜12-03 は絵が見える → 12-04 で消える）。grid：マスの線の濃さ（12-03 から）"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; L = nt.links.new
+    b.inputs["Roughness"].default_value = 0.9
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); L(tc.outputs["UV"], sp.inputs[0])
+    def mth(op, a_, b_=None):
+        n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+        for i, v in enumerate((a_, b_)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n.inputs[i].default_value = v
+            else: L(v, n.inputs[i])
+        return n.outputs[0]
+    u = sp.outputs["X"]; v = sp.outputs["Y"]
+    col = mth("FLOOR", mth("MULTIPLY", u, float(PL.SC_W))); row = mth("FLOOR", mth("MULTIPLY", mth("SUBTRACT", 1.0, v), float(PL.SC_H)))
+    idx = mth("ADD", mth("MULTIPLY", row, float(PL.SC_W)), col)
+    nv = nt.nodes.new("ShaderNodeValue"); nv.name = "painted"
+    pnt = mth("LESS_THAN", idx, nv.outputs[0])
+    rv = nt.nodes.new("ShaderNodeValue"); rv.name = "ref"; gv = nt.nodes.new("ShaderNodeValue"); gv.name = "grid"
+    show = mth("MAXIMUM", pnt, rv.outputs[0])
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(TEX21, "screen4.png")); tx.interpolation = 'Closest'; L(tc.outputs["UV"], tx.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (0.97, 0.97, 0.96, 1); L(tx.outputs["Color"], mx.inputs[7]); L(show, mx.inputs["Factor"])
+    # マスの線：マスのはしの 7 % を灰色に
+    fu = mth("FRACT", mth("MULTIPLY", u, float(PL.SC_W))); fv = mth("FRACT", mth("MULTIPLY", v, float(PL.SC_H)))
+    edge = mth("MAXIMUM", mth("LESS_THAN", fu, 0.07), mth("LESS_THAN", fv, 0.07))
+    gl = mth("MULTIPLY", edge, gv.outputs[0])
+    mx2 = nt.nodes.new("ShaderNodeMix"); mx2.data_type = 'RGBA'; L(mx.outputs[2], mx2.inputs[6]); mx2.inputs[7].default_value = (0.55, 0.58, 0.62, 1); L(gl, mx2.inputs["Factor"])
+    L(mx2.outputs[2], b.inputs["Base Color"]); L(mx2.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.25
+    return m, nv, rv, gv
+
+
+def _keyval(node, pts, interp="LINEAR"):
+    """シェーダーの値のノードに、(時刻, 値) のキーを打つ"""
+    for t_, v_ in pts:
+        node.outputs[0].default_value = v_; node.outputs[0].keyframe_insert("default_value", frame=f(t_))
+    ad = node.id_data.animation_data
+    if ad and ad.action:
+        for fc in ad.action.fcurves:
+            for kp in fc.keyframe_points: kp.interpolation = interp
+
+
+def build_ch3(M, gm):
+    """3章（S11〜S13）：入れ物・方眼紙の画面 3 枚・色えんぴつ。まるロボの動き（絵コンテ表 3章）"""
+    # ---- 入れ物（透明な箱）と、中のつぶ
+    cx, cy, _ = PL.CONT; A = PL.CONT_A; wt = 0.0015; inner = A - 2 * wt
+    croot = empty((cx, cy, 0.0)); croot.name = "container"
+    glass = _m("g_cont", "#E6F4F8", rough=0.05, trans=0.9, alpha=0.35)
+    cube(glass, (0, 0, wt / 2), (A, A, wt), parent=croot)
+    for (dx, dy, sx, sy) in ((0, (A - wt) / 2, A, wt), (0, -(A - wt) / 2, A, wt), ((A - wt) / 2, 0, wt, A - 2 * wt), (-(A - wt) / 2, 0, wt, A - 2 * wt)):
+        cube(glass, (dx, dy, A / 2), (sx, sy, A), parent=croot)
+    fill = cube(gm, (0, 0, wt + inner / 2), (inner * 0.995, inner * 0.995, inner), parent=croot); fill.name = "cont_fill"
+    # たまった高さ：fill を底から伸ばす（scale z と location z）。0.25 秒ごとにキー
+    lvl = empty((cx, cy, wt)); lvl.name = "cont_level"
+    t_a, t_b = PL.T_HOPS[3] - 0.2, PL.T_SPILL + 0.1
+    tt = t_a; ks = []
+    while tt <= t_b + 1e-6:
+        fr_ = min(1.0, PL.grains(tt) / PL.CONT_N); ks.append((tt, fr_)); tt += 0.25
+    for t_, fr_ in [(-100.0, 0.0)] + ks:
+        h_ = max(0.0004, inner * fr_)
+        kscale(fill, t_, (1.0, 1.0, h_ / inner), "LINEAR"); key(fill, "location", t_, (0, 0, wt + h_ / 2), "LINEAR"); key(lvl, "location", t_, (cx, cy, wt + h_), "LINEAR")
+    vis(croot, PL.T_CONT); kscale(croot, -100.0, 0.001, "CONSTANT"); kscale(croot, PL.T_CONT, 0.001); kscale(croot, PL.T_CONT + 0.3, 1.0)
+    for o in croot.children: vis(o, PL.T_CONT)
+    track("cont", croot, A + 0.01); track("cont_c", croot, A / 2)
+    ev(PL.T_CONT, "pop", 0.3, "cont_c")
+    # 早送りの間、上からつぶがふって入る（中の面より下は消す）
+    rain("rain_c", (cx - inner / 2, cy - inner / 2, cx + inner / 2, cy + inner / 2), A + 0.05, 0.25, 30, 0.0012, gm, PL.T_FF0, PL.T_SPILL + 0.2, level_ob=lvl, seed=31)
+    # あふれる：入れ物のふちの外へこぼれ落ちる（4 つの面の外側）＋まわりに小さな山
+    for k_, (ax0, ay0, ax1, ay1) in enumerate(((cx - A / 2 - 0.006, cy - A / 2, cx - A / 2 - 0.001, cy + A / 2), (cx + A / 2 + 0.001, cy - A / 2, cx + A / 2 + 0.006, cy + A / 2),
+                                             (cx - A / 2, cy - A / 2 - 0.006, cx + A / 2, cy - A / 2 - 0.001), (cx - A / 2, cy + A / 2 + 0.001, cx + A / 2, cy + A / 2 + 0.006))):
+        rain("spill%d" % k_, (ax0, ay0, ax1, ay1), A + 0.002, 0.25, 40, 0.0012, gm, PL.T_SPILL, PL.T_SPILL1, z_floor=0.002, seed=40 + k_)
+    for k_, (dx, dy) in enumerate(((-1, 0), (1, 0), (0, -1), (0, 1))):
+        cone_pile("spillpile%d" % k_, (cx + dx * (A / 2 + 0.008), cy + dy * (A / 2 + 0.008), 0.0), 0.012, 0.007, gm, PL.T_SPILL + 0.2, PL.T_SPILL1)
+    for i_ in range(5): ev(PL.T_SPILL + 0.05 + 0.9 * i_, "sand_heavy", 0.25, "")
+    # ---- 色えんぴつ 4 本
+    proot = empty((0.2, -1.95, 0.0)); proot.name = "pencils"; track("pencils", proot, 0.2)
+    for i_, (pp, colh) in enumerate(zip(PL.PENC, PL.PENC_COL)):
+        pr = empty(pp); pm = _m("g_pen%d" % i_, colh, rough=0.5)
+        b_ = cyl(pm, (0, 0.0, 0.025), 0.025, 0.48, rot=(R(90), 0, 0), parent=pr, verts=6)
+        tip = bpy.ops.mesh.primitive_cone_add(vertices=6, radius1=0.025, radius2=0.004, depth=0.11, location=(0, 0.295, 0.025), rotation=(R(-90), 0, 0)); tp = bpy.context.object; tp.parent = pr
+        tp.data.materials.append(_m("g_wood%d" % i_, "#E8C9A0", rough=0.6))
+        lead = sphere(pm, (0, 0.35, 0.025), 0.006, parent=pr)
+        kscale(pr, -100.0, 0.001, "CONSTANT"); kscale(pr, PL.T_PENC[i_], 0.001); kscale(pr, PL.T_PENC[i_] + 0.25, 1.0)
+        vis(pr, PL.T_PENC[i_]); [vis(o, PL.T_PENC[i_]) for o in pr.children]
+        ev(PL.T_PENC[i_], "pop", 0.25, "pencils")
+    # ---- 方眼紙の画面 3 枚（原点を奥の左はしに置き、そこから広がる）
+    for k_ in range(3):
+        x0 = PL.sheet_x0(k_)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); sh = bpy.context.object; sh.name = "sheet%d" % k_
+        for vv in sh.data.vertices: vv.co.x = (vv.co.x + 0.5) * PL.SHW; vv.co.y = (vv.co.y - 0.5) * PL.SHD
+        sh.location = (x0, PL.SY1, 0.004)
+        sm_, nv, rv, gv = sheet_mat("g_sheet%d" % k_, k_); sh.data.materials.append(sm_)
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(x0 + PL.SHW / 2, PL.SY1 - PL.SHD / 2, 0.002)); bd = bpy.context.object; bd.name = "sheet_border%d" % k_
+        bd.scale = (PL.SHW + 0.3, PL.SHD + 0.3, 1); bd.data.materials.append(_m("g_sheetb%d" % k_, "#2C3E66", rough=0.7)); bd.parent = sh; bd.matrix_parent_inverse = sh.matrix_world.inverted()
+        if k_ == 0:
+            ta, tb = PL.T_SHEET0, PL.T_SHEET1
+            _keyval(rv, [(-100.0, 1.0), (PL.T_BLANK, 1.0), (PL.T_BLANK + 0.5, 0.0)]); _keyval(gv, [(-100.0, 0.0), (PL.T_GRID, 0.0), (PL.T_GRID + 0.6, 1.0)])
+        else:
+            ta = (PL.T_S2_0 if k_ == 1 else PL.T_S3_0) - 0.5; tb = ta + 0.45
+            _keyval(rv, [(-100.0, 0.0)]); _keyval(gv, [(-100.0, 1.0)])
+        tt = ta; pts = [(-100.0, 0.0)]
+        t_end = {0: PL.T_FF1, 1: PL.T_S2_1, 2: PL.T_S3_1}[k_]
+        tt = min(PL.T_HOPS[0] - 0.05, ta) if k_ == 0 else ta
+        while tt <= t_end + 0.3:
+            pts.append((tt, float(PL.painted(tt, k_)) + 0.5)); tt += 1.0 / 24 if k_ == 0 and tt < PL.T_FF0 else 0.125
+        _keyval(nv, pts, "CONSTANT")
+        kscale(sh, -100.0, (0.001, 0.001, 1.0), "CONSTANT"); kscale(sh, ta, (0.001, 0.001, 1.0)); kscale(sh, tb, (1.0, 1.0, 1.0))
+        vis(sh, ta); vis(bd, ta)
+        mid = empty((x0 + PL.SHW / 2, PL.SY1 - PL.SHD / 2, 0)); track("sheet%d" % k_, mid, 2.0)
+        if k_ == 0:
+            track("sh_top", empty((x0 + PL.SHW / 2, PL.SY1, 0)), 0.5); track("sh_left", empty((x0, PL.SY1 - PL.SHD / 2, 0)), 0.5)
+            ev(ta, "shimmer", 0.25, "")
+    c4 = PL.cell_c(1.5, 0); track("cells4", empty(c4), 0.02)
+    ev(PL.T_FF0 + 0.1, "sand_soft", 0.15, ""); ev(PL.T_FF1 - 0.4, "pop", 0.25, ""); ev(PL.T_S2_0 + 0.1, "sand_soft", 0.15, ""); ev(PL.T_S3_0 + 0.1, "sand_soft", 0.15, "")
+    ev(PL.T_HOPS[3] + 0.5, "potn", 0.3, "")
+    # ---- まるロボ
+    M.walk(PL.T_WALK3, s("11-02") + 2.6, PL.P_C1)   # 1.8 m を約 9 秒（0.4 倍は 0.9 m に約 4.6 秒）。11-02 の寄りでは、奥から歩いてくる
+    M.at(s("11-02") + 3.9, face=FACE(PL.CONT[0] - PL.P_C1[0], PL.CONT[1] - PL.P_C1[1])); M.peer(s("11-03") + 0.2, dur=1.6)
+    M.nod(e("11-03") - 0.5, n=1)
+    M.at(s("11-04") + 0.3, look=10); M.hop(e("11-04") - 0.2)
+    M.at(s("12-01") + 1.9, face=FACE(1.0, -1.0)); M.at(s("12-01") + 2.6, look=-6)
+    M.walk(s("12-04") + 0.3, s("12-05") - 0.1, PL.P_C2)
+    M.at(s("12-05") + 0.3, face=FACE(0.0, -1.0)); M.at(T_PENC_LOOK := PL.T_PENC[0], look=-14)
+    M.at(s("12-06") + 0.3, face=FACE(1.0, 0.0), look=0)
+    for i_, th in enumerate(PL.T_HOPS):
+        M.hopto(th, PL.cell_c(i_, 0))
+    M.at(s("12-07") + 2.5, face=FACE(-1.0, 0.0))
+    M.walk(PL.T_FF0 + 0.8, s("12-10") - 0.2, PL.P_C3)
+    M.at(s("12-10") + 0.2, face=FACE(PL.CONT[0] - PL.P_C3[0], PL.CONT[1] - PL.P_C3[1])); M.peer(s("12-10") + 0.4, dur=1.8)
+    M.surprise(PL.T_SPILL + 0.1)
+    M.lean(PL.T_PRESS0, PL.T_PRESS1, 32, hold=0.0)
+    M.wobble(PL.T_PRESS0 + 0.6, PL.T_PRESS1, deg=6, period=0.3)
+    M.gakkuri(s("13-05") + 0.6, e("13-06"))
+    M.confused(wp("13-07", "どうした") + 0.2)
 
 
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
@@ -664,9 +800,27 @@ CUTS = [
     ("G10b", b_game, s("10-04"), CA(PL.T_PULL0, PL.T_PULL1, (0.40, 0.60, 0.75), (0.155, 1.02, 0.02), 45, (3.6, -11.0, 5.0), (4.0, 3.0, 0.8), 26, clip=0.01, clip1=0.3), "G"),   # 下書き v1：引く道がまるロボの横を通り、体が大写しでちらついた → たまごの手前の上（0.75 m）から引き、まるロボから離れていく（まるロボはたまごの奥に小さく映る）
     ("G10b2", b_game, s("10-07"), C((2.2, -9.0, 3.6), (3.2, 3.0, 0.6), 26, (2.1, -8.6, 3.5)), "G"),
     ("G10c", b_game, s("10-08"), C((1.3, 0.3, 0.6), (0.25, 1.1, 0.15), 30), "G"),
+    # ---- 3章：方眼紙の画面をぬる（絵コンテ表 3章）
+    ("G11", b_game, s("11-01"), C((1.45, 0.35, 0.8), (0.0, -0.45, 0.25), 30), "G"),
+    ("G11a", b_game, s("11-02"), C((0.42, -1.55, 0.32), (0.06, -0.72, 0.03), 45), "G"),
+    ("G11b", b_game, s("11-04"), C((1.05, -1.55, 0.55), (0.3, -0.62, 0.3), 35), "G"),
+    ("G12", b_game, s("12-01"), C((-12.0, -18.0, 20.0), (22.0, -28.0, 0.0), 26), "G"),
+    ("G12a", b_game, s("12-02"), C((18.6, -24.0, 9.0), (18.6, -13.0, 0.0), 35, (18.6, -16.5, 2.4), (18.6, -13.0, 0.0), 35, d=10.0), "G"),
+    ("G12b", b_game, s("12-04"), C((38.9, -112.0, 72.0), (38.9, -37.0, 0.0), 30), "G"),
+    ("G12c", b_game, s("12-05"), C((1.25, -2.7, 0.7), (0.25, -1.6, 0.12), 32), "G"),
+    ("G12d", b_game, s("12-06"), C((1.05, -3.0, 1.35), (1.2, -1.4, 0.1), 32), "G"),
+    ("G12e", b_game, s("12-08"), C((38.9, -112.0, 72.0), (38.9, -37.0, 0.0), 30), "G"),
+    ("G12f", b_game, s("12-10"), C((-0.55, -1.2, 0.24), (0.03, -0.80, 0.016), 50, clip=0.01), "G"),
+    ("G13", b_game, s("13-01"), C((78.0, -150.0, 105.0), (78.0, -37.0, 0.0), 30), "G"),
+    ("G13a", b_game, s("13-02"), C((117.0, -215.0, 150.0), (117.0, -37.0, 0.0), 30), "G"),
+    ("G13b", b_game, s("13-03"), C((-0.55, -1.2, 0.24), (0.03, -0.80, 0.016), 50, clip=0.01), "G"),
+    ("G13c", b_game, s("13-04"), C((-0.65, -0.2, 0.45), (0.12, -0.82, 0.15), 35), "G"),
+    ("G13d", b_game, s("13-05"), C((117.0, -215.0, 150.0), (117.0, -37.0, 0.0), 30), "G"),
+    ("G13e", b_game, s("13-06"), C((1.05, -1.75, 0.6), (0.3, -0.85, 0.25), 32), "G"),
+    ("G13f", b_game, s("13-07"), C((-0.75, -1.85, 0.55), (0.3, -0.85, 0.25), 32), "G"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("10-08") + 2.5                     # この版（冒頭〜2章）の終わり
+END_T = e("13-07") + 2.5                     # この版（冒頭〜3章）の終わり
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]

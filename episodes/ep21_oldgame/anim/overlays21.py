@@ -79,6 +79,25 @@ def ev_list():
     add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "arrowtag2", dict(text="昔のゲーム 1 本", obj="old", pos=(330, 250), size=44, bg=ORANGE))
     add(wp("10-06", "約250万倍") + 0.4, e("10-07") + 0.4, "tag", dict(text="今のゲーム 1 本", obj="cubes_top", dy=-50, size=44, bg=YEL))
     add(wp("10-08", "どうして") - 0.1, e("10-08") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    # ---- 3章（絵コンテ表 3章）
+    add(PL.T_CONT + 0.2, e("11-02") + 0.4, "tag", dict(text="入れ物 ＝ 4 万つぶ（約 40 キロバイト）", pos=(640, 96), size=48, bg=TEAL, fg=WHITE))
+    add(wp("11-03", "カセット") - 0.1, e("11-03") + 0.4, "chip", dict(pos=(1010, 250)))
+    add(wp("12-03", "方眼紙") + 0.2, e("12-03") + 0.4, "tag", dict(text="点 ＝ マス", pos=(640, 96), size=56, bg=WHITE))
+    add(wp("12-04", "256") - 0.1, e("12-04") + 0.4, "tag", dict(text="横 256 マス", obj="sh_top", dy=-60, size=52, bg=YEL))
+    add(wp("12-04", "240") - 0.1, e("12-04") + 0.4, "tag", dict(text="たて 240 マス", obj="sh_left", dy=0, dx=-40, size=52, bg=YEL))
+    add(wp("12-05", "4本") - 0.1, e("12-05") + 0.4, "tag", dict(text="4 色", obj="pencils", dy=-110, size=56, bg=YEL))
+    add(wp("12-07", "4マス") - 0.1, e("12-07") + 0.4, "ring", dict(obj="cells4", r=150))
+    add(wp("12-07", "4マス") - 0.1, e("12-07") + 0.4, "tag", dict(text="4 マス ＝ 1 つぶ", pos=(430, 96), size=56, bg=TEAL, fg=WHITE))
+    add(PL.T_HOPS[3] + 0.4, e("13-07") + 0.4, "gauge", {})   # 右上（x 860〜1270）。この間の、まん中に置く札は x 430 に寄せて重ねない
+    add(PL.T_FF0, PL.T_FF1, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
+    add(PL.T_S2_0, PL.T_S3_1, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
+    add(wp("12-09", "約1万5千") - 0.1, e("12-09") + 0.4, "tag", dict(text="1 画面 ＝ 約 1 万 5 千つぶ", pos=(430, 110), size=56, bg=YEL))
+    add(wp("12-10", "3分の1") - 0.1, e("12-10") + 0.4, "tag", dict(text="3 分の 1 をこえた", obj="cont", dy=-120, size=52, bg=YEL))
+    add(s("13-01") - 0.1, e("13-01") + 0.6, "tag", dict(text="2 画面目", obj="sheet1", dy=-40, size=56, bg=WHITE))
+    add(s("13-02") - 0.1, e("13-02") + 0.5, "tag", dict(text="3 画面目", obj="sheet2", dy=-40, size=56, bg=WHITE))
+    add(wp("13-05", "3画面も") - 0.1, e("13-05") + 0.4, "tag", dict(text="3 画面も入らない", pos=(430, 110), size=64, bg=YEL))
+    add(wp("13-06", "8つの世界") - 0.1, e("13-06") + 0.4, "worlds8", dict(pos=(470, 300)))
+    add(wp("13-07", "どうした") - 0.1, e("13-07") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     return E
 
 
@@ -99,6 +118,11 @@ def sfx_list():
     L.append((wp("09-10", "約40キロバイト") - 0.1, "pi", 0.22)); L.append((wp("09-11", "約4万つぶ") - 0.1, "pop", 0.2))
     L.append((PL.T_SUCK8, "suck", 0.2)); L.append((wp("10-01", "昔のゲーム") - 0.1, "pop", 0.2))
     L.append((wp("10-03", "75本") - 0.1, "pi", 0.22)); L.append((wp("10-06", "約250万倍") - 0.05, "jaan", 0.25))
+    # 3章
+    L.append((PL.T_CONT + 0.2, "pop", 0.2)); L.append((wp("11-03", "カセット") - 0.1, "pop", 0.2)); L.append((wp("12-03", "方眼紙") + 0.2, "pop", 0.2))
+    L.append((wp("12-04", "256") - 0.1, "pop", 0.2)); L.append((wp("12-04", "240") - 0.1, "pop", 0.2)); L.append((wp("12-07", "4マス") - 0.1, "pi", 0.2))
+    L.append((wp("12-09", "約1万5千") - 0.1, "pi", 0.22)); L.append((wp("12-10", "3分の1") - 0.1, "pop", 0.2))
+    L.append((wp("13-05", "3画面も") - 0.1, "pi", 0.22)); L.append((wp("13-06", "8つの世界") - 0.1, "bubu", 0.15))
     return L
 
 
@@ -187,6 +211,60 @@ def stairs_sprite(t):
 def counter_sprite(n):
     key = ("cnt", n)
     if key not in _cache: _cache[key] = D.pill("1m のサイコロ  %d 個" % n, 46, fg=NAVY, bg=YEL)[0]
+    return _cache[key]
+
+
+def _card_1x(w, h, draw1):
+    """D.card は 2 倍の大きさで描く（draw(d, W_, H_, ss, img)）。1 倍の座標で描ける形にする：1 倍で描いた透明な絵を、2 倍にして貼る"""
+    def dr(d, W_, H_, ss, img):
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0)); draw1(ImageDraw.Draw(lay), w, h)
+        img.alpha_composite(lay.resize((W_, H_), Image.LANCZOS))
+    return D.card(w, h, draw=dr)[0]
+
+
+def gauge_sprite(t):
+    """3章：入れ物の札（右上）。入れ物の絵・たまった線（4 万つぶで いっぱい）・数。あふれたら赤く「あふれた！」"""
+    n = PL.grains(t); over = t >= PL.T_SPILL; fr = min(1.0, n / PL.CONT_N)
+    key = ("gauge", n // 64, over)
+    if key in _cache: return _cache[key]
+    RED = (204, 54, 46)
+    def dr(d, W_, H_):
+        x0, y0, bw, bh = 28, 26, 86, 96
+        d.rectangle((x0, y0 + bh - int(bh * fr), x0 + bw, y0 + bh), fill=RED if over else TEAL)
+        d.rectangle((x0, y0, x0 + bw, y0 + bh), outline=NAVY, width=5)
+        if over:
+            for k in range(5): d.ellipse((x0 - 18 + k * 30, y0 - 18 + (k % 2) * 8, x0 - 8 + k * 30, y0 - 8 + (k % 2) * 8), fill=RED)
+        f = D.font(56); fs = D.font(44)   # 字の決まり：数は 56・ほかは 44 以上
+        d.text((x0 + bw + 22, y0 - 8), format(min(n, PL.CONT_N), ","), font=f, fill=RED if over else NAVY)
+        d.text((x0 + bw + 22, y0 + 58), "あふれた！" if over else "／ 4 万つぶ", font=fs, fill=RED if over else NAVY)
+    _cache[key] = _card_1x(410, 150, dr)
+    return _cache[key]
+
+
+def chip_sprite():
+    """11-03：カセットの中の、データをしまう部品（細長い緑の板に黒い四角い部品。字・会社の印なし）"""
+    key = ("chip",)
+    if key not in _cache:
+        def dr(d, W_, H_):
+            d.rounded_rectangle((30, 30, 330, 140), radius=10, fill=(52, 140, 86), outline=(30, 90, 55), width=4)
+            for k in range(14): d.rectangle((44 + k * 20, 140, 56 + k * 20, 160), fill=(214, 180, 60))
+            d.rectangle((120, 52, 240, 118), fill=(36, 38, 46))
+            for k in range(7):
+                d.line((128 + k * 16, 52, 128 + k * 16, 42), fill=(180, 184, 190), width=3); d.line((128 + k * 16, 118, 128 + k * 16, 128), fill=(180, 184, 190), width=3)
+            D.ctext(d, (180, 200), "データをしまう部品", D.font(34), NAVY)
+        _cache[key] = _card_1x(360, 240, dr)
+    return _cache[key]
+
+
+def worlds8_sprite():
+    """13-06：8 つの世界の丸（例のゲームの右上と同じ）。1 つも作れない（中が空）"""
+    key = ("w8",)
+    if key not in _cache:
+        def dr(d, W_, H_):
+            for i in range(8):
+                x = 40 + i * 74; d.ellipse((x, 30, x + 54, 84), outline=NAVY, width=5, fill=(236, 240, 246))
+            D.ctext(d, (W_ / 2, 130), "最初の 1 つも作れない", D.font(44), (204, 54, 46))
+        _cache[key] = _card_1x(650, 180, dr)
     return _cache[key]
 
 
@@ -294,6 +372,18 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                     spr, off = tag_sprite(nm, 40); _paste(base, spr, bx, by + 100, kk, a)
         elif kind == "stairs":
             _paste(base, stairs_sprite(t), 860, 260, 1.0, a)   # 下書き v1 の見直し：「キロ」がまるロボの頭にかぶった → 幅 800 にして右へ（右はしは 1260）
+        elif kind == "gauge":
+            spr = gauge_sprite(t); _paste(base, spr, 1270 - spr.width / 2, 10 + spr.height / 2, 1.0, a)
+        elif kind == "chip":
+            spr = chip_sprite(); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
+            q = where("cont", t)
+            if q is not None:
+                d = ImageDraw.Draw(base); x0, y0 = p["pos"][0] - spr.width / 2 + 10, p["pos"][1] + 20
+                ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 40 * math.cos(ang), q[1] - 40 * math.sin(ang)
+                d.line((x0, y0, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
+                d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
+        elif kind == "worlds8":
+            _paste(base, worlds8_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "icon":
             _paste(base, icon_sprite(p["kind"], 170), p["pos"][0], p["pos"][1], k, a)
         elif kind == "flip30":
