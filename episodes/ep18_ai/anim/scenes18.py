@@ -65,6 +65,7 @@ def C(loc, tgt, lens=35, loc1=None, tgt1=None, lens1=None, d=8.0, clip=None):
     """決まったカメラ（d 秒かけて loc → loc1 へゆっくり動く）"""
     def mk(t0):
         return cam(loc, tgt, lens, t0, t0 + d, loc1 or loc, tgt1 or tgt, lens1 or lens, clip=clip)
+    mk.p = (loc, tgt, loc1 or loc, tgt1 or tgt, lens, lens1 or lens)
     return mk
 
 
@@ -78,6 +79,7 @@ def CA(t0_, t1_, loc, tgt, lens, loc1, tgt1, lens1=None, clip=None, clip1=None):
             c.data.clip_start = clip or 0.1; c.data.keyframe_insert("clip_start", frame=f(t0_))
             c.data.clip_start = clip1; c.data.keyframe_insert("clip_start", frame=f(t1_))
         return c, tg
+    mk.p = (loc, tgt, loc1, tgt1, lens, lens1 or lens)
     return mk
 
 
@@ -161,7 +163,14 @@ E_SCR = None
 
 def phone_world():
     world("#1A2850", 0.9)
-    plane(_m("e_floor", "#0D152B", rough=0.35), (0, 0, 0), (40, 40))           # まるロボが立つ、ほとんど見えない床
+    # まるロボが立つ床：まわりが透けて消える円（試しの絵：大きな床だと、背景との境目が横一直線のかべに見えた。表では「床もかべもない」）
+    fm = bpy.data.materials.new("e_floor"); fm.use_nodes = True; nt = fm.node_tree; bsd = nt.nodes["Principled BSDF"]
+    bsd.inputs["Base Color"].default_value = srgb("#1A2850"); bsd.inputs["Roughness"].default_value = 0.5
+    gp = nt.nodes.new("ShaderNodeNewGeometry"); vl = nt.nodes.new("ShaderNodeVectorMath"); vl.operation = "LENGTH"; nt.links.new(gp.outputs["Position"], vl.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0.6; mr.inputs["From Max"].default_value = 2.2
+    mr.inputs["To Min"].default_value = 1.0; mr.inputs["To Max"].default_value = 0.0; nt.links.new(vl.outputs["Value"], mr.inputs["Value"])
+    nt.links.new(mr.outputs["Result"], bsd.inputs["Alpha"])
+    plane(fm, (PL.E_MARU[0], PL.E_MARU[1], 0.0), (5, 5))
     bpy.ops.object.light_add(type='AREA', location=(1.6, -2.4, 2.6)); a = bpy.context.object; a.data.energy = 220; a.data.size = 2.0
     a.rotation_euler = (R(50), 0, R(35))
     bpy.ops.object.light_add(type='AREA', location=(-1.8, -1.0, 1.8)); b = bpy.context.object; b.data.energy = 90; b.data.size = 1.5; b.data.color = (0.7, 0.8, 1.0)
@@ -194,7 +203,7 @@ def b_phone(cl):
     fx, fy, fz = PL.FAC
     gm = bpy.data.materials.new("fac_floor"); gm.use_nodes = True; nt = gm.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = srgb("#101A3C"); b.inputs["Roughness"].default_value = 0.6
-    tc = nt.nodes.new("ShaderNodeTexCoord"); sxy = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sxy.inputs[0])
+    gp_ = nt.nodes.new("ShaderNodeNewGeometry"); sxy = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(gp_.outputs["Position"], sxy.inputs[0])   # 世界の座標で 0.5 m のマス目（物の座標だと、面の大きさでのびて太い帯になった）
     def _ln(ax):
         d_ = nt.nodes.new("ShaderNodeMath"); d_.operation = "MULTIPLY"; d_.inputs[1].default_value = 2.0; nt.links.new(sxy.outputs[ax], d_.inputs[0])
         fr_ = nt.nodes.new("ShaderNodeMath"); fr_.operation = "FRACT"; nt.links.new(d_.outputs[0], fr_.inputs[0])
@@ -294,7 +303,7 @@ def tower(k, m):
     x, y, h, r = PL.TOWERS[k - 1]
     ob = cyl(m, (x, y, h / 2), r, h, verts=8)
     bv = ob.modifiers.new("bev", "BEVEL"); bv.width = min(0.06, r * 0.08); bv.segments = 2
-    cap = cyl(m, (0, 0, 0.5 + 0.04 / h), (r * 0.86) / r, 0.08 / h, verts=8, parent=ob)    # 上の端（少し細い）
+    cap = cyl(m, (0, 0, h / 2 + 0.04), r * 0.86, 0.08, verts=8, parent=ob)    # 上の端（少し細い）。試しの絵：親の中の位置を 0.5 と書き、塔の途中に浮いていた
     t = PL.T_RISE[k]; d = PL.RISE_D
     key(ob, ("location", 2), -100.0, -h / 2 - 0.2, "CONSTANT"); key(ob, ("location", 2), t, -h / 2 - 0.2)
     key(ob, ("location", 2), t + d * 0.8, h / 2 + min(0.3, h * 0.03)); key(ob, ("location", 2), t + d, h / 2)
@@ -311,7 +320,7 @@ def tower(k, m):
 
 def field_world():
     sky_dome()
-    world("#C4C1C9", 0.55)
+    world("#C4C1C9", 0.85)
     gm = noise_mat("b_grass", "#5E8F45", "#4C7A3A", scale=0.25, rough=0.9)
     plane(gm, (0, 60, 0), (1600, 1600))
     mm_ = _m("b_mount", "#5D5C93", rough=0.95)
@@ -323,7 +332,7 @@ def field_world():
         o = bpy.context.object; o.data.materials.append(mm_); o.scale.y = 0.6
     # 日の光（夕方の低い光 → 夜は弱く）と月の光（夜に強く）
     bpy.ops.object.light_add(type='SUN', rotation=(R(76), 0, R(-115))); s1 = bpy.context.object; s1.data.color = (1.0, 0.78, 0.58); s1.data.angle = R(4)
-    for t, v in ((-100.0, 4.2), (PL.T_NIGHT0, 4.2), (PL.T_NIGHT1, 0.3)):
+    for t, v in ((-100.0, 5.5), (PL.T_NIGHT0, 5.5), (PL.T_NIGHT1, 0.35)):
         s1.data.energy = v; s1.data.keyframe_insert("energy", frame=f(t))
     bpy.ops.object.light_add(type='SUN', rotation=(R(55), 0, R(150))); s2 = bpy.context.object; s2.data.color = (0.62, 0.72, 1.0)
     for t, v in ((-100.0, 0.0), (PL.T_NIGHT0, 0.0), (PL.T_NIGHT1, 1.3)):
@@ -360,8 +369,9 @@ def army(center, t0, t1, n=5000, rmax=110.0, seed=4):
         for j in range(-20, 120):
             x = cx + i * step + rnd.uniform(-0.15, 0.15); y = cy + j * step + rnd.uniform(-0.15, 0.15)
             d = math.hypot(x - cx, y - cy)
-            if d < 2.6 or d > rmax: continue
-            if x < -2.5 and y < 6: continue                    # まるロボ・台のまわりはあける
+            if d > rmax or y < 7.0: continue
+            if any(math.hypot(x - tx, y - ty) < (tr or 1.0) + 1.6 for tx, ty, _h, tr in PL.TOWERS[1:]): continue
+            if math.hypot(x - (PL.TOWERS[4][0] - PL.TOWERS[4][3] - 1.2), y - (PL.TOWERS[4][1] - 1.6)) < 6.0: continue   # 09-10 の人と、追いこす小さなロボの道
             pts.append((x, y, d))
     pts.sort(key=lambda p: p[2])
     near = [p for p in pts if p[2] < 14][:220]
@@ -521,11 +531,10 @@ def b_field(cl):
     # ---- まるロボ
     M = MaruR(PL.M0, face=0.0, s=PL.MS); track("maru", M.body, 1.0); track("maru_top", M.body, 1.5)
     M.drop(PL.T_LAND - 0.7, PL.T_LAND, 3.0)
-    M.look_around(s("04-01") + 0.6)
-    M.walk(s("04-02") + 0.3, e("04-02") + 0.2, PL.M_DAI)
-    M.at(e("04-02") + 0.4, face=FACE(0.0, -1.0)); M.hop(e("04-02") + 0.9)                   # 背くらべ
+    M.at(s("04-01") + 0.6, look=8); M.at(e("04-01") - 0.2, look=0)                 # 見わたす（予定の遅れ：look_around は 4 秒かかり、次の向き直りが 4.1 秒おくれた）
+    M.at(s("04-02") + 0.4, face=FACE(-1.0, 0.4))                                         # 台を見る（予定の遅れ：歩いて向き直ると 4.9 秒おくれた → 着いた所で向くだけ）
     ftw = FACE(PL.TOWERS[2][0] - PL.M_DAI[0], PL.TOWERS[2][1] - PL.M_DAI[1])
-    M.at(s("04-03") + 0.6, face=ftw); M.at(s("04-03") + 1.1, look=22)
+    M.at(e("04-02") - 0.3, face=ftw); M.at(s("04-03") + 1.0, look=22)
     M.at(s("04-04a") + 0.1, look=0); M.at(s("04-04a") + 0.8, face=FACE(PL.DAI[0] - PL.M_DAI[0], PL.DAI[1] - PL.M_DAI[1]))
     M.nod(s("04-05") + 0.4, n=1)
     M.at(s("04-06") + 0.3, look=-12); M.nod(wp("04-08", "1倍") + 0.3, n=1)
@@ -550,25 +559,24 @@ def b_field(cl):
     M.at(s("07-01") + 0.3, face=fT2); M.tilt(s("07-02") + 0.3, 18, d=0.35); M.tilt(e("07-02") + 0.2, 0, d=0.3)
     M.hop(s("07-03") + 0.05); M.at(s("07-03") + 0.7, look=22); M.at(s("07-04"), look=6)
     M.run(PL.T_BOOK0, PL.T_BOOK0 + 2.6, (PL.BOOK_AT[0] + 0.62, PL.BOOK_AT[1], 0.0))
-    M.at(PL.T_BOOK0 + 2.9, face=FACE(-1.0, 0.0))
-    M.run(PL.T_BOOK0 + 3.3, PL.T_BOOK0 + 6.2, PL.M_READ)
-    M.at(PL.T_BOOK0 + 6.6, face=FACE(0.15, -1.0)); M.at(PL.T_BOOK0 + 7.0, look=-22); M.nod(PL.T_BOOK0 + 7.6, n=1)
+    M.run(PL.T_BOOK0 + 2.8, PL.T_BOOK0 + 6.8, PL.M_READ)                                 # 本をくわえて、ふり返って走る（向き直りは走る中で。予定の遅れ：別に向き直ると 2.3 秒おくれた）
+    M.at(PL.T_BOOK0 + 8.2, look=-22); M.nod(PL.T_BOOK0 + 8.6, n=1)                       # 走ってきた向き（右）のまま、前に置いた本を見る
     car, bk, Rh = book()
     for o in [bk] + list(bk.children_recursive): vis(o, PL.T_BOOK0)   # 試しの絵：04-01 の引きで、地面の本が見えていた
-    M.follow(car, PL.T_BOOK0 + 3.0, PL.T_BOOK0 + 6.4, (0.0, 0.0))
+    M.follow(car, PL.T_BOOK0 + 3.4, PL.T_BOOK0 + 8.0, (0.0, 0.0))   # 予定の記録：本の所から戻って着くのは T_BOOK0＋7.9 秒
     key(bk, "location", -100.0, (-0.62, 0.0, 0.03), "CONSTANT"); key(bk, "location", PL.T_BOOK0 + 2.9, (-0.62, 0.0, 0.03))
-    key(bk, "location", PL.T_BOOK0 + 3.2, (-0.62, 0.0, 0.55)); key(bk, "location", PL.T_BOOK0 + 3.6, (0.62, 0.0, 0.55))
-    key(bk, "location", PL.T_BOOK0 + 6.4, (0.62, 0.0, 0.55)); key(bk, "location", PL.T_BOOK0 + 6.8, (0.0, -0.75, 0.03))
+    key(bk, "location", PL.T_BOOK0 + 3.2, (-0.62, 0.0, 0.55)); key(bk, "location", PL.T_BOOK0 + 3.8, (0.62, 0.0, 0.55))   # ふり返る間に、頭の前へ
+    key(bk, "location", PL.T_BOOK0 + 8.0, (0.62, 0.0, 0.55)); key(bk, "location", PL.T_BOOK0 + 8.3, (0.80, 0.0, 0.03))      # 前（右）の地面に置く
     key(Rh, "rotation_euler", -100.0, (0, R(180), 0), "CONSTANT"); key(Rh, "rotation_euler", PL.T_BOOK_OPEN, (0, R(180), 0)); key(Rh, "rotation_euler", PL.T_BOOK_OPEN + 0.5, (0, 0, 0))
     key(Rh, "rotation_euler", PL.T_BOOK_SHUT - 0.25, (0, 0, 0)); key(Rh, "rotation_euler", PL.T_BOOK_SHUT, (0, R(180), 0))
-    ev(PL.T_BOOK0 + 6.8, "puff", 0.3, "book"); ev(PL.T_BOOK_SHUT, "door_shut", 0.35, "book"); ev(PL.T_BOOK_SHUT - 0.5, "swish", 0.25, "book")
+    ev(PL.T_BOOK0 + 8.3, "puff", 0.3, "book"); ev(PL.T_BOOK_SHUT, "door_shut", 0.35, "book"); ev(PL.T_BOOK_SHUT - 0.5, "swish", 0.25, "book")
     track("book", bk, 0.05)
     # 08：顔を上げる・見上げる
     M.at(s("08-01") + 0.5, look=14); M.at(s("08-02") + 0.3, face=FACE(PL.TOWERS[2][0] - PL.M_READ[0], PL.TOWERS[2][1] - PL.M_READ[1]))
-    M.at(s("08-02") + 0.6, look=24); M.at(e("08-04") + 0.2, look=-15, face=FACE(0.15, -1.0))
+    M.at(s("08-02") + 0.6, look=24); M.at(e("08-04") + 0.2, look=-15, face=FACE(1.0, 0.0))
     M.at(s("08-07") + 0.4, look=10, face=FACE(PL.TOWERS[3][0] - PL.M_READ[0], PL.TOWERS[3][1] - PL.M_READ[1])); M.at(s("08-08") + 0.4, look=26)
     M.look_around(s("08-10") + 0.3)
-    M.at(s("08-14") - 0.3, look=-20, face=FACE(0.15, -1.0)); M.at(s("08-14") + 1.2, look=12); M.at(s("08-14") + 2.0, look=-20)
+    M.at(s("08-14") - 0.3, look=-20, face=FACE(1.0, 0.0)); M.at(s("08-14") + 1.2, look=12); M.at(s("08-14") + 2.0, look=-20)
     M.blink(PL.T_BOOK_SHUT + 0.4); M.at(PL.T_BOOK_SHUT + 0.6, look=-28)
     # 09：空を見る → 首をかしげる → 驚いて跳ねる → 見上げたまま
     f5 = FACE(PL.TOWERS[4][0] - PL.M_READ[0], PL.TOWERS[4][1] - PL.M_READ[1])
@@ -606,43 +614,43 @@ CUTS = [
     ("B04", b_field, PL.T_ENTER, C((4.5, -11.0, 2.6), (0.0, 2.0, 2.0), 24, (4.2, -10.4, 2.5)), "B"),
     ("B04b", b_field, s("04-02"), C((-0.8, -4.6, 1.05), (-0.8, 0.3, 0.75), 35, (-0.75, -4.4, 1.05)), "B"),
     ("B04c", b_field, s("04-03"), C((-2.4, -4.2, 0.8), (3.5, 8.0, 4.0), 22), "B"),
-    ("B04d", b_field, s("04-04a"), C((-2.5, -2.6, 2.0), (-1.2, 0.45, 1.05), 32), "B"),
-    ("B04e", b_field, s("04-06"), C((0.6, -3.2, 1.2), (-0.9, 0.2, 0.6), 32), "B"),
-    ("B04f", b_field, s("04-09"), C((0.9, -2.6, 1.15), (-0.3, 0.05, 0.85), 40), "B"),
+    ("B04d", b_field, s("04-04a"), C((-2.5, -2.6, 2.0), (-1.2, 0.45, 1.05), 29), "B"),   # 点検：まるロボが画面いっぱい → レンズを広く
+    ("B04e", b_field, s("04-06"), C((0.6, -3.2, 1.2), (-0.9, 0.2, 0.6), 25), "B"),   # 点検：まるロボが画面いっぱい → レンズを広く
+    ("B04f", b_field, s("04-09"), C((1.3, -3.6, 1.15), (0.2, 0.05, 0.85), 29), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B05", b_field, s("05-01"), C((1.2, -7.5, 1.3), (-0.4, 1.0, 3.2), 24), "B"),
     ("B05b", b_field, PL.T_SNOW0 - 0.1, CA(PL.T_SNOW0, PL.T_SNOW1, (-1.5, -6.5, 1.4), (-1.6, -1.5, 0.5), 30, (-6.5, -9.0, 2.0), (-9.5, -3.2, 0.8), 30), "B"),
     ("B05c", b_field, s("05-07"), C((1.2, -7.5, 1.3), (-1.4, 1.0, 3.2), 24), "B"),
-    ("B05d", b_field, s("05-09"), C((0.2, -2.8, 0.7), (-0.95, 0.05, 0.25), 34), "B"),
+    ("B05d", b_field, s("05-09"), C((1.2, -3.8, 0.9), (-0.6, -0.5, 0.5), 32), "B"),   # カメラの点検（--camcheck）で置き直した
     # ---- 2章 B
-    ("B06", b_field, s("06-01"), C((-0.2, -3.4, 1.9), (-1.35, 0.55, 1.35), 32, (-0.15, -3.2, 1.85)), "B"),
-    ("B06b", b_field, s("06-03"), C((-0.9, -1.8, 1.8), (-1.35, 0.55, 1.35), 40), "B"),
+    ("B06", b_field, s("06-01"), C((-0.2, -3.4, 1.9), (-1.35, 0.55, 1.35), 25, (-0.15, -3.2, 1.85)), "B"),   # 点検：まるロボが画面いっぱい → レンズを広く
+    ("B06b", b_field, s("06-03"), C((-1.9, -2.3, 2.0), (-1.35, 0.55, 1.35), 45), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B06c", b_field, s("06-07"), C((-0.2, -3.6, 1.8), (-1.2, 0.5, 1.2), 30), "B"),
-    ("B06d", b_field, s("06-08"), C((-0.3, -2.2, 0.55), (-0.95, 0.05, 0.25), 34), "B"),
+    ("B06d", b_field, s("06-08"), C((1.2, -3.0, 0.8), (-0.7, 0.0, 0.4), 25), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B06e", b_field, s("06-09"), C((-0.8, -4.6, 1.05), (-0.8, 0.3, 0.75), 35), "B"),
     ("B07", b_field, s("07-01"), C((-3.2, -6.0, 1.6), (2.4, 4.0, 1.2), 26, (-3.0, -5.8, 1.6)), "B"),
     ("B07b", b_field, s("07-03") - 1.2, C((-2.0, -3.4, 0.9), (2.4, 4.0, 1.8), 26), "B"),
-    ("B07c", b_field, s("07-03a"), C((T2[0] - 3.2, T2[1] - 4.6, 1.6), (T2[0] - 0.9, T2[1] - 1.6, 0.7), 32), "B"),
-    ("B07d", b_field, s("07-04"), C((T2[0] - 2.6, T2[1] - 3.8, 1.2), (T2[0] - 0.4, T2[1] - 0.6, 0.6), 30), "B"),
-    ("B07e", b_field, s("07-06"), C((-1.6, -2.6, 0.75), (3.5, 6.5, 2.4), 22), "B"),
+    ("B07c", b_field, s("07-03a"), C((4.6, 0.6, 1.8), (1.6, 2.6, 0.7), 30), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B07d", b_field, s("07-04"), C((4.8, 0.4, 1.4), (2.6, 3.6, 0.8), 32), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B07e", b_field, s("07-06"), C((1.5, -3.6, 0.8), (1.0, 6.5, 2.4), 22), "B"),   # 点検：本を取りに走るまるロボがカメラの横 2 m を通った
     ("B07f", b_field, s("07-07"), CA(PL.T_BOOK0, PL.T_BOOK0 + 6.5, (-1.6, -4.6, 1.2), (-1.5, -0.3, 0.6), 30, (1.8, -4.2, 1.2), (0.6, -0.4, 0.4), 32), "B"),
-    ("B08", b_field, s("08-01"), C((1.9, -2.4, 0.9), (2.5, 4.0, 1.4), 30), "B"),
-    ("B08b", b_field, s("08-02") - 1.2, C((-1.4, -6.0, 1.4), (4.5, 7.0, 3.0), 22), "B"),
-    ("B08c", b_field, s("08-05"), C((T3[0] - 4.6, T3[1] - 5.4, 2.6), (T3[0] - 1.9, T3[1] - 1.9, 0.6), 30), "B"),
-    ("B08d", b_field, s("08-05a"), C((T3[0] - 3.4, T3[1] - 3.4, 1.6), (T3[0] - 2.35, T3[1] - 2.25, 0.8), 34), "B"),
-    ("B08e", b_field, s("08-06"), C((T3[0] - 4.6, T3[1] - 5.4, 2.6), (T3[0] - 1.9, T3[1] - 1.9, 0.6), 30), "B"),
-    ("B08f", b_field, s("08-07") - 0.1, C((1.9, -2.4, 0.9), (4.5, 7.0, 1.6), 30), "B"),
+    ("B08", b_field, s("08-01"), C((2.6, -3.2, 1.1), (0.8, -0.5, 0.5), 27), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08b", b_field, s("08-02") - 1.2, C((4.0, -6.0, 1.6), (5.0, 8.0, 3.0), 22), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08c", b_field, s("08-05"), C((7.4, 3.6, 2.8), (3.4, 7.2, 0.6), 30), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08d", b_field, s("08-05a"), C((4.9, 5.0, 1.7), (3.25, 6.35, 0.85), 34), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08e", b_field, s("08-06"), C((1.6, 9.8, 2.4), (3.3, 7.0, 0.6), 30), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08f", b_field, s("08-07") - 0.1, C((2.8, -3.4, 1.1), (1.5, 1.0, 0.8), 30), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B08g", b_field, s("08-08") - 1.2, C((-2.0, -7.5, 1.6), (5.5, 9.0, 4.0), 22), "B"),
-    ("B08h", b_field, s("08-10"), CA(s("08-10"), e("08-11") + 0.5, (T4[0] - 4.0, T4[1] - 9.0, 3.0), (T4[0], T4[1], 1.0), 26, (T4[0] + 16.0, T4[1] - 26.0, 14.0), (T4[0] + 10.0, T4[1] + 40.0, 0.0), 24), "B"),
+    ("B08h", b_field, s("08-10"), CA(s("08-10"), e("08-11") + 0.5, (T4[0] + 0.8, T4[1] - 9.8, 3.2), (T4[0], T4[1], 1.0), 26, (T4[0] + 16.0, T4[1] - 26.0, 14.0), (T4[0] + 10.0, T4[1] + 40.0, 0.0), 24), "B"),
     ("B08i", b_field, s("08-12"), C((T4[0] + 16.0, T4[1] - 26.0, 14.0), (T4[0] + 10.0, T4[1] + 40.0, 0.0), 24), "B"),
     ("B08j", b_field, s("08-13a"), C((-4.0, -16.0, 4.0), (5.0, 9.0, 3.5), 22), "B"),
-    ("B08k", b_field, s("08-14"), C((1.3, -1.9, 0.95), (0.55, -0.85, 0.2), 38), "B"),
+    ("B08k", b_field, s("08-14"), C((3.0, -2.6, 1.4), (1.35, -0.35, 0.2), 26), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09", b_field, s("09-01"), C((-3.0, -14.0, 2.5), (5.0, 9.0, 5.0), 22, (-2.8, -13.4, 2.5)), "B"),
-    ("B09b", b_field, s("09-03") - 1.2, C((-1.6, -3.4, 0.5), (8.0, 14.0, 9.0), 20), "B"),
+    ("B09b", b_field, s("09-03") - 1.2, C((-1.5, -4.5, 0.6), (16.5, 21.0, 9.0), 20), "B"),   # 試しの絵で置き直した
     ("B09c", b_field, s("09-04"), CA(s("09-04"), s("09-04") + 1.5, (T5[0] - 6.0, T5[1] - 9.0, 18.0), (T5[0], T5[1], 20.0), 24, (T5[0] - 2.6, T5[1] - 3.4, T5[2] + 1.6), (T5[0], T5[1], T5[2] + 0.2), 30), "B"),
-    ("B09d", b_field, s("09-06"), C((T5[0] - 4.0, T5[1] - 6.5, 1.6), (T5[0] - 0.6, T5[1] - 0.8, 2.6), 26), "B"),
+    ("B09d", b_field, s("09-06"), C((16.5, 15.2, 1.6), (14.2, 20.2, 2.0), 28), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09e", b_field, s("09-08"), C((-4.0, -16.0, 3.0), (6.0, 12.0, 8.0), 22), "B"),
-    ("B09f", b_field, s("09-10"), C((T5[0] - 5.2, T5[1] - 6.2, 1.7), (T5[0] - 2.6, T5[1] - 1.7, 0.9), 30), "B"),
-    ("B09g", b_field, s("09-11") - 0.2, C((0.05, -1.65, 0.35), (7.5, 14.0, 18.0), 18), "B"),
+    ("B09f", b_field, s("09-10"), C((8.6, 22.6, 1.8), (11.3, 19.4, 0.9), 30), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B09g", b_field, s("09-11") - 0.2, C((-0.6, -3.4, 0.45), (8.0, 14.0, 16.0), 18), "B"),   # カメラの点検（--camcheck）で置き直した
     # ---- 8 秒をこえないように足したカット（文の頭で切る）
     ("E01d2", b_phone, s("01-03a"), C((FA.x - 1.4, FA.y - 2.2, FA.z + 0.8), (FA.x + 1.0, FA.y, FA.z + 0.3), 30), "E"),
     ("E01g2", b_phone, s("01-06"), C((-0.7, -2.3, 1.0), (0.0, 0.0, 1.2), 35, (-0.62, -2.2, 1.02)), "E"),
@@ -653,25 +661,25 @@ CUTS = [
     ("E03a3", b_phone, s("03-03"), C((-0.55, -2.5, 1.35), (0.0, 0.0, 1.1), 36), "E"),
     ("B04c2", b_field, s("04-04"), C((-1.2, -2.6, 0.35), (6.0, 10.0, 4.5), 20), "B"),
     ("B04d2", b_field, s("04-05"), C((-2.6, -3.0, 1.6), (-1.0, 0.4, 1.0), 32), "B"),
-    ("B04e2", b_field, s("04-07"), C((-0.2, -1.7, 0.75), (-0.8, 0.0, 0.35), 34), "B"),
+    ("B04e2", b_field, s("04-07"), C((0.9, -3.6, 0.9), (-0.6, 0.0, 0.4), 28), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B04e3", b_field, s("04-08"), C((-2.2, -2.8, 1.1), (-0.7, 0.1, 0.6), 30), "B"),
     ("B05a2", b_field, s("05-02"), C((-2.6, -6.5, 0.9), (0.2, 1.0, 3.4), 24), "B"),
-    ("B05a3", b_field, s("05-03"), C((1.6, -3.2, 0.5), (-0.2, 0.5, 2.2), 26), "B"),
-    ("B05a4", b_field, s("05-04"), C((0.7, -2.4, 1.25), (-0.3, 0.05, 1.0), 36), "B"),
+    ("B05a3", b_field, s("05-03"), C((1.6, -3.6, 0.5), (0.0, 0.3, 1.4), 26), "B"),   # 試しの絵で置き直した
+    ("B05a4", b_field, s("05-04"), C((1.0, -3.4, 1.2), (0.2, 0.05, 0.9), 28), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B05b2", b_field, s("05-06"), C((-7.5, -6.8, 1.5), (-10.5, -3.0, 0.6), 30, (-7.8, -6.6, 1.5)), "B"),
     ("B05c2", b_field, s("05-08"), C((-6.2, -6.0, 0.6), (-2.0, 1.0, 3.0), 24), "B"),
-    ("B06a2", b_field, s("06-02"), C((-2.6, -2.4, 1.6), (-1.0, 0.5, 1.2), 32), "B"),
+    ("B06a2", b_field, s("06-02"), C((-2.6, -2.4, 1.6), (-1.0, 0.5, 1.2), 28), "B"),   # 点検：まるロボが画面いっぱい → レンズを広く
     ("B06b2", b_field, s("06-04"), C((-1.35, -2.4, 2.3), (-1.35, 0.55, 1.4), 32), "B"),
-    ("B06b3", b_field, s("06-05") - 0.6, C((-0.55, -1.5, 1.55), (-1.15, 0.55, 1.3), 40), "B"),
-    ("B07a2", b_field, s("07-02"), C((-0.4, -2.0, 0.8), (2.6, 4.2, 0.4), 30), "B"),
-    ("B07d2", b_field, s("07-05"), C((T2[0] + 2.4, T2[1] - 3.6, 1.3), (T2[0], T2[1] - 0.4, 0.9), 30), "B"),
-    ("B08b2", b_field, s("08-03"), C((T3[0] - 3.0, T3[1] - 4.2, 1.0), (T3[0] - 0.7, T3[1] - 0.8, 0.8), 30), "B"),
-    ("B08b3", b_field, s("08-04"), C((-0.5, -4.0, 1.2), (4.0, 7.0, 2.4), 24), "B"),
+    ("B06b3", b_field, s("06-05") - 0.6, C((-2.3, -1.9, 1.75), (-1.1, 0.55, 1.35), 45), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B07a2", b_field, s("07-02"), C((-1.6, -3.0, 1.0), (2.6, 4.2, 0.6), 26), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B07d2", b_field, s("07-05"), C((4.6, 1.6, 1.6), (2.6, 4.2, 1.4), 30), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B08b2", b_field, s("08-03"), C((10.5, 3.0, 1.6), (5.6, 8.0, 1.6), 26), "B"),   # 試しの絵で置き直した
+    ("B08b3", b_field, s("08-04"), C((3.8, -4.0, 1.4), (5.6, 8.6, 3.0), 24), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B08g2", b_field, s("08-09"), C((-5.0, -14.0, 3.4), (5.5, 10.0, 6.0), 22), "B"),
-    ("B08i2", b_field, s("08-13"), C((T4[0] - 6.0, T4[1] - 12.0, 5.0), (T4[0] + 4.0, T4[1] + 30.0, 0.0), 24), "B"),
-    ("B09a2", b_field, s("09-02"), C((2.2, -2.6, 0.9), (0.55, -0.35, 0.8), 34), "B"),
+    ("B08i2", b_field, s("08-13"), C((7.0, 1.0, 5.0), (20.0, 45.0, 0.0), 24), "B"),   # カメラの点検（--camcheck）で置き直した
+    ("B09a2", b_field, s("09-02"), C((2.6, -3.2, 1.0), (0.55, -0.35, 0.8), 28), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09c2", b_field, s("09-05"), C((T5[0] + 2.4, T5[1] - 2.8, T5[2] + 1.4), (T5[0] - 0.2, T5[1] - 0.2, T5[2] + 0.2), 30), "B"),
-    ("B09d2", b_field, s("09-07"), C((T5[0] - 6.5, T5[1] - 9.0, 2.0), (T5[0], T5[1], 6.0), 24), "B"),
+    ("B09d2", b_field, s("09-07"), C((17.8, 13.5, 2.2), (14.2, 21.0, 6.0), 24), "B"),   # カメラの点検（--camcheck）で置き直した
     ("B09d3", b_field, wp("09-07", "1年かかる"), C((T5[0] - 3.2, T5[1] - 5.0, 1.0), (T5[0] - 0.4, T5[1] - 0.9, 1.4), 28), "B"),
     ("B09e2", b_field, s("09-09"), C((2.4, -6.0, 1.4), (6.0, 10.0, 6.0), 24), "B"),
     ("B09f2", b_field, s("09-10a"), C((T5[0] - 1.0, T5[1] - 6.6, 1.0), (T5[0] - 2.4, T5[1] - 1.5, 0.6), 28), "B"),
@@ -691,7 +699,34 @@ CLIPS["B09b_pip"] = (b_phone, PL.T_NEXT1, PL.T_NEXT2 + 1.4, C((FA.x + 2.2, FA.y 
 NO_SOUND = ["E01c_pip", "B09b_pip"]
 
 
+def cam_report():
+    """--camcheck：カメラの点検（試しの絵：塔の中に入ってまっ黒・手前の塔で見えない・まるロボに近すぎる、を目で探して見落とさないため）"""
+    bad = 0
+    for nm, fn, tc, cm, par in CUTS:
+        if fn is not b_field or not hasattr(cm, "p"): continue
+        t0, t1 = CLIPS[nm][1], CLIPS[nm][2]
+        for loc, tgt, tt, lens_ in ((cm.p[0], cm.p[1], t0 + 0.5, cm.p[4]), (cm.p[2], cm.p[3], t1 - 0.8, cm.p[5])):
+            L_, G_ = Vector(loc), Vector(tgt)
+            for k, (tx, ty, th, tr) in enumerate(PL.TOWERS):
+                rr = (tr or 0.95) + 0.25
+                if k > 0 and PL.T_RISE[k + 1] > tt: continue
+                if math.hypot(G_.x - tx, G_.y - ty) < rr + 0.4: continue      # 見ている物そのもの
+                if math.hypot(L_.x - tx, L_.y - ty) < rr + 0.6 and L_.z < th + 0.5: print("CAM", nm, "塔%dの中・近い" % (k + 1)); bad += 1
+                for u in [i / 40 for i in range(4, 33)]:
+                    Q = L_ + (G_ - L_) * u
+                    if math.hypot(Q.x - tx, Q.y - ty) < rr and Q.z < th: print("CAM", nm, "塔%dにさえぎられる" % (k + 1)); bad += 1; break
+            m = Vector(PL.maru_at(tt)) + Vector((0, 0, 0.6))
+            dd = (L_ - m).length
+            if dd < 3.0: print("CAM", nm, "まるロボに近い %.1f m" % dd); bad += 1
+            # 試しの絵：3 m でもレンズが長いと体が画面いっぱい → まるロボの所で、画面の高さが 2.4 m 以上（アンテナまで 1.75 m が 7 割ほど）
+            v_ = (G_ - L_).normalized(); along = max(0.01, (m - L_).dot(v_)); off = (m - L_ - v_ * along).length
+            fh = 2 * along * (20.25 / 2) / lens_
+            if off < fh * 0.9 and fh < 2.4: print("CAM", nm, "まるロボが大きすぎる（画面の高さ %.1f m）" % fh); bad += 1
+    print("CAMBAD", bad)
+
+
 if __name__ == "__main__" or True:
+    if CLIPNAME == "--camcheck": cam_report(); sys.exit(0)
     if CLIPNAME == "--list":
         print(json.dumps({k: [round(v[1], 3), round(v[2], 3), round(([c[2] for c in CUTS if c[0] == k] or [v[1]])[0], 3), v[4]] for k, v in CLIPS.items()}))
     else:
