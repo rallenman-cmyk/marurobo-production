@@ -27,9 +27,19 @@ class Baker:
             ad = idb.animation_data or idb.animation_data_create()
             if ad.action is None: ad.action = bpy.data.actions.new(nm + " action")
             fc = ad.action.fcurves.find(path, index=index) or ad.action.fcurves.new(path, index=index)
-            kv.sort(); fc.keyframe_points.add(len(kv))
+            kv.sort(); ip = 1 if interp == "LINEAR" else 0
+            if len(fc.keyframe_points):
+                # 場面の側が先に同じ所へキーを打っていた（20本目 N 章：まるロボを隠すキーと、荷物の見え隠れ）。
+                # そのまま足すと数が合わずに止まった（本番の PC で 9 カット）→ 先のキーと合わせて書き直す。
+                # 見え隠れは、どちらかが隠せば隠れる。ほかは焼いた値。焼いた範囲の外の先のキーは残す
+                hide = path in ("hide_render", "hide_viewport")
+                if hide: kv = [(f, max(v, round(fc.evaluate(f)))) for f, v in kv]; ip = 0
+                f0, f1 = kv[0][0], kv[-1][0]
+                kv = sorted(kv + [(kp.co[0], kp.co[1]) for kp in fc.keyframe_points if not (f0 <= kp.co[0] <= f1)])
+                fc.keyframe_points.clear()
+            fc.keyframe_points.add(len(kv))
             fc.keyframe_points.foreach_set("co", np.array(kv, np.float32).ravel())
-            fc.keyframe_points.foreach_set("interpolation", np.full(len(kv), 1 if interp == "LINEAR" else 0, np.int32))
+            fc.keyframe_points.foreach_set("interpolation", np.full(len(kv), ip, np.int32))
             fc.update()
 
 
