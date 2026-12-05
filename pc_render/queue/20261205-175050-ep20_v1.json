@@ -1,0 +1,17 @@
+{
+ "id": "20261205-175050-ep20_v1",
+ "name": "ep20_v1",
+ "kit_branch": "pc-kit/20261205-175050-ep20_v1",
+ "zip": "marurobo_ep20.zip",
+ "ps1": "run_pc_render_ep20.ps1",
+ "only": "A01,A01b,A01c,A01d,A02,A02b,A02b2,A02c,A02d,N01,N01b,N01c,N01d,N01e,N01f,N01g,N02,N02b",
+ "kind": "fix",
+ "order": 20,
+ "frames": 2715,
+ "fresh": true,
+ "out": "render_ep20_v1",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1620\u6614\u306e\u90e8\u54c1\u3067\u30b9\u30de\u30db",
+ "created": "2026-12-05T17:50:50Z"
+}

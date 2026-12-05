@@ -31,6 +31,7 @@ def _dump_real(M):
     import json, os, bpy
     out = os.environ.get("MARU_DUMP_DIR")
     if not out: return
+    os.makedirs(out, exist_ok=True)   # 点検の道具（--track）は出力のフォルダを作らないので、ここで作る
     tw = M.torso.matrix_world.copy(); bpy.context.view_layer.update(); tw = M.torso.matrix_world.copy(); ti = tw.inverted()
     rows = []
     for o in [M.torso] + list(M.torso.children_recursive) + list(M.h.parent.children_recursive):
