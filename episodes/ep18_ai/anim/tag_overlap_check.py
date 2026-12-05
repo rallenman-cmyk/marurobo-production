@@ -42,7 +42,8 @@ def where(name, t):
 
 
 SKIP = ("ring", "vline", "tint", "dbl", "title")
-ALL = [ev for ev in OV.ev_list() if ev[2] not in SKIP]
+ALL_EV = OV.ev_list()
+ALL = [ev for ev in ALL_EV if ev[2] not in SKIP]
 OV.D.FDIR[0] = FONTS
 
 
@@ -56,13 +57,16 @@ t = max(T_A, min(ev[0] for ev in ALL))
 t_end = min(T_B, max(ev[1] for ev in ALL))
 while t < t_end:
     on = [ev for ev in ALL if ev[0] + 0.3 <= t < ev[1] - 0.2]
-    if len(on) >= 2:
+    if len(on) >= 1:
         masks = []
         for ev in on:
-            OV.EVENTS = [ev]
+            OV.EVENTS = [ev]; OV.MODE[0] = "events"            # 18本目：研究の速さの札は出来事の一覧の外で描くので、札 1 つずつの絵に毎回入っていた → 分けて描く
             im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
             OV.draw(t, im, where)
             masks.append(np.asarray(im.getchannel("A")) > 100)
+        OV.EVENTS = ALL_EV; OV.MODE[0] = "speed"
+        im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0)); OV.draw(t, im, where); masks.append(np.asarray(im.getchannel("A")) > 100)
+        on = on + [(t, t, "speed", {"text": "研究の速さの札"})]; OV.MODE[0] = "all"
         for i in range(len(on)):
             for j in range(i + 1, len(on)):
                 ov = masks[i] & masks[j]; n = int(ov.sum())
