@@ -314,7 +314,7 @@ def after_dark(M):
         key(par, "scale", PL.T_OUT0 + (PL.T_OUT1 - PL.T_OUT0) * u, (M.s * k,) * 3, "LINEAR")
         key(par, "delta_location", PL.T_OUT0 + (PL.T_OUT1 - PL.T_OUT0) * u, tuple(d), "LINEAR")
     for o in [par] + list(par.children_recursive):
-        if o.type in ("MESH", "CURVE"):
+        if o.type in ("MESH", "CURVE") and not o.get("keep_hidden"):   # 本番：本物の体の荷台のふち（keep_hidden）は、ここでも見せない（T_OUT0 で見せるキーを直接打っていた）
             vis(o, None, None); hide_key(o, PL.T_DIVE1 + 0.02, True); hide_key(o, PL.T_OUT0, False)
     ev(PL.T_DIVE0, "shimmer", 0.35, "maru_c"); ev(PL.T_OUT0, "shimmer", 0.35, "")
 
