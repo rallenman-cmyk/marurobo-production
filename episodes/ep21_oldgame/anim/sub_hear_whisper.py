@@ -45,6 +45,9 @@ def _numval(m):
 def kana(s):
     """ひらがなにする。数（「1万5千」「15000」）は、どちらで書いても同じ読みになるよう先に読みへ（Whisper は数を数字で書く）"""
     s = s.replace("\\N", "")
+    for d_, k_ in (("1", "ひと"), ("2", "ふた"), ("3", "みっ"), ("4", "よっ"), ("5", "いつ"), ("6", "むっ"), ("7", "なな"), ("8", "やっ"), ("9", "ここの")):
+        s = re.sub(r"(?<![0-9])" + d_ + r"つ", k_ + "つ", s)   # 「1つ」「1つぶ」「8つ」は ひとつ・ひとつぶ・やっつ（Whisper は「一粒」「8つ」と書く）
+    s = s.replace("一粒", "ひとつぶ").replace("一つ", "ひとつ")
     s = re.sub(r"[0-9][0-9,]*(?:[万億千百][0-9]*)*", _numval, s)
     return "".join(kata2hira(x["hira"]) for x in _K.convert(s))
 norm = lambda s: re.sub(r"っ$", "", re.sub(r"[^ぁ-ゖ0-9]", "", kata2hira(s)).translate(str.maketrans("はをへ", "わおえ")))
