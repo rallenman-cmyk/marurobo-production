@@ -49,7 +49,7 @@ def ev_list():
     add(PL.T_RING0, e("05-04") + 0.4, "cycle", dict(t_laps=PL.T_RING_LAPS))
     add(s("05-01") + 0.1, e("05-01") + 0.3, "pipmov", dict(clip="E01c_pip", src0=PL.T_BUILD + 0.2, pos=(1080, 200), w=300))
     add(PL.T_RING2, PL.T_RING_OFF, "cycle", dict(t_laps=[PL.T_RING2 + 0.3 + 0.35 * k for k in range(12)], glow=True))
-    add(wp("05-08", "速さそのもの") - 0.1, e("05-08") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(380, 470), size=52, bg=YEL))   # 試しの画面：輪の図に重なった → 下へ
+    add(wp("05-08", "速さそのもの") - 0.1, e("05-08") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(900, 250), size=52, bg=YEL))   # 試しの画面：輪の図に重なった → 下へ。確認役（v1e）：下ではまるロボの頭にかかった → 輪の右
     # ---- 2章
     for a_, b_, tx in ((s("06-01"), s("07-01") - 0.05, "2025年"), (s("07-01"), s("08-01") - 0.05, "2026年のはじめ"), (s("08-01"), s("08-07") - 0.05, "2027年1月"),
                        (s("08-07"), s("09-01") - 0.05, "2027年3月"), (s("09-01"), B_END, "2027年6月")):
@@ -72,6 +72,7 @@ def ev_list():
     add(s("09-04") + 0.1, e("09-04") + 0.3, "pipmov", dict(clip="B09b_pip", src0=PL.T_NEXT1, pos=(1080, 200), w=300))
     add(wp("09-07", "3月の4倍") - 0.1, wp("09-07", "1年かかる") - 0.1, "eq", dict(a="×4", b="× 2.5", c="×10", ts=[wp("09-07", "3月の4倍") - 0.1, wp("09-07", "2倍以上") - 0.1, wp("09-07", "2倍以上") + 0.5], pos=(640, 160)))
     add(wp("09-07", "1年かかる") - 0.1, e("09-07") + 0.4, "cal", dict(n0=12, n1=1, unit="か月", t_sh=wp("09-07", "1か月"), pos=(640, 260), plus=True))
+    add(s("09-08") + 0.1, e("09-08") + 0.4, "paper2", {})   # 確認役（v1e）：表の「2D の紙の絵（筋書き）」がなかった → 冒頭と同じ紙（付せん・はんこつき）
     add(wp("09-09", "研究者が") - 0.1, e("09-09") + 0.4, "tag", dict(text="「寝て、起きると、1週間分の研究が進んでいる」", pos=(640, 150), size=44, bg=WHITE))   # 組み立ての点検：40 は決まりの 44 より小さかった
     add(wp("09-09", "研究者が") - 0.1, e("09-09") + 0.4, "window", dict(t_morning=wp("09-09", "朝起きると"), pos=(640, 360)))
     add(s("09-01") + 0.6, e("09-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
@@ -296,18 +297,26 @@ def cycle_sprite(t, laps, glow=False):
 
 
 def cal_sprite(t, p):
-    """カレンダーがちぢむ：n0 マス → n1 マス（言う瞬間に）"""
+    """カレンダーがちぢむ：n0 マス → n1 マス（言う瞬間に）
+    確認役（v1e）：ちぢむ前が見えず「2日」だけに見えた・表の「3日 → 2日」がなかった → 消えたマスはうすい枠で残し、下に「3日 → 2日」"""
     n0, n1 = p["n0"], p["n1"]
-    k = n1 if t >= p["t_sh"] else n0
+    shr = t >= p["t_sh"]
+    k = n1 if shr else n0
     cell = 44 if n0 <= 3 else 30
-    W_ = max(260, 40 + n0 * (cell + 8)); H_ = 170; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    lab = ("%d%s" % (k, p["unit"])) + ("ちょっと" if (shr and p.get("plus")) else "")
+    if shr: lab = "%d%s → " % (n0, p["unit"]) + lab
+    f = D.font(44)
+    W_ = int(max(260, 40 + n0 * (cell + 8), f.getlength(lab) + 50)); H_ = 170
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=20, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
-    for j in range(k):
-        x = 22 + j * (cell + 8); d.rounded_rectangle((x, 30, x + cell, 30 + cell), radius=8, fill=(33, 168, 160, 255))
-    if t >= p["t_sh"] and p.get("plus"):
-        x = 22 + k * (cell + 8); d.rounded_rectangle((x, 30, x + cell * 0.3, 30 + cell), radius=5, fill=(33, 168, 160, 255))
-    lab = ("%d%s" % (k, p["unit"])) + ("ちょっと" if (t >= p["t_sh"] and p.get("plus")) else "")
-    f = D.font(44); D.ctext(d, (W_ / 2, 30 + cell + 46), lab, f, NAVY)
+    x0 = (W_ - (n0 * (cell + 8) - 8)) / 2
+    for j in range(n0):
+        x = x0 + j * (cell + 8)
+        if j < k: d.rounded_rectangle((x, 30, x + cell, 30 + cell), radius=8, fill=(33, 168, 160, 255))
+        else: d.rounded_rectangle((x, 30, x + cell, 30 + cell), radius=8, outline=(170, 200, 200, 255), width=3)
+    if shr and p.get("plus"):
+        x = x0 + k * (cell + 8); d.rounded_rectangle((x, 30, x + cell * 0.3, 30 + cell), radius=5, fill=(33, 168, 160, 255))
+    D.ctext(d, (W_ / 2, 30 + cell + 46), lab, f, NAVY)
     return im
 
 
@@ -404,12 +413,16 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if mc_ is not None and mh_ is not None:
                 mr_ = 0.75 * ((mc_[0] - mh_[0]) ** 2 + (mc_[1] - mh_[1]) ** 2) ** 0.5; placed.append((mc_[0] - mr_, mc_[1] - mr_, mc_[0] + mr_, mc_[1] + mr_))
             for k_, ob_, t_ in sorted(SPD_TAGS, key=lambda x: -x[0]):
+                hide_ = k_ == 3 and t < t_ - 0.05                              # 08-02「札は……」：表どおり、3 本目は建ったら「×」だけ出し、数字は 08-03 で（確認役：札が出ていなかった）
+                if hide_: t_ = PL.T_RISE[3] + PL.RISE_D + 0.3
                 if t < t_ - 0.05: continue
                 q = where(ob_, t)
                 if q is None or not (40 <= q[0] <= 1240 and 40 <= q[1] <= SUB_TOP - 30): continue
-                sp = D.pill("×", 52, fg=WHITE, bg=ORANGE)[0] if (k_ == 1 and t < PL.T_TAG_1 - 0.05) else speed_tag(k_, 0.0)
-                for dx_ in (70, -70):
-                    cx, cy = q[0] + dx_, q[1] - 10
+                sp = D.pill("×", 52, fg=WHITE, bg=ORANGE)[0] if ((k_ == 1 and t < PL.T_TAG_1 - 0.05) or hide_) else speed_tag(k_, 0.0)
+                # 点検（v1e・確認役）：右と左の 2 つだけだと、まるロボが近いと札が消えた（08-08 の「×4」）・画面の端で切れた（07-07・08-05）
+                #   → よける先を増やし、どれも画面の中に収める
+                for dx_, dy_ in ((70, -10), (-70, -10), (150, -10), (70, -90), (-150, -10), (0, -110)):
+                    cx = min(max(q[0] + dx_, sp.width / 2 + 12), 1268 - sp.width / 2); cy = min(max(q[1] + dy_, sp.height / 2 + 100), SUB_TOP - sp.height / 2 - 6)
                     r_ = (cx - sp.width / 2 - 6, cy - sp.height / 2 - 6, cx + sp.width / 2 + 6, cy + sp.height / 2 + 6)
                     if not any(not (r_[2] < o[0] or o[2] < r_[0] or r_[3] < o[1] or o[3] < r_[1]) for o in placed): break
                 else: continue
@@ -472,6 +485,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             if s("02-05") <= t < s("03-01"): sc = 1.0 + 0.35 * min(1.0, (t - s("02-05")) / 1.2)
             _paste(base, paper_sprite(t), 380, 300, k * sc, a)
             if t >= PL.T_MONTHS[0] - 0.05: _paste(base, months_sprite(t), 820, 330, 1.0, a)
+        elif kind == "paper2":
+            _paste(base, paper_sprite(e("03-03") + 0.3), 330, 330, k * 0.8, a)
         elif kind == "image_note":
             big = t < e("04-05") + 0.3
             spr, off = tag_sprite("高さはイメージです", 52 if big else 40, WHITE)
