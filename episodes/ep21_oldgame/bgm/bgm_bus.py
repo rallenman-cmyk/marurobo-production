@@ -8,7 +8,7 @@ _sp = importlib.util.spec_from_file_location("bgm_bus_ep03", os.path.join(HERE, 
 B3 = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(B3)
 
 PLAN = [("R", "S01"), ("G", "S04")]
-OFFSET = {}   # 曲の前奏の長さは、作った曲を測って決める
+OFFSET = {("R", "S01"): 11.0, ("G", "S04"): 9.0}   # 下書きの点検（曲を 0.25 秒ごとに測った）：R は 0〜11 秒、G は 0〜9 秒が音の少ない前奏 → 飛ばす
 SECTION_DB = {}   # 場面ごとの曲の下げ（dB）。この場面から次の場面までの大きさ
 RMS = 0.0054   # 19本目と同じ大きさ（19本目 v4 のコメント「bgm もう少し音量下げて」→ 0.0076 から −3 dB（曲ごとでなく全体を下げ、章の間の大きさはそろえたまま）
 _RMS_OLD = 0.0076   # 7本目と同じ（声 -24 dB に合わせた大きさ）   # 7本目 v6：声を 4 dB 下げたので、曲も 4 dB 下げて差をそのままに（v5 まで 0.012）   # SKILL：新しい回は最初から 0.012（声より約 23 dB 下）
@@ -19,6 +19,9 @@ def _looped(path, sr):
     """曲を 1 本の長い流れにする：頭はそのまま、5 秒〜(終わり-8 秒) を 2 秒重ねながら 6 回くり返す（16本目：S は S12〜S29 と長く、4 回では 7 秒足りなかった）"""
     x = _load0(path, sr)
     a, e, k = int(5 * sr), len(x) - int(8 * sr), int(2 * sr)
+    LOOP = {"bgm_r": (11, 163), "bgm_g": (9, 148)}   # 21本目：くり返す所（測った：R は 164 秒から、G は 149 秒から終わりへ小さくなる）
+    for k_, (a_, e_) in LOOP.items():
+        if os.path.basename(path).startswith(k_): a, e = int(a_ * sr), int(e_ * sr)
     if False:   # 20本目の曲 D だけの決まり（この回は使わない）   # 6章 v7 の点検（通しを聞かせた・BGM だけを測った）：曲 D は 0〜20 秒が静かな前奏・166 秒から終わりへ小さくなる。
         a, e = int(20 * sr), int(165 * sr)            #   5 秒から〜終わり 8 秒前をくり返すと、753〜770 秒で 10 dB 静かになった。曲 D が初めてくり返すのは 6章（それより前の章の音は変わらない）
     body = x[a:e]; out = x[:e].copy()
