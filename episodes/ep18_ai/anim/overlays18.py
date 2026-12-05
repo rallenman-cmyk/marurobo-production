@@ -1,0 +1,496 @@
+# 18本目（AI が人間より賢くなったら）：3D の上に重ねる 2D（札・題・小さな説明の絵・小窓・研究の速さの札）。21本目の overlays21.py の作りを写した
+#   20本目の overlays20.py の作りを写した。一覧 EVENTS：(始め, 終わり, 種類, 中身)。時刻は声の時刻（言葉に合わせる所は wp。plan18.py と同じ時刻）
+#   決まり：札の答えは、その言葉を言う瞬間に出す。字幕の帯（y 560 より下）に置かない。下の字幕と同じことを上に書かない（単語・数字・ラベルだけ）
+#   字の大きさ：数字は 56 以上、ほかは 44〜48（1280×720）。3D の中に字を書かないので、字は全部ここ
+#   色（最後まで同じ）：つぶ・データの札は青緑の地に白い字／数は黄色の地／ふつうの名前は白い地に紺の字
+import os, sys, math
+from PIL import Image, ImageDraw
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "ep04_robot", "look"))
+import design as D
+import timing as T
+import plan18 as PL
+s, e, w, wp = T.s, T.e, T.w, T.wp
+YEL = (255, 201, 40); NAVY = D.NAVY; WHITE = (255, 255, 255); TEAL = (33, 168, 160); LGREY = (214, 219, 226); ORANGE = D.ORANGE
+SUB_TOP = 560
+TEX18 = os.environ.get("TEX18") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex18")
+_cache = {}
+EVENTS = None
+
+
+def sepia(im): return im
+
+# ---------------------------------------------------------------- 一覧
+YR = dict(pos=(150, 70), size=48, bg=ORANGE, fg=WHITE)          # 左上の年の札（橙）
+SPD_TAGS = [(1, "dai_base", PL.T_TAG_X), (2, "t2_base", PL.T_TAG[2]), (3, "t3_base", PL.T_TAG[3]), (4, "t4_base", PL.T_TAG[4]), (5, "t5_base", PL.T_TAG[5])]
+SPD_VAL = {1: "×1", 2: "×1.5", 3: "×3", 4: "×4", 5: "×10"}
+B_END = e("09-11") + 2.5
+
+
+def ev_list():
+    E = []
+    add = lambda *a: E.append(a)
+    # ---- 冒頭 S01：スマホ
+    add(PL.T_Q, s("01-02") + 0.2, "chat", {})
+    add(PL.T_ICONS[0] - 0.05, s("01-03") + 0.1, "icons3", {})
+    add(PL.T_RESEARCH[0] - 0.05, e("01-03a") + 0.3, "research2", {})
+    add(PL.T_CARD_BACK, e("01-08") + 0.3, "card", {})
+    add(PL.T_TITLE0, PL.T_TITLE1, "title", {})
+    add(PL.T_PAPER, e("03-03") + 0.4, "paper", {})
+    add(PL.T_RULE, e("03-03") + 0.4, "tag", dict(text="ある研究者たちが書いた筋書き（2025年）", pos=(640, 80), size=46, bg=ORANGE, fg=WHITE))
+    add(s("03-04") + 0.6, e("03-04") + 0.4, "bubble", dict(obj="maru_top", icon="!"))
+    # ---- 1章：原っぱ
+    add(PL.T_DAI_GLOW - 0.05, e("04-05") + 0.3, "tag", dict(text="2025年", obj="dai_top", dy=-70, size=48, bg=ORANGE, fg=WHITE))
+    add(s("04-05") + 0.1, B_END, "image_note", {})
+    add(wp("04-08", "人だけで") - 0.1, e("04-08") + 0.4, "pic", dict(kind="human1", pos=(1040, 260)))
+    add(s("04-09") + 0.3, e("04-09") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(PL.T_RING0, e("05-04") + 0.4, "cycle", dict(t_laps=PL.T_RING_LAPS))
+    add(s("05-01") + 0.1, e("05-01") + 0.3, "pipmov", dict(clip="E01c_pip", src0=PL.T_BUILD + 0.2, pos=(1080, 200), w=300))
+    add(PL.T_RING2, PL.T_RING_OFF, "cycle", dict(t_laps=[PL.T_RING2 + 0.3 + 0.35 * k for k in range(12)], glow=True))
+    add(wp("05-08", "速さそのもの") - 0.1, e("05-08") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(640, 330), size=52, bg=YEL))
+    # ---- 2章
+    for a_, b_, tx in ((s("06-01"), s("07-01") - 0.05, "2025年"), (s("07-01"), s("08-01") - 0.05, "2026年のはじめ"), (s("08-01"), s("08-07") - 0.05, "2027年1月"),
+                       (s("08-07"), s("09-01") - 0.05, "2027年3月"), (s("09-01"), B_END, "2027年6月")):
+        add(a_, b_, "tag", dict(text=tx, **YR))
+    add(wp("06-04", "ネットで") - 0.1, e("06-04") + 0.4, "pic", dict(kind="order", pos=(1030, 250)))
+    add(PL.T_DROP + 0.15, e("06-05") + 0.6, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("06-07", "おつかい") - 0.1, e("06-07") + 0.4, "pic", dict(kind="memo", pos=(1030, 250), t_swap=wp("06-07", "まちがえる")))
+    add(s("06-02") + 0.3, e("06-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("07-02") + 0.3, e("07-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("07-05", "3日") - 0.1, e("07-05") + 0.4, "cal", dict(n0=3, n1=2, unit="日", t_sh=wp("07-05", "2日"), pos=(1000, 240)))
+    add(wp("08-04", "1.5倍") - 0.1, e("08-04") + 0.4, "eq", dict(a="×1.5", b="× 2", c="×3", ts=[wp("08-04", "1.5倍") - 0.1, wp("08-04", "2倍") - 0.1, wp("08-04", "2倍") + 0.4], pos=(640, 90)))
+    add(wp("08-04", "3日") - 0.1, e("08-04") + 0.4, "cal", dict(n0=3, n1=1, unit="日", t_sh=wp("08-04", "1日"), pos=(1000, 300)))
+    add(PL.T_CHEF - 0.1, e("08-06") + 0.4, "pic", dict(kind="chef", obj="p3", dy=-150))
+    add(s("08-09") + 0.1, e("08-09") + 0.4, "timeline", {})
+    add(wp("08-11", "20万体") - 0.1, e("08-11") + 0.6, "tag", dict(text="20万体", pos=(640, 110), size=72, bg=ORANGE, fg=WHITE))
+    add(s("08-12") + 0.1, e("08-12") + 0.4, "pic", dict(kind="copies", pos=(640, 300)))
+    add(wp("08-13", "名人") - 0.1, e("08-13") + 0.4, "pic", dict(kind="meijin", pos=(640, 300), t_split=wp("08-13", "分身")))
+    add(s("08-10") + 0.4, e("08-10") + 0.4, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("09-02") + 0.3, e("09-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(s("09-04") + 0.1, e("09-04") + 0.3, "pipmov", dict(clip="B09b_pip", src0=PL.T_NEXT1, pos=(1080, 200), w=300))
+    add(wp("09-07", "3月の4倍") - 0.1, wp("09-07", "1年かかる") - 0.1, "eq", dict(a="×4", b="× 2.5", c="×10", ts=[wp("09-07", "3月の4倍") - 0.1, wp("09-07", "2倍以上") - 0.1, wp("09-07", "2倍以上") + 0.5], pos=(640, 90)))
+    add(wp("09-07", "1年かかる") - 0.1, e("09-07") + 0.4, "cal", dict(n0=12, n1=1, unit="か月", t_sh=wp("09-07", "1か月"), pos=(640, 260), plus=True))
+    add(wp("09-09", "研究者が") - 0.1, e("09-09") + 0.4, "tag", dict(text="「寝て、起きると、1週間分の研究が進んでいる」", pos=(640, 80), size=40, bg=WHITE))
+    add(wp("09-09", "研究者が") - 0.1, e("09-09") + 0.4, "window", dict(t_morning=wp("09-09", "朝起きると"), pos=(640, 300)))
+    add(s("09-01") + 0.6, e("09-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
+    return E
+
+
+def sfx_list():
+    """札・図に合わせて鳴らす音：(時刻, 種類, 大きさ)。3D の物が鳴らす音（ドン・カチ・ぽろっ）は scenes18.py の記録から"""
+    L = []
+    for t_ in PL.T_ICONS: L.append((t_, "pop", 0.2))
+    for t_ in PL.T_RESEARCH: L.append((t_, "pop", 0.2))
+    L.append((PL.T_CARD_BACK, "float", 0.2)); L.append((PL.T_CARD_FLIP, "dosun", 0.35)); L.append((PL.T_YEAR27, "pop", 0.2))
+    L.append((PL.T_TITLE0, "jaan", 0.22)); L.append((PL.T_STICKY, "paper", 0.25))
+    for t_ in PL.T_MONTHS[::3]: L.append((t_, "paper", 0.12))
+    L.append((PL.T_STAMP, "thud", 0.3)); L.append((PL.T_RULE, "pop", 0.18))
+    for k_, o_, t_ in SPD_TAGS: L.append((t_, "pop", 0.2))
+    L.append((PL.T_TAG_1, "pi", 0.2))
+    for t_ in PL.T_RING_LAPS: L.append((t_, "pop", 0.15))
+    L.append((wp("05-08", "速さそのもの") - 0.1, "shimmer", 0.2))
+    L.append((wp("07-05", "2日"), "pi", 0.18)); L.append((wp("08-04", "1日"), "pi", 0.18)); L.append((wp("09-07", "1か月"), "pi", 0.18))
+    L.append((wp("08-11", "20万体") - 0.1, "pop", 0.22))
+    for t_ in PL.T_GLOW4: L.append((t_, "pi", 0.15))
+    L.append((wp("09-09", "朝起きると"), "paper", 0.2))
+    return L
+
+
+# ---------------------------------------------------------------- 絵の部品
+def bubble_sprite(kind):
+    key = ("bub", kind)
+    if key not in _cache:
+        def dr(d, cx, cy, ss, img):
+            f = D.font(80 * ss); D.ctext(d, (cx, cy), kind, f, NAVY if kind != "!" else D.ORANGE)
+        _cache[key] = D.bubble(120, 110, (0, 0), draw=dr, notail=True)
+    return _cache[key]
+
+
+def title_sprite():
+    key = ("title",)
+    if key not in _cache:
+        def dr(d, W_, H_, ss, img):
+            f = D.font(64 * ss)
+            a_, b_, c_ = "もしも、AIが", "人間より賢く", "なったら？"
+            wa, wb, wc = (d.textlength(x, font=f) for x in (a_, b_, c_)); x0 = W_ / 2 - (wa + wb + wc) / 2
+            D.ctext(d, (x0 + wa / 2, H_ / 2), a_, f, NAVY); D.ctext(d, (x0 + wa + wb / 2, H_ / 2), b_, f, (214, 150, 0)); D.ctext(d, (x0 + wa + wb + wc / 2, H_ / 2), c_, f, NAVY)
+        _cache[key] = D.card(1000, 170, draw=dr)[0]
+    return _cache[key]
+
+
+def _box(sz, fill=(255, 255, 255, 245)):
+    S2 = sz * 2; im = Image.new("RGBA", (S2, S2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((8, 8, S2 - 8, S2 - 8), radius=36, fill=fill, outline=NAVY + (255,), width=6)
+    return im, d, S2
+
+
+def icon_sprite(kind, sz=150):
+    """字のない小さな絵：text（文章の行）・paint（筆と絵）・code（</> の記号）・program（プログラムの画面）・tube（試験管）"""
+    key = ("icon", kind, sz)
+    if key in _cache: return _cache[key]
+    im, d, S2 = _box(sz)
+    if kind == "text":
+        for k in range(5): d.rounded_rectangle((60, 70 + k * 36, S2 - 60 - (60 if k == 4 else 0), 84 + k * 36), radius=7, fill=NAVY)
+    elif kind == "paint":
+        d.ellipse((50, 60, 200, 210), fill=(150, 205, 240)); d.ellipse((90, 100, 130, 140), fill=(255, 201, 40)); d.ellipse((140, 140, 180, 180), fill=(226, 76, 66))
+        d.line((170, 240, 250, 90), fill=(140, 100, 60), width=16); d.polygon([(250, 90), (238, 70), (264, 66)], fill=NAVY)
+    elif kind == "code":
+        f = D.font(110); D.ctext(d, (S2 / 2, S2 / 2), "</>", f, (33, 168, 160))
+    elif kind == "program":
+        d.rounded_rectangle((40, 50, S2 - 40, S2 - 60), radius=14, fill=(30, 40, 70))
+        for k, w_ in enumerate((140, 90, 170, 110, 60)): d.rounded_rectangle((64 + (20 if k in (1, 2) else 0), 76 + k * 30, 64 + w_, 88 + k * 30), radius=5, fill=(120, 230, 200) if k % 2 else (150, 200, 255))
+    elif kind == "tube":
+        d.rounded_rectangle((120, 50, 180, 240), radius=28, fill=(235, 240, 248), outline=NAVY, width=6); d.rounded_rectangle((126, 150, 174, 234), radius=22, fill=(52, 178, 102))
+        d.rectangle((108, 44, 192, 60), fill=NAVY)
+        for k, (x, y) in enumerate(((150, 120), (140, 100), (160, 80))): d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(52, 178, 102))
+    elif kind == "robot":
+        d.ellipse((60, 60, S2 - 60, S2 - 60), fill=(111, 155, 214)); d.rounded_rectangle((105, 130, S2 - 105, 150), radius=8, fill=(255, 255, 255))
+    im = im.resize((sz, sz), Image.LANCZOS); _cache[key] = im
+    return im
+
+
+def _robot_small(d, cx, cy, r, a=255):
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(111, 155, 214, a), outline=NAVY + (a,), width=3)
+    d.rounded_rectangle((cx - r * 0.5, cy - r * 0.15, cx + r * 0.5, cy + r * 0.05), radius=3, fill=(255, 255, 255, a))
+
+
+def _person(d, cx, cy, h, col=(143, 149, 158), a=255, band=False):
+    r = h * 0.16
+    d.ellipse((cx - r, cy - h / 2, cx + r, cy - h / 2 + 2 * r), fill=col + (a,))
+    d.rounded_rectangle((cx - h * 0.2, cy - h / 2 + 2.1 * r, cx + h * 0.2, cy + h / 2), radius=int(h * 0.12), fill=col + (a,))
+    if band: d.rectangle((cx - r, cy - h / 2 + r * 0.55, cx + r, cy - h / 2 + r * 0.95), fill=(226, 76, 66, a))
+
+
+def pic_sprite(kind, t, p):
+    """1 枚の小さな説明の絵（2D・字は最小限）"""
+    W_, H_ = 420, 300
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=28, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+    if kind == "human1":
+        _person(d, 130, 160, 170); d.rounded_rectangle((200, 170, 330, 200), radius=6, fill=(140, 106, 78)); d.rectangle((215, 140, 315, 170), fill=(47, 95, 168))
+        sp, _o = tag_sprite("1倍", 44, ORANGE, WHITE); im.alpha_composite(sp, (W_ - sp.width - 24, 22))
+    elif kind == "order":
+        d.rounded_rectangle((40, 30, 170, 270), radius=18, fill=(30, 34, 42)); d.rectangle((52, 52, 158, 248), fill=(220, 236, 250))
+        d.rounded_rectangle((66, 190, 144, 226), radius=14, fill=ORANGE); d.rounded_rectangle((74, 70, 144, 84), radius=5, fill=NAVY); d.rounded_rectangle((74, 96, 124, 108), radius=5, fill=NAVY)
+        d.polygon([(220, 150), (242, 150), (262, 140), (282, 150)], fill=NAVY)
+        d.line((190, 150, 225, 150), fill=NAVY, width=8); d.polygon([(235, 150), (222, 138), (222, 162)], fill=NAVY)
+        d.rounded_rectangle((250, 120, 370, 260), radius=14, fill=(214, 176, 120), outline=NAVY, width=4); d.arc((280, 92, 340, 150), 180, 360, fill=NAVY, width=6)
+    elif kind == "memo":
+        d.rounded_rectangle((30, 40, 180, 260), radius=10, fill=(255, 250, 220), outline=NAVY, width=4)
+        d.ellipse((70, 110, 140, 180), fill=(226, 76, 66)); d.line((105, 112, 112, 92), fill=(90, 70, 40), width=6)        # りんご
+        d.line((200, 150, 236, 150), fill=NAVY, width=8); d.polygon([(246, 150), (232, 138), (232, 162)], fill=NAVY)
+        d.rounded_rectangle((256, 110, 390, 260), radius=14, fill=(214, 176, 120), outline=NAVY, width=4)
+        if t >= p.get("t_swap", 1e9):
+            d.ellipse((288, 130, 358, 200), fill=(255, 160, 40)); d.ellipse((316, 126, 330, 138), fill=(60, 150, 70))     # みかん
+            D_ = ImageDraw.Draw(im); f = D.font(60); D.ctext(D_, (350, 230), "×", f, (226, 76, 66))
+    elif kind == "chef":
+        W_, H_ = 170, 150; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for cx in (50, 85, 120): d.ellipse((cx - 34, 18, cx + 34, 86), fill=(255, 255, 255), outline=NAVY, width=4)
+        d.rounded_rectangle((32, 70, 138, 128), radius=8, fill=(255, 255, 255), outline=NAVY, width=4)
+    elif kind == "copies":
+        W_, H_ = 760, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=28, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+        u = min(1.0, max(0.0, (t - p["t0"]) / 2.2))
+        n = 1 + int(u * 18)
+        _robot_small(d, 110, 150, 52)
+        for k in range(1, n):
+            col, row = (k - 1) % 6, (k - 1) // 6
+            _robot_small(d, 250 + col * 82, 75 + row * 75, 30)
+        if n > 1:
+            d.line((170, 150, 214, 150), fill=NAVY, width=8); d.polygon([(226, 150), (212, 138), (212, 162)], fill=NAVY)
+    elif kind == "meijin":
+        W_, H_ = 760, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=28, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+        _person(d, 110, 160, 190, col=(120, 128, 140), band=True)
+        if t >= p.get("t_split", 1e9):
+            u = min(1.0, (t - p["t_split"]) / 1.5); n = 1 + int(u * 21)
+            d.line((180, 160, 224, 160), fill=NAVY, width=8); d.polygon([(236, 160), (222, 148), (222, 172)], fill=NAVY)
+            for k in range(1, n):
+                col, row = (k - 1) % 7, (k - 1) // 7
+                _person(d, 270 + col * 66, 70 + row * 82, 72, col=(120, 128, 140), band=True)
+    return im
+
+
+def card_sprite(t):
+    """01-06〜01-08：橙の札。裏（字なし）で出て、01-07 で表に返る「1週間 ＝ 1年分」。下に、1 年分のカレンダーの束が 1 週間の箱に入る絵"""
+    W_, H_ = 620, 400; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if t < PL.T_CARD_FLIP:
+        k = 1.0
+    else:
+        k = abs(math.cos(min(1.0, (t - PL.T_CARD_FLIP) / 0.35) * math.pi))
+    cw = int(560 * max(0.04, k)); x0 = (W_ - cw) // 2
+    d.rounded_rectangle((x0, 10, x0 + cw, 130), radius=30, fill=ORANGE + (255,), outline=(190, 90, 20, 255), width=5)
+    front = t >= PL.T_CARD_FLIP + 0.17
+    if front and k > 0.3:
+        f = D.font(64); D.ctext(d, (W_ / 2, 70), "1週間 ＝ 1年分", f, WHITE)
+        u = min(1.0, max(0.0, (t - PL.T_CARD_FLIP - 0.4) / 1.2))
+        # 1 年分のカレンダー（12 枚の束）が、1 週間の箱へ縮んで入る
+        bx, by = 400, 250
+        d.rounded_rectangle((bx - 70, by - 50, bx + 70, by + 70), radius=12, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+        for j in range(7): d.rectangle((bx - 58 + j * 17, by - 36, bx - 46 + j * 17, by - 24), fill=(33, 168, 160))
+        sc = 1.0 - 0.75 * u; cx = 170 + (bx - 170) * u; cy = 270 + (by + 12 - 270) * u
+        for j in range(4, -1, -1):
+            w_, h_ = 150 * sc, 120 * sc
+            d.rounded_rectangle((cx - w_ / 2 + j * 6 * sc, cy - h_ / 2 - j * 6 * sc, cx + w_ / 2 + j * 6 * sc, cy + h_ / 2 - j * 6 * sc), radius=int(10 * sc) + 1,
+                                fill=(255, 255, 255, 250), outline=NAVY + (255,), width=3)
+        if u < 0.95:
+            f2 = D.font(36); D.ctext(d, (cx, cy), "1年", f2, NAVY)
+    return im
+
+
+def paper_sprite(t):
+    """02-04〜03-03：筋書きの紙（字は線）・あとから貼る付せん（字はぼかし）・月ごとのカレンダー・「予想」のはんこ"""
+    W_, H_ = 560, 420; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((60, 20, 360, 400), radius=14, fill=(252, 250, 244, 255), outline=NAVY + (255,), width=5)
+    for k in range(9): d.rounded_rectangle((90, 60 + k * 34, 330 - (70 if k % 4 == 3 else 0), 70 + k * 34), radius=5, fill=(120, 130, 150, 255))
+    if t >= PL.T_STICKY:
+        u = min(1.0, (t - PL.T_STICKY) / 0.25); y = 120 - 40 * (1 - u)
+        d.polygon([(250, y), (430, y + 10), (420, y + 150), (240, y + 140)], fill=(255, 226, 110, 255), outline=(200, 160, 40, 255))
+        for k in range(3): d.line((262, y + 40 + k * 30, 405, y + 48 + k * 30), fill=(150, 130, 70, 140), width=10)
+    if t >= PL.T_STAMP:
+        u = min(1.0, (t - PL.T_STAMP) / 0.2); r = 70 + 30 * (1 - u)
+        d.ellipse((380 - r, 300 - r, 380 + r, 300 + r), outline=ORANGE + (255,), width=10)
+        f = D.font(46); D.ctext(d, (380, 300), "予想", f, ORANGE)
+    return im
+
+
+def months_sprite(t):
+    W_, H_ = 1000, 120; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k, tk in enumerate(PL.T_MONTHS):
+        if t < tk: break
+        x = 20 + k * 81
+        d.rounded_rectangle((x, 20, x + 70, 100), radius=10, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=4)
+        d.rectangle((x + 4, 24, x + 66, 40), fill=ORANGE + (255,))
+        for j in range(6): d.rectangle((x + 10 + (j % 3) * 18, 50 + (j // 3) * 18, x + 20 + (j % 3) * 18, 60 + (j // 3) * 18), fill=(150, 160, 180, 255))
+    return im
+
+
+def cycle_sprite(t, laps, glow=False):
+    """05-01〜05-04・05-07〜05-08：輪の図（研究 → 新しいAI → 研究…）。小さなロボの絵が 1 周ごとに速く回る"""
+    W_, H_ = 520, 380; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy, rx, ry = W_ / 2, H_ / 2 + 10, 190, 120
+    col = (255, 214, 72, 255) if glow else (255, 255, 255, 235)
+    d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=col, width=14)
+    for ang in (0.0, math.pi):
+        x, y = cx + rx * math.cos(ang), cy + ry * math.sin(ang); dx, dy = -math.sin(ang), math.cos(ang)
+        d.polygon([(x + 26 * dx, y + 26 * dy), (x - 16 * dy, y + 16 * dx), (x + 16 * dy, y - 16 * dx)], fill=col)
+    for (txt, x, y) in (("研究", cx, cy - ry), ("新しいAI", cx, cy + ry)):
+        sp, _o = tag_sprite(txt, 44, YEL); im.alpha_composite(sp, (int(x - sp.width / 2), int(y - sp.height / 2)))
+    # 小さなロボの絵が回る（1 周ごとに速く）
+    done = [x for x in laps if x <= t]
+    if done:
+        i = len(done) - 1; t0 = laps[i]; dur = (laps[i + 1] - laps[i]) if i + 1 < len(laps) else 0.4
+        u = min(1.0, (t - t0) / max(0.15, dur)); ang = -math.pi / 2 + 2 * math.pi * u
+        _robot_small(d, cx + rx * math.cos(ang), cy + ry * math.sin(ang), 26)
+    return im
+
+
+def cal_sprite(t, p):
+    """カレンダーがちぢむ：n0 マス → n1 マス（言う瞬間に）"""
+    n0, n1 = p["n0"], p["n1"]
+    k = n1 if t >= p["t_sh"] else n0
+    cell = 44 if n0 <= 3 else 30
+    W_ = max(260, 40 + n0 * (cell + 8)); H_ = 170; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=20, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+    for j in range(k):
+        x = 22 + j * (cell + 8); d.rounded_rectangle((x, 30, x + cell, 30 + cell), radius=8, fill=(33, 168, 160, 255))
+    if t >= p["t_sh"] and p.get("plus"):
+        x = 22 + k * (cell + 8); d.rounded_rectangle((x, 30, x + cell * 0.3, 30 + cell), radius=5, fill=(33, 168, 160, 255))
+    lab = ("%d%s" % (k, p["unit"])) + ("ちょっと" if (t >= p["t_sh"] and p.get("plus")) else "")
+    f = D.font(44); D.ctext(d, (W_ / 2, 30 + cell + 46), lab, f, NAVY)
+    return im
+
+
+def eq_sprite(t, p):
+    parts = [p["a"]]
+    if t >= p["ts"][1]: parts.append(p["b"])
+    if t >= p["ts"][2]: parts += ["＝", p["c"]]
+    key = ("eq", tuple(parts))
+    if key not in _cache: _cache[key] = D.pill("  ".join(parts), 56, fg=WHITE, bg=ORANGE)[0]
+    return _cache[key]
+
+
+def timeline_sprite(t):
+    """08-09：時間の線（2026年のはじめ → 2027年1月 → 3月）。間に「1年」「2か月」"""
+    W_, H_ = 900, 190; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 235), outline=NAVY + (255,), width=5)
+    xs = [80, 640, 820]
+    d.line((xs[0], 80, xs[2], 80), fill=NAVY, width=8)
+    f = D.font(34)
+    for x, lab in zip(xs, ("2026年のはじめ", "2027年1月", "3月")):
+        d.ellipse((x - 14, 66, x + 14, 94), fill=ORANGE); D.ctext(d, (x, 130), lab, f, NAVY)
+    f2 = D.font(40)
+    D.ctext(d, ((xs[0] + xs[1]) / 2, 44), "1年", f2, NAVY)
+    if t >= wp("08-09", "2か月") - 0.1: D.ctext(d, ((xs[1] + xs[2]) / 2, 44), "2か月", f2, (226, 76, 66))
+    return im
+
+
+def window_sprite(t, p):
+    """09-09：夜の窓 → 朝の窓。下にカレンダーが 7 枚めくれる"""
+    W_, H_ = 560, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    morning = t >= p["t_morning"]
+    d.rounded_rectangle((40, 20, 300, 230), radius=14, fill=((150, 205, 240) if morning else (20, 30, 70)), outline=(240, 240, 240), width=10)
+    d.line((170, 20, 170, 230), fill=(240, 240, 240), width=8); d.line((40, 125, 300, 125), fill=(240, 240, 240), width=8)
+    if morning: d.ellipse((205, 45, 260, 100), fill=(255, 214, 72))
+    else: d.ellipse((215, 45, 255, 85), fill=(240, 240, 210)); d.ellipse((228, 40, 266, 78), fill=(20, 30, 70))
+    n = 0 if not morning else min(7, 1 + int((t - p["t_morning"]) / 0.18))
+    for j in range(7):
+        x = 340 + (j % 4) * 52; y = 40 + (j // 4) * 70
+        fill = (200, 205, 215, 255) if j < n else (255, 255, 255, 255)
+        d.rounded_rectangle((x, y, x + 44, y + 56), radius=6, fill=fill, outline=NAVY, width=3); d.rectangle((x + 3, y + 3, x + 41, y + 13), fill=ORANGE)
+    f = D.font(40); D.ctext(d, (450, 270), "1週間分" if n >= 7 else "", f, NAVY)
+    return im
+
+
+def speed_tag(k, glow=0.0):
+    key = ("spd", k, round(glow, 1))
+    if key not in _cache:
+        sp, off = D.pill(SPD_VAL[k], 52, fg=WHITE, bg=ORANGE)
+        if glow > 0:
+            g = Image.new("RGBA", (sp.width + 40, sp.height + 40), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+            gd.rounded_rectangle((0, 0, g.width - 1, g.height - 1), radius=40, fill=(255, 230, 120, int(150 * glow))); g.alpha_composite(sp, (20, 20)); sp = g
+        _cache[key] = sp
+    return _cache[key]
+
+
+def chat_draw(base, t, where):
+    q = where("phone_scr", t)
+    if q is None: return
+    d = ImageDraw.Draw(base); cx, cy = q
+    if t >= PL.T_Q:
+        k, _ = _pop(t, PL.T_Q, 1e9); w_ = 150 * k
+        d.rounded_rectangle((cx + 60 - w_, cy - 140, cx + 60, cy - 90), radius=22, fill=(255, 255, 255, 250))
+        for j in range(2): d.rounded_rectangle((cx + 60 - w_ + 18, cy - 128 + j * 16, cx + 40 - 30 * j, cy - 120 + j * 16), radius=4, fill=(120, 130, 150, 255))
+    if t >= PL.T_A:
+        k, _ = _pop(t, PL.T_A, 1e9); w_ = 190 * k
+        d.rounded_rectangle((cx - 80, cy - 70, cx - 80 + w_, cy + 10), radius=22, fill=(111, 155, 214, 255))
+        for j in range(3): d.rounded_rectangle((cx - 64, cy - 58 + j * 20, cx - 80 + w_ - 20 - 25 * (j == 2) * 2, cy - 50 + j * 20), radius=4, fill=(255, 255, 255, 255))
+
+
+# ---------------------------------------------------------------- 描く
+def draw(t, base, where, frame_of=None, fontdir=None):
+    global EVENTS
+    if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
+    if EVENTS is None: EVENTS = ev_list()
+    # 研究の速さの札：塔のふもとの横。その塔が映る間ずっと（08-13a は順に光る）
+    if PL.T_TAG_X <= t < B_END:
+        for k_, ob_, t_ in SPD_TAGS:
+            if t < t_ - 0.05: continue
+            q = where(ob_, t)
+            if q is None or not (40 <= q[0] <= 1240 and 40 <= q[1] <= SUB_TOP - 30): continue
+            if k_ == 1 and t < PL.T_TAG_1 - 0.05: sp = D.pill("×", 52, fg=WHITE, bg=ORANGE)[0]
+            else:
+                g = 0.0
+                for i_, tg in enumerate(PL.T_GLOW4):
+                    if i_ + 1 == {1: 1, 2: 2, 3: 3, 4: 4}.get(k_, -1) and tg <= t < tg + 0.6: g = 1.0 - (t - tg) / 0.6
+                sp = speed_tag(k_, g)
+            kk, _ = _pop(t, t_ - 0.05, 1e9)
+            _paste(base, sp, q[0] + 70, q[1] - 10, kk, 1.0)
+    for t0, t1, kind, p in EVENTS:
+        if not (t0 <= t < t1): continue
+        k, a = _pop(t, t0, t1)
+        if kind == "tag":
+            if "pos" in p: cx, cy = p["pos"]
+            else:
+                q = where(p["obj"], t)
+                if q is None or not (-20 <= q[0] <= 1300 and -20 <= q[1] <= 740): continue
+                cx, cy = q[0] + p.get("dx", 0), min(max(p.get("miny", 70), q[1] + p.get("dy", -120)), SUB_TOP - 60)
+            spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
+            cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
+            _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
+        elif kind == "bubble":
+            q = p["pos"] if "pos" in p else where(p["obj"], t)
+            if q is None or not (-60 <= q[0] <= 1340): continue
+            spr, off = bubble_sprite(p["icon"])
+            cx = min(max(q[0], spr.width / 2 + 10), 1270 - spr.width / 2); cy = min(max(q[1] - 40 - spr.height / 2, spr.height / 2 + 10), SUB_TOP - spr.height / 2)
+            if q[1] - 40 - spr.height / 2 < spr.height / 2 + 10:
+                cx = min(q[0] + 170, 1270 - spr.width / 2); cy = max(spr.height / 2 + 10, min(q[1] + 60, SUB_TOP - spr.height / 2))
+            _paste(base, spr, cx, cy, k, a)
+        elif kind == "title":
+            base.alpha_composite(Image.new("RGBA", base.size, (8, 14, 26, int(110 * a))))
+            _paste(base, title_sprite(), 640, 300, k, a)
+        elif kind == "chat":
+            chat_draw(base, t, where)
+        elif kind == "icons3":
+            for i, (kd, tt) in enumerate(zip(("text", "paint", "code"), PL.T_ICONS)):
+                if t < tt - 0.05: continue
+                kk, _ = _pop(t, tt - 0.05, t1)
+                _paste(base, icon_sprite(kd, 160), 640 + (i - 1) * 230, 150, kk, a)
+        elif kind == "research2":
+            for i, (kd, tt) in enumerate(zip(("program", "tube"), PL.T_RESEARCH)):
+                if t < tt - 0.05: continue
+                kk, _ = _pop(t, tt - 0.05, t1)
+                _paste(base, icon_sprite(kd, 170), 640 + (i - 0.5) * 240, 230, kk, a)
+            spr, off = tag_sprite("AIの研究", 52, YEL); _paste(base, spr, 640, 90, k, a)
+        elif kind == "card":
+            _paste(base, card_sprite(t), 640, 250, k, a)
+            if t >= PL.T_YEAR27:
+                kk, _ = _pop(t, PL.T_YEAR27, t1); spr, off = tag_sprite("2027年", 56, ORANGE, WHITE); _paste(base, spr, 1060, 120, kk, a)
+        elif kind == "paper":
+            sc = 1.0
+            if s("02-05") <= t < s("03-01"): sc = 1.0 + 0.35 * min(1.0, (t - s("02-05")) / 1.2)
+            _paste(base, paper_sprite(t), 380, 300, k * sc, a)
+            if t >= PL.T_MONTHS[0] - 0.05: _paste(base, months_sprite(t), 760, 470, 0.72, a)
+        elif kind == "image_note":
+            big = t < e("04-05") + 0.3
+            spr, off = tag_sprite("高さはイメージです", 52 if big else 40, WHITE)
+            _paste(base, spr, 1260 - spr.width / 2 - (0 if big else 0), 60 if big else 50, k if big else 1.0, a)
+        elif kind == "pic":
+            if "obj" in p:
+                q = where(p["obj"], t)
+                if q is None: continue
+                cx, cy = q[0], max(90, q[1] + p.get("dy", -120))
+            else: cx, cy = p["pos"]
+            pp = dict(p); pp["t0"] = t0
+            _paste(base, pic_sprite(p["kind"], t, pp), cx, cy, k, a)
+        elif kind == "cycle":
+            _paste(base, cycle_sprite(t, p["t_laps"], p.get("glow", False)), 640, 230, k, a)
+        elif kind == "cal":
+            _paste(base, cal_sprite(t, p), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "eq":
+            _paste(base, eq_sprite(t, p), p["pos"][0], p["pos"][1], 1.0, a)
+        elif kind == "timeline":
+            _paste(base, timeline_sprite(t), 640, 130, k, a)
+        elif kind == "window":
+            _paste(base, window_sprite(t, p), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "pipmov":
+            im = frame_of(p["clip"], p["src0"] + (t - t0)) if frame_of else None
+            if im is None: continue
+            _paste(base, pip_sprite(im, p["w"]), p["pos"][0], p["pos"][1], k, a)
+
+def _pop(t, t0, t1):
+    k = D.ease_out_back((t - t0) / 0.3) if t - t0 < 0.3 else 1.0
+    a = 1.0 if t1 - t > 0.2 else max(0.0, (t1 - t) / 0.2)
+    return max(0.05, k), a
+
+
+def _paste(base, spr, cx, cy, k=1.0, a=1.0):
+    if k != 1.0:
+        spr = spr.resize((max(1, int(spr.width * k)), max(1, int(spr.height * k))), Image.LANCZOS)
+    if a < 1.0:
+        al = spr.getchannel("A").point(lambda v: int(v * a)); spr = spr.copy(); spr.putalpha(al)
+    base.alpha_composite(spr, (int(cx - spr.width / 2), int(cy - spr.height / 2)))
+
+
+def tag_sprite(text, size=48, bg=WHITE, fg=None):
+    key = ("tag", text, size, bg, fg)
+    if key not in _cache: _cache[key] = D.pill(text, size, fg=fg or NAVY, bg=bg)
+    return _cache[key]
+
+
+def pip_sprite(img_or_frame, w_):
+    """小窓（白いふち・丸い角）"""
+    im = img_or_frame.convert("RGB"); h_ = int(w_ * im.height / im.width); im = im.resize((w_, h_), Image.LANCZOS)
+    out = Image.new("RGBA", (w_ + 16, h_ + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+    d.rounded_rectangle((0, 0, w_ + 15, h_ + 15), radius=18, fill=(255, 255, 255, 255))
+    m = Image.new("L", (w_, h_), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w_ - 1, h_ - 1), radius=12, fill=255)
+    out.paste(im, (8, 8), m)
+    return out
+
+
+def _img(name):
+    if name not in _cache: _cache[name] = Image.open(os.path.join(TEX18, name)).convert("RGB")
+    return _cache[name]
+
+
