@@ -1,6 +1,6 @@
 # 21本目（2026-12-05、ユーザー「声の確認はウィスパーでやって、他のセッションもウィスパーでやってる」）：
 #   sub_hear.py の Gemini の聞き取りが、使える量の上限（402）で止まったので、Whisper（faster-whisper の medium・この作業場所で動く）に替えた。
-#   字幕 1 枚ぶんの声を Whisper で書き起こし、字幕の字（台本）と書き起こしを、同じ道具（pykakasi）でひらがなにしてから比べる。
+#   字幕 1 枚ぶんの声を Whisper（large-v3-turbo。medium は「1粒」を「1つ分」と書くことがあった）で書き起こし、字幕の字（台本）と書き起こしを、同じ道具（pykakasi）でひらがなにしてから比べる。
 #   Whisper は漢字・数字で書くので、「8つ」を「やっつ」と読んだか「はっつ」と読んだかは分からない（数の読みは、声を作るときの読みの表で決めている）。
 #   切り出し方は sub_hear.py と同じ（字幕の出ている間。頭は 0.15 秒前から）。出力の形も同じ（関所の subs_sync_check.py がそのまま読む）。
 #   MIX=1：声だけでなく、組み立てた通しの音（BGM・効果音入り）から切り出して聞く（通しの音で声が聞き取れるかの確かめ）
@@ -71,7 +71,7 @@ for m, (a, c, t) in enumerate(SUBS):
     nx = SUBS[m + 1][0] if m + 1 < len(SUBS) else c
     jobs.append(dict(at=round(a, 2), text=t.replace("\\N", ""), seg=tr[int(max(0, a - 0.15) * sr):int(min(nx, c + 0.3) * sr)]))
 print("聞き取る字幕", len(jobs), "枚", flush=True)
-M = WhisperModel("medium", device="cpu", compute_type="int8", download_root=os.environ.get("WHISPER_DIR", os.path.join(os.environ["MARU_WORK"], "..", "whisper_models")))
+M = WhisperModel(os.environ.get("WHISPER_MODEL", "large-v3-turbo"), device="cpu", compute_type="int8", download_root=os.environ.get("WHISPER_DIR", os.path.join(os.environ["MARU_WORK"], "..", "whisper_models")))
 def hear(x):
     y = x.astype(np.float32) / 32768.0
     if sr != 16000:
@@ -82,7 +82,7 @@ res = []; bad = []
 for j in jobs:
     raw = hear(j["seg"]); h = kana(raw); ref = norm(kana(j["text"]))
     sc = difflib.SequenceMatcher(None, ref, norm(h)).ratio() if ref else None
-    r_ = dict(at=j["at"], text=j["text"], yomi=kana(j["text"]), heard=h, heard_raw=raw, score=sc, by="whisper-medium" + (" mix" if os.environ.get("MIX") else ""))
+    r_ = dict(at=j["at"], text=j["text"], yomi=kana(j["text"]), heard=h, heard_raw=raw, score=sc, by="whisper-" + os.environ.get("WHISPER_MODEL", "large-v3-turbo") + (" mix" if os.environ.get("MIX") else ""))
     res.append(r_)
     if sc is not None and sc < 0.8: bad.append(r_)
     print("%7.2f %.2f %s ／ %s" % (j["at"], sc or 0, j["text"], raw), flush=True)
