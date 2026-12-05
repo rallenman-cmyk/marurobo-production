@@ -8,14 +8,14 @@ set -e
 #   11本目は 3D の中の絵（PNG）がないので、作業場所は要らない
 EP=$(cd "$(dirname "$0")/.." && pwd); REPO=$(cd "$EP/../.." && pwd); OUT=$(cd "${1:-.}" && pwd); MW=${2:-$MARU_WORK}
 python3 $REPO/skill/marurobo-video-production/scripts/ps_lint.py $EP/pc_kit/run_pc_render_ep11.ps1
-for f in scenes11 plan11 maru17 timing pc_out; do python3 -m py_compile $EP/anim/$f.py; done
-for f in scenes11 plan11 maru17 overlays11; do python3 $REPO/skill/marurobo-video-production/scripts/comment_code_check.py $EP/anim/$f.py | tail -1 | grep -q '：0 行' || { echo "説明書きの中に命令が入っています：$f.py"; exit 1; }; done
+for f in scenes11 scenes11_6 plan11 maru17 timing pc_out; do python3 -m py_compile $EP/anim/$f.py; done
+for f in scenes11 scenes11_6 plan11 maru17 overlays11; do python3 $REPO/skill/marurobo-video-production/scripts/comment_code_check.py $EP/anim/$f.py | tail -1 | grep -q '：0 行' || { echo "説明書きの中に命令が入っています：$f.py"; exit 1; }; done
 E6=$REPO/episodes/ep06_haizen/anim; E5=$REPO/episodes/ep05_vacuum/anim
 T=$(mktemp -d); K=$T/marurobo_ep11
 mkdir -p $K/pc_kit $K/episodes/ep11_airtoilet/anim $K/episodes/ep11_airtoilet/voice $K/episodes/ep06_haizen/anim $K/episodes/ep05_vacuum/anim $K/episodes/ep03_ad/storyboard $K/skill/marurobo-video-production/scripts $K/episodes/ep01_earphone/stage/maru
 cp $EP/pc_kit/run_pc_render_ep11.ps1 $EP/pc_kit/README_PC.md $EP/pc_kit/はじめに.txt $K/pc_kit/
 cp $EP/pc_kit/はじめに.txt $EP/pc_kit/README_PC.md $K/
-for f in scenes11 plan11 maru17 timing pc_out; do cp $EP/anim/$f.py $K/episodes/ep11_airtoilet/anim/; done
+for f in scenes11 scenes11_6 plan11 maru17 timing pc_out; do cp $EP/anim/$f.py $K/episodes/ep11_airtoilet/anim/; done
 cp $EP/anim/clips.json $K/episodes/ep11_airtoilet/anim/
 cp $EP/voice/placement.json $EP/voice/script_v1_0.json $EP/voice/phrase_t.json $K/episodes/ep11_airtoilet/voice/
 cp $E6/kit.py $E6/core.py $E6/plan.py $E6/pc_out.py $K/episodes/ep06_haizen/anim/
