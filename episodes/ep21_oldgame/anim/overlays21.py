@@ -50,7 +50,7 @@ def ev_list():
     add(PL.T_BOARD + 0.2, e("05-08") + 0.4, "tag", dict(text="1 メートル", obj="board_top", dy=-50, size=52))
     add(wp("06-01", "約100ギガ") - 0.1, e("06-01") + 0.4, "tag", dict(text="今のゲーム 1 本 約 100 ギガ（例）", pos=(560, 96), size=46, bg=YEL))
     add(s("06-01") + 0.1, e("06-01") + 0.4, "pip", dict(clip="A02e", t=PL.T_RAIN1 - 0.2, pos=(1090, 250), w=300))
-    add(PL.T_CLASS + 0.1, e("06-02") + 0.4, "tag", dict(text="教室", obj="cls", dy=-40, size=56))
+    add(PL.T_CLASS + 0.1, e("06-02") + 0.4, "tag", dict(text="教室（35 人くらい）", obj="cls", dy=-40, size=52))   # v1 のコメント「何人分ほどの教室なのか」：声に加えて札にも
     add(PL.T_D1 - 0.05, e("06-08") + 0.4, "counter", {})
     add(wp("06-06", "教室の半分") - 0.1, e("06-06") + 0.4, "tag", dict(text="教室の半分", obj="cls", dy=-40, size=56, bg=YEL, miny=200))
     add(wp("06-07", "1,000億") - 0.1, e("06-07") + 0.4, "tag", dict(text="1,000 億つぶ", pos=(440, 96), size=60, bg=TEAL, fg=WHITE))
@@ -59,6 +59,7 @@ def ev_list():
     add(wp("07-02", "写真1枚") - 0.1, e("07-03") + 0.4, "tag", dict(text="写真 1 枚 約 3 メガ（例）", pos=(640, 96), size=48))
     add(wp("07-02", "写真1枚") - 0.1, e("07-02") + 0.4, "icon", dict(kind="photo", pos=(1080, 250)))
     add(wp("07-03", "300万") - 0.1, s("07-06") - 0.05, "tag", dict(text="300 万つぶ", obj="photo", dy=-80, size=52, bg=TEAL, fg=WHITE, miny=200))
+    add(PL.T_BOT + 0.3, wp("07-05", "3リットル") - 0.15, "tag", dict(text="1.5 リットル × 2", obj="bottles", dy=-70, size=48))   # v1 のコメント「何リットルのペットボトルなのか」：出てから「3リットル」の札まで
     add(wp("07-05", "3リットル") - 0.1, s("07-06") - 0.05, "tag", dict(text="3 リットル", obj="bottles", dy=-70, size=52, bg=YEL))
     add(wp("08-01", "動画") - 0.1, e("08-02") + 0.4, "tag", dict(text="動画 1 分 約 170 メガ（例）", pos=(640, 96), size=48))
     add(wp("08-02", "1秒に30枚") - 0.1, e("08-02") + 0.4, "flip30", dict(pos=(270, 340)))   # まるロボ（画面のまん中）にかからないよう左へ（右へ寄せると、まるロボの体の右にかかった）
