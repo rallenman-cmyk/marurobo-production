@@ -25,6 +25,24 @@ MARU_LATE = []
 FACE_OFF = 180.0          # 前の体は前が −Y（face=0 でカメラの方）。本物は前が +Y
 
 
+def _dump_real(M):
+    """20本目 本番：本物の体（PC）で、頭のスマホがアンテナに突き抜けた・大きさがちがった。こちらには本物の体がないので、
+    胴・頭・アンテナ・荷台の形を、胴から見た寸法で <カット>_maru_log.json に書き出す（PC からドライブへ送られる *_log.json の名前）"""
+    import json, os, bpy
+    out = os.environ.get("MARU_DUMP_DIR")
+    if not out: return
+    tw = M.torso.matrix_world.copy(); bpy.context.view_layer.update(); tw = M.torso.matrix_world.copy(); ti = tw.inverted()
+    rows = []
+    for o in [M.torso] + list(M.torso.children_recursive) + list(M.h.parent.children_recursive):
+        if o.type != "MESH": continue
+        bb = [ti @ (o.matrix_world @ Vector(c)) for c in o.bound_box]
+        rows.append(dict(name=o.name, parent=o.parent.name if o.parent else "", hide=bool(o.hide_render),
+                         lo=[round(min(v[i] for v in bb), 4) for i in range(3)], hi=[round(max(v[i] for v in bb), 4) for i in range(3)]))
+    d = dict(real=bool(getattr(M.h, "real", False)), s=M.s, torso_scale=[round(x, 5) for x in tw.to_scale()],
+             torso_loc=[round(x, 4) for x in tw.translation], meshes=rows)
+    json.dump(d, open(os.path.join(out, os.environ.get("MARU_DUMP_NAME", "maru") + "_maru_log.json"), "w"), ensure_ascii=False, indent=0)
+
+
 class MaruR:
     S = 0.72          # 9本目：手すり（踏む面から 0.95m）に頭が届く大きさ（高さ約 0.88m）
 
@@ -33,7 +51,17 @@ class MaruR:
         z = loc[2] if len(loc) > 2 else 0.0
         self.init = dict(p=(loc[0], loc[1]), z=z, face=face)
         self.h = MRL.place(loc=(0.0, 0.0, 0.0), heading=0.0, scale=self.s, name="maru%d" % len(MARU_ALL))
+        # 20本目 本番（11本目 v4 と同じ直し）：本物の体の頭の荷台（cradle）の真鍮のふちが、頭の上に浮いた棒に見えた（暗い所・スマホの中の場面）。
+        #   場面の「まるロボを見せる」命令（vis）が、本物の体の道具が隠した部品まで見せていた → 置いた時に隠れている物は keep_hidden、荷台の下の物（荷物の下の物は除く）は全部隠す
+        for _o in [self.h.parent] + list(self.h.parent.children_recursive):
+            if _o.type in ("MESH", "CURVE") and _o.hide_render: _o["keep_hidden"] = True
+        _rg = getattr(self.h, "rig", None)
+        if _rg is not None and getattr(_rg, "cradle", None) is not None:
+            _cg = set(MRL.hier(_rg.cargo)) if getattr(_rg, "cargo", None) is not None else set()
+            for _o in MRL.hier(_rg.cradle):
+                if _o not in _cg and _o.type in ("MESH", "CURVE"): _o.hide_render = True; _o.hide_viewport = True; _o["keep_hidden"] = True
         self.body = self.h.torso; self.torso = self.h.torso
+        if not MARU_ALL: _dump_real(self)
         self.root = empty((0, 0, 0)); self.root.name = "maru%d follow" % len(MARU_ALL)   # 追うカメラ用：足もとの真ん中（上下にはずまない）。bake で打つ
         self.cmds = []; self.silent = []; self.quiet = []; self.drops = []; self.carries = []; self.flips = []
         self._last = {"loc": (-100.0, tuple(loc))}

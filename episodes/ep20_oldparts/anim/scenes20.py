@@ -25,6 +25,7 @@ exec(open(os.path.join(KIT_HERE, "timing.py"), encoding="utf-8").read())
 sys.path.insert(0, KIT_HERE)
 import plan20 as PL
 CLIPNAME = _argv[0]; OUTDIR = _argv[1] if len(_argv) > 1 else "/tmp/x"
+os.environ.setdefault("MARU_DUMP_DIR", OUTDIR); os.environ.setdefault("MARU_DUMP_NAME", CLIPNAME)   # 本物の体の寸法を <カット>_maru_log.json に（maru17._dump_real）
 _SRC_DEFAULT = {"step": "maru_c", "jump": "maru_c", "land": "maru_c", "takeoff": "maru_c", "step_turn": "maru_c"}
 
 
@@ -87,6 +88,8 @@ def CA3(ts, locs, tgts, lens0, lens1):
 
 def vis(ob, t_show=None, t_hide=None):
     """見える・見えない。最初に -100 秒のキーを打ってから（SKILL：消す時刻だけ打つと、その前もずっと消える）"""
+    if ob.get("keep_hidden"):   # 20本目 本番（11本目 v4 と同じ）：本物の体の道具が隠した部品（荷台のふち）を、まるロボを見せる命令がまた見せていた → いつも隠す
+        hide_key(ob, -100.0, True); return
     hide_key(ob, -100.0, t_show is not None and t_show > -100)
     if t_show is not None and t_show > -100: hide_key(ob, t_show, False)
     if t_hide is not None: hide_key(ob, t_hide, True)
