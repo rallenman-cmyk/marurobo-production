@@ -61,7 +61,7 @@ def ev_list():
     add(wp("07-03", "300万") - 0.1, s("07-06") - 0.05, "tag", dict(text="300 万つぶ", obj="photo", dy=-80, size=52, bg=TEAL, fg=WHITE, miny=200))
     add(wp("07-05", "3リットル") - 0.1, s("07-06") - 0.05, "tag", dict(text="3 リットル", obj="bottles", dy=-70, size=52, bg=YEL))
     add(wp("08-01", "動画") - 0.1, e("08-02") + 0.4, "tag", dict(text="動画 1 分 約 170 メガ（例）", pos=(640, 96), size=48))
-    add(wp("08-02", "1秒に30枚") - 0.1, e("08-02") + 0.4, "flip30", dict(pos=(1080, 270)))
+    add(wp("08-02", "1秒に30枚") - 0.1, e("08-02") + 0.4, "flip30", dict(pos=(270, 340)))   # まるロボ（画面のまん中）にかからないよう左へ（右へ寄せると、まるロボの体の右にかかった）
     add(s("08-04") + 0.5, e("08-04") + 0.4, "tag", dict(text="約 170 リットル", obj="tub", dy=-60, size=52, bg=YEL))
     add(wp("09-02", "40年") - 0.1, e("09-02") + 0.4, "pip", dict(img="game_still.png", pos=(1060, 210), w=330))
     add(wp("09-02", "40年") - 0.1, e("09-02") + 0.4, "tag", dict(text="40 年ほど前のゲーム", pos=(1060, 96), size=44))
@@ -70,7 +70,7 @@ def ev_list():
     add(wp("09-10", "約40キロバイト") - 0.1, e("09-11") + 0.4, "tag", dict(text="約 40 キロバイト", pos=(640, 96), size=60, bg=YEL))
     add(wp("09-11", "約4万つぶ") - 0.1, e("09-12") + 0.4, "tag", dict(text="約 4 万つぶ", obj="old_top", dy=-70, size=52, bg=TEAL, fg=WHITE, miny=200))
     add(PL.T_SUCK8 - 0.05, PL.T_SUCK8 + 1.6, "suck8", {})
-    add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "arrowtag2", dict(text="昔のゲーム", obj="old_top", pos=(300, 260), size=56, bg=ORANGE))   # 下書き v1 の見直し：山の上に置くと、まるロボの体にかぶった → 左に置いて矢印で山を指す
+    add(wp("10-01", "昔のゲーム") - 0.1, e("10-01") + 0.4, "arrowtag2", dict(text="昔のゲーム", obj="old", pos=(300, 260), size=56, bg=ORANGE))   # v1 のコメント「矢印の向きズレてる」→ 山そのもの（old）を指す   # 下書き v1 の見直し：山の上に置くと、まるロボの体にかぶった → 左に置いて矢印で山を指す
     add(wp("10-02", "写真1枚") - 0.1, e("10-03") + 0.4, "tag", dict(text="写真 1 枚", obj="photo", dy=-70, size=48))
     add(wp("10-03", "75本") - 0.1, e("10-03") + 0.5, "tag", dict(text="昔のゲーム 75 本", obj="g75", dy=-90, size=56, bg=YEL))
     add(wp("10-06", "約250万倍") - 0.05, e("10-07") + 0.4, "tag", dict(text="約 250 万倍", pos=(640, 100), size=84, bg=YEL))
@@ -189,15 +189,36 @@ def counter_sprite(n):
     return _cache[key]
 
 
+def _flip_page(k, W_=420, H_=294):
+    """ぱらぱら漫画の k 枚目の絵：空と地面、まるロボの形の白い丸が、左から右へ少しずつ跳ねながら進む（1 枚ごとに少しずつちがう絵）"""
+    pg = Image.new("RGBA", (W_, H_), (255, 255, 255, 255)); d = ImageDraw.Draw(pg)
+    d.rectangle((8, 8, W_ - 8, H_ * 0.68), fill=(150, 205, 240)); d.rectangle((8, H_ * 0.68, W_ - 8, H_ - 8), fill=(120, 185, 100))
+    z = H_ / 210.0; u = (k % 30) / 29.0; x = 30 * z + u * (W_ - 90 * z); y = H_ * 0.68 - 34 * z - 46 * z * abs(math.sin(u * math.pi * 2))
+    d.ellipse((x, H_ * 0.68 - 6 * z, x + 44 * z, H_ * 0.68 + 4 * z), fill=(90, 150, 80))                          # かげ
+    d.ellipse((x, y, x + 44 * z, y + 44 * z), fill=(250, 250, 250), outline=(60, 70, 90), width=3)          # 白い丸（まるロボの形）
+    d.ellipse((x + 24 * z, y + 14 * z, x + 38 * z, y + 28 * z), fill=(47, 190, 180), outline=(30, 40, 60), width=2) # 目
+    d.rectangle((0, 0, W_ - 1, H_ - 1), outline=(60, 70, 90), width=3)
+    return pg
+
+
 def flip30_sprite(t, t0):
-    """08-02：写真の絵が 30 枚、ぱらぱらと重なる"""
-    n = max(1, min(30, int((t - t0) / 0.06) + 1))
-    im = Image.new("RGBA", (300, 350), (0, 0, 0, 0))   # 試しの絵：260 では「30 枚」の札の下が切れた。札の絵はかげの余白を入れて 144 の高さがある → 350
-    ph = icon_sprite("photo", 150)
-    for k in range(min(n, 12)):
-        im.alpha_composite(ph, (20 + k * 9, 20 + k * 6))
-    d = ImageDraw.Draw(im); spr, off = tag_sprite("%d 枚" % n, 40, YEL)
-    im.alpha_composite(spr, (150 - spr.width // 2, 270 - spr.height // 2))
+    """08-02：ぱらぱら漫画。1 枚ずつ、少しずつちがう絵（白い丸が跳ねて進む）の紙がめくれ、めくるほど動いて見える＝動画。下に何枚目か（30 枚まで）
+    v1 のコメント（4:00「ぱらぱら漫画みたいな見せ方にして動画を伝える時」）：前は同じ写真の絵を 30 枚重ねていただけで、動いて見えなかった"""
+    PER = 1.0 / 12                                    # 1 枚の時間（下書きは 1 秒 24 コマなので、2 コマに 1 枚めくる）
+    el = max(0.0, t - t0); k = int(el / PER); ph = (el / PER) - k
+    n = min(30, k + 1)
+    W_, H_ = 420, 294; im = Image.new("RGBA", (W_ + 60, H_ + 130), (0, 0, 0, 0)); d = ImageDraw.Draw(im)   # 幅 390px の点検：300 では小さかった → 1.4 倍
+    ox, oy = 40, 20
+    for q in range(5, 0, -1):                          # 下に重なった紙の厚み（右下にずらして）
+        d.rectangle((ox + q * 3, oy + q * 3, ox + W_ + q * 3, oy + H_ + q * 3), fill=(236, 238, 242, 255), outline=(150, 156, 170, 255))
+    im.alpha_composite(_flip_page(k + 1, W_, H_), (ox, oy))            # 次の紙（下）
+    w2 = max(2, int(W_ * (1.0 - ph)))                                   # めくれている紙：左のとじ目を軸に、右はしが左へたたまれる
+    top = _flip_page(k, W_, H_).resize((w2, H_), Image.BILINEAR)
+    sh = Image.new("RGBA", top.size, (0, 0, 0, int(70 * ph))); top.alpha_composite(sh)
+    im.alpha_composite(top, (ox, oy))
+    d.rectangle((ox - 10, oy - 4, ox + 4, oy + H_ + 4), fill=(70, 80, 100, 255))     # とじ目
+    spr, off = tag_sprite("%d 枚" % n, 44, YEL)
+    im.alpha_composite(spr, (ox + W_ // 2 - spr.width // 2, oy + H_ + 62 - spr.height // 2))
     return im
 
 

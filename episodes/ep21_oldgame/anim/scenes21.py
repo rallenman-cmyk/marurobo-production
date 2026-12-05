@@ -346,8 +346,8 @@ def b_room(cl):
     M.wobble(PL.T_SUCK1 + 0.1, PL.T_SUCK1 + 0.5, deg=12, period=0.25)          # ぷるぷる
     # 03-02：テレビの前へ歩いて見上げる
     #   下書き v1 の点検（hitcheck）：まっすぐ歩くと、ゲーム機の角に足が入りこんだ（17 コマ）→ ゲーム機の手前の角を回る。2 回に分けると間に合わないので、着くのを 03-03 の頭まで遅らせる
-    M.walk(PL.T_SUCK1 + 0.5, PL.T_SUCK1 + 3.2, (-0.08, 0.66, 0.0)); M.walk(PL.T_SUCK1 + 3.2, e("03-02") + 1.6, PL.A_TV)
-    M.at(e("03-02") + 2.4, face=FACE(PL.TV[0] - PL.A_TV[0], PL.TV[1] - PL.A_TV[1])); M.at(s("03-04"), look=12)
+    M.walk(PL.T_SUCK1 + 0.5, PL.T_SUCK1 + 3.2, (-0.08, 0.66, 0.0)); M.walk(PL.T_SUCK1 + 3.2, e("03-02") + 2.7, PL.A_TV)
+    M.at(e("03-02") + 3.8, face=FACE(PL.TV[0] - PL.A_TV[0], PL.TV[1] - PL.A_TV[1])); M.at(s("03-04"), look=12)
     M.wobble(s("03-06") + 0.3, e("03-06"), deg=9, period=0.5)
     M.tilt(wp("03-07", "どれくらい") - 0.4, 22, d=0.35); M.tilt(e("03-07") + 0.1, 0, d=0.35)
     M.at(s("03-08") + 0.4, look=-5); M.at(s("03-09") + 0.2, look=14)
@@ -437,6 +437,9 @@ def b_game(cl):
     M.tilt(s("04-05") + 0.3, 20, d=0.35); M.tilt(e("04-05") + 0.2, 0, d=0.35); M.nod(s("04-06") + 0.4, n=1)
     hide_key(g1, PL.T_GHOST0, True); hide_key(g1, PL.T_GHOST0 + 0.25, False); hide_key(g1, PL.T_GHOST0 + 0.5, True); hide_key(g1, PL.T_GHOST1, False)
     # ---- 05-01：1,000 つぶ → 1cm のサイコロ（つぶの上に、さらさらと積もって固まる）
+    # v1 のコメント（2:18「つぶが定規を貫通してる」）：サイコロのまん中を 1 つぶの所（定規の前のふちから 1.5 mm）に置き、奥の 3.5 mm が定規に入りこんでいた
+    #   → 奥の面を定規の前のふち（y 0.12）から 1 mm 手前に、左の面をゼロの目もり（x 0.266）にそろえる。つぶがふる所も同じに
+    gx, gy = 0.266 + 0.005, PL.RULER[1] - 0.015 - 0.001 - 0.005
     k1 = cube(gm, (gx, gy, 0.005), (0.01, 0.01, 0.01), bevel=0.0008)
     kscale(k1, -100.0, 0.1, "CONSTANT"); kscale(k1, PL.T_K0, 0.1); kscale(k1, PL.T_K1, 1.0)
     vis(k1, PL.T_K0); track("cube1cm", k1, 0.006)
@@ -559,7 +562,8 @@ def b_game(cl):
     M.walk(s("09-01") - 0.3, e("09-01") + 0.4, PL.P_M9)
     M.at(s("09-02") + 0.9, face=FACE(0.3, 0.6)); M.at(s("09-03") - 0.1, look=16)
     old = cone_pile("old", PL.OLD, PL.OLD_R, PL.OLD_H, gm, PL.T_OLD - 0.05, PL.T_OLD + 0.35, dome=True)
-    track("old", old, 0.05); track("old_top", old, 0.09); ev(PL.T_OLD, "sand_soft", 0.18, "")
+    track("old", old, 0.015); track("old_top", old, 0.06);   # v1 のコメント（4:59「矢印の向きズレてる」）：山は高さ 3 cm（丸い山にした）なのに、指す点を 5〜9 cm 上にしていて、矢印が山の上の空を指した
+    ev(PL.T_OLD, "sand_soft", 0.18, "")
     M.confused(s("09-04") + 0.3); M.at(e("09-04") + 0.1, look=0)
     M.walk(s("09-05") + 0.1, s("09-06") + 0.3, PL.P_S1)              # 0.4 倍は 0.9 m に約 4.6 秒（予定の記録）→ 探す所は 1 回だけ歩く
     M.at(s("09-06") + 1.9, face=FACE(-0.6, 0.55))                    # おふろの方をのぞく

@@ -355,6 +355,7 @@ for (t, kind) in sorted(EV):
     if _run is None or t - _last > 0.6: _run = t
     _last = t
     if t - _run > 3.0: EV[(t, kind)] = 0.0
+_von = np.abs(voice) > 0.02; _VREF = float(np.sqrt(np.mean(voice[_von] ** 2))) if _von.any() else 0.07   # 声の出ている所の大きさ（効果音の上の限りに使う）
 SHIFT = {"pop", "pi", "snap", "click", "pipi", "notify"}
 fx = np.zeros(N, np.float32); moves = []; overl = []
 # 効果音と声の重なりは、声が本当に出ている所（文の中の「……」の間は除く）で見る
@@ -376,6 +377,11 @@ for (t, kind), gain in sorted(EV.items()):
     x = sfx.make(kind, SR)
     if x is None: continue
     x = x.astype(np.float32) * gain
+    # 21本目 v1 のコメント（1:28「SEの音量大きい」）：種類ごとに測ると、ジャーン・ドスンが声より 7〜9 dB 下しかなかった（ほかの音も 13〜18 dB 下）
+    #   → どの効果音も、いちばん大きい 0.4 秒が、声の出ている所の大きさより 15 dB 以上小さくなるよう、ここで下げる（種類ごとの上の限りの手書きにたよらない）
+    _w = max(1, int(0.4 * SR)); _pk = max((np.sqrt(np.mean(x[i:i + _w] ** 2)) for i in range(0, max(1, len(x) - _w + 1), max(1, _w // 4))), default=0.0)
+    _lim = _VREF * 10 ** (-15 / 20) / FX_GAIN
+    if _pk > _lim: x = x * (_lim / _pk)
     dur = len(x) / SR
     # 20本目 下書きの点検：ボタンの「カチッ」（3D の物が鳴らす音）が声をよけて 0.82 秒ずれた。SKILL（12本目）の決まり：
     #   物が鳴らす音は声と重なっても動かさない。ずらすのは札の音（OV.sfx_list）だけで、札より前へは 0.15 秒まで
