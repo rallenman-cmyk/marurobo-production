@@ -554,7 +554,7 @@ def ch45(P, hinge):
     # 16-01：元の大きさのまるロボが光に包まれて戻る（確認役 2 回目：見せ場の光がなく、急に入れかわった）
     gm_ = alpha_mat("return_glow", "#E8FBF8", 0.0, emit=2.5)   # 文ごとの点検：光 6.0・0.26 m・1.5 倍では、画面の半分が白い円になった
     gl_ = sphere(gm_, (PL.M_STAND[0], PL.M_STAND[1], PL.M_STAND[2] + 0.2), 0.2, seg=24); gl_["hollow"] = 1
-    vis(gl_, PL.T_M4 - 0.35, PL.T_M4 + 1.0)
+    vis(gl_, -100.0, -99.0)   # v7 のコメント（7:02）「まるロボが光る意味わかんない」：白い玉が光るだけで、元の大きさに戻ったと分からなかった → 光る玉はやめ、2章の「縮む」の逆に、小さい体から大きくなる（after_plane）
     alpha_set(gm_, PL.T_M4 - 0.3, 0.0); alpha_set(gm_, PL.T_M4 - 0.05, 0.55); alpha_set(gm_, PL.T_M4 + 0.25, 0.55); alpha_set(gm_, PL.T_M4 + 0.9, 0.0)
     key(gl_, "scale", PL.T_M4 - 0.3, (0.4, 0.4, 0.4)); key(gl_, "scale", PL.T_M4, (1.0, 1.0, 1.0)); key(gl_, "scale", PL.T_M4 + 0.9, (1.2, 1.2, 1.2))
     # 4章 16：「ゴォッ」の音（ウンチなし）。白い線が穴へ
@@ -705,6 +705,16 @@ def after_plane(M):
     for M4 in M4S:
         for o in [M4.h.parent] + list(M4.h.parent.children_recursive):
             if o.type in ("MESH", "CURVE"): vis(o, PL.T_M4, None)
+        # v7 のコメント：16-01 で、2章で縮んだ大きさから元の大きさへ、体のまん中を中心に大きくなる（07-01 の逆）
+        par = M4.h.parent; T0g, T1g = PL.T_M4, PL.T_M4 + 1.1
+        bpy.context.scene.frame_set(int(round(f(T1g + 0.1)))); bpy.context.view_layer.update()
+        O = par.matrix_world.translation.copy(); c = Vector((PL.M_STAND[0], PL.M_STAND[1], PL.M_STAND[2] + 0.2))
+        k1 = PL.M_SMALL / PL.M_S
+        for i in range(13):
+            u = i / 12; uu = u * u * (3 - 2 * u); k = k1 + (1.0 - k1) * uu
+            d = (c - O) * (1 - k) - Vector((0, 0, 0.2 * (1 - k)))
+            key(par, "scale", T0g + (T1g - T0g) * u, (M4.s * k,) * 3, "LINEAR")
+            key(par, "delta_location", T0g + (T1g - T0g) * u, tuple(d), "LINEAR")
     for Mw in SEATM:
         par = Mw.h.parent
         for o in [par] + list(par.children_recursive):

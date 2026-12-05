@@ -94,6 +94,7 @@ def ev_list():
     add(s("15-06") + 0.1, e("15-06") + 0.4, "tag", dict(text="空気が運ぶ", pos=(640, 90), size=56, bg=YEL))
     add(s("15-06") - 0.05, e("15-06") + 0.3, "livepip", dict(clip="T15m"))   # 確認役：台本 15-06 の「まるロボの小窓でうなずく」がなかった
     # ---- 4章
+    add(PL.T_M4 + 0.2, PL.T_M4 + 2.6, "tag", dict(text="元の大きさに", pos=(640, 90), size=52, bg=YEL))   # v7 のコメント（7:02）「まるロボが光る意味わかんない」→ 光る玉をやめて大きくなる動きに。何が起きたかを札で
     add(s("16-02") + 0.2, e("16-02") + 0.3, "tag", dict(text="空気の音", pos=(640, 90), size=52, bg=WHITE))
     add(wp("16-04", "ストロー") - 0.3, e("16-04") + 0.3, "card", dict(fn="straw", pos=(230, 180)))
     add(s("17-01") + 0.3, e("17-01") + 0.3, "bubble", dict(obj="maru4_top", icon="?"))
@@ -221,6 +222,7 @@ def ev_list():
     # ---- 9章
     add(s("29-01") + 0.05, e("29-01") + 0.3, "pip", dict(clip="P09d", src=s("09-05") + 1.0, pos=(220, 150), w=384, tag=("さっき", WHITE)))
     add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
+    add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="まるロボの大きさ", obj="x_ghost", dx=230, dy=0, size=46, bg=WHITE))   # v7 のコメント（7:02 光るまるロボ）と同じ種類：白い影のまるロボも、何か分からない
     add(s("29-01") + 0.3, e("29-02") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))   # 確認役 2 回目：灰色の箱がトイレに見えなかった
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
