@@ -118,8 +118,8 @@ def big(t):
 
 if __name__ == "__main__":
     out = os.path.join(sys.argv[1], "game"); os.makedirs(out, exist_ok=True)
-    n = int(round((PL.T_G1 - PL.T_G0) * 24)) + 1
+    n = int(round((PL.T_G1 - PL.T_GS) * 24)) + 1
     for k in range(n):
-        big(PL.T_G0 + k / 24).save(os.path.join(out, "g_%04d.png" % (k + 1)))
+        big(PL.T_GS + k / 24).save(os.path.join(out, "g_%04d.png" % (k + 1)))
     big(PL.T_G0 + 4.0).save(os.path.join(sys.argv[1], "game_still.png"))
-    print("game frames", n, PL.T_G0, PL.T_G1, "block", BLOCK_X, "enemy", ENEMY_X0)
+    print("game frames", n, PL.T_GS, PL.T_G1, "block", BLOCK_X, "enemy", ENEMY_X0)

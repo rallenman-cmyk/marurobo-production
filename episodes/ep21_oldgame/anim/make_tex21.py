@@ -39,7 +39,7 @@ def ruler(name, n_small, every_mid, every_big, W=4096, H=256, col=(226, 190, 130
     for i in range(n_small + 1):
         x = pad + i * step
         h = H * (0.62 if i % every_big == 0 else (0.42 if i % every_mid == 0 else 0.26))
-        lw = max(2, int(step * 0.18)) if i % every_big else max(3, int(step * 0.24))
+        lw = max(2, int(step * 0.12)) if i % every_big else max(3, int(step * 0.16))   # 試しの絵：太くて黒いかたまりに見えた
         d.rectangle((x - lw / 2, 0, x + lw / 2, h), fill=(40, 34, 30))
     im.save(os.path.join(OUT, name))
 
@@ -66,13 +66,13 @@ def tv_now():
 
 def grain():
     """つぶの面の模様：小さな四角（サイコロ）がぎっしり。白にうすい青緑。くり返して貼る"""
-    S = 512; im = Image.new("RGB", (S, S), (214, 236, 236)); d = ImageDraw.Draw(im)
+    S = 512; im = Image.new("RGB", (S, S), (120, 172, 182)); d = ImageDraw.Draw(im)   # 試しの絵：白すぎて部屋がまっ白に見えた → 青緑の灰色
     n = 64; c = S / n
     for i in range(n):
         for j in range(n):
             x, y = i * c + rnd.uniform(-1.5, 1.5), j * c + rnd.uniform(-1.5, 1.5); v = rnd.randrange(-18, 14)
-            d.rectangle((x + 0.8, y + 0.8, x + c - 0.8, y + c - 0.8), fill=(226 + v // 2, 244 + v // 3, 244 + v // 3))
-            d.line((x + 0.8, y + c - 1, x + c - 0.8, y + c - 1), fill=(170, 200, 202))
+            d.rectangle((x + 0.8, y + 0.8, x + c - 0.8, y + c - 0.8), fill=(178 + v, 214 + v // 2, 218 + v // 2))
+            d.line((x + 0.8, y + c - 1, x + c - 0.8, y + c - 1), fill=(96, 140, 152))
     im.save(os.path.join(OUT, "grain.png"))
 
 
@@ -88,6 +88,6 @@ def sky_win():
 
 
 ground(); dirt(); grain(); sky_win(); tv_now()
-ruler("ruler.png", 100, 5, 10)                       # 10cm の定規：1mm ごとの目もり（5mm・1cm で長く）
+ruler("ruler.png", 300, 5, 10, W=8192)              # 30cm の定規：1mm ごとの目もり（5mm・1cm で長く）。試しの絵：100 本しかなく 3mm ごとだった
 ruler("ruler_m.png", 100, 5, 10, col=(210, 176, 120))  # 1m の定規：1cm ごと（5cm・10cm で長く）
 print("ok", OUT)

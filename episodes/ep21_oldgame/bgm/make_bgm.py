@@ -1,8 +1,8 @@
-# 20本目（80 年前の部品でスマホ）の BGM を新しく作る（19本目と同じやり方。回ごとに新しい曲）。Gemini の作曲モデル Lyria（lyria-3.5、約 3 分の mp3）
-# 使い方：MARU_WORK=<作業フォルダ> python3 make_bgm.py D,W,M   → <作業フォルダ>/stage/bgm/bgm_d.mp3 など
-#   D（暗い所のスマホ・スマホの中）：S01〜S02 暗がりに浮かぶスマホ、中へ入ると光の点がぎっしり。ふしぎ、少しきらきら、問いかけ
-#   W（白い床の実験）：S03〜S06 ボタンでオン・オフ、昔のスイッチ（電球のような部品）、1 本ずつ並べる。軽やか、とことこ、好奇心
-#   M（早送りと昔の機械）：S07 早送りで床がうまり、部屋いっぱいの機械ができる。わくわく、だんだん大きく、明るい
+# 21本目（昔のゲームの小ささ）の BGM を新しく作る（20本目と同じやり方。回ごとに新しい曲）。Gemini の作曲モデル Lyria（lyria-3.5、約 3 分の mp3）
+# 使い方：MARU_WORK=<作業フォルダ> python3 make_bgm.py R,G   → <作業フォルダ>/stage/bgm/bgm_r.mp3 など
+#   R（まるロボの部屋）：S01〜S03 テレビでゲーム・つぶの雨・部屋がうまる。ふしぎ、少しどきどき、明るい
+#   G（ゲームの世界の比べる広場）：S04〜 点の絵のような世界で、つぶ・サイコロ・写真の山を比べる。軽やか、昔のゲーム機のような音を少し、好奇心
+#   本物のゲームの曲に似せない（決まり）。曲名・作品名はたのみの文に書かない
 import os, sys, json, base64, time, urllib.request
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 from gemini_log import log
@@ -10,15 +10,12 @@ from gemini_log import log
 COMMON = ("Instrumental background music for a cute, gentle science explainer video for all ages, starring a small round robot. "
           "No vocals. Stays under a narrator: no busy lead melody, soft dynamics, steady groove, loopable, consistent energy from start to end. ")
 PROMPTS = {
-    "D": COMMON + "A single smartphone glows in a dark navy space; a little robot shrinks and dives inside, finding a tiny circuit city and countless glowing dots "
-                  "that blink on and off; soft synth pads, twinkling celesta and glassy bells, gentle pulsing arpeggio, light soft beat, warm bass, major key, "
-                  "about 92 BPM, mysterious but friendly, curious and wondering, never dark or scary.",
-    "W": COMMON + "A bright endless white floor like a toy laboratory: a little robot hops on big round buttons that light up yellow, meets a glowing old glass vacuum tube, "
-                  "and lines tubes up one by one; playful pizzicato strings, soft marimba, light glockenspiel accents, soft claps and shaker, round bass, "
-                  "major key, about 100 BPM, light, step-by-step and curious, cheerful and calm.",
-    "M": COMMON + "Fast-forward building montage: thousands of glowing tubes fill the floor and stack into a huge room-sized retro computer; "
-                  "bouncy synth bass, bright plucks, building strings, light energetic drums, gentle retro computer bleeps, major key, about 116 BPM, "
-                  "exciting and grand but friendly, cartoon-like, a joyful sense of scale.",
+    "R": COMMON + "A cozy living room: a little robot plays a game console, then countless tiny teal grains rain from the ceiling and slowly fill the room; "
+                  "soft marimba, pizzicato strings, light glockenspiel sparkles, gentle shaker, warm round bass, major key, about 98 BPM, "
+                  "curious and a little surprised, playful, never scary.",
+    "G": COMMON + "Inside a bright, original pixel-art style world: a little robot compares tiny grains, dice and piles of data on a sunny green field; "
+                  "soft square-wave and triangle-wave chip tones mixed with warm acoustic marimba and light brushes, bouncy bass, major key, about 108 BPM, "
+                  "cheerful, nostalgic and curious, an original tune that does not imitate any existing game music.",
 }
 
 
@@ -28,7 +25,7 @@ def make(k, out):
                                  headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
     for t in range(4):
         try:
-            r = json.load(urllib.request.urlopen(req, timeout=600)); log("lyria-3.5", "bgm", r, ep="ep20", what=k); break
+            r = json.load(urllib.request.urlopen(req, timeout=600)); log("lyria-3.5", "bgm", r, ep="ep21", what=k); break
         except Exception as e:
             print("retry", k, repr(e)[:160], flush=True); time.sleep(30 * (t + 1))
     else:

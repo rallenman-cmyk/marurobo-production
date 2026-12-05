@@ -193,7 +193,28 @@ def make20(kind, sr):
     return None
 
 
+def make21(kind, sr):
+    """21本目で足した音（つぶ）。決まり：絵の動き 1 つに音 1 つ。声より小さく。長い雨の音は 3 秒の 1 つを、場面の側で続けて置く"""
+    if kind == "potn":      # つぶが 1 つ落ちる（ぽとん）：小さく高い当たる音
+        return 0.25 * _mx(_t(2100, 1500, 0.06, sr, a=0.0005, d=0.03), 0.4 * _n(0.02, sr, 3000, 9000, a=0.0003, d=0.01))
+    if kind == "sand_soft": # さらさら（3 秒。頭と終わりはゆっくり）
+        y = _n(3.0, sr, 2500, 11000, a=0.4, d=0.8)
+        k = np.arange(len(y)) / sr; y = y * (0.75 + 0.25 * np.sin(k * 9.0) * np.sin(k * 2.3))
+        return (0.10 * y).astype(np.float32)
+    if kind == "sand_heavy": # ざあっ（3 秒。さらさらより低く厚い）
+        y = _mx(_n(3.0, sr, 600, 7000, a=0.25, d=0.8), 0.6 * _n(3.0, sr, 2500, 11000, a=0.25, d=0.8))
+        return (0.16 * y).astype(np.float32)
+    if kind == "suck":      # つぶがゲーム機へ吸いこまれる（しゅううっ：高さが上がって細くなる）
+        y = _mx(_n(1.3, sr, 1500, 9000, a=0.2, d=0.3), 0.5 * _t(300, 1400, 1.3, sr, a=0.15, d=0.3))
+        return (0.18 * y).astype(np.float32)
+    if kind == "dosun":     # 1m のサイコロが着く（ドスン）：低く重い当たる音に、つぶの「ざっ」
+        return 0.5 * _mx(_t(70, 42, 0.42, sr, a=0.002, d=0.25), 0.5 * _n(0.25, sr, 60, 1200, a=0.002, d=0.15), 0.25 * _n(0.18, sr, 2000, 8000, a=0.004, d=0.1))
+    return None
+
+
 def make(kind, sr=48000):
+    x = make21(kind, sr)
+    if x is not None: return x
     x = make20(kind, sr)
     if x is not None: return x
     x = make17(kind, sr)
