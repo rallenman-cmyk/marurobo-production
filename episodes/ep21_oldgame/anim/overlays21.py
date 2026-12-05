@@ -88,15 +88,15 @@ def ev_list():
     add(wp("12-05", "4本") - 0.1, e("12-05") + 0.4, "tag", dict(text="4 色", obj="pencils", dy=-110, size=56, bg=YEL))
     add(wp("12-07", "4マス") - 0.1, e("12-07") + 0.4, "ring", dict(obj="cells4", r=150))
     add(wp("12-07", "4マス") - 0.1, e("12-07") + 0.4, "tag", dict(text="4 マス ＝ 1 つぶ", pos=(430, 96), size=56, bg=TEAL, fg=WHITE))
-    add(PL.T_HOPS[3] + 0.4, e("13-07") + 0.4, "gauge", {})   # 右上（x 860〜1270）。この間の、まん中に置く札は x 430 に寄せて重ねない
+    add(PL.T_HOPS[3] + 0.4, e("13-06") + 0.4, "gauge", {})   # 13-07 の「？」（まるロボの頭の右上）と重なったので、13-06 で消す   # 右上（x 860〜1270）。この間の、まん中に置く札は x 430 に寄せて重ねない
     add(PL.T_FF0, PL.T_FF1, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
     add(PL.T_S2_0, PL.T_S3_1, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
     add(wp("12-09", "約1万5千") - 0.1, e("12-09") + 0.4, "tag", dict(text="1 画面 ＝ 約 1 万 5 千つぶ", pos=(430, 110), size=56, bg=YEL))
-    add(wp("12-10", "3分の1") - 0.1, e("12-10") + 0.4, "tag", dict(text="3 分の 1 をこえた", obj="cont", dy=-120, size=52, bg=YEL))
+    add(wp("12-10", "3分の1") - 0.1, e("12-10") + 0.4, "tag", dict(text="3 分の 1 をこえた", pos=(430, 110), size=52, bg=YEL))   # 入れ物の上に置くと、右上の入れ物の札にかかった
     add(s("13-01") - 0.1, e("13-01") + 0.6, "tag", dict(text="2 画面目", obj="sheet1", dy=-40, size=56, bg=WHITE))
     add(s("13-02") - 0.1, e("13-02") + 0.5, "tag", dict(text="3 画面目", obj="sheet2", dy=-40, size=56, bg=WHITE))
     add(wp("13-05", "3画面も") - 0.1, e("13-05") + 0.4, "tag", dict(text="3 画面も入らない", pos=(430, 110), size=64, bg=YEL))
-    add(wp("13-06", "8つの世界") - 0.1, e("13-06") + 0.4, "worlds8", dict(pos=(470, 300)))
+    add(wp("13-06", "8つの世界") - 0.1, e("13-06") + 0.4, "worlds8", dict(pos=(360, 230)))   # まるロボの頭にかからないよう左上へ
     add(wp("13-07", "どうした") - 0.1, e("13-07") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     return E
 
