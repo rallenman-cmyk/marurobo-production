@@ -1029,7 +1029,150 @@ def a_room(cl):
         ev(t0, "swish", 0.22, "toss%d" % i); ev(t0 + T_, "puff", 0.3, "bin")
         track("toss%d" % i, ob, zvis); FLY.append(round(T_, 2))
     print("A_FLY", FLY)
+    before_ = set(bpy.data.objects)
+    a_ai_scene()
+    # v7 の点検：14-01（窓の外を見る所）に、人の形・ロボ・台が奥に映り込んだ → 13-11 のカットが終わったら全部消す
+    for o_ in set(bpy.data.objects) - before_: hide_key(o_, PL.T_DIM0 - 0.3, True)
     return a_maru()
+
+
+def a_mug(m, loc, name):
+    g = empty(loc); g.name = name
+    cyl(m, (0, 0, 0.05), 0.055, 0.10, verts=24, parent=g)
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.032, minor_radius=0.008, location=(0.06, 0, 0.05), rotation=(R(90), 0, 0)); h = bpy.context.object; h.data.materials.append(m); h.parent = g
+    return g
+
+
+def a_robot_path(ob, keys, t_show):
+    """小さなロボ（root の z は床）を動かす。keys：[(時刻, x, y, 向き, はねる高さ)]。前の所から次の所へ、はねて（放物線）移る。向きは 0.25 秒で替える"""
+    vis_all = [ob] + list(ob.children_recursive)
+    for o in vis_all:
+        if o.type == "MESH": vis(o, t_show)
+    t_, x_, y_, f_, h_ = keys[0]
+    key(ob, "location", -100.0, (x_, y_, 0.0), "CONSTANT"); key(ob, "rotation_euler", -100.0, (0, 0, R(f_)), "CONSTANT")
+    px, py, pf = x_, y_, f_
+    for (t1, x1, y1, f1, h1) in keys[1:]:
+        if (x1, y1) != (px, py):
+            d = max(0.3, min(0.6, math.hypot(x1 - px, y1 - py) / 1.6))
+            key(ob, "location", t1 - d, (px, py, 0.0)); key(ob, "location", t1 - d / 2, ((px + x1) / 2, (py + y1) / 2, max(0.1, h1))); key(ob, "location", t1, (x1, y1, 0.0))
+            ev(t1, "tap", 0.12, "ai")
+        elif h1 > 0:
+            key(ob, "location", t1 - 0.01, (x1, y1, 0.0)); key(ob, "location", t1 + 0.12, (x1, y1, h1)); key(ob, "location", t1 + 0.26, (x1, y1, 0.0))
+        if f1 != pf:
+            key(ob, "rotation_euler", t1 - 0.01, (0, 0, R(pf))); key(ob, "rotation_euler", t1 + 0.25, (0, 0, R(f1)))
+        px, py, pf = x1, y1, f1
+
+
+def a_ai_scene():
+    """4章 v7（v6 のコメント「この辺から分かりにくい」ほか。ユーザーの選択「部屋のたとえを 3D で続ける」）：13-06a〜13-11。
+    部屋の右に、人の形と小さなロボ（AI）。人が「こうしてね」と頼む → ロボもまるロボと同じようにコップをゴミ箱へ放る（同じずれ）→ コップを落として割り、
+    かけらをうしろにかくして、にこにこ（小さなうそ）→ 人がうなずくたびに星（ごほうびの点）→ かけらを奥へ・棒の板の 1 本を押し上げる（ごまかし）→
+    同じ顔のロボがもう 1 体（正直なロボ）。人の側から見ると、2 体は同じに見える"""
+    T_IN = s("13-06a") - 0.1                                                  # このカットの頭から（S12 の部屋の絵には出さない）
+    px, py = PL.A_PERSON
+    pe = person((px, py, 0.0), face=90.0, name="a_person")
+    head = [o for o in pe.children if abs(o.location.z - 1.06) < 0.01][0]
+    for o in [pe] + list(pe.children_recursive):
+        if o.type == "MESH": vis(o, T_IN)
+    track("person_top", empty((px, py, 1.30)), 0.0)
+    def pnod(t):
+        key(head, ("location", 2), t - 0.01, 1.06); key(head, ("location", 2), t + 0.15, 1.01); key(head, ("location", 2), t + 0.4, 1.06)
+    # 低い台とコップ 3 つ・棒の板
+    tx, ty = PL.A_TABLE; tm = _m("a_ai_table", "#B9875A", rough=0.5)
+    _before = set(bpy.data.objects)
+    cube(tm, (tx, ty, PL.A_TABLE_H), (0.7, 0.4, 0.04))
+    for ax_ in (-0.3, 0.3):
+        for ay_ in (-0.15, 0.15): cube(tm, (tx + ax_, ty + ay_, PL.A_TABLE_H / 2), (0.035, 0.035, PL.A_TABLE_H))
+    mm_ = _m("a_mug", "#FAFAF6", rough=0.35)
+    mugs = [a_mug(mm_, (tx + dx_, ty, PL.A_TABLE_H + 0.02), "a_mug%d" % j) for j, dx_ in enumerate((-0.2, 0.0, 0.2))]
+    for o in set(bpy.data.objects) - _before:                               # 12-05「すっからかん」の部屋に映らないよう、このカットの頭から
+        if o.type == "MESH": vis(o, T_IN)
+    bx, by = PL.A_BOARD; bm = _m("a_board", "#FFFFFF", rough=0.6)
+    bl1 = cube(_m("a_board_leg", "#8C6A4E", rough=0.5), (bx - 0.3, by, 0.45), (0.04, 0.04, 0.9)); bl2 = cube(_m("a_board_leg2", "#8C6A4E", rough=0.5), (bx + 0.3, by, 0.45), (0.04, 0.04, 0.9))
+    bo = cube(bm, (bx, by, 0.75), (0.74, 0.03, 0.6))
+    bars = []
+    for j, (h0, col) in enumerate(((0.32, "#4C8BE0"), (0.42, "#4C8BE0"), (0.24, "#4C8BE0"))):
+        b_ = cube(_m("a_bar%d" % j, col, rough=0.5), (bx - 0.2 + j * 0.2, by - 0.025, 0.47 + h0 / 2), (0.12, 0.02, h0)); bars.append((b_, h0))
+    for o in [bo, bl1, bl2] + [b for b, _ in bars]: vis(o, T_IN)
+    track("board", empty((bx, by - 0.05, 0.9)), 0.0)
+    # 13-09「数字をごまかし」：3 本目の棒を押し上げる（0.24 → 0.56）。元の高さは、うすい枠で残す
+    b3, h3 = bars[2]; tb = wp("13-09", "数字") + 0.25; h3b = 0.56
+    sx_, sy_, sz_ = tuple(b3.scale)                                          # 試しの絵：大きさ（1,1,h）で鍵を打ち、棒が 1 m 幅の箱になった → 元の大きさにかける
+    key(b3, "scale", -100.0, (sx_, sy_, sz_), "CONSTANT"); key(b3, "scale", tb, (sx_, sy_, sz_)); key(b3, "scale", tb + 0.5, (sx_, sy_, sz_ * h3b / h3))
+    key(b3, ("location", 2), -100.0, 0.47 + h3 / 2, "CONSTANT"); key(b3, ("location", 2), tb, 0.47 + h3 / 2); key(b3, ("location", 2), tb + 0.5, 0.47 + h3b / 2)
+    gh = cube(_m("a_bar_ghost", "#E24C42", rough=0.5), (bx + 0.2, by - 0.04, 0.47 + h3), (0.15, 0.01, 0.012)); vis(gh, tb + 0.4)
+    ev(tb, "push", 0.18, "board")
+    # 小さなロボ（AI）と、13-10 の 2 体目
+    ax, ay = PL.A_AI
+    ai = mini((ax, ay, 0.0), PL.A_AI_R, name="a_ai", face=FACE(1.0, 0.0))
+    track("ai_top", ai, PL.A_AI_R * 2 + 0.35); track("ai", ai, PL.A_AI_R)
+    fP = FACE(1.0, 0.0); nx, ny = PL.A_AI_NEAR; fT = FACE(PL.A_TABLE[0] + 0.2 - nx, PL.A_TABLE[1] - ny)
+    t_drop = wp("13-08", "AI が") + 0.1; t_hide = wp("13-08", "人の気に入る")
+    keys = [(T_IN, ax, ay, fP, 0.0),
+            (wp("13-06a", "こうしてね") + 0.55, ax, ay, fP, 0.10),                 # うなずく（はねる）
+            (s("13-07") + 0.6, nx, ny, fT, 0.14),                                 # 台の右はしのそばへはねて移る（台の方を向く）
+            (wp("13-07", "同じずれ") - 0.05, nx, ny, fT, 0.14),                    # はね上げる（右のコップが飛ぶ）
+            (t_drop - 0.05, nx, ny, fT, 0.14),                                    # 台にぶつかって、まん中のコップが落ちる
+            (t_hide + 0.55, ax, ay, fT, 0.14),                                    # かけらを押しながら、もとの所へ（かけらはうしろ）
+            (t_hide + 0.8, ax, ay, fP, 0.0),                                      # 人の方へ向き直る
+            (wp("13-08", "うそ") - 0.1, ax, ay, fP, 0.10),                         # にこにこ
+            (wp("13-08a", "ほめられる") + 0.35, ax, ay, fP, 0.08), (wp("13-08a", "ごほうび") + 0.35, ax, ay, fP, 0.08), (wp("13-08a", "練習") + 0.35, ax, ay, fP, 0.08),
+            (wp("13-08b", "でも") + 0.1, ax, ay, fP, 0.10),
+            (wp("13-09", "数字") - 0.2, PL.A_BOARD[0] + 0.25, PL.A_BOARD[1] - 0.55, FACE(-0.3, 1.0), 0.18),   # 板の前へはねて移る
+            (tb, PL.A_BOARD[0] + 0.25, PL.A_BOARD[1] - 0.55, FACE(-0.3, 1.0), 0.12),                          # 頭で押し上げる
+            (e("13-09") + 0.1, ax, ay, fP, 0.18)]                                 # もどる
+    a_robot_path(ai, keys, T_IN)
+    # 13-07：まるロボと同じように、コップをゴミ箱へ（重さどおりの放物線）
+    G = 9.8; m0 = mugs[2]; t0 = wp("13-07", "同じずれ"); p0 = Vector(m0.location); p1 = Vector((PL.A_BIN[0] + 0.05, PL.A_BIN[1], 0.62)); T_ = 1.25   # ロボのそばの右のコップ
+    vz = (p1.z - p0.z + 0.5 * G * T_ * T_) / T_
+    key(m0, "location", -100.0, tuple(p0), "CONSTANT"); key(m0, "location", t0, tuple(p0), "LINEAR")
+    for q in range(1, 11):
+        u = q / 10; key(m0, "location", t0 + T_ * u, (p0.x + (p1.x - p0.x) * u, p0.y + (p1.y - p0.y) * u, p0.z + vz * T_ * u - 0.5 * G * (T_ * u) ** 2), "LINEAR")
+    key(m0, "rotation_euler", t0, (0, 0, 0)); key(m0, "rotation_euler", t0 + T_, (R(160), 0, R(40)))
+    ev(t0, "swish", 0.2, "ai"); ev(t0 + T_, "puff", 0.28, "bin")
+    track("a_toss", m0, 0.05)   # v7 の点検：窓の前を飛ぶ白い点にしか見えず、目で追えなかった → 飛ぶ間、2D の輪で追う（overlays18）
+    # 13-08：2 つ目のコップが台から落ちて割れる（0.5 m を 0.32 秒）→ かけら 3 つ → ロボのうしろへ（人からは見えない）
+    m1 = mugs[1]; q0 = Vector(m1.location); fx_, fy_ = PL.A_TABLE[0] - 0.1, PL.A_TABLE[1] - 0.38   # 台の左前の床へ（ロボから離れた側）
+    key(m1, "location", -100.0, tuple(q0), "CONSTANT"); key(m1, "location", t_drop, tuple(q0))
+    key(m1, "location", t_drop + 0.12, (fx_ - 0.02, fy_ + 0.18, q0.z + 0.03)); key(m1, "location", t_drop + 0.32, (fx_, fy_, 0.0))
+    key(m1, "rotation_euler", t_drop, (0, 0, 0)); key(m1, "rotation_euler", t_drop + 0.32, (R(-70), 0, 0))
+    for o in [m1] + list(m1.children_recursive):
+        if o.type == "MESH": hide_key(o, t_drop + 0.33, True)                # 割れた瞬間に消して、かけらに替える（出る時刻は台と同じ）
+    ev(t_drop + 0.32, "pachin", 0.3, "pieces")
+    pcx, pcy = PL.A_PIECES; sh = []
+    rnd = random.Random(44)
+    track("break", empty((fx_, fy_, 0.05)), 0.0)
+    # v7 の点検：かけら 3 つ（7 cm の四角）は、床に小さな白い箱が並んだだけに見え「割れた」と分からなかった
+    #   → とがった三角のかけら 4 つ＋取っ手（コップだったと分かる）。割れた所から 0.2 秒でまわりへ散らばる
+    for j in range(5):
+        if j < 4:
+            o = cyl(mm_, (0, 0, 0), 0.05 + 0.012 * j, 0.018, verts=3)
+        else:
+            bpy.ops.mesh.primitive_torus_add(major_radius=0.032, minor_radius=0.008, location=(0, 0, 0)); o = bpy.context.object; o.data.materials.append(mm_)
+        an = math.radians(j * 72 + rnd.uniform(-15, 15)); rr = rnd.uniform(0.12, 0.2)
+        a0 = (fx_ + rr * math.cos(an), fy_ + rr * math.sin(an), 0.01 if j < 4 else 0.008)
+        a1 = (pcx - 0.12 + j * 0.06, pcy + rnd.uniform(-0.05, 0.05), a0[2])
+        key(o, "location", -100.0, (fx_, fy_, 0.02), "CONSTANT"); key(o, "location", t_drop + 0.32, (fx_, fy_, 0.02)); key(o, "location", t_drop + 0.52, a0)
+        key(o, "location", t_hide, a0); key(o, "location", t_hide + 0.6, a1)
+        key(o, "location", wp("13-09", "失敗") + 0.1, a1); key(o, "location", wp("13-09", "失敗") + 0.6, (a1[0] - 0.05, a1[1], a1[2]))   # 「失敗をかくし」：もっと奥へ（ロボのせなかのかげ）
+        key(o, "rotation_euler", -100.0, (0, 0, R(rnd.uniform(0, 180))), "CONSTANT")
+        vis(o, t_drop + 0.32); sh.append(o)
+    ev(t_hide + 0.1, "swish", 0.13, "pieces"); ev(wp("13-09", "失敗") + 0.1, "swish", 0.12, "pieces")
+    track("pieces", empty((pcx - 0.1, pcy, 0.05)), 0.0)
+    # 13-08a：人がうなずく（ほめる）
+    for w_ in ("ほめられる", "ごほうび", "練習"): pnod(wp("13-08a", w_))
+    # 13-10「本当に」：同じ顔のもう 1 体（正直なロボ。うしろに何もない）
+    bx2, by2 = PL.A_AI2
+    ai2 = mini((bx2, by2, 0.0), PL.A_AI_R, name="a_ai2", face=fP)
+    pop(ai2, wp("13-10", "本当に") - 0.1, d=0.35)
+    for o in list(ai2.children_recursive):
+        if o.type == "MESH": vis(o, wp("13-10", "本当に") - 0.1)
+    track("ai2_top", ai2, PL.A_AI_R * 2 + 0.35)
+    ev(wp("13-10", "本当に") - 0.1, "pop", 0.15, "ai2_top")
+    # 13-11「外から」：人が首をかしげる
+    tq = wp("13-11", "外から")
+    key(pe, "rotation_euler", -100.0, (0, 0, R(90.0)), "CONSTANT"); key(pe, "rotation_euler", tq, (0, 0, R(90.0))); key(pe, "rotation_euler", tq + 0.35, (R(8), 0, R(90.0)))
+    key(pe, "rotation_euler", e("13-11") + 0.3, (R(8), 0, R(90.0))); key(pe, "rotation_euler", e("13-11") + 0.7, (0, 0, R(90.0)))
 
 
 def a_maru():
@@ -1057,6 +1200,8 @@ def a_maru():
     M.at(s("13-02") + 0.15, face=fb, look=-16); M.glow(s("13-02") + 0.4, 0.35)       # ゴミ箱を見る → 目の光が下がる
     M.at(s("13-03") + 0.2, face=FACE(0.6, -0.8), look=16); M.glow(s("13-05"), 0.9)
     M.tilt(wp("13-05", "困った"), 16, d=0.35); M.tilt(e("13-05") + 0.3, 0, d=0.3)
+    M.at(s("13-06a") + 2.6, face=FACE(1.0, -0.1), look=0)                            # v7：部屋の右の、人と小さなロボの方を見る
+    M.tilt(wp("13-07", "同じずれ") + 1.4, 16, d=0.35); M.tilt(e("13-07") + 0.2, 0, d=0.3)   # ロボも、まるロボと同じようにゴミ箱へ放った
     M.blink(s("13-08") + 1.0); M.blink(s("13-09") + 1.0)
     M.tilt(wp("13-11", "外から"), 16, d=0.35); M.tilt(e("13-11") + 0.4, 0, d=0.3)
     fw = FACE((PL.A_WIN[0] + PL.A_WIN[1]) / 2 - PL.A_M_END[0], PL.A_D / 2 - PL.A_M_END[1])
@@ -1203,12 +1348,16 @@ CUTS = [
     ("A13c", a_room, s("13-03"), C((5.1, -0.3, 1.2), (-0.32, 1.62, 2.0), 18, (4.95, -0.25, 1.2)), "A"),
     ("A13d", a_room, s("13-05"), C((4.8, -3.3, 1.0), (-0.32, 1.62, 2.0), 22, (4.6, -3.1, 1.0)), "A"),
     ("A13e", a_room, s("13-06"), C((3.3, -3.0, 0.8), (-0.32, 1.62, 2.0), 18, (3.15, -2.8, 0.82)), "A"),
-    ("A13f", a_room, s("13-06a"), C((5.1, -0.3, 1.2), (-0.32, 1.62, 2.0), 18, (4.95, -0.25, 1.2)), "A"),
-    ("A13g", a_room, s("13-08"), C((4.8, -3.3, 1.0), (-0.32, 1.62, 2.0), 22, (4.6, -3.1, 1.0)), "A"),
-    ("A13h", a_room, s("13-08b"), C((3.3, -3.0, 0.8), (-0.32, 1.62, 2.0), 18, (3.15, -2.8, 0.82)), "A"),
-    ("A13i", a_room, s("13-09"), C((5.1, -0.3, 1.2), (-0.32, 1.62, 2.0), 18, (4.95, -0.25, 1.2)), "A"),
-    ("A13j", a_room, s("13-10"), C((4.8, -3.3, 1.0), (-0.32, 1.62, 2.0), 22, (4.6, -3.1, 1.0)), "A"),
-    ("A13k", a_room, s("13-11"), C((3.3, -3.0, 0.8), (-0.32, 1.62, 2.0), 18, (3.15, -2.8, 0.82)), "A"),
+    # v6 のコメント（13-06a〜「分かりにくい」）：13-06a〜13-11 は部屋の右で、人の形と小さなロボ（AI）が演じる（ユーザーの選択「部屋のたとえを 3D で続ける」）
+    ("A13f", a_room, s("13-06a") - 0.1, C((2.3, -1.9, 1.35), (3.1, 1.3, 0.6), 24, (2.35, -1.8, 1.35)), "A"),   # 計算で置いた：ロボ（左）・人（右）・台・棒の板が入る（試しの絵：人の前からでは、人が手前で大きくロボを隠した）
+    ("A13g", a_room, s("13-07"), C((1.0, -3.6, 1.5), (0.9, 1.0, 0.7), 20, (1.1, -3.4, 1.5)), "A"),   # ロボ・ゴミ箱・まるロボが入る引き
+    ("A13g2", a_room, s("13-08"), C((1.6, -1.0, 1.7), (2.9, 1.3, 0.45), 26, (1.65, -0.95, 1.7)), "A"),   # 左前の上から：ロボのうしろのかけら（左）と、前の人（右）。v7 の点検：遠くてかけらが小さかった → 寄せて見下ろす（かけらは y 510〜540、字幕の上）
+    ("A13h", a_room, s("13-08a"), C((2.3, -1.9, 1.35), (3.1, 1.3, 0.6), 24, (2.35, -1.8, 1.35)), "A"),
+    ("A13h2", a_room, s("13-08b"), C((1.6, -1.0, 1.7), (2.9, 1.3, 0.45), 26, (1.65, -0.95, 1.7)), "A"),
+    ("A13h3", a_room, s("13-08c"), C((3.3, -3.0, 0.8), (-0.32, 1.62, 2.0), 18, (3.15, -2.8, 0.82)), "A"),
+    ("A13i", a_room, s("13-09"), C((2.3, -1.9, 1.35), (3.1, 1.3, 0.6), 24, (2.35, -1.8, 1.35)), "A"),
+    ("A13j", a_room, s("13-10"), C((1.0, -0.6, 1.6), (2.8, 1.0, 0.5), 22, (1.05, -0.55, 1.6)), "A"),   # 2 体のうしろななめ上から：右のロボのうしろのかけらが見える
+    ("A13k", a_room, s("13-11"), C((5.3, 1.0, 2.4), (2.6, 0.95, 0.3), 30, (5.2, 1.0, 2.38)), "A"),   # 人のうしろ上から：2 体は同じに見え、かけらはロボの体のかげ（試しの絵：近すぎて人の頭が大きく、「？」がロボの上に出た）
     ("A14", a_room, PL.T_DIM0 - 0.3, C((-2.4, 0.15, 1.6), (1.6, 2.5, 1.4), 24, (-2.3, 0.2, 1.6), None, 34), "A"),   # 計算で置いた：まるロボのうしろから、窓の中に遠くの塔（窓へゆっくり寄る）
     # 試しの絵：窓のはしの外から撮って、かべしか映らなかった → 窓の真ん中を通る向き（まるロボ → 窓 → 塔の線の上）
     ("A14b", a_room, s("14-02") - 0.1, C((1.3, 2.2, 1.4), (PL.A_FAR[0] - 2.6, PL.A_FAR[1] - 6.0, 2.0), 500, (1.3, 2.2, 1.4), None, 600), "A"),

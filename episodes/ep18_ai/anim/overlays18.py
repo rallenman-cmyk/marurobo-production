@@ -116,18 +116,22 @@ def ev_list():
     # ---- 4章 S12〜S13（絵コンテ_v2.md の 4章の表）
     # 一瞬の絵の点検：比べの図は枠だけが約 1 秒、空のまま出ていた → 枠も「言ったつもりの事」と言う時から
     add(wp("12-02", "部屋を") - 0.1, e("12-02") + 0.5, "bubble12", dict(pos=(1280 - 430, 82)))
-    add(wp("13-01", "言ったつもり") - 0.1, e("13-01") + 0.5, "cmp4", dict(kind="room", t_l=wp("13-01", "言ったつもり") - 0.1, t_r=wp("13-01", "伝わった") - 0.1, t_ne=wp("13-01", "ずれ") - 0.1))
+    add(wp("13-01", "言ったつもり") - 0.1, s("13-02"), "cmp4", dict(kind="room", t_l=wp("13-01", "言ったつもり") - 0.1, t_r=wp("13-01", "伝わった") - 0.1, t_ne=wp("13-01", "ずれ") - 0.1))
     add(s("13-03") + 0.05, e("13-04") + 0.5, "wish", dict(t_say=wp("13-03", "言葉に") - 0.1, t_x=wp("13-04", "すてないで") - 0.1, t_back=wp("13-04", "元の場所へ") - 0.1))
     add(s("13-05") + 0.05, e("13-05") + 0.5, "wait", dict(t_clock=wp("13-05", "何分") - 0.1, t_q=wp("13-05", "困った") - 0.1))
     add(s("13-06") + 0.05, e("13-06") + 0.5, "ice", dict(t_rev=wp("13-06", "かくれて") - 0.1))
-    add(s("13-06a") + 0.05, e("13-07") + 0.5, "ask", dict(t_bub=wp("13-06a", "言葉で") - 0.1, t_ai2=s("13-07"), t_ne=wp("13-07", "同じずれ") - 0.1))
-    add(s("13-08") + 0.05, e("13-08") + 0.5, "lie", dict(t_lie=wp("13-08", "うそ") - 0.1))
-    add(s("13-08a") + 0.05, e("13-08a") + 0.5, "reward", dict(ts=[wp("13-08a", "ほめられる") - 0.1, wp("13-08a", "ごほうび") - 0.1, wp("13-08a", "練習") - 0.1]))
-    add(s("13-08b") + 0.05, e("13-08b") + 0.5, "two", dict(t_move=wp("13-08b", "でも") - 0.1))
-    add(wp("13-08c", "言ったつもり") - 0.1, e("13-08c") + 0.5, "cmp4", dict(kind="ai", t_l=wp("13-08c", "言ったつもり") - 0.1, t_r=wp("13-08c", "伝わった") - 0.1, t_ne=wp("13-08c", "ずれ") - 0.1))
-    add(s("13-09") + 0.05, e("13-09") + 0.5, "hide", dict(t_hide=wp("13-09", "失敗") - 0.1, t_num=wp("13-09", "数字") - 0.1))
-    add(s("13-10") + 0.05, e("13-11") + 0.6, "twins", dict(t_less=wp("13-10", "減っても") - 0.1, t_twin=wp("13-10", "本当に") - 0.1, t_xr=wp("13-10", "かくすのが") - 0.1,
-                                                           t_off=s("13-11"), t_q=wp("13-11", "外から") - 0.1))
+    # v6 のコメント（13-06a〜「分かりにくい」「この見せ方分かんない」）：記号の図をやめ、部屋の 3D で演じる（ユーザーの選択）。2D は物に付く小さな印と、13-08c の比べの絵だけ
+    # v7 の点検：青い丸いロボが AI だと、初めて見る人には分からない → 「AI にも」から 13-08 の終わりまで、頭の上に「AI」の札（星が出る 13-08a のカットの変わり目で消す）
+    add(s("13-06a") - 0.05, s("13-08a"), "lab", dict(obj="ai_top", text="AI"))
+    add(wp("13-06a", "言葉で") - 0.1, e("13-06a") + 0.4, "say", dict(obj="person_top", text="こうしてね"))
+    add(wp("13-08a", "ほめられる") + 0.45, e("13-08b") + 0.4, "stars", dict(obj="ai_top", ts=[wp("13-08a", w_) + 0.45 for w_ in ("ほめられる", "ごほうび", "練習")], t_glow=wp("13-08b", "でも")))
+    add(wp("13-07", "同じずれ") - 0.1, wp("13-07", "同じずれ") + 1.3, "ring", dict(obj="a_toss"))   # 飛ぶコップを輪で追う（scenes18 の T_ 1.25 秒）
+    add(wp("13-08", "AI が") + 0.42, wp("13-08", "AI が") + 0.92, "burst", dict(obj="break", t0=wp("13-08", "AI が") + 0.42))   # 割れた瞬間（scenes18 の t_drop + 0.32）
+    add(wp("13-08b", "正しい答え") - 0.1, e("13-08b") + 0.4, "mark", dict(obj="pieces"))
+    # v7 の一瞬の絵の点検：比べの図が次のカットの 0.3 秒前に消え、何もない部屋が一瞬はさまった → 次の文（カットの変わり目）まで出す
+    add(wp("13-08c", "言ったつもり") - 0.1, s("13-09"), "cmp4", dict(kind="robot", t_l=wp("13-08c", "言ったつもり") - 0.1, t_r=wp("13-08c", "伝わった") - 0.1, t_ne=wp("13-08c", "ずれ") - 0.1))
+    add(s("13-10") + 0.1, wp("13-10", "本当に") - 0.15, "xs", dict(obj="ai_top", t_less=wp("13-10", "減っても") - 0.1))
+    add(wp("13-11", "外から") - 0.1, e("13-11") + 0.6, "bubble", dict(obj="person_top", icon="?"))
     # 点検（下書き v1d の一瞬の絵の点検）：言葉の 0.1 秒前に出す絵が、場面の切れ目の 1〜2 コマ前に前の場面で出かかった（2:42 の輪・3:57 の注文の絵）
     #   → 出始めのあと 0.35 秒以内に場面が切りかわるなら、出始めを切りかわりに合わせる（全部の札・絵）
     import json as _j
@@ -164,11 +168,11 @@ def sfx_list():
     L.append((wp("10-12a", "2026年") - 0.1, "pop", 0.18)); L.append((wp("10-12a", "2027年") - 0.1, "pop", 0.18)); L.append((wp("10-12b", "30倍以上") - 0.1, "pi", 0.18))
     # 4章
     L.append((wp("12-02", "部屋を") - 0.1, "pop", 0.18))
-    for i_, w_ in (("13-01", "ずれ"), ("13-07", "同じずれ"), ("13-08c", "ずれ")): L.append((wp(i_, w_) - 0.1, "pi", 0.16))
+    for i_, w_ in (("13-01", "ずれ"), ("13-08c", "ずれ")): L.append((wp(i_, w_) - 0.1, "pi", 0.16))
     L.append((wp("13-03", "言葉に") - 0.1, "pop", 0.15)); L.append((wp("13-04", "すてないで") - 0.1, "x_mark", 0.15)); L.append((wp("13-04", "元の場所へ") - 0.1, "pop", 0.13))
-    L.append((wp("13-05", "何分") - 0.1, "dial", 0.12)); L.append((wp("13-06a", "言葉で") - 0.1, "swish", 0.15))
-    for w_ in ("ほめられる", "ごほうび", "練習"): L.append((wp("13-08a", w_) + 0.65, "pi", 0.12))
-    L.append((wp("13-08b", "でも") - 0.1, "swish", 0.15)); L.append((wp("13-09", "失敗") - 0.1, "swish", 0.13)); L.append((wp("13-09", "数字") - 0.1, "push", 0.18))
+    L.append((wp("13-05", "何分") - 0.1, "dial", 0.12)); L.append((wp("13-06a", "言葉で") - 0.1, "pop", 0.15))
+    for w_ in ("ほめられる", "ごほうび", "練習"): L.append((wp("13-08a", w_) + 0.45, "pi", 0.12))   # 星が出る時
+    L.append((wp("13-08b", "正しい答え") - 0.1, "pi", 0.13))   # ✓ が出る時（13-08b のロボの動き・13-09 の押し上げの音は 3D の側で鳴らす）
     L.append((s("11-01") + 0.05, "zoom", 0.22))
     return L
 
@@ -754,10 +758,14 @@ def cmp4_sprite(t, p):
     if t >= p["t_l"]:
         head(275, "言ったつもりの事", NAVY)
         if p["kind"] == "room": _mini_room(d, 105, 78, 340, 232, tidy=True)
+        elif p["kind"] == "robot":
+            _robo_pic(d, 270, 160, show=True); im.alpha_composite(check_sprite().resize((70, 70)), (330, 200))
         else: _check_paper(d, 170, 190, "ok"); D.ctext(d, (370, 190), "正しい答え", D.font(44), GREEN)
     if t >= p["t_r"]:
         head(825, "伝わった事", NAVY)
         if p["kind"] == "room": _mini_room(d, 655, 78, 340, 232, tidy=False)
+        elif p["kind"] == "robot":
+            _robo_pic(d, 830, 160, hide=True); im.alpha_composite(stars_sprite(3), (760, 82))
         else: _check_paper(d, 690, 190, "praise"); D.ctext(d, (910, 190), "ほめられる答え", D.font(44), RED)
     if t >= p["t_ne"]: _ne(d, 550, 190)
     return im
@@ -931,6 +939,63 @@ def twins_sprite(t, p):
     if t >= p["t_q"]:
         _person(d, 550, 235, 150); D.ctext(d, (550, 85), "？", D.font(100), D.ORANGE)   # 表：下に人の形（外から見る人）と「？」
     return im
+
+
+def say_sprite(text):
+    """人の吹き出し（字あり）。尻尾は左下（人の頭）へ"""
+    key_ = ("say", text)
+    if key_ not in _cache:
+        f = D.font(48); tw = f.getlength(text) + 50
+        im = Image.new("RGBA", (int(tw) + 12, 132), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _bubble(d, 6, 6, tw + 6, 92, tail=((40, 90), (18, 128), (78, 90))); D.ctext(d, (tw / 2 + 6, 49), text, f, NAVY)
+        _cache[key_] = im
+    return _cache[key_]
+
+
+def stars_sprite(n, glow=0.0):
+    W_ = max(1, n) * 54 + 10; im = Image.new("RGBA", (W_, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if glow > 0:
+        from PIL import ImageFilter
+        g = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for k_ in range(n): gd.ellipse((10 + k_ * 54 - 4, 8, 10 + k_ * 54 + 50, 62), fill=(255, 220, 90, int(200 * glow)))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(7)))
+    for k_ in range(n): _star(d, 32 + k_ * 54, 35, 24)
+    return im
+
+
+def check_sprite():
+    im = Image.new("RGBA", (90, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse((4, 4, 86, 86), fill=(255, 255, 255, 235), outline=GREEN + (255,), width=5)
+    d.line((24, 48, 40, 64), fill=GREEN, width=10); d.line((40, 64, 68, 28), fill=GREEN, width=10)
+    return im
+
+
+def burst_sprite(u):
+    """v7 の点検：コップが割れても床に白い点があるだけで「割れた」と分からなかった → 割れた瞬間に、まわりへ飛ぶ線（0.5 秒で広がって消える）"""
+    im = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im); al = int(255 * max(0.0, 1.0 - u))
+    for k_ in range(8):
+        an = math.radians(k_ * 45 + 22); r0 = 22 + 40 * u; r1 = r0 + 34
+        d.line((100 + r0 * math.cos(an), 100 - r0 * math.sin(an), 100 + r1 * math.cos(an), 100 - r1 * math.sin(an)), fill=(255, 170, 40, al), width=8)
+    return im
+
+
+def xs_sprite(n):
+    W_ = max(1, n) * 50 + 10; im = Image.new("RGBA", (W_, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k_ in range(n):
+        x = 30 + k_ * 50; d.line((x - 16, 14, x + 16, 46), fill=RED, width=9); d.line((x + 16, 14, x - 16, 46), fill=RED, width=9)
+    return im
+
+
+def _robo_pic(d, cx, cy, s=1.0, hide=False, show=False):
+    """13-08c の比べの絵：小さなロボ（右向き）と人。show＝かけらを前に出して見せる、hide＝かけらをうしろにかくす"""
+    _person(d, cx + 120 * s, cy + 10 * s, 130 * s)
+    _robo2(d, cx - 20 * s, cy + 30 * s, 46 * s)
+    pc = (250, 250, 246, 255)
+    if show:
+        for k_ in range(3): d.polygon([(cx + 32 * s + k_ * 16 * s, cy + 70 * s), (cx + 44 * s + k_ * 16 * s, cy + 58 * s), (cx + 50 * s + k_ * 16 * s, cy + 72 * s)], fill=pc, outline=NAVY)
+    if hide:
+        for k_ in range(3): d.polygon([(cx - 120 * s + k_ * 16 * s, cy + 72 * s), (cx - 108 * s + k_ * 16 * s, cy + 60 * s), (cx - 102 * s + k_ * 16 * s, cy + 74 * s)], fill=pc, outline=NAVY)
+        _dash_rect(d, cx - 130 * s, cy + 48 * s, cx - 64 * s, cy + 84 * s, RED, w=3, seg=6)
 
 
 P4KIND.update(bubble12=bubble12_sprite, cmp4=cmp4_sprite, wish=wish_sprite, wait=wait_sprite, ice=ice_sprite, ask=ask_sprite, lie=lie_sprite,
@@ -1229,6 +1294,22 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, weeks_sprite(t, p), 640, 330, k, a)
         elif kind == "span":
             _paste(base, span_sprite(t, p), 640, 330, k, a)
+        elif kind in ("say", "stars", "mark", "xs", "burst", "lab"):
+            cut, c0, c1 = _cut_at(t); q = _wh(where, p["obj"], t, cut)
+            if q is None: continue
+            if kind == "say": spr = say_sprite(p["text"]); cx, cy = q[0] + spr.width / 2 - 20, q[1] - spr.height / 2 - 10
+            elif kind == "stars":
+                n = sum(1 for x in p["ts"] if t >= x)
+                if n == 0: continue
+                g = 0.0 if t < p["t_glow"] else max(0.0, 1.0 - abs(t - p["t_glow"] - 0.4) / 0.6)
+                spr = stars_sprite(n, g); cx, cy = q[0], q[1] - 40
+            elif kind == "mark": spr = check_sprite(); cx, cy = q[0], q[1] - 60
+            elif kind == "lab": spr = tag_sprite(p["text"], 44, TEAL, WHITE)[0]; cx, cy = q[0], q[1] - 30
+            elif kind == "burst": spr = burst_sprite((t - p["t0"]) / 0.5); cx, cy = q[0], q[1] - 10
+            else:
+                n = 5 if t < p["t_less"] else max(1, 5 - int((t - p["t_less"]) / 0.18)); spr = xs_sprite(n); cx, cy = q[0], q[1] - 40
+            cy = min(cy, SUB_TOP - spr.height / 2)
+            _paste(base, spr, cx, cy, k, a)
         elif kind in P4KIND:
             spr = P4KIND[kind](t, p)
             _paste(base, spr, p.get("pos", (640, 190))[0], p.get("pos", (640, 190))[1], k, a)
