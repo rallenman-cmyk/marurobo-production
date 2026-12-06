@@ -136,14 +136,14 @@ def ev_list():
     add(wp("19-05", "バケツ") - 0.1, s("19-06") - 0.1, "tag", dict(text="約 10 リットル", obj="bucket", dy=-80, size=48, bg=WHITE))
     add(wp("19-06", "250個") - 0.1, s("19-07") - 0.3, "tag", dict(text="入れ物 250 個分", pos=(640, 96), size=60, bg=YEL))
     add(wp("19-08", "4分の1秒") - 0.1, s("20-01") - 0.05, "tag", dict(text="入るのは 4 分の 1 秒分", pos=(640, 96), size=56, bg=YEL))
-    add(s("20-01") - 0.05, s("20-03") - 0.5, "pianorec", dict(pos=(330, 240)))
+    add(s("20-01") - 0.05, s("20-03") - 0.5, "pianorec", dict(pos=(305, 150)))   # まるロボの頭にかからない所（330, 240 ではかかった）
     add(wp("20-03", "楽譜") - 0.1, s("20-04"), "tag", dict(text="楽譜", obj="score", dy=-110, size=52, bg=WHITE))
     add(wp("20-04", "高さ") - 0.1, s("20-05"), "tag", dict(text="音の高さ・長さ", pos=(640, 96), size=56, bg=YEL))
     add(wp("21-01", "1人") - 0.1, s("21-02"), "tag", dict(text="鳴らす係は 1 人ではない", pos=(640, 96), size=56, bg=YEL))
     add(s("21-02"), s("21-04"), "ensemble", dict(pos=(330, 250)))
     add(wp("21-05", "5人") - 0.1, s("21-06"), "tag", dict(text="5 人の小さなバンド", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     for i_, nm_ in enumerate(PL.INST_NAME):
-        add(max(PL.T_GLOW[i_], s("21-06")), s("21-12"), "tag", dict(text=nm_, obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
+        add(max(PL.T_GLOW[i_], s("21-06")), s("21-11"), "tag", dict(text=nm_, obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
     add(wp("21-11", "5人") - 0.1, s("21-12"), "tag", dict(text="同時に鳴るのは 5 つだけ", pos=(640, 96), size=56, bg=YEL))
     add(PL.T_F6_X, s("21-13"), "tag", dict(text="× 鳴らない", obj="fl6", dy=-70, size=48, bg=RED, fg=WHITE))
     add(s("22-02"), s("22-04"), "repeat", dict(pos=(640, 330)))
@@ -198,6 +198,9 @@ def sfx_list():
                wp("22-08", "40つぶ") - 0.1, wp("23-02", "クイズ") - 0.1, wp("23-06", "同じ音") - 0.1, wp("23-09", "4つ目") - 0.1):
         L.append((t_, "pop", 0.2))
     for w_ in ("リコーダー", "大きな楽器", "太鼓"): L.append((wp("21-03", w_) - 0.1, "pop", 0.18))
+    L.append((PL.T_TONE[0], "mel", 0.6)); L.append((PL.T_BAND0, "band", 0.9))   # 曲：映っているかにかかわらず鳴らす
+    for t_ in (PL.T_PUSH[0] + 0.15, PL.T_PUSH[1] + 0.15, PL.T_F6_PUSH + 0.15): L.append((t_, "push", 0.3))   # 体で押す（ぐっ）：絵コンテ表 19-07・21-12
+    L.append((PL.T_SIGN, "pop", 0.22))                                                                    # 22-05：くり返しの印が付く
     return L
 
 
@@ -529,16 +532,16 @@ def pianorec_sprite(t):
 def ensemble_sprite(t):
     """21-02〜21-03：学校の合奏（人の顔は出さない。楽器だけ）：リコーダー・大きな木琴・太鼓が、言う順に出る"""
     ts_ = [wp("21-03", w_) - 0.1 for w_ in ("リコーダー", "大きな楽器", "太鼓")]
+    G = (214, 219, 226)                                       # 21-02：3 つとも うすい灰色の形で出し、21-03 の言葉の時刻に色が付く（試しの一覧：何もない白い札が出ていた）
     def dr(d, W_, H_):
-        if t >= ts_[0]:
-            d.rounded_rectangle((60, 40, 82, 200), radius=10, fill=(250, 246, 236), outline=(120, 110, 90), width=3)
-            for j in range(5): d.ellipse((66, 80 + j * 22, 76, 90 + j * 22), fill=(60, 60, 70))
-        if t >= ts_[1]:
-            for j in range(6):
-                h = 150 - j * 18; d.rectangle((130 + j * 34, 120 - h // 2, 156 + j * 34, 120 + h // 2), fill=(176, 120, 70), outline=(120, 80, 40), width=2)
-            d.rectangle((120, 196, 340, 206), fill=(90, 60, 40))
-        if t >= ts_[2]:
-            d.rectangle((370, 110, 470, 190), fill=(214, 54, 46)); d.ellipse((370, 92, 470, 128), fill=(244, 239, 230), outline=(150, 140, 120), width=3)
+        on = [t >= x for x in ts_]
+        d.rounded_rectangle((60, 40, 82, 200), radius=10, fill=(250, 246, 236) if on[0] else G, outline=(120, 110, 90) if on[0] else G, width=3)
+        for j in range(5): d.ellipse((66, 80 + j * 22, 76, 90 + j * 22), fill=(60, 60, 70) if on[0] else (190, 196, 204))
+        for j in range(6):
+            h = 150 - j * 18; d.rectangle((130 + j * 34, 120 - h // 2, 156 + j * 34, 120 + h // 2), fill=(176, 120, 70) if on[1] else G, outline=(120, 80, 40) if on[1] else (190, 196, 204), width=2)
+        d.rectangle((120, 196, 340, 206), fill=(90, 60, 40) if on[1] else (190, 196, 204))
+        d.rectangle((370, 110, 470, 190), fill=(214, 54, 46) if on[2] else G); d.ellipse((370, 92, 470, 128), fill=(244, 239, 230) if on[2] else (230, 233, 238), outline=(150, 140, 120) if on[2] else (190, 196, 204), width=3)
+        if on[2]:
             for k in range(4): d.line((376 + k * 25, 128, 388 + k * 25, 190), fill=(250, 220, 120), width=3)
     return _card_1x(510, 240, dr)
 
