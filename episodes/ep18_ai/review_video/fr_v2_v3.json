@@ -1,0 +1,22 @@
+{
+ "created_at": "2026-12-06T01:10:53Z",
+ "created_by": "ai",
+ "from_version": "MARU-AIIF-v2",
+ "to_version": "MARU-AIIF-v3",
+ "project_id": "MARU-AIIF",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmxazefsy7n543shj",
+   "comment_rev": 1,
+   "explain": "「上下逆」の受け取り方を質問の画面で聞いて、「右上が質問で、そのあとが AI の答え」にしました。質問の吹き出し（白）は「質問すると」で画面の右上に右寄せで出て、答えの吹き出し（青）は「すぐに」でその下に左寄せで出ます。答えの幅を少し狭くして、左寄せがはっきり分かるようにしました。",
+   "new_t": 3.7,
+   "new_t_end": null,
+   "new_version_id": "MARU-AIIF-v3",
+   "original_t": 3.7,
+   "original_t_end": null,
+   "original_text": "吹き出しの向き逆、最初の質問は左側から、AIの答えは左側からにして",
+   "reason": ""
+  }
+ ]
+}
