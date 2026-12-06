@@ -866,7 +866,7 @@ def a_sky():
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'
     nt.links.new(day.outputs[0], mx.inputs[6]); nt.links.new(gray.outputs[0], mx.inputs[7])
     fi = mx.inputs["Factor"]
-    for t_, v_ in ((-100.0, 0.0), (PL.T_DIM0, 0.0), (PL.T_DIM1, 0.85)):
+    for t_, v_ in ((-100.0, 0.0), (PL.T_DIM0, 0.0), (PL.T_DIM1, 0.85), (PL.T_BACK0, 0.85), (PL.T_BACK1, 0.0)):
         fi.default_value = v_; fi.keyframe_insert("default_value", frame=f(t_))
     nt.links.new(mx.outputs[2], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0; nt.links.new(em.outputs[0], out.inputs["Surface"])
     d.data.materials.append(m); d.visible_shadow = False; d.visible_diffuse = False; d.visible_glossy = False
@@ -880,7 +880,7 @@ def a_cloud_layer():
         for n_ in list(nt.nodes): nt.nodes.remove(n_)
         out = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission"); em.inputs["Color"].default_value = srgb("#E9EDF2")
         es = em.inputs["Strength"]
-        for t_, v_ in ((-100.0, 1.0), (PL.T_DIM0, 1.0), (PL.T_DIM1, 0.55)):
+        for t_, v_ in ((-100.0, 1.0), (PL.T_DIM0, 1.0), (PL.T_DIM1, 0.55), (PL.T_BACK0, 0.55), (PL.T_BACK1, 1.0)):
             es.default_value = v_; es.keyframe_insert("default_value", frame=f(t_))
         tr = nt.nodes.new("ShaderNodeBsdfTransparent"); mxs = nt.nodes.new("ShaderNodeMixShader")
         tc = nt.nodes.new("ShaderNodeNewGeometry"); nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = sc * 100; nz.inputs["Detail"].default_value = 6.0
@@ -892,7 +892,7 @@ def a_cloud_layer():
         nt.links.new(nz.outputs["Fac"], rp.inputs["Fac"])
         ad = nt.nodes.new("ShaderNodeMath"); ad.operation = "ADD"; nt.links.new(rp.outputs["Color"], ad.inputs[0])
         av = ad.inputs[1]
-        for t_, v_ in ((-100.0, 0.0), (PL.T_DIM0, 0.0), (PL.T_DIM1, 0.45)):
+        for t_, v_ in ((-100.0, 0.0), (PL.T_DIM0, 0.0), (PL.T_DIM1, 0.45), (PL.T_BACK0, 0.45), (PL.T_BACK1, 0.0)):
             av.default_value = v_; av.keyframe_insert("default_value", frame=f(t_))
         cl = nt.nodes.new("ShaderNodeClamp"); nt.links.new(ad.outputs[0], cl.inputs["Value"])
         nt.links.new(cl.outputs[0], mxs.inputs[0]); nt.links.new(tr.outputs[0], mxs.inputs[1]); nt.links.new(em.outputs[0], mxs.inputs[2]); nt.links.new(mxs.outputs[0], out.inputs["Surface"])
@@ -922,10 +922,29 @@ def a_room(cl):
                                  (wx0, (wz0 + wz1) / 2, 0.06, wz1 - wz0), (wx1, (wz0 + wz1) / 2, 0.06, wz1 - wz0), ((wx0 + wx1) / 2, (wz0 + wz1) / 2, 0.04, wz1 - wz0)):
         cube(fr, (cx_, y1 + th / 2, cz_), (sx_, th + 0.04, sz_))
     cube(trim, ((wx0 + wx1) / 2, y1 - 0.06, wz0 - 0.02), (wx1 - wx0 + 0.2, 0.14, 0.04))          # 窓の下の台
-    cube(wm, (x0 - th / 2, (YF + y1) / 2, H_ / 2), (th, y1 - YF + th, H_))                         # 左のかべ
+    # 5章 v8：左のかべに扉（15-03 で外へ開き、朝の光が入る）。かべは扉の穴をあけて 3 つに分ける
+    dy0, dy1, dh = PL.A_DOOR_Y0, PL.A_DOOR_Y1, PL.A_DOOR_H; yb0 = YF - th / 2; yb1 = y1 + th / 2
+    cube(wm, (x0 - th / 2, (yb0 + dy0) / 2, H_ / 2), (th, dy0 - yb0, H_))                          # 左のかべ（扉の手前）
+    cube(wm, (x0 - th / 2, (dy1 + yb1) / 2, H_ / 2), (th, yb1 - dy1, H_))                          # 左のかべ（扉の奥）
+    cube(wm, (x0 - th / 2, (dy0 + dy1) / 2, (dh + H_) / 2), (th, dy1 - dy0, H_ - dh))               # 扉の上
+    dfr = _m("a_doorframe", "#C9B596", rough=0.6)
+    for (yy_, zz_, sy_, sz_) in ((dy0 - 0.03, dh / 2, 0.06, dh), (dy1 + 0.03, dh / 2, 0.06, dh), ((dy0 + dy1) / 2, dh + 0.03, dy1 - dy0 + 0.12, 0.06)):
+        cube(dfr, (x0 + 0.005, yy_, zz_), (0.03, sy_, sz_))
+    hinge = empty((x0 - th + 0.03, dy0, 0.0)); hinge.name = "a_door"
+    cube(_m("a_doorpanel", "#B07A4E", rough=0.55), (0.0, (dy1 - dy0) / 2, dh / 2 - 0.01), (0.045, dy1 - dy0 - 0.02, dh - 0.02), parent=hinge, bevel=0.006)
+    cyl(_m("a_knob", "#E0B33C", rough=0.35, metal=0.4), (0.04, dy1 - dy0 - 0.12, 1.0), 0.03, 0.06, verts=16, rot=(0, R(90), 0), parent=hinge)
+    key(hinge, ("rotation_euler", 2), -100.0, 0.0, "CONSTANT"); key(hinge, ("rotation_euler", 2), PL.T_DOOR0, 0.0); key(hinge, ("rotation_euler", 2), PL.T_DOOR1, R(105))
+    ev(PL.T_DOOR0, "creak", 0.18, "a_door_c"); track("a_door_c", empty((x0, (dy0 + dy1) / 2, 1.0)), 0.0)
+    # 扉の外：朝の光（あたたかい白の光る板。扉が開くまで見えない）と、部屋へさしこむ光
+    lp = plane(flat_mat("a_morning", "#FFF2DA", 7.0), (x0 - 1.0, (dy0 + dy1) / 2, 1.3), (3.0, 3.2), rot=(0, R(90), 0)); lp.visible_shadow = False
+    bpy.ops.object.light_add(type='AREA', location=(x0 - 0.25, (dy0 + dy1) / 2, 1.2)); dl_ = bpy.context.object; dl_.data.size = 0.9; dl_.data.shape = 'RECTANGLE'; dl_.data.size_y = 2.0
+    dl_.rotation_euler = (0, R(-90), 0); dl_.data.color = (1.0, 0.94, 0.82)
+    for t_, v_ in ((-100.0, 0.0), (PL.T_DOOR0, 0.0), (PL.T_DOOR1, 260.0)):
+        dl_.data.energy = v_; dl_.data.keyframe_insert("energy", frame=f(t_))
     cube(wm, (XR + th / 2, (YF + y1) / 2, H_ / 2), (th, y1 - YF + th, H_))                         # 右のかべ
     cube(_m("a_ceil", "#FAF6EE", rough=0.9), ((x0 + XR) / 2, (YF + y1) / 2, H_ + 0.05), (XR - x0 + 0.4, y1 - YF + 0.4, 0.1))
-    cube(trim, ((x0 + XR) / 2, y1 - 0.01, 0.05), (XR - x0, 0.02, 0.1)); cube(trim, (x0 + 0.01, (YF + y1) / 2, 0.05), (0.02, y1 - YF, 0.1))
+    cube(trim, ((x0 + XR) / 2, y1 - 0.01, 0.05), (XR - x0, 0.02, 0.1))
+    cube(trim, (x0 + 0.01, (YF + PL.A_DOOR_Y0) / 2 - 0.03, 0.05), (0.02, PL.A_DOOR_Y0 - YF - 0.06, 0.1)); cube(trim, (x0 + 0.01, (PL.A_DOOR_Y1 + y1) / 2 + 0.03, 0.05), (0.02, y1 - PL.A_DOOR_Y1 - 0.06, 0.1))   # 5章 v8：扉の所はあける
     # 窓の外：草原・遠くの山・塔の並び（5・6・7 本目と同じ形を、遠くに）と、7 本目のふもとの黒い箱
     gm = noise_mat("a_grass", "#76A653", "#5F9145", scale=0.25, rough=0.9); plane(gm, (0, 600, -0.02), (3000, 1200))
     mm_ = _m("a_mount", "#8FA3C8", rough=0.95); rnd = random.Random(8)
@@ -942,20 +961,20 @@ def a_room(cl):
     a_cloud_layer()
     # 光：日の光（窓から入る。奥の空から手前へ）・天井の明かり（弱く）。14-01 で雲が日をさえぎって暗くなる（0.4 秒前から）
     bpy.ops.object.light_add(type='SUN', rotation=(R(-52), 0, R(-18))); su = bpy.context.object; su.data.color = (1.0, 0.95, 0.88); su.data.angle = R(1.5)
-    for t_, v_ in ((-100.0, 4.2), (PL.T_DIM0, 4.2), (PL.T_DIM1, 0.25)):
+    for t_, v_ in ((-100.0, 4.2), (PL.T_DIM0, 4.2), (PL.T_DIM1, 0.25), (PL.T_BACK0, 0.25), (PL.T_BACK1, 4.2)):
         su.data.energy = v_; su.data.keyframe_insert("energy", frame=f(t_))
     # つなげた動画：14-01 で部屋がほとんど暗くならなかった（天井の明かりが変わらない）→ 天井の明かりはやめ（昼は点けない）、
     #   窓から入る空の光（窓の内側の面の光）として、雲が来ると一緒に暗くなる
     bpy.ops.object.light_add(type='AREA', location=((wx0 + wx1) / 2, y1 - 0.15, (wz0 + wz1) / 2)); ce = bpy.context.object; ce.data.shape = 'RECTANGLE'
     ce.data.size = wx1 - wx0; ce.data.size_y = wz1 - wz0; ce.rotation_euler = (R(-90), 0, 0); ce.data.color = (0.92, 0.96, 1.0)
-    for t_, v_ in ((-100.0, 150.0), (PL.T_DIM0, 150.0), (PL.T_DIM1, 25.0)):   # 試しの絵：260 では部屋が白く飛んだ
+    for t_, v_ in ((-100.0, 150.0), (PL.T_DIM0, 150.0), (PL.T_DIM1, 25.0), (PL.T_BACK0, 25.0), (PL.T_BACK1, 150.0)):   # 試しの絵：260 では部屋が白く飛んだ
         ce.data.energy = v_; ce.data.keyframe_insert("energy", frame=f(t_))
     wb = bpy.context.scene.world.node_tree.nodes.get("Background")
     if wb:
-        for t_, v_ in ((-100.0, 0.55), (PL.T_DIM0, 0.55), (PL.T_DIM1, 0.2)):
+        for t_, v_ in ((-100.0, 0.55), (PL.T_DIM0, 0.55), (PL.T_DIM1, 0.2), (PL.T_BACK0, 0.2), (PL.T_BACK1, 0.55)):
             wb.inputs[1].default_value = v_; wb.inputs[1].keyframe_insert("default_value", frame=f(t_))
     bpy.ops.object.light_add(type='AREA', location=(2.5, -3.5, 2.2)); fl_ = bpy.context.object; fl_.data.size = 3.0; fl_.rotation_euler = (R(60), 0, R(35))
-    for t_, v_ in ((-100.0, 150.0), (PL.T_DIM0, 150.0), (PL.T_DIM1, 30.0)):     # 部屋の手前のあかり（窓と開いた側からの空の光のかわり。雲で暗くなる）
+    for t_, v_ in ((-100.0, 150.0), (PL.T_DIM0, 150.0), (PL.T_DIM1, 30.0), (PL.T_BACK0, 30.0), (PL.T_BACK1, 150.0)):     # 部屋の手前のあかり（窓と開いた側からの空の光のかわり。雲で暗くなる）
         fl_.data.energy = v_; fl_.data.keyframe_insert("energy", frame=f(t_))
     # 本棚（3 段）と本（字なし。色ちがい）
     sx, sy = PL.A_SHELF; SW, SD, SH = PL.A_SHELF_W, PL.A_SHELF_D, PL.A_SHELF_H
@@ -1206,11 +1225,160 @@ def a_maru():
     M.tilt(wp("13-11", "外から"), 16, d=0.35); M.tilt(e("13-11") + 0.4, 0, d=0.3)
     fw = FACE((PL.A_WIN[0] + PL.A_WIN[1]) / 2 - PL.A_M_END[0], PL.A_D / 2 - PL.A_M_END[1])
     M.at(PL.T_DIM0 + 0.6, face=fw, look=8)                                            # 窓の外を見つめる（動かない。息だけ）
+    # ---- 折り返し S15（5章の下書き v8）：はっとして首をぶんぶん → 目をぱちぱち・小窓を見上げる・首をかしげる → 扉へ小走り
+    M.at(s("15-01") - 0.1, look=0); M.shake(s("15-01") + 0.15); ev(s("15-01") + 0.1, "beep_surprise", 0.4, "maru_c")   # 予定の遅れ：驚く（2.1 秒）のあとに首を振ると 0.9 秒おくれた → 首を振る（はっとした「！」は 2D と電子音）
+    M.at(s("15-02") - 0.2, face=FACE(0.6, -0.8))                                      # 部屋のまん中（カメラの方）へ向き直る
+    M.blink(wp("15-02", "冒頭") + 0.15); M.blink(wp("15-02", "冒頭") + 0.5)
+    M.at(wp("15-02", "思い出して"), look=16)                                          # 右上の小窓を見上げる
+    M.tilt(wp("15-02", "本当に") + 0.2, 18, d=0.35); M.tilt(e("15-02") + 0.2, 0, d=0.3)
+    M.run(PL.T_DOOR0 + 0.4, s("16-01") - 0.7, PL.A_M_DOOR)
+    return M
+
+
+# ======================================================================== D：朝の原っぱ（5章 S16〜S17）。B と同じ所・同じ塔。ドミノの列（絵コンテ_v2.md の 5章の表）
+def d_sky():
+    """朝の空：地平線は桃色がかった白、上は明るい水色"""
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=900, segments=48, ring_count=24, location=(0, 0, 0)); d = bpy.context.object; d.name = "d_sky"
+    m = bpy.data.materials.new("d_sky"); m.use_nodes = True; nt = m.node_tree
+    for n_ in list(nt.nodes): nt.nodes.remove(n_)
+    out = nt.nodes.new("ShaderNodeOutputMaterial"); em = nt.nodes.new("ShaderNodeEmission")
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sx = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Generated"], sx.inputs[0])
+    r = nt.nodes.new("ShaderNodeValToRGB"); el = r.color_ramp.elements
+    cols = [(0.49, "#F6E3D6"), (0.52, "#F3E9DF"), (0.58, "#CFE3F2"), (0.72, "#9CCAEE"), (1.0, "#6FAEE6")]
+    el[0].position, el[0].color = cols[0][0], srgb(cols[0][1]); el[1].position, el[1].color = cols[-1][0], srgb(cols[-1][1])
+    for p_, c_ in cols[1:-1]:
+        x = el.new(p_); x.color = srgb(c_)
+    nt.links.new(sx.outputs["Z"], r.inputs[0]); nt.links.new(r.outputs[0], em.inputs["Color"]); em.inputs["Strength"].default_value = 1.0
+    nt.links.new(em.outputs[0], out.inputs["Surface"])
+    d.data.materials.append(m); d.visible_shadow = False; d.visible_diffuse = False; d.visible_glossy = False
+
+
+def img_mat(name, path, rough=0.6):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(path)
+    nt.links.new(tx.outputs["Color"], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = rough
+    return m
+
+
+DOMS = []
+
+
+def dominoes():
+    """30 枚のドミノ。たおれ方は plan18.dom_sim の計算（押された板から順に、次の板に当たってたおれる）。
+    1 回目（16-06〜16-08）→ 巻きもどし（17-01）→ 3 枚目を抜く（17-03。まるロボの follow）→ 2 回目（17-05：2 枚目が空いた所で止まる）"""
+    N, H, Wd, TH = PL.DOM_N, PL.DOM_H, PL.DOM_W, PL.DOM_TH
+    sim1, st1 = PL.dom_sim(PL.T_PUSH1)
+    sim2, st2 = PL.dom_sim(PL.T_PUSH2, removed=(PL.DOM_PULL,))
+    fin1 = sim1[-1][1]
+    import bisect
+    T1s = [x[0] for x in sim1]; T2s = [x[0] for x in sim2]
+    def ang(i, t):
+        if t < PL.T_PUSH1: return 0.0
+        if t < PL.T_REW0:
+            j = min(len(T1s) - 1, bisect.bisect_left(T1s, t)); return sim1[j][1][i]
+        if t < PL.T_REW0 + PL.T_REW_D:                    # 巻きもどし：奥の板から順に、0.5 秒で起き上がる
+            a0 = PL.T_REW0 + (N - 1 - i) * (PL.T_REW_D - 0.5) / (N - 1); u = max(0.0, min(1.0, (t - a0) / 0.5)); u = u * u * (3 - 2 * u)
+            return fin1[i] * (1 - u)
+        if t < PL.T_PUSH2: return 0.0
+        j = min(len(T2s) - 1, bisect.bisect_left(T2s, t)); return sim2[j][1][i]
+    yaw = math.radians(PL.DOM_DIR); ux, uy = PL.DOM_U
+    T0_, T1_ = CLOCK["T0"], CLOCK["T1"]
+    nfr = int((T1_ - T0_) * FPS) + 2
+    tex = {k_: img_mat("dom_face_" + k_, os.path.join(TEX18, "dom_%s.png" % k_)) for k_ in ("up", "boxes", "chair", "gear", "battery", "globe")}
+    glow_t = {i: t for i, t in PL.DOM_GLOW}
+    for i in range(N):
+        cx, cy = PL.dom_xy(i)
+        piv = empty((cx + ux * TH / 2, cy + uy * TH / 2, 0.0)); piv.name = "dom%d" % i; piv.rotation_euler = (0, 0, yaw)
+        mb = bpy.data.materials.new("dom_body%d" % i); mb.use_nodes = True; bb = mb.node_tree.nodes["Principled BSDF"]
+        bb.inputs["Base Color"].default_value = srgb("#F4F1EA"); bb.inputs["Roughness"].default_value = 0.45
+        bb.inputs["Emission Color"].default_value = srgb("#FFD24A"); emit_key(mb, -100.0, 0.0)
+        cube(mb, (-TH / 2, 0.0, H / 2), (TH, Wd, H), bevel=0.012, parent=piv)
+        plane(tex[PL.DOM_ICON_OF(i)], (-TH - 0.002, 0.0, H / 2), (Wd - 0.03, H - 0.03), rot=(R(90), 0, R(-90)), parent=piv)
+        # たおれる角度：このカットの間だけ、1 コマごと（変わる所だけ）に打つ
+        last = None
+        for k_ in range(nfr):
+            t = T0_ + k_ / FPS; a = ang(i, t)
+            if last is None or abs(a - last) > 0.05 or k_ == nfr - 1:
+                key(piv, ("rotation_euler", 1), t, math.radians(a), "LINEAR"); last = a
+        # 光る（16-03・16-04 の言う板／16-05「全部」の波）
+        if i in glow_t:
+            g0 = glow_t[i]; emit_set(mb, g0, 0.0); emit_set(mb, g0 + 0.2, 1.6); emit_set(mb, e("16-04") + 0.5, 1.6); emit_set(mb, e("16-04") + 0.9, 0.0)
+        tg = PL.T_ALLGLOW + i * 0.06
+        emit_set(mb, tg, 0.0); emit_set(mb, tg + 0.15, 1.2); emit_set(mb, tg + 0.75, 1.2); emit_set(mb, tg + 1.2, 0.0)
+        track("dom%d" % i, piv, 0.4); track("domtop%d" % i, empty((cx, cy, H + 0.05)), 0.0)
+        # 音：当たるたびに小さな「コトッ」（1 回目は 2 枚目から、最後の 1 枚は地面に着く音）
+        if i >= 1 and i in st1: ev(st1[i], "koto", 0.10, "dom%d" % i)
+        if i in st2 and i >= 1: ev(st2[i], "koto", 0.12, "dom%d" % i)
+        DOMS.append(piv)
+    ev(st1[N - 1] + PL.DOM_TF, "koto", 0.16, "dom%d" % (N - 1))
+    t_flat = next(t for t, th in sim2 if th[1] >= 89.9); ev(t_flat, "koto", 0.14, "dom1")
+    gx, gy = PL.dom_xy(PL.DOM_PULL); track("dom_gap", empty((gx, gy, 0.35)), 0.0)
+    print("DOM_TIMES", round(st1[N - 1] + PL.DOM_TF, 2), round(t_flat, 2))
+    return DOMS
+
+
+def d_field(cl):
+    """5章：朝の原っぱ（B と同じ所。台・塔 2〜7 本・黒い箱は建ったまま）・ドミノの列・まるロボ"""
+    d_sky()
+    world("#E9EEF2", 0.9)
+    gm = noise_mat("d_grass", "#6EA34C", "#5A8E3E", scale=0.25, rough=0.9)
+    plane(gm, (0, 60, 0), (1600, 1600))
+    mm_ = _m("d_mount", "#8E9CCB", rough=0.95)
+    rnd = random.Random(3)
+    for k in range(14):
+        a = R(-35 + 70 * k / 13 + rnd.uniform(-3, 3)); d = rnd.uniform(380, 520)
+        bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=rnd.uniform(60, 120), radius2=rnd.uniform(4, 15), depth=rnd.uniform(40, 90),
+                                        location=(math.sin(a) * d, math.cos(a) * d + 40, 0.0))
+        o = bpy.context.object; o.data.materials.append(mm_); o.scale.y = 0.6
+    bpy.ops.object.light_add(type='SUN', rotation=(R(66), 0, R(-35))); su = bpy.context.object; su.data.color = (1.0, 0.9, 0.76); su.data.angle = R(3); su.data.energy = 4.2
+    sm = tower_mat()
+    cube(sm, (PL.DAI[0], PL.DAI[1], PL.DAI_SZ[2] / 2), PL.DAI_SZ, bevel=0.04)
+    for k in range(2, 8):
+        x, y, h, r = PL.TOWERS[k - 1]
+        ob = cyl(sm, (x, y, h / 2), r, h, verts=8); bv = ob.modifiers.new("bev", "BEVEL"); bv.width = min(0.06, r * 0.08); bv.segments = 2
+        cyl(sm, (0, 0, h / 2 + 0.04), r * 0.86, 0.08, verts=8, parent=ob)
+        track("t%d_base" % k, empty((x, y, 0.0)), 0.6); track("t%d_top" % k, empty((x, y, h)), 0.0)
+    black_box()
+    D_ = dominoes()
+    # ---- まるロボ
+    def fc(p, q): return FACE(q[0] - p[0], q[1] - p[1])
+    M = MaruR(PL.MD0, face=fc(PL.MD0, PL.dom_xy(3)), s=PL.MS); track("maru", M.body, 1.0); track("maru_top", M.body, 1.5)
+    M.at(s("16-01") + 0.6, look=8); M.blink(s("16-01") + 1.6)
+    M.at(s("16-02") + 0.2, look=-12); M.peer(wp("16-02", "1枚1枚") + 0.1, dur=1.4)        # 板の絵をのぞきこむ
+    M.at(wp("16-03", "研究が") - 0.6, face=fc(PL.MD0, PL.dom_xy(1)), look=-8)            # 言う板の方へ向く
+    M.at(wp("16-03", "機械が") - 0.5, face=fc(PL.MD0, PL.dom_xy(4)))
+    M.at(wp("16-04", "だれも") - 0.5, face=fc(PL.MD0, PL.dom_xy(7)), look=0)
+    M.walk(PL.T_DMOVE0, PL.T_DMOVE1, PL.MD_P)                                            # 列の頭のうしろ（押す所）へ
+    M.at(PL.T_DMOVE1 + 2.45, face=fc(PL.MD_P, PL.dom_xy(1)))   # 着いてから向き直る（約 2.4 秒）
+    M.push(PL.T_PUSH1 - 0.12, d=0.3); ev(PL.T_PUSH1 - 0.05, "push", 0.3, "maru_c")
+    M.at(PL.T_PUSH1 + 0.7, look=10); M.at(s("16-08") + 0.3, look=14)
+    M.blink(s("17-01") + 0.2)   # 予定の遅れ：うなずくと、3 枚目へ歩きだすのが 1.8 秒おくれた → うなずかない
+    fq = FACE(-PL.DOM_L[0], -PL.DOM_L[1])
+    M.walk(PL.T_QWALK0, PL.T_QWALK1, PL.MD_Q); M.at(PL.T_QWALK1 + 1.8, face=fq)
+    gx, gy = PL.dom_xy(PL.DOM_PULL); off = (gx + PL.DOM_U[0] * PL.DOM_TH / 2 - PL.MD_Q[0], gy + PL.DOM_U[1] * PL.DOM_TH / 2 - PL.MD_Q[1])
+    M.at(PL.T_PULL0 - 0.5, look=-14)
+    M.follow(D_[PL.DOM_PULL], PL.T_PULL0, PL.T_PULL1, off); M.backstep(PL.T_PULL0, PL.DOM_PULL_D, step=0.30, sw=0.26)   # そっと：くわえたまま、横へ小さく下がる
+    ev(PL.T_PULL0 + 0.1, "slide", 0.2, "dom%d" % PL.DOM_PULL)
+    qb = PL.dom_xy(PL.DOM_PULL, 0.0, 0.74 + PL.DOM_PULL_D)
+    w_ = PL.dom_xy(0, -0.6, 1.1)
+    M.at(PL.T_PULL1 + 1.7, face=fc(PL.MD_P, PL.dom_xy(1)), look=0)                    # 押す向きへ向き直ってから、横へ跳んでもどる
+    M.path([w_ + (0.0,), PL.MD_P], [PL.T_PUSH2 - 2.4, PL.T_PUSH2 - 1.3], silent=False)
+    M.push(PL.T_PUSH2 - 0.12, d=0.3); ev(PL.T_PUSH2 - 0.05, "push", 0.3, "maru_c")
+    M.surprise(PL.T_PUSH2 + 0.9); M.hops(PL.T_PUSH2 + 3.2, n=2, height=0.14)          # 止まった！ → うれしそうに跳ねる（予定の遅れ：17-06 の頭からでは、跳ねるのが次のカットにはみ出した）
+    M.at(s("17-07") + 0.3, look=18)                                                       # 上の 2D の絵を見上げる
+    fl_ = FACE(PL.DOM_L[0], PL.DOM_L[1])
+    M.at(s("17-08") + 1.8, face=fl_, look=10)                                             # 左（カメラの方）へ向き直る
+    M.nod(s("17-09") + 0.6, n=1)
+    M.at(wp("17-10", "危ない"), face=fl_ - 28, look=14); M.at(s("17-10a") + 0.3, face=fl_, look=18)
+    M.at(s("17-11") + 0.3, face=fl_ + 28, look=14); M.at(s("17-11") + 1.3, face=fl_ - 28); M.tilt(s("17-11") + 2.6, 18, d=0.35); M.tilt(e("17-11") + 0.3, 0, d=0.3)
     return M
 
 
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
 #   原っぱのまるロボ（1.0 倍）からは 1.6 m 以上（camdist.py）。顔の見える側から。同じ絵を 8 秒以上続けない
+def DX(i, along, side, z): return PL.dom_xy(i, along, side) + (z,)
+
+
 PH = Vector(PL.PHONE); FA = Vector(PL.FAC)
 T2 = PL.TOWERS[1]; T3 = PL.TOWERS[2]; T4 = PL.TOWERS[3]; T5 = PL.TOWERS[4]; T6 = PL.TOWERS[5]; T7 = PL.TOWERS[6]
 CUTS = [
@@ -1362,9 +1530,32 @@ CUTS = [
     # 試しの絵：窓のはしの外から撮って、かべしか映らなかった → 窓の真ん中を通る向き（まるロボ → 窓 → 塔の線の上）
     ("A14b", a_room, s("14-02") - 0.1, C((1.3, 2.2, 1.4), (PL.A_FAR[0] - 2.6, PL.A_FAR[1] - 6.0, 2.0), 500, (1.3, 2.2, 1.4), None, 600), "A"),
     ("A14c", a_room, s("14-03") - 0.1, C((1.3, 2.2, 1.5), (PL.A_FAR[0], PL.A_FAR[1], 100.0), 80, (1.3, 2.2, 1.5), (PL.A_FAR[0], PL.A_FAR[1], 108.0)), "A"),
+    # ---- 折り返し S15・5章 S16〜S17（絵コンテ_v2.md の 5章の表）。A＝部屋（光がもどる・扉）→ D＝朝の原っぱ（d_field）
+    ("A15", a_room, s("15-01") - 0.05, C((2.2, -2.4, 1.6), (-0.7, 1.2, 0.85), 20, (2.0, -2.3, 1.6)), "A"),
+    ("A15b", a_room, s("15-02") - 0.05, C((0.85, -1.25, 1.0), (-0.55, 1.2, 0.95), 24), "A"),
+    ("A15c", a_room, s("15-03") - 0.05, C((1.4, -1.6, 1.55), (-2.2, 0.75, 0.9), 22, (1.2, -1.5, 1.5)), "A"),
+    ("D16", d_field, s("16-01") - 0.6, C(DX(0, -4.2, 3.2, 3.4), DX(14, 0, 0, 1.2), 24, DX(0, -4.0, 3.0, 3.3)), "D"),
+    ("D16b", d_field, s("16-02") - 0.05, C(DX(0, -2.3, -1.7, 1.05), DX(3, 0, 0.3, 0.45), 26, DX(0, -2.1, -1.8, 1.05)), "D"),
+    ("D16c", d_field, wp("16-03", "機械が") - 0.6, C(DX(2, 0.4, -2.6, 1.2), DX(5, 0, 0.2, 0.45), 26, DX(2.5, 0.4, -2.6, 1.2)), "D"),
+    ("D16d", d_field, s("16-05") - 0.05, C(DX(13, 0, 10.0, 6.5), DX(13, 0, 0, 0.6), 24, DX(12, 0, 10.0, 6.5)), "D"),
+    ("D16e", d_field, s("16-06") - 0.05, C(DX(0, 0.4, -3.0, 1.05), DX(0, -0.3, 0, 0.6), 26), "D"),
+    ("D16f", d_field, PL.T_PUSH1 + 0.35, CA(PL.T_PUSH1 + 0.35, PL.T_PUSH1 + 4.6, DX(1, 0, -4.4, 1.7), DX(3, 0, 0, 0.4), 26, DX(26, 0, -4.4, 1.7), DX(29, 1.0, 0, 0.4), 26), "D"),
+    ("D16g", d_field, PL.T_PUSH1 + 4.75, C(DX(30, 1.5, -5.5, 3.2), DX(14, 0, 0, 0.2), 22, DX(30, 1.0, -6.5, 4.0)), "D"),
+    ("D17", d_field, s("17-01") - 0.05, C(DX(13, 0, 10.0, 6.5), DX(13, 0, 0, 0.6), 24, DX(14, 0, 10.0, 6.5)), "D"),
+    ("D17b", d_field, s("17-02") - 0.05, C(DX(0, 1.2, -2.7, 1.25), DX(0, -0.2, 0, 0.65), 26), "D"),
+    ("D17c", d_field, s("17-03") - 0.05, C(DX(2, 3.4, -1.0, 2.0), DX(2, 0, 0.9, 0.5), 26, DX(2, 3.3, -1.2, 2.0)), "D"),
+    ("D17d", d_field, s("17-04") - 0.05, C(DX(0, 0.4, -3.0, 1.05), DX(0, -0.3, 0, 0.6), 26), "D"),
+    ("D17e", d_field, s("17-05") - 0.05, C(DX(1, 0.5, -3.4, 1.2), DX(1, 0.5, 0, 0.35), 26), "D"),
+    ("D17f", d_field, s("17-06") - 0.05, C(DX(3, 1.2, -2.3, 0.9), DX(1, 0, 0, 0.4), 22), "D"),
+    ("D17g", d_field, s("17-07") - 0.05, C(DX(0, -2.2, 1.6, 1.2), DX(14, 0, 0, 2.6), 24, DX(0, -2.0, 1.7, 1.25)), "D"),
+    ("D17h", d_field, s("17-08") - 0.05, C(DX(12, 0, 9.0, 5.5), DX(6, 0, 0, 0.5), 24, DX(10, 0, 9.0, 5.5)), "D"),
+    ("D17i", d_field, s("17-09") - 0.05, C(DX(29, 1.8, 1.2, 2.4), DX(0, -0.6, 0, 0.7), 30), "D"),
+    ("D17j", d_field, s("17-10") - 0.05, C(DX(0, 0.0, 3.6, 1.0), DX(0, -0.5, 0, 1.15), 24, DX(0, 0.1, 3.4, 1.0)), "D"),
+    ("D17k", d_field, s("17-10a") - 0.05, C(DX(6, -6.0, 6.0, 4.0), DX(10, 0, 0, 3.0), 24), "D"),
+    ("D17l", d_field, s("17-11") - 0.05, C(DX(0, 0.4, 3.3, 0.85), DX(0, -0.5, 0, 1.2), 24), "D"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("14-03") + 1.5                     # この版（冒頭〜3章）の終わり（3章の下書き v4 から）
+END_T = e("17-11") + 1.5                     # この版の終わり（5章の下書き v8 から）
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]
@@ -1375,7 +1566,7 @@ for i, (nm, fn, tc, cm, par) in enumerate(_MAIN):
 # 小窓だけのクリップ（05-01・09-04 の「冒頭の」組み立て）
 CLIPS["E01c_pip"] = (b_phone, PL.T_BUILD + 0.2, PL.T_NEXT2 + 1.0, C((FA.x + 1.6, FA.y - 3.2, FA.z + 2.2), (FA.x + 1.6, FA.y, FA.z + 0.2), 32), "E")
 CLIPS["B09b_pip"] = (b_phone, PL.T_NEXT1, PL.T_NEXT1 + 6.5, C((FA.x + 2.2, FA.y - 4.5, FA.z + 2.0), (FA.x + 2.6, FA.y, FA.z + 0.2), 30), "E")   # 下書き v1：09-04 の小窓の長さ（5 秒）に足りなかった
-CLIPS["E02b_pip"] = (b_phone, PL.T_FAST0 - 0.1, PL.T_FAST0 + 5.2, [c for c in CUTS if c[0] == "E02b"][0][3], "E")   # 3章 10-12c の「冒頭の」小窓（02-02 の組み立てがだんだん速くなる絵）
+CLIPS["E02b_pip"] = (b_phone, PL.T_FAST0 - 0.1, PL.T_FAST0 + 7.2, [c for c in CUTS if c[0] == "E02b"][0][3], "E")   # 3章 10-12c・5章 15-02 の「冒頭の」小窓（02-02 の組み立てがだんだん速くなる絵。15-02 は 6.8 秒出すので 7.2 秒まで）
 NO_SOUND = ["E01c_pip", "B09b_pip", "E02b_pip"]
 
 

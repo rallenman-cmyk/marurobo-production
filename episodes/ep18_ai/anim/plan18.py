@@ -138,6 +138,70 @@ A_BOARD = (3.35, 2.25)                                                         #
 A_PIECES = (2.18, 1.30)   # 試しの絵：ロボから離れて、どのロボのうしろか分かりにくかった → ロボのせなかのすぐうしろ                                                        # かくしたかけらの所（ロボのうしろ）
 
 
+# ======================================================================== 折り返し S15（A の部屋に光がもどる・扉）・5章 S16〜S17（D 朝の原っぱ・ドミノ）
+T_BACK0 = s("15-01"); T_BACK1 = s("15-01") + 0.5                                # 雲が晴れて、部屋の明るさがもどる（言葉の頭から 0.5 秒）
+A_DOOR_Y0, A_DOOR_Y1, A_DOOR_H = 0.10, 1.00, 2.0                               # 左のかべ（x＝−3）の扉（y の範囲・高さ）。外へ開く
+T_DOOR0 = wp("15-03", "ここからは") + 0.1; T_DOOR1 = T_DOOR0 + 1.2              # 扉が開く
+A_M_DOOR = (-2.25, 0.62, 0.0)                                                  # 扉の前へ小走り（A_M0 から約 1.6 m）
+# D：朝の原っぱ（B と同じ所・同じ塔）。ドミノの列は 4 本目の塔のふもとへ（2・3 本目の塔をよける向き）
+import math as _m
+DOM_DIR = 69.5                                                                 # 列の向き（x 軸から左回りの度）
+DOM_U = (_m.cos(_m.radians(DOM_DIR)), _m.sin(_m.radians(DOM_DIR)))            # 列の進む向き
+DOM_L = (-DOM_U[1], DOM_U[0])                                                  # 列の左
+DOM_N, DOM_SP, DOM_H, DOM_W, DOM_TH = 30, 0.5, 0.8, 0.45, 0.12                 # 30 枚・0.5 m おき・高さ 0.8・幅 0.45・厚さ 0.12
+DOM_S = (TOWERS[3][0] - 16.6 * DOM_U[0], TOWERS[3][1] - 16.6 * DOM_U[1])       # 1 枚目（いちばん手前）
+def dom_xy(i, along=0.0, side=0.0):
+    a = i * DOM_SP + along
+    return (DOM_S[0] + DOM_U[0] * a + DOM_L[0] * side, DOM_S[1] + DOM_U[1] * a + DOM_L[1] * side)
+DOM_PULL = 2                                                                   # 17-03 で抜く板（3 枚目）
+MD0 = dom_xy(0, 0.8, 0.95) + (0.0,)                                            # 16-01：列の頭の左に立つ
+MD_P = dom_xy(0, -0.56, 0.0) + (0.0,)                                          # 押す所（1 枚目のうしろ）
+MD_Q = dom_xy(DOM_PULL, 0.0, 0.74) + (0.0,)                                    # 17-03：3 枚目の左（板を横から、くわえる）
+DOM_PULL_D = 0.9                                                               # くわえて横へ下がる長さ
+DOM_GLOW = [(1, wp("16-03", "研究が") - 0.05), (4, wp("16-03", "機械が") - 0.05), (7, wp("16-04", "だれも") - 0.05)]   # 言う「もしも」の板が光る
+DOM_ICON = ["up", "boxes", "chair", "gear", "battery", "globe"]               # 板の絵（順にくり返す。1→up 4→boxes 7→chair になる並び）
+DOM_ICON_OF = lambda i: ["gear", "up", "globe", "battery", "boxes", "globe", "gear", "chair", "battery", "up"][i % 10]
+T_ALLGLOW = wp("16-05", "全部") - 0.05                                         # 16-05「全部」：手前から奥へ光の波
+T_DMOVE0 = s("16-05") + 0.3; T_DMOVE1 = s("16-06") - 1.7                       # 列の頭のうしろ（押す所）へ歩く（予定の遅れ：着いてから向き直りに 2.4 秒かかる）
+T_PUSH1 = e("16-06") + 0.1                                                     # 「押してみましょう」を言い終えてから押す
+T_REW0 = s("17-01") + 0.25; T_REW_D = 1.5                                     # 巻きもどし
+T_QWALK0 = T_REW0 + T_REW_D + 0.1; T_QWALK1 = s("17-03") - 1.6                 # 3 枚目の左へ歩く（着いてから横を向くのに約 1.5 秒）
+T_PULL0 = wp("17-03", "まるロボが") - 0.1; T_PULL1 = T_PULL0 + 1.6             # くわえて、横へ下がって抜く（予定の遅れ：「そっと」からでは、向き直って押しなおす所へ跳んでもどるのが「カタカタ」に間に合わない）
+T_HOPBACK = e("17-04") - 0.05                                                  # 押す所へ跳ねてもどる（着く時刻）
+T_PUSH2 = wp("17-05", "カタカタ") + 0.2                                        # 2 回目に押す（「カタカタ」で 1・2 枚目がたおれ、「ぴたっ」の前に止まる）
+DOM_TF = 0.25                                                                  # 1 枚が自由にたおれきる時間（90°）
+
+
+def dom_sim(t_push, removed=(), dt=1.0 / 96, t_end=None):
+    """ドミノのたおれ方を計算する：[(t, [角度×N])]（角度は度・前へ）。
+    押された板は自由にたおれ（角度 ＝ 90 ×（経過 ÷ DOM_TF）²）、上の端が次の板の背中に当たったら、次の板が動きだす。
+    たおれた板は、次の板の背中より前へは行けない（θ ≦ φ ＋ asin((間 × cos φ − 厚さ) ÷ 高さ)。φ＝次の板の角度）。止まる角度は cos θ ＝ 厚さ ÷ 間（76°）"""
+    N, H, TH = DOM_N, DOM_H, DOM_TH
+    live = [i for i in range(N) if i not in removed]
+    nxt = {a: b for a, b in zip(live, live[1:])}
+    gap = {a: (b - a) * DOM_SP for a, b in nxt.items()}
+    start = {live[0]: t_push}
+    out = []; t = t_push
+    t_end = t_end or (t_push + N * 0.3 + 1.0)
+    def lim(i, phi):
+        g = gap[i]; v = (g * _m.cos(_m.radians(phi)) - TH) / H
+        if v >= 1.0: return 90.0
+        return min(90.0, phi + _m.degrees(_m.asin(max(-1.0, v))))
+    while t <= t_end + 1e-9:
+        th = [0.0] * N
+        for i in reversed(live):
+            if i not in start or t < start[i]: continue
+            fr = min(90.0, 90.0 * ((t - start[i]) / DOM_TF) ** 2)
+            if i in nxt:
+                fr = min(fr, lim(i, th[nxt[i]]))
+            th[i] = fr
+        for i in live:                                   # 当たったら、次の板が動きだす
+            if i in nxt and i in start and nxt[i] not in start and th[i] >= lim(i, 0.0) - 1e-6 and lim(i, 0.0) < 90.0:
+                start[nxt[i]] = t
+        out.append((round(t, 4), th)); t += dt
+    return out, start
+
+
 def maru_at(t):
     """点検用：まるロボのだいたいの場所（scenes18.py の動きの予定と同じ道すじ。カメラの近さを数えるため）"""
     if t < s("04-02") + 0.3: return M0

@@ -16,6 +16,7 @@ description: まるロボ解説チャンネル（デジタル機器のしくみ�
 - **QR回のふり返りと点検表：`references/ep02_lessons.md`**（直し 154 件の種類と原因。新しい回は作り始める前に読み、段ごとの点検表に全部印を付けてから見せる）
 
 ## 0. 新しいセッションでの始め方
+0. **いちばん先に `git fetch origin` して、自分のブランチを origin に合わせる（`git pull --no-rebase origin <ブランチ>`）。そのあとで引き継ぎ（handoff.md）を読む**（18本目 5章、2026-12-06：古いままの引き継ぎを読み、承認ずみの直しを始めかけて、ユーザーに古い質問をした）。
 1. 作業フォルダを決めて `export MARU_WORK=<スクラッチパッド>/maru`。道具はこの下の `stage/…`（台本・声・フォント・章）を見る。
 2. `mkdir -p $MARU_WORK && cp -r <このスキル>/scripts $MARU_WORK/tools`。章の組み立ての見本は `assets/templates/ep01/`（中のパスは EP01 のセッションのもの。`$MARU_WORK` に読み替える）。PC 用の描画キットは `assets/pc_kit/`（このリポジトリでは `episodes/ep01_earphone/stage/marurobo_tools/`）（v11 の写し）。
 3. 字のフォント（Noto Sans CJK JP の japanese.ttc）を `$MARU_WORK/stage/av/fonts/` に置く。無ければ置き場所は `references/assets_and_links.md`。

@@ -132,6 +132,20 @@ def ev_list():
     add(wp("13-08c", "言ったつもり") - 0.1, s("13-09"), "cmp4", dict(kind="robot", t_l=wp("13-08c", "言ったつもり") - 0.1, t_r=wp("13-08c", "伝わった") - 0.1, t_ne=wp("13-08c", "ずれ") - 0.1))
     add(s("13-10") + 0.1, wp("13-10", "本当に") - 0.15, "xs", dict(obj="ai_top", t_less=wp("13-10", "減っても") - 0.1))
     add(wp("13-11", "外から") - 0.1, e("13-11") + 0.6, "bubble", dict(obj="person_top", icon="?"))
+    # ---- 折り返し S15・5章 S16〜S17（絵コンテ_v2.md の 5章の表。5章の下書き v8）
+    add(s("15-01") + 0.1, e("15-01") + 0.4, "bubble", dict(obj="maru_top", icon="!"))
+    add(wp("15-02", "冒頭") - 0.1, e("15-02") + 0.3, "pipmov", dict(clip="E02b_pip", src0=PL.T_FAST0 - 0.1, pos=(1060, 170), w=300))
+    add(wp("15-02", "本当に") - 0.05, e("15-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    add(wp("16-02", "1枚1枚") - 0.1, s("16-05") - 0.05, "dombadge", {})
+    add(PL.T_REW0, PL.T_REW0 + PL.T_REW_D + 0.3, "tag", dict(text="◀◀", pos=(120, 80), size=52, bg=NAVY, fg=WHITE))
+    add(s("17-02") + 0.05, e("17-02") + 1.0, "quote", dict(text="「1つでも起きなければ、\n筋書き全体がくずれる」", pos=(640, 125)))
+    add(PL.T_PULL0 - 0.1, PL.T_PULL1 + 0.3, "ring", dict(obj="dom%d" % PL.DOM_PULL))
+    add(s("17-06"), e("17-06") + 0.3, "ring", dict(obj="dom_gap"))
+    add(PL.T_PUSH2 + 0.9, PL.T_PUSH2 + 2.2, "bubble", dict(obj="maru_top", icon="!"))
+    add(s("17-07") + 0.05, e("17-07") + 0.4, "trip", dict(t_late=wp("17-07", "1本") - 0.1, t_shift=wp("17-07", "あとの予定") - 0.1))
+    add(wp("17-08", "予想") - 0.1, e("17-11") + 0.4, "quote", dict(text="予想としては、\nまだ弱い", pos=(330, 125)))
+    add(wp("17-10", "危ない") - 0.1, e("17-11") + 0.4, "quote", dict(text="危ない道にいるのは\n変わらない", pos=(950, 125)))
+    add(s("17-10a") + 0.1, s("17-11") - 0.05, "smooth", dict(t0=s("17-10a") + 0.1, t_bump=wp("17-10a", "つまずき") - 0.1))
     # 点検（下書き v1d の一瞬の絵の点検）：言葉の 0.1 秒前に出す絵が、場面の切れ目の 1〜2 コマ前に前の場面で出かかった（2:42 の輪・3:57 の注文の絵）
     #   → 出始めのあと 0.35 秒以内に場面が切りかわるなら、出始めを切りかわりに合わせる（全部の札・絵）
     import json as _j
@@ -174,6 +188,15 @@ def sfx_list():
     for w_ in ("ほめられる", "ごほうび", "練習"): L.append((wp("13-08a", w_) + 0.45, "pi", 0.12))   # 星が出る時
     L.append((wp("13-08b", "正しい答え") - 0.1, "pi", 0.13))   # ✓ が出る時（13-08b のロボの動き・13-09 の押し上げの音は 3D の側で鳴らす）
     L.append((s("11-01") + 0.05, "zoom", 0.22))
+    # 5章
+    L.append((wp("15-02", "冒頭") - 0.1, "pop", 0.18))
+    for i_ in range(6): L.append((wp("16-02", "1枚1枚") - 0.1 + 0.25 * i_, "pop", 0.10))
+    for i_, t_ in PL.DOM_GLOW: L.append((t_, "pi", 0.15))
+    L.append((PL.T_ALLGLOW, "shimmer", 0.2)); L.append((PL.T_REW0, "rewind", 0.2))
+    L.append((s("17-02") + 0.05, "pop", 0.15)); L.append((wp("17-08", "予想") - 0.1, "pop", 0.15)); L.append((wp("17-10", "危ない") - 0.1, "pop", 0.15))
+    L.append((s("17-07") + 0.05, "pop", 0.15))
+    for j_ in range(3): L.append((wp("17-07", "あとの予定") - 0.1 + 0.35 * j_, "slip", 0.12))
+    L.append((s("17-10a") + 0.1, "pop", 0.15))
     return L
 
 
@@ -1157,6 +1180,101 @@ def compare_sprite(t, p):
 
 
 # ---------------------------------------------------------------- 描く
+# ======================================================================== 5章（S15〜S17）の 2D
+import dom_icons as DI
+DOM_GT = {i_: t_ for i_, t_ in PL.DOM_GLOW}
+
+
+def dom_badge(kind, glow=0.0):
+    key = ("dombadge", kind, glow)
+    if key not in _cache: _cache[key] = DI.badge(kind, 66, glow)
+    return _cache[key]
+
+
+def quote_sprite(text):
+    """引用の札：白い地に、左に人の形の印（顔なし）、右に言葉（2 行まで）"""
+    key = ("quote", text)
+    if key in _cache: return _cache[key]
+    lines = text.split("\n"); f = D.font(44)
+    tw = max(f.getlength(x) for x in lines); W_ = int(tw + 150); H_ = 40 + 58 * len(lines) + 10
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    _person(d, 60, H_ / 2 + 4, min(96, H_ - 40), col=(120, 128, 140))
+    for j, x in enumerate(lines):
+        y = H_ / 2 + (j - (len(lines) - 1) / 2) * 58
+        D.ctext(d, (120 + tw / 2, y), x, f, NAVY)
+    _cache[key] = im
+    return im
+
+
+def _icon_card(d, cx, cy, kind, col, dx=0):
+    """予定の札（字なし）：bus・hotel・food"""
+    x0, y0 = cx - 62 + dx, cy - 52
+    d.rounded_rectangle((x0, y0, x0 + 124, y0 + 104), radius=16, fill=(255, 255, 255, 255), outline=col + (255,), width=5)
+    c = (cx + dx, cy)
+    if kind == "bus":
+        d.rounded_rectangle((c[0] - 40, c[1] - 30, c[0] + 40, c[1] + 22), radius=10, fill=(60, 150, 210)); d.rectangle((c[0] - 32, c[1] - 22, c[0] + 32, c[1] - 4), fill=(220, 240, 255))
+        for x in (-24, 24): d.ellipse((c[0] + x - 9, c[1] + 16, c[0] + x + 9, c[1] + 34), fill=NAVY)
+    elif kind == "hotel":
+        d.polygon([(c[0] - 40, c[1] - 6), (c[0], c[1] - 40), (c[0] + 40, c[1] - 6)], fill=(214, 96, 70)); d.rectangle((c[0] - 32, c[1] - 6, c[0] + 32, c[1] + 34), fill=(240, 214, 160))
+        d.rectangle((c[0] - 8, c[1] + 12, c[0] + 8, c[1] + 34), fill=NAVY)
+    elif kind == "food":
+        d.ellipse((c[0] - 40, c[1] - 6, c[0] + 40, c[1] + 30), fill=(240, 240, 240), outline=NAVY, width=3); d.ellipse((c[0] - 26, c[1] - 30, c[0] + 26, c[1] + 10), fill=(250, 250, 250), outline=NAVY, width=3)
+        d.line((c[0] + 44, c[1] - 30, c[0] + 44, c[1] + 30), fill=NAVY, width=4)
+
+
+def trip_sprite(t, p):
+    """17-07：乗りかえの電車が 1 本おくれる（時計の針が進み、赤い「＋」）→ あとの予定の札（バス・宿・ごはん）が、順に右へずれる"""
+    W_, H_ = 1120, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    late = t >= p["t_late"]; ul = min(1.0, max(0.0, (t - p["t_late"]) / 0.6))
+    # 電車（左）と時計
+    tx = 70 + 40 * ul
+    d.rounded_rectangle((tx, 120, tx + 170, 200), radius=18, fill=(230, 120, 52)); d.rectangle((tx + 20, 135, tx + 150, 165), fill=(220, 240, 255))
+    for x in (30, 140): d.ellipse((tx + x - 12, 192, tx + x + 12, 216), fill=NAVY)
+    d.line((60, 222, 300, 222), fill=NAVY, width=5)
+    cx_, cy_ = 150, 70; d.ellipse((cx_ - 38, cy_ - 38, cx_ + 38, cy_ + 38), fill=(255, 255, 255), outline=NAVY, width=5)
+    import math as _mm
+    a_ = -_mm.pi / 2 + (2 * _mm.pi * 0.25 * ul)
+    d.line((cx_, cy_, cx_ + 28 * _mm.cos(a_), cy_ + 28 * _mm.sin(a_)), fill=NAVY, width=5); d.line((cx_, cy_, cx_, cy_ - 22), fill=NAVY, width=6)
+    if late:
+        f = D.font(44); D.ctext(d, (cx_ + 66, cy_ - 6), "＋", f, (226, 76, 66))
+    # 予定の札（右）：おくれると、順に右へずれる（ずれた分は赤い矢印）
+    xs = [440, 640, 840]
+    for j, kd in enumerate(("bus", "hotel", "food")):
+        u = min(1.0, max(0.0, (t - p["t_shift"] - 0.35 * j) / 0.35)); dx = int(80 * (u * u * (3 - 2 * u)))
+        if dx > 4:
+            d.line((xs[j] - 50, 250, xs[j] - 50 + dx, 250), fill=(226, 76, 66), width=6)
+            d.polygon([(xs[j] - 50 + dx + 14, 250), (xs[j] - 50 + dx, 240), (xs[j] - 50 + dx, 260)], fill=(226, 76, 66))
+        _icon_card(d, xs[j], 150, kd, NAVY, dx)
+    d.line((340, 150, 380, 150), fill=NAVY, width=6); d.polygon([(392, 150), (378, 140), (378, 160)], fill=NAVY)
+    return im
+
+
+def smooth_sprite(t, p):
+    """17-10a：左「なめらか」＝まっすぐなすべり台を玉がすっと進む／右「つまずき」＝石がごろごろの坂で玉が止まる"""
+    W_, H_ = 1000, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    d.line((W_ / 2, 30, W_ / 2, H_ - 30), fill=(200, 205, 215), width=4)
+    f = D.font(44)
+    D.ctext(d, (250, 50), "なめらか", f, NAVY)
+    # 左：まっすぐな坂（左上 → 右下）
+    x0, y0, x1, y1 = 60, 110, 440, 250
+    d.line((x0, y0, x1, y1), fill=(52, 130, 200), width=12)
+    u = ((t - p["t0"]) / 1.6) % 1.0; bx = x0 + (x1 - x0) * u; by = y0 + (y1 - y0) * u - 20
+    d.ellipse((bx - 16, by - 16, bx + 16, by + 16), fill=(232, 120, 52))
+    if t >= p["t_bump"]:
+        D.ctext(d, (750, 50), "つまずき", f, (226, 76, 66))
+        X0, Y0, X1, Y1 = 560, 110, 940, 250
+        d.line((X0, Y0, X1, Y1), fill=(120, 110, 100), width=12)
+        for k_ in range(4):
+            r_ = 16 + 4 * (k_ % 2); px = X0 + (X1 - X0) * (0.25 + 0.2 * k_); py = Y0 + (Y1 - Y0) * (0.25 + 0.2 * k_) - r_ + 4
+            d.ellipse((px - r_, py - r_, px + r_, py + r_), fill=(150, 140, 128), outline=NAVY, width=3)
+        u2 = min(1.0, (t - p["t_bump"]) / 0.7); px = X0 + (X1 - X0) * 0.18 * u2; py = Y0 + (Y1 - Y0) * 0.18 * u2 - 20
+        d.ellipse((px - 16, py - 16, px + 16, py + 16), fill=(232, 120, 52))
+    return im
+
+
 def draw(t, base, where, frame_of=None, fontdir=None):
     global EVENTS
     if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
@@ -1313,6 +1431,25 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind in P4KIND:
             spr = P4KIND[kind](t, p)
             _paste(base, spr, p.get("pos", (640, 190))[0], p.get("pos", (640, 190))[1], k, a)
+        elif kind == "dombadge":
+            cut, c0, c1 = _cut_at(t)
+            for i_ in range(9):
+                tg = DOM_GT.get(i_)
+                ts_ = wp("16-02", "1枚1枚") - 0.1 + 0.25 * i_ if i_ < 6 else tg
+                if ts_ is None or t < ts_: continue
+                q = _wh(where, "domtop%d" % i_, t, cut)
+                if q is None or not (40 <= q[0] <= 1240 and 40 <= q[1] <= SUB_TOP - 40): continue
+                on = tg is not None and tg <= t < e("16-04") + 0.9
+                g = 0.0 if not on else min(1.0, (t - tg) / 0.2)
+                kk, _ = _pop(t, ts_, 1e9)
+                spr = dom_badge(PL.DOM_ICON_OF(i_), round(g, 1))
+                _paste(base, spr, q[0], q[1] - spr.height / 2 + 6, kk * (1.0 + 0.35 * g), a)
+        elif kind == "quote":
+            _paste(base, quote_sprite(p["text"]), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "trip":
+            _paste(base, trip_sprite(t, p), 640, 200, k, a)
+        elif kind == "smooth":
+            _paste(base, smooth_sprite(t, p), 640, 380, k, a)
         elif kind == "tl3":
             _paste(base, tl3_sprite(t, p), 640, 255, k, a)
         elif kind == "count":
