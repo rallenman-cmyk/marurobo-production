@@ -173,13 +173,13 @@ def ev_list():
               zones=[(s("24-06") + 0.2, e("24-06") + 0.3, 0.0, 0.3, TEAL, "動かす"), (wp("24-07", "十分うすく") - 0.1, e("24-07") + 0.3, 0.55, 1.0, LGREY, "休む"),
                      (wp("24-08", "より下で") - 0.1, e("24-08") + 0.4, 0.0, 4.9 / 12.0, TEAL, "手伝う")],
               t_line=wp("24-08", "約4,900メートル") - 0.1)
-    add(s("24-05") - 0.1, e("24-08") + 0.4, "altband", AB)
+    AB_KEEP = AB   # 本番の 3 秒ごとの見直し：24-08 と 24-09 の帯のあいだで 0.25 秒消えた → 24-09 の帯と 1 つにまとめる（下の AB2 のあと）
     add(wp("24-08", "ある機体の例") - 0.1, e("24-08") + 0.4, "tag", dict(text="ある機体の例", pos=(640, 90), size=48, bg=WHITE))
     add(s("24-05") + 0.05, e("24-07") + 0.3, "livepip", dict(clip="F24m", top=True))
     # 確認役：空を飛ぶ機体の引きに 2 枚の札では「地上」と合わなかった → 高さの帯の上（高い空）と下（地上）に分けて出す
     AB2 = dict(keys=[(s("24-09"), 0.85), (wp("24-09", "地上では機械が") - 0.1, 0.85), (wp("24-09", "地上では機械が") + 0.6, 0.1)],
                zones=[(wp("24-09", "空の上では") - 0.1, e("24-09") + 0.3, 0.55, 1.0, LGREY, "外の空気"), (wp("24-09", "地上では機械が") - 0.1, e("24-09") + 0.3, 0.0, 0.3, TEAL, "機械")], t_line=1e9)
-    add(s("24-09") + 0.05, e("24-09") + 0.3, "altband", AB2)
+    add(s("24-05") - 0.1, e("24-09") + 0.3, "altband", dict(keys=AB_KEEP["keys"] + AB2["keys"], zones=AB_KEEP["zones"] + AB2["zones"], t_line=AB_KEEP["t_line"]))
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "ring", dict(obj="alt_pcb", r=95, col=TEAL))
     add(wp("24-10", "この高さを見る") - 0.1, e("24-10") + 0.3, "tag", dict(text="高さを見るコンピューター", obj="alt_pcb", dy=-150, size=46, bg=YEL))
     # ---- 7章
@@ -221,9 +221,9 @@ def ev_list():
     add(s("28-07") + 0.05, e("28-07") + 0.3, "livepip", dict(clip="G28m"))
     # ---- 9章
     add(s("29-01") + 0.05, e("29-01") + 0.3, "pip", dict(clip="P09d", src=s("09-05") + 1.0, pos=(220, 150), w=384, tag=("さっき", WHITE)))
-    add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
-    add(PL.T_GHOST + 0.3, e("29-02") + 0.3, "tag", dict(text="まるロボの大きさ", obj="x_ghost", dx=230, dy=0, size=46, bg=WHITE))   # v7 のコメント（7:02 光るまるロボ）と同じ種類：白い影のまるロボも、何か分からない
-    add(s("29-01") + 0.3, e("29-02") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))   # 確認役 2 回目：灰色の箱がトイレに見えなかった
+    add(PL.T_GHOST + 0.3, s("29-03") - 0.05, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))   # 本番の見直し：29-03 の前の間をのばしたので、字幕より 0.65 秒早く消えた → 次の文まで
+    add(PL.T_GHOST + 0.3, s("29-03") - 0.05, "tag", dict(text="まるロボの大きさ", obj="x_ghost", dx=230, dy=0, size=46, bg=WHITE))   # v7 のコメント（7:02 光るまるロボ）と同じ種類：白い影のまるロボも、何か分からない
+    add(s("29-01") + 0.3, s("29-03") - 0.05, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))   # 確認役 2 回目：灰色の箱がトイレに見えなかった
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="トイレ", obj="x_route_in", dx=-150, dy=-60, size=48, bg=WHITE))
     add(s("29-05") + 0.2, e("29-05") + 0.3, "tag", dict(text="細い", obj="x_pipe29", dy=-110, size=52, bg=YEL))
     add(PL.T_CLOG, e("29-06") + 0.3, "xmark", dict(obj="x_clog"))
