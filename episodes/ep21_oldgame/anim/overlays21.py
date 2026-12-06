@@ -128,6 +128,32 @@ def ev_list():
     add(wp("18-09", "半分") - 0.1, s("18-10"), "tag", dict(text="しまう絵は半分", pos=(640, 96), size=56, bg=YEL))
     add(s("18-11"), s("18-12"), "bird", dict(pos=(250, 280)))   # まるロボの頭にふれない所（330 ではふれた）
     add(wp("18-12", "3つ目") - 0.1, e("18-12") + 0.6, "tag", dict(text="くふう ③：左右ひっくり返す", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    # ---- 7章（絵コンテ表 7章）。カットが変わってから出し、次のカットの頭で消す
+    RED = (204, 54, 46)
+    add(s("19-01") + 0.1, s("19-02") - 0.05, "icon", dict(kind="music", pos=(1090, 220)))
+    add(wp("19-04", "10メガ") - 0.1, s("19-05"), "tag", dict(text="録音した曲 1 分 ＝ 約 10 メガ", pos=(640, 96), size=56, bg=YEL))
+    add(wp("19-05", "バケツ") - 0.1, s("19-06") - 0.1, "tag", dict(text="約 10 リットル", obj="bucket", dy=-80, size=48, bg=WHITE))
+    add(wp("19-06", "250個") - 0.1, s("19-07") - 0.3, "tag", dict(text="入れ物 250 個分", pos=(640, 96), size=60, bg=YEL))
+    add(wp("19-08", "4分の1秒") - 0.1, s("20-01") - 0.05, "tag", dict(text="入るのは 4 分の 1 秒分", pos=(640, 96), size=56, bg=YEL))
+    add(s("20-01") - 0.05, s("20-03") - 0.5, "pianorec", dict(pos=(330, 240)))
+    add(wp("20-03", "楽譜") - 0.1, s("20-04"), "tag", dict(text="楽譜", obj="score", dy=-110, size=52, bg=WHITE))
+    add(wp("20-04", "高さ") - 0.1, s("20-05"), "tag", dict(text="音の高さ・長さ", pos=(640, 96), size=56, bg=YEL))
+    add(wp("21-01", "1人") - 0.1, s("21-02"), "tag", dict(text="鳴らす係は 1 人ではない", pos=(640, 96), size=56, bg=YEL))
+    add(s("21-02"), s("21-04"), "ensemble", dict(pos=(330, 250)))
+    add(wp("21-05", "5人") - 0.1, s("21-06"), "tag", dict(text="5 人の小さなバンド", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    for i_, nm_ in enumerate(PL.INST_NAME):
+        add(max(PL.T_GLOW[i_], s("21-06")), s("21-12"), "tag", dict(text=nm_, obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
+    add(wp("21-11", "5人") - 0.1, s("21-12"), "tag", dict(text="同時に鳴るのは 5 つだけ", pos=(640, 96), size=56, bg=YEL))
+    add(PL.T_F6_X, s("21-13"), "tag", dict(text="× 鳴らない", obj="fl6", dy=-70, size=48, bg=RED, fg=WHITE))
+    add(s("22-02"), s("22-04"), "repeat", dict(pos=(640, 330)))
+    add(wp("22-03", "くり返しの印") - 0.1, s("22-04"), "tag", dict(text="くり返しの印", pos=(640, 96), size=56, bg=YEL))
+    add(s("22-04"), s("22-05"), "gamerep", dict(pos=(640, 320)))
+    add(wp("22-07", "40つぶ") - 0.1, s("22-08"), "tag", dict(text="くり返しの曲 ＝ 40 つぶ", pos=(640, 96), size=56, bg=YEL))
+    add(wp("22-08", "40つぶ") - 0.1, s("23-01") - 0.3, "tag", dict(text="録音なら 0.0002 秒", pos=(640, 96), size=56, bg=YEL))
+    add(wp("23-02", "クイズ") - 0.1, s("23-03"), "tag", dict(text="クイズ", pos=(640, 96), size=60, bg=ORANGE, fg=WHITE))
+    add(s("23-06"), s("23-07"), "samesnd", dict(pos=(640, 320)))
+    add(wp("23-06", "同じ音") - 0.1, s("23-07"), "tag", dict(text="同じ音", pos=(640, 96), size=60, bg=YEL))
+    add(wp("23-09", "4つ目") - 0.1, e("23-09") + 0.6, "tag", dict(text="くふう ④：音楽は楽譜で", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     return E
 
 
@@ -165,6 +191,12 @@ def sfx_list():
     L.append((wp("18-06", "左右") - 0.1, "pop", 0.2)); L.append((wp("18-08", "ひっくり返す") - 0.1, "pop", 0.2))
     L.append((PL.T_HALF, "pi", 0.22)); L.append((wp("18-09", "半分") - 0.1, "pop", 0.2))
     L.append((PL.T_BIRD[1], "paper", 0.25)); L.append((wp("18-12", "3つ目") - 0.1, "pop", 0.22))
+    # 7章
+    for t_ in (s("19-01") + 0.1, wp("19-04", "10メガ") - 0.1, wp("19-06", "250個") - 0.1, wp("19-08", "4分の1秒") - 0.1, s("20-01") - 0.05, wp("20-04", "高さ") - 0.1,
+               wp("21-01", "1人") - 0.1, wp("21-05", "5人") - 0.1, wp("21-11", "5人") - 0.1, wp("22-03", "くり返しの印") - 0.1, wp("22-07", "40つぶ") - 0.1,
+               wp("22-08", "40つぶ") - 0.1, wp("23-02", "クイズ") - 0.1, wp("23-06", "同じ音") - 0.1, wp("23-09", "4つ目") - 0.1):
+        L.append((t_, "pop", 0.2))
+    for w_ in ("リコーダー", "大きな楽器", "太鼓"): L.append((wp("21-03", w_) - 0.1, "pop", 0.18))
     return L
 
 
@@ -474,6 +506,104 @@ def bird_sprite(t):
     return _card_1x(420, 300, dr)
 
 
+def pianorec_sprite(t):
+    """20-01〜20-02：ピアノ（白と黒のけん盤）と、録音する機械（リール 2 つ・赤い点）。20-02 で、その横に「？」の四角"""
+    q = t >= s("20-02")
+    def dr(d, W_, H_):
+        x0, y0 = 30, 50
+        for k in range(10): d.rectangle((x0 + k * 22, y0, x0 + k * 22 + 20, y0 + 110), fill=(250, 250, 250), outline=(60, 60, 70), width=2)
+        for k in (0, 1, 3, 4, 5, 7, 8):
+            d.rectangle((x0 + k * 22 + 14, y0, x0 + k * 22 + 28, y0 + 66), fill=(30, 32, 40))
+        d.rectangle((x0 - 6, y0 - 26, x0 + 226, y0), fill=(40, 40, 52))
+        bx = 290; d.rounded_rectangle((bx, 60, bx + 150, 160), radius=12, fill=(90, 96, 110))
+        for cx in (bx + 42, bx + 108):
+            d.ellipse((cx - 26, 84, cx + 26, 136), fill=(235, 238, 244)); d.ellipse((cx - 8, 102, cx + 8, 118), fill=(90, 96, 110))
+        d.ellipse((bx + 66, 140, bx + 84, 156), fill=(214, 54, 46))
+        if q:
+            d.rounded_rectangle((470, 60, 560, 160), radius=12, outline=NAVY, width=6, fill=(255, 255, 255))
+            D.ctext(d, (515, 108), "？", D.font(64), NAVY)
+    return _card_1x(590 if q else 470, 200, dr)
+
+
+def ensemble_sprite(t):
+    """21-02〜21-03：学校の合奏（人の顔は出さない。楽器だけ）：リコーダー・大きな木琴・太鼓が、言う順に出る"""
+    ts_ = [wp("21-03", w_) - 0.1 for w_ in ("リコーダー", "大きな楽器", "太鼓")]
+    def dr(d, W_, H_):
+        if t >= ts_[0]:
+            d.rounded_rectangle((60, 40, 82, 200), radius=10, fill=(250, 246, 236), outline=(120, 110, 90), width=3)
+            for j in range(5): d.ellipse((66, 80 + j * 22, 76, 90 + j * 22), fill=(60, 60, 70))
+        if t >= ts_[1]:
+            for j in range(6):
+                h = 150 - j * 18; d.rectangle((130 + j * 34, 120 - h // 2, 156 + j * 34, 120 + h // 2), fill=(176, 120, 70), outline=(120, 80, 40), width=2)
+            d.rectangle((120, 196, 340, 206), fill=(90, 60, 40))
+        if t >= ts_[2]:
+            d.rectangle((370, 110, 470, 190), fill=(214, 54, 46)); d.ellipse((370, 92, 470, 128), fill=(244, 239, 230), outline=(150, 140, 120), width=3)
+            for k in range(4): d.line((376 + k * 25, 128, 388 + k * 25, 190), fill=(250, 220, 120), width=3)
+    return _card_1x(510, 240, dr)
+
+
+def _staff(d, x0, y0, w, notes, sign=False, glow=0.0):
+    for k in range(5): d.line((x0, y0 + k * 16, x0 + w, y0 + k * 16), fill=(60, 64, 76), width=3)
+    pts = []
+    for fx, lv in notes:
+        cx, cy = x0 + fx * w, y0 + 64 - lv * 8
+        d.ellipse((cx - 10, cy - 8, cx + 10, cy + 8), fill=(40, 44, 56)); d.line((cx + 9, cy, cx + 9, cy - 44), fill=(40, 44, 56), width=3)
+        pts.append((cx, cy))
+    if sign:
+        col = (255, 180, 30) if glow > 0 else (40, 44, 56)
+        xs = x0 + w - 6
+        if glow > 0: d.rounded_rectangle((xs - 40, y0 - 14, xs + 14, y0 + 78), radius=10, fill=(255, 236, 160))
+        d.rectangle((xs - 6, y0, xs + 4, y0 + 64), fill=col); d.rectangle((xs - 18, y0, xs - 14, y0 + 64), fill=col)
+        for yy in (y0 + 22, y0 + 42): d.ellipse((xs - 34, yy - 6, xs - 22, yy + 6), fill=col)
+    return pts
+
+
+def repeat_sprite(t):
+    """22-02〜22-03：歌の楽譜（線と玉。字なし）の右はしに、くり返しの印が光る。22-03 で、光の玉が右はしまで来ると左はしへもどって、もう一度流れる"""
+    notes = [(0.08, 2), (0.2, 4), (0.32, 3), (0.44, 5), (0.56, 4), (0.68, 2), (0.8, 3)]
+    def dr(d, W_, H_):
+        pts = _staff(d, 40, 70, 600, notes, sign=True, glow=1.0 if t >= s("22-02") + 1.2 else 0.0)
+        t0 = s("22-03") + 0.3
+        if t >= t0:
+            per = 2.4; u = ((t - t0) % per) / per; lap = int((t - t0) // per)
+            if lap < 2:
+                x = 40 + u * 600; d.ellipse((x - 14, 30, x + 14, 58), fill=(255, 200, 40), outline=(200, 130, 20), width=3)
+                if u > 0.92: d.line((40, 44, x - 20, 44), fill=(255, 200, 40), width=4)
+    return _card_1x(700, 190, dr)
+
+
+def gamerep_sprite(t):
+    """22-04：冒頭のゲームの画面で主人公が走り、その下で同じ玉の列（メロディ）が 2 回流れる"""
+    def dr(d, W_, H_):
+        d.rectangle((30, 20, 470, 170), fill=(126, 200, 240)); d.rectangle((30, 140, 470, 170), fill=(79, 168, 74))
+        bob = 3 if int(t * 8) % 2 else 0
+        _hero_px(d, 200, 140 - 8 * 7 - bob, 7, False)
+        for k in range(6):
+            xg = (60 + k * 80 - (t * 120) % 80) ; d.rectangle((xg, 150, xg + 30, 156), fill=(120, 200, 100))
+        t0 = s("22-04") + 0.2; per = 2.3
+        lap = int(max(0.0, t - t0) // per); u = (max(0.0, t - t0) % per) / per
+        for k in range(8):
+            x = 50 + k * 52; y = 230 - (2, 4, 3, 5, 4, 2, 3, 1)[k] * 9
+            on = t >= t0 and lap < 2 and abs(u * 8 - k - 0.5) < 0.6
+            d.ellipse((x - 12, y - 12, x + 12, y + 12), fill=(255, 200, 40) if on else (200, 206, 216))
+    return _card_1x(500, 260, dr)
+
+
+def samesnd_sprite(t):
+    """23-06：とびらの絵と はしごの絵の下に、同じ形の音の玉（上がる 3 つ）が、同じ色で光る。まん中に「＝」"""
+    def dr(d, W_, H_):
+        d.rectangle((60, 30, 150, 160), fill=(200, 140, 80), outline=(120, 80, 40), width=4); d.ellipse((128, 92, 140, 104), fill=(217, 178, 74))   # とびら
+        for x_ in (330, 400): d.line((x_, 30, x_, 160), fill=(120, 80, 40), width=8)                                                         # はしご
+        for j in range(5): d.line((330, 45 + j * 26, 400, 45 + j * 26), fill=(120, 80, 40), width=6)
+        on = t >= wp("23-06", "同じ音") - 0.1
+        for bx in (70, 340):
+            for j in range(3):
+                c = (33, 168, 160) if on else (200, 206, 216)
+                d.ellipse((bx + j * 26, 210 - j * 14, bx + j * 26 + 20, 230 - j * 14), fill=c)
+        D.ctext(d, (245, 200), "＝", D.font(64), NAVY)
+    return _card_1x(470, 260, dr)
+
+
 def worlds8_sprite():
     """13-06：8 つの世界の丸（例のゲームの右上と同じ）。1 つも作れない（中が空）"""
     key = ("w8",)
@@ -616,6 +746,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, twoone_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "bird":
             _paste(base, bird_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind in ("pianorec", "ensemble", "repeat", "gamerep", "samesnd"):
+            spr = {"pianorec": pianorec_sprite, "ensemble": ensemble_sprite, "repeat": repeat_sprite, "gamerep": gamerep_sprite, "samesnd": samesnd_sprite}[kind](t)
+            _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
         elif kind == "worlds8":
             _paste(base, worlds8_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "icon":

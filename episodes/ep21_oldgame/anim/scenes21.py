@@ -598,6 +598,7 @@ def b_game(cl):
     build_ch4(M, gm)
     build_ch5(M)
     build_ch6(M)
+    build_ch7(M, gm)
     return M
 
 
@@ -1102,6 +1103,286 @@ def build_ch6(M):
     M.nod(wp("18-12", "3つ目") + 0.1, n=1)
 
 
+def container7(name, loc, gm, t_in, fill=False):
+    """3章と同じ透明な入れ物（外の 1 辺 3.45 cm）。fill：中のつぶ（たまる高さを打てる cube）を返す"""
+    A = PL.CONT_A; wt = 0.0015; inner = A - 2 * wt
+    root = empty((loc[0], loc[1], 0.0)); root.name = name
+    glass = _m("g_cont", "#BFDCE6", rough=0.05, trans=0.6, alpha=0.5)
+    cube(glass, (0, 0, wt / 2), (A, A, wt), parent=root)
+    for (dx, dy, sx, sy) in ((0, (A - wt) / 2, A, wt), (0, -(A - wt) / 2, A, wt), ((A - wt) / 2, 0, wt, A - 2 * wt), (-(A - wt) / 2, 0, wt, A - 2 * wt)):
+        cube(glass, (dx, dy, A / 2), (sx, sy, A), parent=root)
+    fl = None
+    if fill:
+        fl = cube(gm, (0, 0, wt + inner / 2), (inner * 0.995, inner * 0.995, inner), parent=root); fl.name = name + "_fill"
+    kscale(root, -100.0, 0.001, "CONSTANT"); kscale(root, t_in, 0.001); kscale(root, t_in + 0.25, 1.0)
+    vis(root, t_in); [vis(o, t_in) for o in root.children]
+    return root, fl, inner, wt
+
+
+def fill_to(fl, inner, wt, pts):
+    """入れ物の中のつぶの高さ（割合）を時刻ごとに打つ：pts＝[(t, 割合)]"""
+    for t_, fr_ in pts:
+        h_ = max(0.0003, inner * fr_)
+        kscale(fl, t_, (1.0, 1.0, h_ / inner), "LINEAR"); key(fl, "location", t_, (0, 0, wt + h_ / 2), "LINEAR")
+
+
+def score_sheet(name, x0, y1, W_, D_, notes, t_in, sign_at=None):
+    """楽譜の紙（白い紙に 5 本の線と、黒い玉と棒。字なし）。原点は奥の左はし。notes＝[(左からの割合, 段)]。
+    sign_at：くり返しの印（太い線・細い線と点 2 つ）を置く割合。返す：(root, 玉の物の並び, 印の材質)"""
+    root = empty((x0, y1, 0.0)); root.name = name
+    paper = _m("g_paper", "#FBF8EF", rough=0.8); ink = _m("g_ink", "#2A2F3A", rough=0.6)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(W_ / 2, -D_ / 2, 0.003)); pp = bpy.context.object; pp.scale = (W_, D_, 1); pp.data.materials.append(paper); pp.parent = root
+    for k in range(5):
+        cube(ink, (W_ / 2, -D_ + 0.12 + k * 0.09, 0.0045), (W_ * 0.94, 0.006, 0.001), parent=root)
+    heads = []
+    for i, (fx, lv) in enumerate(notes):
+        nm = _m("g_note_%s_%d" % (name, i), "#2A2F3A", rough=0.5, emit=0.001)
+        x_ = fx * W_; y_ = -D_ + 0.12 + lv * 0.045
+        h = sphere(nm, (x_, y_, 0.006), 0.022, scale=(1.25, 0.95, 0.35), parent=root, seg=20)
+        cube(nm, (x_ + 0.024, y_ + 0.075, 0.0055), (0.006, 0.15, 0.002), parent=root)
+        heads.append((h, nm))
+    sm = None
+    if sign_at is not None:
+        sm = _m("g_sign_" + name, "#2A2F3A", rough=0.5, emit=0.001)
+        xs = sign_at * W_
+        cube(sm, (xs, -D_ / 2 - 0.06 + 0.12, 0.0055), (0.03, 0.40, 0.002), parent=root)
+        cube(sm, (xs - 0.04, -D_ / 2 - 0.06 + 0.12, 0.0055), (0.01, 0.40, 0.002), parent=root)
+        for dy in (-0.06, 0.06):
+            sphere(sm, (xs - 0.075, -D_ / 2 + 0.06 + dy, 0.006), 0.015, scale=(1, 1, 0.4), parent=root, seg=16)
+    vis(root, t_in); [vis(o, t_in) for o in root.children]
+    return root, heads, sm
+
+
+def build_ch7(M, gm):
+    """7章（S19〜S23）：録音の山・入れ物 250 個・楽譜・ゲーム機の形の箱と 5 つの楽器・くり返しの印・クイズの 2 つの場面（絵コンテ表 7章）"""
+    # ---- S19：入れ物・録音の山・バケツ・入れ物 250 個
+    c7, fl7, inner7, wt7 = container7("cont7", PL.C7, gm, PL.T_C7_IN, fill=True)
+    track("cont7", c7, PL.CONT_A + 0.01); track("cont7_c", c7, PL.CONT_A / 2); ev(PL.T_C7_IN, "pop", 0.3, "cont7_c")
+    # 19-08：いっぱい → 20 章の頭（カットの変わり目）で空 → 21-15：底にうすく → 22-06：減る → 22-07：0（40 つぶは別に置く）
+    fill_to(fl7, inner7, wt7, [(-100.0, 0.0), (PL.T_FILL0, 0.0), (PL.T_FILL1, 1.0), (PL.T_EMPTY - 0.04, 1.0), (PL.T_EMPTY, 0.0),
+                               (PL.T_LAYER0, 0.0), (PL.T_LAYER1, 0.08), (PL.T_ROLL0, 0.08), (PL.T_ROLL1, 0.025), (s("22-07") - 0.04, 0.025), (s("22-07"), 0.0)])
+    cx7, cy7, _ = PL.C7
+    rain("rain7", (cx7 - inner7 / 2, cy7 - inner7 / 2, cx7 + inner7 / 2, cy7 + inner7 / 2), PL.CONT_A + 0.06, 0.25, 40, 0.0012, gm, PL.T_FILL0, PL.T_FILL1, z_floor=0.004, seed=71)
+    rain("rain7b", (cx7 - inner7 / 2, cy7 - inner7 / 2, cx7 + inner7 / 2, cy7 + inner7 / 2), PL.CONT_A + 0.06, 0.25, 10, 0.0012, gm, PL.T_LAYER0, PL.T_LAYER1 - 0.2, z_floor=0.004, seed=72)
+    ev(PL.T_FILL0, "sand_soft", 0.2, "cont7_c"); ev(PL.T_LAYER0, "sand_soft", 0.12, "cont7_c")
+    # 22-07：40 つぶ（1 つずつ見える大きさ）が、底に落ちる
+    rnd = random.Random(40)
+    for k in range(40):
+        t_ = PL.T_40_0 + (PL.T_40_1 - PL.T_40_0) * k / 39
+        x_ = cx7 + rnd.uniform(-1, 1) * inner7 * 0.4; y_ = cy7 + rnd.uniform(-1, 1) * inner7 * 0.4
+        g_ = cube(gm, (x_, y_, PL.CONT_A + 0.02), (0.0016, 0.0016, 0.0016)); g_.name = "g40_%d" % k
+        g_.rotation_euler = (rnd.uniform(0, 3), rnd.uniform(0, 3), rnd.uniform(0, 3))
+        key(g_, "location", -100.0, (x_, y_, PL.CONT_A + 0.02), "CONSTANT"); key(g_, "location", t_, (x_, y_, PL.CONT_A + 0.02), "LINEAR")
+        key(g_, "location", t_ + 0.18, (x_, y_, wt7 + 0.0008), "LINEAR"); vis(g_, t_, END_T + 5)
+    ev(PL.T_40_0, "potn", 0.2, "cont7_c")
+    # 録音の山：上からつぶがふって、山ができる
+    rx, ry, _ = PL.REC
+    rain("rain_rec", (rx - PL.REC_R * 0.8, ry - PL.REC_R * 0.8, rx + PL.REC_R * 0.8, ry + PL.REC_R * 0.8), 1.4, 1.6, 900, 0.004, gm, PL.T_RAIN0, PL.T_RAIN1, z_floor=0.02, seed=73)
+    pile = cone_pile("rec_pile", PL.REC, PL.REC_R, PL.REC_H, gm, PL.T_PILE0, PL.T_PILE1)
+    track("rec", pile, PL.REC_H + 0.05); track("rec_c", pile, PL.REC_H / 2)
+    for i_ in range(2): ev(PL.T_RAIN0 + 0.1 + 2.4 * i_, "sand_heavy", 0.3, "rec_c")
+    # 22-08：山から 40 つぶが浮いて、ぱっと消える（プッ）
+    for k in range(40):
+        a_ = 2 * math.pi * k / 40; r_ = 0.02 + 0.03 * ((k * 7) % 5) / 4
+        p0 = (rx + r_ * math.cos(a_), ry + r_ * math.sin(a_), PL.REC_H - 0.01)
+        g_ = cube(gm, p0, (0.004, 0.004, 0.004)); g_.name = "pu_%d" % k
+        key(g_, "location", -100.0, p0, "CONSTANT"); key(g_, "location", PL.T_PU0, p0)
+        key(g_, "location", PL.T_PU0 + 0.9, (p0[0], p0[1], p0[2] + 0.12 + 0.03 * (k % 3)))
+        vis(g_, PL.T_PU0, PL.T_PU + 0.05)
+    track("pu", empty((rx, ry, PL.REC_H + 0.14)), 0.0); ev(PL.T_PU, "pu", 0.6, "pu")
+    # バケツ（灰色の金属。口の方が広い。取っ手）
+    bk = empty(PL.BKT); bk.name = "bucket"
+    bm_ = _m("g_bucket", "#9AA3AD", rough=0.35, metal=0.7)
+    bpy.ops.mesh.primitive_cone_add(vertices=40, radius1=PL.BKT_R0, radius2=PL.BKT_R1, depth=PL.BKT_H, location=(0, 0, PL.BKT_H / 2)); bc = bpy.context.object
+    bc.data.materials.append(bm_); bc.parent = bk; bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=PL.BKT_R1 * 0.95, depth=0.004, location=(0, 0, PL.BKT_H - 0.03)); bt = bpy.context.object
+    bt.data.materials.append(gm); bt.parent = bk                                        # 口の下まで、つぶがいっぱい（山と同じ量）
+    bpy.ops.mesh.primitive_torus_add(major_radius=PL.BKT_R1, minor_radius=0.006, location=(0, 0, PL.BKT_H + 0.09), rotation=(R(90), 0, 0)); bh = bpy.context.object
+    bh.data.materials.append(bm_); bh.parent = bk; bh.scale = (1, 0.6, 1)
+    kscale(bk, -100.0, 0.001, "CONSTANT"); kscale(bk, PL.T_BKT, 0.001); kscale(bk, PL.T_BKT + 0.3, 1.0)
+    vis(bk, PL.T_BKT); [vis(o, PL.T_BKT) for o in bk.children]; track("bucket", bk, PL.BKT_H + 0.05); ev(PL.T_BKT, "pop", 0.3, "bucket")
+    # 入れ物 250 個（手前の列から、ぽこぽこ）
+    glass = _m("g_cont", "#BFDCE6", rough=0.05, trans=0.6, alpha=0.5)
+    A = PL.CONT_A
+    for k in range(250):
+        p_, t_ = PL.c250(k)
+        o = cube(glass, (p_[0], p_[1], A / 2), (A, A, A)); o.name = "c250_%d" % k
+        kscale(o, -100.0, 0.001, "CONSTANT"); kscale(o, t_, 0.001); kscale(o, t_ + 0.2, 1.0); vis(o, t_, PL.T_EMPTY)
+    track("c250", empty((PL.C250["x0"] + 12 * PL.C250["d"], PL.C250["y0"] + 4.5 * PL.C250["d"], 0.0)), 0.05)
+    ev(PL.T_250[0], "pop_many", 0.3, "c250"); ev((PL.T_250[0] + PL.T_250[1]) / 2, "pop_many", 0.25, "c250")
+    # ---- S20：大きな楽譜の紙（ひらりと落ちる）・光の玉・ゲーム機の形の箱
+    scr, heads, _ = score_sheet("score", 0.0, 0.0, PL.SC_W, PL.SC_D, PL.SC_NOTES, PL.T_SC0)
+    x0s, y1s = PL.SC[0] - PL.SC_W / 2, PL.SC[1] + PL.SC_D / 2
+    for k in range(0, 13):
+        t_ = PL.T_SC0 + (PL.T_SC1 - PL.T_SC0) * k / 12; u = k / 12
+        key(scr, "location", t_, (x0s + 0.15 * math.sin(u * 7.0) * (1 - u), y1s, 1.1 * (1 - u) ** 1.3), "LINEAR")
+        key(scr, "rotation_euler", t_, (0.35 * math.sin(u * 9.0) * (1 - u), 0.25 * math.cos(u * 6.0) * (1 - u), 0.3 * (1 - u)), "LINEAR")
+    track("score", empty((PL.SC[0], PL.SC[1], 0.0)), 0.05); ev(PL.T_SC1, "paper", 0.35, "score")
+    for h_, nm_ in heads:                                     # 20-04：「高さ」「長さ」で玉が光る
+        for tg in (PL.T_HI, PL.T_LEN):
+            emit_set(nm_, tg, 0.001); emit_set(nm_, tg + 0.25, 3.0); emit_set(nm_, tg + 0.9, 0.001)
+        nm_.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.75, 0.15, 1)
+    ball = sphere(_m("g_flowball", "#FFD24A", emit=4.0), PL.sc_note(0), 0.03, seg=20); ball.name = "flowball"   # 20-05：光の玉が左から右へ玉をたどる
+    n_ = len(PL.SC_NOTES)
+    for i in range(n_):
+        t_ = PL.T_FLOW0 + (PL.T_FLOW1 - PL.T_FLOW0) * i / (n_ - 1); q = PL.sc_note(i)
+        key(ball, "location", t_, (q[0], q[1], 0.045), "LINEAR")
+        if i < n_ - 1: key(ball, "location", t_ + 0.5 * (PL.T_FLOW1 - PL.T_FLOW0) / (n_ - 1), ((q[0] + PL.sc_note(i + 1)[0]) / 2, (q[1] + PL.sc_note(i + 1)[1]) / 2, 0.09), "LINEAR")
+    vis(ball, PL.T_FLOW0, PL.T_FLOW1 + 0.3)
+    # 20-07：箱が紙を吸いこむ（紙が小さくなって、箱の上へ）
+    k0 = PL.T_SUCK0
+    for j, u in enumerate((0.0, 0.5, 1.0)):
+        t_ = PL.T_SUCK0 + (PL.T_SUCK1 - PL.T_SUCK0) * u
+        sc_ = (1.0 - 0.97 * u)
+        key(scr, "scale", t_, (sc_, sc_, sc_))
+        key(scr, "location", t_, (x0s + (PL.CB[0] - PL.SC_W * sc_ / 2 - x0s) * u, y1s + (PL.CB[1] + PL.SC_D * sc_ / 2 - y1s) * u, (PL.CB_H + 0.02) * u), "BEZIER")
+    vis(scr, PL.T_SC0, PL.T_SUCK1 + 0.05); [vis(o, PL.T_SC0, PL.T_SUCK1 + 0.05) for o in scr.children]
+    # ゲーム機の形の箱：灰色の台・上のふた（後ろのふちで開く）・前の 2 つの丸いボタン（字・会社の印なし）
+    cbx = empty(PL.CB); cbx.name = "cbox"
+    gray = _m("g_cbox", "#C9CDD3", rough=0.45); dark = _m("g_cbox2", "#5A6270", rough=0.5)
+    cube(gray, (0, 0, PL.CB_H / 2), (PL.CB_W, PL.CB_D, PL.CB_H), parent=cbx, bevel=0.01)
+    cube(dark, (0, 0, PL.CB_H + 0.0015), (PL.CB_W * 0.8, PL.CB_D * 0.7, 0.003), parent=cbx)            # ふたの下の暗い口
+    for dx in (-0.09, -0.05):
+        cyl(_m("g_cbtn", "#D8332B", rough=0.4), (dx, -PL.CB_D / 2 - 0.002, 0.045), 0.012, 0.006, rot=(R(90), 0, 0), parent=cbx, verts=20)
+    hinge = empty((0, PL.CB_D * 0.35, PL.CB_H + 0.003)); hinge.parent = cbx; hinge.name = "cbox_hinge"
+    cube(gray, (0, -PL.CB_D * 0.35, 0.006), (PL.CB_W * 0.84, PL.CB_D * 0.72, 0.012), parent=hinge, bevel=0.004)
+    key(hinge, "rotation_euler", -100.0, (0, 0, 0), "CONSTANT"); key(hinge, "rotation_euler", PL.T_LID, (0, 0, 0)); key(hinge, "rotation_euler", PL.T_LID + 0.4, (R(105), 0, 0))
+    kscale(cbx, -100.0, 0.001, "CONSTANT"); kscale(cbx, PL.T_CB_IN, 0.001); kscale(cbx, PL.T_CB_IN + 0.3, 1.0)
+    key(cbx, "rotation_euler", PL.T_SHAKE21, (0, 0, 0)); [key(cbx, "rotation_euler", PL.T_SHAKE21 + 0.12 * (j + 1), (0, R(3) * (-1) ** j, 0)) for j in range(4)]; key(cbx, "rotation_euler", PL.T_SHAKE21 + 0.6, (0, 0, 0))
+    def all_children(o): return [o] + [c for ch in o.children for c in all_children(ch)]
+    [vis(o, PL.T_CB_IN) for o in all_children(cbx)]
+    track("cbox", cbx, PL.CB_H + 0.05); track("cbox_c", cbx, PL.CB_H / 2)
+    ev(PL.T_CB_IN, "pop", 0.3, "cbox_c"); ev(PL.T_SUCK0, "suck", 0.3, "cbox_c"); ev(PL.T_LID, "click", 0.3, "cbox_c"); ev(PL.T_LID + 0.4, "shimmer", 0.25, "cbox_c")
+    # ---- S21：5 つの楽器（箱から出て、前に並ぶ）
+    def flute(name, col, r, h):
+        o = empty((0, 0, 0)); o.name = name; m = _m("g_" + name, col, rough=0.35, emit=0.001)
+        cyl(m, (0, 0, h / 2), r, h, parent=o, verts=24)
+        for j in range(4): sphere(_m("g_hole", "#2A2F3A", rough=0.6), (0, -r * 0.98, h * (0.35 + 0.13 * j)), r * 0.28, scale=(1, 0.5, 1), parent=o, seg=12)
+        cyl(m, (0, 0, h + 0.012), r * 0.8, 0.024, parent=o, verts=24)
+        return o, m
+    def drum(name):
+        o = empty((0, 0, 0)); o.name = name; m = _m("g_" + name, "#D8332B", rough=0.45, emit=0.001)
+        cyl(m, (0, 0, 0.032), 0.07, 0.064, parent=o, verts=32); cyl(_m("g_drumtop", "#F4EFE6", rough=0.6), (0, 0, 0.066), 0.068, 0.004, parent=o, verts=32)
+        return o, m
+    def tape(name):
+        o = empty((0, 0, 0)); o.name = name; m = _m("g_" + name, "#4A5260", rough=0.45, emit=0.001)
+        cube(m, (0, 0, 0.035), (0.14, 0.06, 0.07), parent=o, bevel=0.006)
+        for dx in (-0.032, 0.032):
+            cyl(_m("g_reel", "#F4EFE6", rough=0.5), (dx, -0.031, 0.04), 0.017, 0.004, rot=(R(90), 0, 0), parent=o, verts=20)
+        return o, m
+    insts = [flute("fl1", "#F4F6F8", 0.016, 0.24), flute("fl2", "#2FC8BA", 0.016, 0.24), flute("fl3", "#9C6B3E", 0.030, 0.34), drum("drum7"), tape("tape7")]
+    tracks_ = ["fl1", "fl2", "fl3", "drum7", "tape7"]
+    for i, (o, m) in enumerate(insts):
+        t_ = PL.T_INST[i]; dst = (PL.INST_X[i], PL.INST_Y, 0.0); src = (PL.CB[0], PL.CB[1], PL.CB_H * 0.5)
+        key(o, "location", -100.0, src, "CONSTANT"); key(o, "location", t_, src, "LINEAR")
+        key(o, "location", t_ + 0.3, ((src[0] + dst[0]) / 2, (src[1] + dst[1]) / 2, 0.35), "LINEAR"); key(o, "location", t_ + 0.6, dst, "BEZIER")
+        kscale(o, -100.0, 0.001, "CONSTANT"); kscale(o, t_, 0.001); kscale(o, t_ + 0.3, 1.0)
+        [vis(c, t_) for c in all_children(o)]
+        track(tracks_[i], o, 0.45 if i < 3 else 0.2)
+        m.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.8, 0.3, 1)
+        # 光る：自分の文から 21-11 まで（21-11 で全部）→ 21-12 で消える → 演奏で拍ごとに光る
+        g_on = PL.T_GLOW[i]
+        emit_set(m, g_on, 0.001); emit_set(m, g_on + 0.2, 1.6)
+        if i >= 2: emit_set(m, PL.T_ALL, 1.6)
+        emit_set(m, PL.T_GLOW_OFF, 1.6); emit_set(m, PL.T_GLOW_OFF + 0.3, 0.001)
+        beat = 60.0 / PL.BAND_BPM
+        nb = int(PL.BAND_LEN / beat)
+        for b_ in range(nb):
+            tb = PL.T_BAND0 + b_ * beat
+            if (i in (0, 1)) or (i == 2 and b_ % 2 == 0) or (i == 3 and b_ % 2 == 1) or (i == 4 and b_ % 4 == 0):
+                emit_set(m, tb, 3.0); emit_set(m, tb + beat * 0.6, 0.6)
+        emit_set(m, PL.T_BAND1 + 0.2, 0.001)
+    for i_, t_ in enumerate(PL.T_TONE): ev(t_, ("mel", "bass", "zaza", "tapedon")[i_], 0.6, tracks_[(0, 2, 3, 4)[i_]])
+    ev(PL.T_BAND0, "band", 0.9, "fl1")
+    track("band_mid", empty(((PL.INST_X[0] + PL.INST_X[-1]) / 2, PL.INST_Y, 0.2)), 0.0)
+    # 21-12：6 本目の笛（灰色。光らない・鳴らない）
+    f6, _m6 = flute("fl6", "#8A9099", 0.016, 0.24)
+    key(f6, "location", -100.0, PL.F6_0, "CONSTANT"); key(f6, "location", PL.T_F6_PUSH + 0.15, PL.F6_0, "LINEAR"); key(f6, "location", PL.T_F6_PUSH + 0.45, PL.F6_1, "BEZIER")
+    kscale(f6, -100.0, 0.001, "CONSTANT"); kscale(f6, PL.T_F6, 0.001); kscale(f6, PL.T_F6 + 0.3, 1.0)
+    [vis(c, PL.T_F6) for c in all_children(f6)]; track("fl6", f6, 0.4); ev(PL.T_F6, "pop", 0.3, "fl6"); ev(PL.T_F6_X, "x_mark", 0.35, "fl6")
+    # 21-13：まるロボの小さな楽譜が、箱の口へすべり入る
+    ssc, _, _ = score_sheet("score_s", 0.0, 0.0, 0.24, 0.16, [(0.2, 2), (0.45, 1), (0.7, 2)], PL.T_SMALL0 - 0.3)
+    for o in all_children(ssc):
+        if o is not ssc: o.scale = (o.scale[0], o.scale[1], o.scale[2])
+    ssc.scale = (1, 0.42, 1)
+    p0 = (PL.P_M21[0] - 0.34, PL.P_M21[1] - 0.04, 0.10); p1 = (PL.CB[0] - 0.12, PL.CB[1] + 0.03, PL.CB_H + 0.01)
+    key(ssc, "location", -100.0, p0, "CONSTANT"); key(ssc, "location", PL.T_SMALL0, p0); key(ssc, "location", PL.T_SMALL1, p1)
+    key(ssc, "scale", PL.T_SMALL1 - 0.2, (1, 0.42, 1)); key(ssc, "scale", PL.T_SMALL1 + 0.15, (0.02, 0.02, 0.02))
+    [vis(o, PL.T_SMALL0 - 0.3, PL.T_SMALL1 + 0.2) for o in all_children(ssc)]; ev(PL.T_SMALL1 - 0.2, "slide", 0.3, "cbox_c")
+    # ---- S22：長い楽譜の紙（広がる → 4 分の 1 の所にくり返しの印 → 右から巻かれて短くなる）
+    LNOTES = [((j + 0.5) / 24, (2, 4, 3, 5, 6, 4)[j % 6]) for j in range(24)]
+    lsc, _, sgm = score_sheet("lscore", PL.LS[0], PL.LS[1], PL.LS_W, PL.LS_D, LNOTES, PL.T_LS0, sign_at=0.25)
+    key(lsc, "scale", -100.0, (0.02, 1, 1), "CONSTANT"); key(lsc, "scale", PL.T_LS0, (0.02, 1, 1)); key(lsc, "scale", PL.T_LS1, (1, 1, 1))
+    key(lsc, "scale", PL.T_ROLL0, (1, 1, 1)); key(lsc, "scale", PL.T_ROLL1, (0.255, 1, 1))
+    sgm.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.75, 0.15, 1)
+    for o in all_children(lsc):                                # 印は 22-05 で付く（それまでは見えない）
+        if o.active_material is sgm: vis(o, PL.T_SIGN)
+    emit_set(sgm, PL.T_SIGN, 0.001); emit_set(sgm, PL.T_SIGN + 0.2, 3.0); emit_set(sgm, PL.T_SIGN + 1.6, 0.4)
+    roll = cyl(_m("g_paper", "#FBF8EF", rough=0.8), (0, 0, 0), 0.035, PL.LS_D * 0.98, rot=(R(90), 0, 0), verts=24); roll.name = "lroll"   # 巻いた紙
+    yc = PL.LS[1] - PL.LS_D / 2
+    key(roll, "location", -100.0, (PL.LS[0] + PL.LS_W, yc, 0.035), "CONSTANT"); key(roll, "location", PL.T_ROLL0, (PL.LS[0] + PL.LS_W, yc, 0.01))
+    key(roll, "location", PL.T_ROLL1, (PL.LS[0] + PL.LS_W * 0.255 + 0.035, yc, 0.035))
+    kscale(roll, -100.0, (0.3, 0.3, 1.0), "CONSTANT"); kscale(roll, PL.T_ROLL0, (0.3, 0.3, 1.0)); kscale(roll, PL.T_ROLL1, (1.0, 1.0, 1.0))
+    key(roll, "rotation_euler", PL.T_ROLL0, (R(90), 0, 0)); key(roll, "rotation_euler", PL.T_ROLL1, (R(90), R(-720), 0))
+    vis(roll, PL.T_ROLL0)
+    track("lscore", empty((PL.LS[0] + PL.LS_W / 2, yc, 0.0)), 0.05); track("lsign", empty((PL.LS[0] + PL.LS_W * 0.25, yc, 0.0)), 0.05)
+    ev(PL.T_LS0, "paper", 0.3, "lscore"); ev(PL.T_ROLL0, "roll", 0.35, "lscore")
+    # ---- S23：立っているとびら・はしごのかかった台
+    wood = _m("g_doorwood", "#9C6B3E", rough=0.55); wood2 = _m("g_doorwood2", "#C88A4E", rough=0.55)
+    dx_, dy_ = PL.DOOR; W_, H_ = PL.DOOR_W, PL.DOOR_H
+    for sy in (-1, 1): cube(wood, (dx_, dy_ + sy * (W_ / 2 + 0.03), (H_ + 0.06) / 2), (0.08, 0.06, H_ + 0.06))
+    cube(wood, (dx_, dy_, H_ + 0.03), (0.08, W_ + 0.12, 0.06))
+    for sy in (-1, 1): cube(wood, (dx_ + 0.12 * sy, dy_ + (W_ / 2 + 0.03) * 1, 0.02), (0.30, 0.06, 0.04))   # 足
+    for sy in (-1, 1): cube(wood, (dx_, dy_ - (W_ / 2 + 0.03), 0.02), (0.30, 0.06, 0.04))
+    hg = empty((dx_, dy_ - W_ / 2, 0.0)); hg.name = "door_hinge"
+    cube(wood2, (0, W_ / 2, H_ / 2), (0.03, W_, H_ - 0.01), parent=hg, bevel=0.006)
+    sphere(_m("g_knob", "#D9B24A", rough=0.3, metal=0.8), (-0.025, W_ * 0.85, H_ * 0.5), 0.018, parent=hg, seg=16)
+    key(hg, "rotation_euler", -100.0, (0, 0, 0), "CONSTANT"); key(hg, "rotation_euler", PL.T_DOOR0, (0, 0, 0)); key(hg, "rotation_euler", PL.T_DOOR0 + 0.4, (0, 0, R(-100)))   # 東へ開く（西へ開くと、前に立つまるロボに当たる）
+    key(hg, "rotation_euler", PL.T_DOOR1, (0, 0, R(-100))); key(hg, "rotation_euler", PL.T_DOOR1 + 0.4, (0, 0, 0))
+    track("door", empty((dx_, dy_, 0.4)), 0.0); ev(PL.T_Q1, "same3", 0.8, "door")
+    px_, py_ = PL.PF
+    cube(_m("g_pf", "#B8B2A6", rough=0.7), (px_, py_, PL.PF_H / 2), (PL.PF_A, PL.PF_A, PL.PF_H), bevel=0.01)
+    lx = px_ - PL.PF_A / 2 - 0.025
+    for sy in (-1, 1): cube(wood, (lx, py_ + sy * 0.13, PL.PF_H / 2 + 0.03), (0.03, 0.03, PL.PF_H + 0.06))
+    for j in range(4): cube(wood, (lx, py_, 0.08 + j * 0.12), (0.025, 0.26, 0.02))
+    track("ladder", empty((lx, py_, 0.25)), 0.0); ev(PL.T_Q2, "same3", 0.8, "ladder")
+    # ---- まるロボ（歩くのは 1 秒に約 0.3 m。長い所は走る：試しの記録で、歩くと 3〜8 秒遅れた）
+    # 19-01：6章の終わりの引き（G18k）から 7章の引き（G19）へカットが替わる時に、鏡の東へ移す（映らない所で。鏡の所から歩くと 3〜6 秒遅れた）
+    M.at(s("19-01") - 0.3, loc=PL.W19, face=FACE(1.0, -0.2), interp="CONSTANT")   # カット（G19）と同じ時刻
+    M.run(s("19-01") - 0.1, PL.T_WALK19[1], PL.P_M19)
+    M.nod(s("19-02") + 1.6, n=1)
+    M.at(PL.T_RAIN0 + 0.4, face=FACE(PL.REC[0] - PL.P_M19[0], PL.REC[1] - PL.P_M19[1]), look=12)
+    M.at(PL.T_PILE1, look=0)
+    M.walk(s("19-07") - 0.8, s("19-07") + 0.3, PL.P_PUSH)
+    M.push(PL.T_PUSH[0], d=0.06); M.push(PL.T_PUSH[1], d=0.06); M.shake(e("19-07") - 0.5)
+    M.walk(s("20-01") - 0.2, s("20-01") + 2.2, PL.P_M20)
+    M.at(s("20-01") + 3.2, face=FACE(0.2, -1.0), look=10)
+    M.confused(s("20-02") + 0.6)
+    M.at(PL.T_SC1, face=FACE(PL.SC[0] - PL.P_M20[0], PL.SC[1] - PL.P_M20[1]), look=0)
+    M.run(s("21-01") + 0.2, e("21-01") - 1.4, PL.P_M21)
+    M.at(e("21-01") + 1.0, face=FACE(PL.CB[0] - PL.P_M21[0], PL.CB[1] - PL.P_M21[1]))
+    M.at(s("21-06"), face=FACE(PL.INST_X[1] - PL.P_M21[0], PL.INST_Y - PL.P_M21[1]))
+    M.wobble(s("21-07") + 0.3, e("21-07"), deg=8, period=0.6)
+    M.walk(s("21-11") + 0.2, s("21-11") + 2.4, PL.P_M21b)
+    M.at(s("21-12") + 0.3, face=FACE(-1.0, 0.0))
+    M.push(PL.T_F6_PUSH, d=0.1)
+    M.gakkuri(PL.T_F6_X + 0.1, e("21-12") + 0.4)
+    M.at(s("21-13") + 0.5, face=FACE(PL.CB[0] - PL.P_M21b[0], PL.CB[1] - PL.P_M21b[1]))
+    M.wobble(PL.T_BAND0, PL.T_BAND1, deg=10, period=60.0 / PL.BAND_BPM * 2)
+    M.at(s("22-01") + 0.1, face=FACE(0.0, -1.0))
+    M.run(PL.T_WALK23[0], PL.T_WALK23[1], PL.P_M23a)
+    M.at(PL.T_WALK23[1] + 1.1, face=FACE(1.0, 0.0))
+    M.walk(PL.T_DOOR0 + 0.3, PL.T_Q1 + 0.3, PL.P_M23b)
+    # 23-05：2 つ目の場面。カットが替わる時（とびらのカメラの終わり）に、台の上へ移す（映らない所で。跳び乗ると 3 秒遅れた）
+    M.at(s("23-05"), loc=(PL.PF[0] - 0.05, PL.PF[1], PL.PF_H), face=FACE(-1.0, 0.0), interp="CONSTANT")   # カット（G23c）と同じ時刻
+    M.path([(lx - 0.18, py_, PL.PF_H * 0.62), (lx - 0.19, py_, PL.PF_H * 0.3), PL.P_M23c], [PL.T_LAD0 + 0.27, PL.T_LAD0 + 0.54, PL.T_LAD1])
+    M.confused(s("23-06") + 1.2)
+    M.at(s("23-08") + 0.1, face=FACE(PL.DOOR[0] - PL.P_M23c[0], PL.DOOR[1] - PL.P_M23c[1] + 0.3))
+    M.at(s("23-08") + 1.9, face=FACE(PL.PF[0] - PL.P_M23c[0], 0.3))
+    M.at(s("23-09") + 0.2, face=FACE(-0.5, -1.0))
+    M.nod(wp("23-09", "4つ目") + 0.4, n=1)
+
+
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
 #   カメラの近さ：0.40 倍のまるロボからは 0.9 m 以上（camdist.py で数える）。顔の見える側から。同じ絵を 8 秒以上続けない
 TVC = Vector(PL.TV)
@@ -1233,9 +1514,54 @@ CUTS = [
     ("G18i", b_game, s("18-10"), C((16.4, -5.0, 0.9), (18.3, -3.0, 0.45), 30), "G"),              # 18-10：鏡の前で右・左
     ("G18j", b_game, s("18-11"), C((17.0, -6.2, 1.6), (18.0, -3.3, 0.4), 30), "G"),               # 18-11：2D が主（鳥の半分 → 全体）
     ("G18k", b_game, s("18-12"), C((15.8, -7.5, 2.6), (17.8, -3.4, 0.3), 28), "G"),               # 18-12：引き・くふう③
+    ("G19", b_game, s("19-01") - 0.3, C((19.3, -7.0, 2.6), (19.6, -2.4, 0.3), 24), "G"),          # 19-01：鏡の北を回って東へ歩く（引き）
+    ("G19a", b_game, s("19-02") - 0.05, C((20.5, -4.0, 0.9), (21.3, -2.8, 0.15), 35), "G"),       # 19-02：着く・入れ物が出る
+    ("G19b", b_game, s("19-03") - 0.1, C((20.6, -4.6, 1.3), (21.9, -2.5, 0.25), 28), "G"),        # 19-03：つぶがふって山になる
+    ("G19c", b_game, s("19-04"), C((21.0, -4.4, 0.9), (22.1, -2.6, 0.15), 32), "G"),              # 19-04：10 メガ
+    ("G19d", b_game, s("19-05"), C((22.3, -4.2, 0.8), (22.4, -2.75, 0.15), 32), "G"),             # 19-05：山とバケツ
+    ("G19e", b_game, s("19-06") - 0.1, C((22.3, -4.6, 2.4), (22.3, -2.1, 0.0), 28), "G"),         # 19-06：入れ物 250 個（高い引き）
+    ("G19f", b_game, s("19-07") - 0.3, C((21.7, -4.3, 0.6), (21.85, -2.6, 0.15), 32), "G"),       # 19-07：押す（横から）
+    ("G19g", b_game, s("19-08"), C((21.27, -3.45, 0.12), (21.3, -3.15, 0.02), 70), "G"),          # 19-08：入れ物の寄り
+    ("G20", b_game, s("20-01") - 0.05, C((20.2, -4.6, 0.9), (21.0, -3.0, 0.35), 35), "G"),        # 20-01：まるロボ（2D：ピアノと録音）
+    ("G20a", b_game, s("20-02"), C((21.9, -4.6, 0.9), (21.1, -3.2, 0.35), 35), "G"),              # 20-02：もう 1 つの方法？
+    ("G20b", b_game, s("20-03") - 0.5, C((22.0, -5.4, 1.6), (22.0, -3.9, 0.2), 35), "G"),         # 20-03：楽譜がひらりと落ちる
+    ("G20c", b_game, s("20-04"), C((22.0, -4.6, 1.7), (22.0, -3.85, 0.0), 35), "G"),              # 20-04：高さ・長さ（上から）
+    ("G20d", b_game, s("20-05"), C((21.4, -4.8, 1.2), (22.0, -3.85, 0.0), 32), "G"),              # 20-05：光の玉が流れる
+    ("G20e", b_game, s("20-06"), C((21.65, -5.3, 1.3), (21.65, -4.0, 0.1), 32), "G"),             # 20-06：ゲーム機の形の箱
+    ("G20f", b_game, s("20-07"), C((21.0, -5.1, 1.0), (21.6, -4.0, 0.1), 32), "G"),               # 20-07：紙を吸いこむ
+    ("G21", b_game, s("21-01"), C((21.3, -5.2, 0.7), (21.3, -4.2, 0.1), 35), "G"),                # 21-01：箱の寄り
+    ("G21a", b_game, s("21-02"), C((22.2, -5.3, 0.9), (21.6, -4.2, 0.15), 32), "G"),              # 21-02：合奏（2D）
+    ("G21b", b_game, s("21-03"), C((20.6, -5.2, 0.9), (21.4, -4.2, 0.1), 32), "G"),               # 21-03
+    ("G21c", b_game, s("21-04"), C((21.3, -4.95, 0.45), (21.3, -4.22, 0.08), 35), "G"),           # 21-04：箱がゆれる
+    ("G21d", b_game, s("21-05") - 0.1, C((21.45, -5.7, 0.9), (21.45, -4.4, 0.12), 30), "G"),      # 21-05：ふたが開いて楽器が並ぶ
+    ("G21e", b_game, s("21-06"), C((21.45, -5.5, 0.5), (21.45, -4.6, 0.15), 32), "G"),            # 21-06〜07：メロディ
+    ("G21f", b_game, s("21-08"), C((21.0, -5.4, 0.5), (21.5, -4.6, 0.15), 32), "G"),              # 21-08：低い音
+    ("G21g", b_game, s("21-09"), C((22.0, -5.4, 0.55), (21.6, -4.6, 0.15), 32), "G"),             # 21-09：ザッザッ
+    ("G21h", b_game, s("21-10"), C((21.6, -5.5, 0.6), (21.6, -4.55, 0.12), 32), "G"),             # 21-10：短い録音
+    ("G21i", b_game, s("21-11"), C((21.6, -6.0, 1.1), (21.6, -4.5, 0.15), 30), "G"),              # 21-11：5 つだけ
+    ("G21j", b_game, s("21-12"), C((22.3, -5.5, 0.7), (22.3, -4.55, 0.15), 32), "G"),             # 21-12：6 本目
+    ("G21k", b_game, s("21-13"), C((22.0, -5.6, 0.9), (21.8, -4.3, 0.12), 30), "G"),              # 21-13：楽譜を入れる
+    ("G21l", b_game, s("21-14"), C((21.8, -6.0, 0.9), (21.8, -4.45, 0.15), 28), "G"),             # 21-14：演奏
+    ("G21m", b_game, s("21-15"), C((21.27, -3.45, 0.12), (21.3, -3.15, 0.02), 70), "G"),          # 21-15：入れ物の寄り
+    ("G22", b_game, s("22-01"), C((22.3, -7.6, 1.6), (22.3, -5.6, 0.0), 30), "G"),                # 22-01：長い楽譜が広がる
+    ("G22a", b_game, s("22-02"), C((21.3, -6.8, 0.9), (21.8, -5.6, 0.0), 32), "G"),               # 22-02（2D：くり返しの印）
+    ("G22b", b_game, s("22-03"), C((23.2, -6.8, 1.0), (22.6, -5.6, 0.0), 32), "G"),               # 22-03
+    ("G22c", b_game, s("22-04"), C((22.3, -7.2, 1.3), (22.3, -5.6, 0.0), 30), "G"),               # 22-04（2D：同じメロディ）
+    ("G22d", b_game, s("22-05"), C((21.55, -6.4, 0.8), (21.55, -5.65, 0.0), 35), "G"),            # 22-05：印が付く
+    ("G22e", b_game, s("22-06"), C((22.3, -7.6, 1.6), (22.3, -5.6, 0.0), 30), "G"),               # 22-06：巻かれて短く
+    ("G22f", b_game, s("22-07"), C((21.27, -3.45, 0.12), (21.3, -3.15, 0.02), 70), "G"),          # 22-07：40 つぶ
+    ("G22g", b_game, s("22-08"), C((22.1, -3.4, 0.45), (22.1, -2.6, 0.18), 35), "G"),             # 22-08：プッ
+    ("G23", b_game, s("23-01") - 0.3, C((22.6, -6.3, 1.6), (24.1, -3.2, 0.35), 28), "G"),         # 23-01〜02：クイズの場所
+    ("G23a", b_game, s("23-03"), C((23.0, -4.8, 0.9), (24.2, -3.0, 0.35), 30), "G"),              # 23-03
+    ("G23b", b_game, s("23-04"), C((23.35, -4.3, 0.7), (24.05, -3.0, 0.35), 32), "G"),            # 23-04：とびら
+    ("G23c", b_game, s("23-05"), C((23.6, -4.6, 0.9), (24.6, -3.0, 0.3), 30), "G"),               # 23-05：はしご
+    ("G23d", b_game, s("23-06"), C((23.0, -5.4, 1.4), (24.3, -3.0, 0.3), 28), "G"),               # 23-06：同じ音（2D）
+    ("G23e", b_game, s("23-07"), C((25.6, -5.0, 1.3), (24.3, -3.0, 0.3), 30), "G"),               # 23-07
+    ("G23f", b_game, s("23-08"), C((23.5, -4.3, 0.6), (24.35, -3.0, 0.3), 32), "G"),              # 23-08：見くらべる
+    ("G23g", b_game, s("23-09"), C((22.9, -6.0, 1.8), (24.2, -3.0, 0.3), 26), "G"),               # 23-09：くふう④
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("18-12") + 2.0                     # この版（冒頭〜6章）の終わり
+END_T = e("23-09") + 2.0                     # この版（冒頭〜7章）の終わり
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]

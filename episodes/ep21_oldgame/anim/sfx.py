@@ -209,6 +209,8 @@ def make21(kind, sr):
         return (0.18 * y).astype(np.float32)
     if kind == "stamp":     # 4章：はんこを押す（ぽん）：やわらかく低めの当たる音に、紙の「ぱふ」
         return 0.45 * _mx(_t(260, 170, 0.11, sr, a=0.002, d=0.07), 0.35 * _n(0.06, sr, 800, 4000, a=0.001, d=0.04))
+    if kind in ("mel", "bass", "zaza", "tapedon", "band", "same3", "pu"):
+        return make21_music(kind, sr)
     if kind == "dosun":     # 1m のサイコロが着く（ドスン）：低く重い当たる音に、つぶの「ざっ」
         return 0.5 * _mx(_t(70, 42, 0.42, sr, a=0.002, d=0.25), 0.5 * _n(0.25, sr, 60, 1200, a=0.002, d=0.15), 0.25 * _n(0.18, sr, 2000, 8000, a=0.004, d=0.1))
     return None
@@ -272,3 +274,83 @@ def make(kind, sr=48000):
     if kind == "thunk":     # ガクン（低くて重い）
         return 0.4 * _mx(_n(0.12, sr, 60, 900, a=0.001, d=0.08), 0.7 * _t(70, 45, 0.25, sr, a=0.001, d=0.15))
     return S6.make(kind, sr)
+
+
+# ---------------------------------------------------------------- 21本目 7章：昔のゲーム機の 5 人のバンドの音（この回のために作った。本物の曲・音に似せない）
+def _sq(freq, dur, sr, duty=0.5, a=0.004, d=0.06, sustain=0.7):
+    """四角い波（笛の係）：短い立ち上がりと、終わりの減り"""
+    n = int(dur * sr); tt = np.arange(n) / sr
+    y = np.where((tt * freq) % 1.0 < duty, 1.0, -1.0)
+    env = np.minimum(1.0, tt / max(a, 1e-4)) * np.where(tt < dur - d, sustain + (1 - sustain) * np.exp(-tt * 8), sustain * np.clip((dur - tt) / d, 0, 1))
+    return (y * env).astype(np.float32)
+
+
+def _tri(freq, dur, sr, d=0.05):
+    """三角の波（低い音の係）"""
+    n = int(dur * sr); tt = np.arange(n) / sr
+    y = 2 * np.abs(2 * ((tt * freq) % 1.0) - 1) - 1
+    env = np.minimum(1.0, tt / 0.004) * np.clip((dur - tt) / d, 0, 1)
+    return (y * env).astype(np.float32)
+
+
+def _nz(dur, sr, hi=True, seed=0):
+    """ザッという雑音（太鼓のような係）。hi：細かい・高い"""
+    n = int(dur * sr); rng = np.random.default_rng(seed)
+    step = 1 if hi else 8
+    y = np.repeat(rng.choice([-1.0, 1.0], size=n // step + 1), step)[:n]
+    tt = np.arange(n) / sr
+    return (y * np.exp(-tt * (40 if hi else 14))).astype(np.float32)
+
+
+def _don(sr, f0=150, f1=55, dur=0.22):
+    """短い録音の係：低い「ドン」（高さが下がる）"""
+    n = int(dur * sr); tt = np.arange(n) / sr; f = f0 + (f1 - f0) * np.minimum(1, tt / 0.12)
+    return (np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-tt * 14)).astype(np.float32)
+
+
+def _hz(m): return 440.0 * 2 ** ((m - 69) / 12.0)
+
+
+def _put(y, x, t, sr, g=1.0):
+    i = int(t * sr); y[i:i + len(x)] += g * x[:max(0, len(y) - i)]
+
+
+def make21_music(kind, sr):
+    if kind == "mel":       # 21-06：メロディの係 2 人（笛 2 本：上の音と、3 度下の音が続けて）
+        y = np.zeros(int(0.9 * sr), np.float32)
+        _put(y, _sq(_hz(76), 0.32, sr), 0.0, sr, 0.5); _put(y, _sq(_hz(79), 0.4, sr), 0.36, sr, 0.5)
+        _put(y, _sq(_hz(72), 0.32, sr, duty=0.25), 0.0, sr, 0.35); _put(y, _sq(_hz(76), 0.4, sr, duty=0.25), 0.36, sr, 0.35)
+        return 0.5 * y
+    if kind == "bass":      # 21-08：低い音の係（三角の波で 2 音）
+        y = np.zeros(int(0.9 * sr), np.float32)
+        _put(y, _tri(_hz(43), 0.36, sr), 0.0, sr); _put(y, _tri(_hz(36), 0.45, sr), 0.4, sr)
+        return 0.7 * y
+    if kind == "zaza":      # 21-09：ザッザッ（雑音を 2 回）
+        y = np.zeros(int(0.6 * sr), np.float32)
+        _put(y, _nz(0.18, sr, False, 1), 0.0, sr); _put(y, _nz(0.18, sr, False, 2), 0.25, sr)
+        return 0.35 * y
+    if kind == "tapedon":   # 21-10：短い録音（ドン）
+        return 0.8 * _don(sr)
+    if kind == "pu":        # 22-08：40 つぶの録音（0.0002 秒）：ごく短い「プッ」
+        n = int(0.03 * sr); tt = np.arange(n) / sr
+        return (0.6 * np.sin(2 * np.pi * 420 * tt) * np.exp(-tt * 160)).astype(np.float32)
+    if kind == "same3":     # 23-04・23-05：クイズの同じ音（上がる 3 つの音「ポ・ピ・パ」。短い四角い波）
+        y = np.zeros(int(0.45 * sr), np.float32)
+        for j, m in enumerate((67, 74, 79)): _put(y, _sq(_hz(m), 0.11, sr, duty=0.25, d=0.03), 0.1 * j, sr, 0.5)
+        return y
+    if kind == "band":      # 21-14：5 人の演奏（4 小節・BPM 140。この回のために作った曲）
+        beat = 60.0 / 140.0; L = 8 * beat; y = np.zeros(int((L + 0.6) * sr), np.float32)
+        mel = [(76, 1), (79, 1), (81, 0.5), (79, 0.5), (76, 1), (74, 1), (72, 0.5), (74, 0.5), (76, 2)]   # (音, 拍)
+        t = 0.0
+        for m, b in mel:
+            _put(y, _sq(_hz(m), b * beat * 0.92, sr), t, sr, 0.30); _put(y, _sq(_hz(m - 4 if m != 74 else m - 3), b * beat * 0.92, sr, duty=0.25), t, sr, 0.18)
+            t += b * beat
+        for k, m in enumerate((48, 48, 43, 43, 45, 45, 43, 48)):         # 低い音：1 拍ごと
+            _put(y, _tri(_hz(m), beat * 0.85, sr), k * beat, sr, 0.55)
+        for k in range(16):                                              # ザッ：半拍ごと（裏を強く）
+            _put(y, _nz(0.06, sr, True, k), k * beat / 2, sr, 0.10 if k % 2 == 0 else 0.18)
+        for k in (0, 4):                                                 # 短い録音：小節の頭にドン
+            _put(y, _don(sr), k * beat, sr, 0.55)
+        tt = np.arange(len(y)) / sr; y *= np.clip((L + 0.6 - tt) / 0.4, 0, 1)
+        return 0.6 * y
+    return None
