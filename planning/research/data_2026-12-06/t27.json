@@ -1,0 +1,875 @@
+{
+ "fetched_at": "2026-12-06T13:07:30.298309+00:00",
+ "sort": "views",
+ "queries": {
+  "検証 ATM したら どうなる": [],
+  "検証 自動販売機 したら どうなる": [
+   {
+    "id": "iltom_OShEY",
+    "title": "自販機の商品がない所を押した結果が謎過ぎて吠えた",
+    "channel": "Fischer's-セカンダリ-",
+    "channel_id": "UCs4KWxdP-lRc-dgLXE5i8Wg",
+    "views": 19100546,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "4:50"
+   },
+   {
+    "id": "Ag_U7D-y2PI",
+    "title": "【検証】自販機に入れられる最高金額がヤバかった！？",
+    "channel": "Fischer's-フィッシャーズ-",
+    "channel_id": "UCibEhpu5HP45-w7Bq1ZIulw",
+    "views": 8457556,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "5:23"
+   },
+   {
+    "id": "HgMeVLOLjEU",
+    "title": "公園にあった重装備すぎる自販機が謎すぎた",
+    "channel": "Fischer's-セカンダリ-",
+    "channel_id": "UCs4KWxdP-lRc-dgLXE5i8Wg",
+    "views": 6510077,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "3:34"
+   },
+   {
+    "id": "YMjRcIYKS8U",
+    "title": "【検証】自販機でアタリが出てから何回買えばまたアタるの？【地獄】",
+    "channel": "はじめしゃちょー の畑",
+    "channel_id": "UClKeJXipXwX7_ZGxOBnMQyw",
+    "views": 3516431,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "17:19"
+   },
+   {
+    "id": "0hM2G2f9EUU",
+    "title": "【検証】自販機の下に4億円が眠っている！",
+    "channel": "TWINS /ツインズ",
+    "channel_id": "UC0JR9ZTJIvB9VX8xz7LyujA",
+    "views": 3049349,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "4:31"
+   },
+   {
+    "id": "rtWo3NZuGVQ",
+    "title": "自動販売機だけで1ヶ月の食事を調達するとどうなるのか？【アニメ】",
+    "channel": "テイコウペンギン",
+    "channel_id": "UCUTgXNqRBqR33D5q10DfQXw",
+    "views": 2793420,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:52"
+   },
+   {
+    "id": "Z7Jg6PqxY2I",
+    "title": "1000円自販機に旧札を入れたらどうなる？",
+    "channel": "おるたなChannel",
+    "channel_id": "UCT0x6RQTeoZByaYt_k1Ranw",
+    "views": 2287317,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "7:23"
+   },
+   {
+    "id": "RrHf9AHnYnc",
+    "title": "当たり付き自販機で必ず当たる方法を検証【裏技】",
+    "channel": "水溜りボンド",
+    "channel_id": "UCpOjLndjOqMoffA-fr8cbKA",
+    "views": 1641166,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "3:15"
+   },
+   {
+    "id": "D01loJ3boEI",
+    "title": "【検証】新宿の自販機１００台の下には何円落ちてるのか！？",
+    "channel": "プリッと Channel",
+    "channel_id": "UCg9mwxF0uacG3Q4N91wo2TQ",
+    "views": 1594956,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "6:28"
+   },
+   {
+    "id": "TdrMQg43gTA",
+    "title": "【検証】一台の自動販売機を全部売り切れにするにはいくらお金がかかるのか？",
+    "channel": "ヒカル（Hikaru）",
+    "channel_id": "UCaminwG9MTO4sLYeC3s6udA",
+    "views": 1535953,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "9:56"
+   }
+  ],
+  "検証 自動改札 したら どうなる": [
+   {
+    "id": "ttywdbYsth4",
+    "title": "【検証】途中下車を50回して切符と自動改札の限界に挑む",
+    "channel": "綿貫渉/交通系YouTuber",
+    "channel_id": "UCYjJ5PJag8qo1sBA-tHhfIg",
+    "views": 189826,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "21:56"
+   },
+   {
+    "id": "Dk0OO_FWhtU",
+    "title": "【検証】自動改札が通れない？西武S-TRAINで秩父を目指す",
+    "channel": "綿貫渉/交通系YouTuber",
+    "channel_id": "UCYjJ5PJag8qo1sBA-tHhfIg",
+    "views": 162624,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "35:08"
+   },
+   {
+    "id": "KBgPII7TmGU",
+    "title": "【検証】自動改札は何回まで途中下車を認識する？",
+    "channel": "綿貫渉/交通系YouTuber",
+    "channel_id": "UCYjJ5PJag8qo1sBA-tHhfIg",
+    "views": 158792,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "7:36"
+   },
+   {
+    "id": "AMyDSC3gE9k",
+    "title": "【検証】改札外乗換60分を過ぎるとどうなるのか？",
+    "channel": "やえちゃん",
+    "channel_id": "UCNywsjYkzR_aMr7r1OUm2_w",
+    "views": 525,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:40"
+   },
+   {
+    "id": "elMo4HC3PIE",
+    "title": "【検証】有楽町駅で買った切符を日比谷駅の改札機に通したらどうなるのか？",
+    "channel": "やえちゃん",
+    "channel_id": "UCNywsjYkzR_aMr7r1OUm2_w",
+    "views": 242,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:46"
+   }
+  ],
+  "検証 セルフレジ したら どうなる": [],
+  "検証 エレベーター ボタン したら どうなる": [
+   {
+    "id": "aTUDra6DD1w",
+    "title": "ガチャガチャのボタンでも、エレベーターは動くのか？　検証してみた",
+    "channel": "京都エレベータ_",
+    "channel_id": "UC-5UXqUsWh2z81dT0JIKVaw",
+    "views": 158701,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:22"
+   },
+   {
+    "id": "KVFbPoYR-yE",
+    "title": "【ガチャガチャ】検証してみた！！自宅でエレベータボタンを押すと光る？音がでる？どうなる？",
+    "channel": "不器用すぎるガチャ紹介★わくわくTOYチャンネル",
+    "channel_id": "UCVrJBQSyP996zfwis4lt-NQ",
+    "views": 74117,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:28"
+   },
+   {
+    "id": "PER2tPARFQI",
+    "title": "【メーカー別検証】エレベーターの「閉」ボタン、本当に意味ある？｜Does the “Close Door” Button Actually Work?",
+    "channel": "昇降機マニア elevator movie",
+    "channel_id": "UCl3HH-aEZWDWJJw55Da4fGg",
+    "views": 8968,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "4:29"
+   },
+   {
+    "id": "XXzRNQVzDEE",
+    "title": "[#3京都-1]検証   日立エレベーターで行き先ボタンを押さないでいると？",
+    "channel": "PDF SIM",
+    "channel_id": "UC_qu3D_Rld2cVcZBedOdxZg",
+    "views": 426,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:13"
+   }
+  ],
+  "検証 スマホ したら どうなる 機械": [],
+  "検証 Siri に 聞いたら": [
+   {
+    "id": "J1PncVnrMhQ",
+    "title": "Siriに聞いてはいけないとんでもなく怖い裏話がある！？【都市伝説】",
+    "channel": "Fischer's-フィッシャーズ-",
+    "channel_id": "UCibEhpu5HP45-w7Bq1ZIulw",
+    "views": 4695534,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "4:57"
+   },
+   {
+    "id": "3Z7wf5CK2QU",
+    "title": "【都市伝説】Siriに絶対に聞いてはならない質問5選で心霊現象が起きた…。【最新版】",
+    "channel": "STスタジオ",
+    "channel_id": "UCTZT_Lm9vlqNR0eZMO_nLYQ",
+    "views": 1711537,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "11:29"
+   },
+   {
+    "id": "luhK-tX9zlQ",
+    "title": "フリーザーGETしていいかSiriに聞いたら大発狂　#10",
+    "channel": "水溜りボンドの日常",
+    "channel_id": "UCaTFX7ckdowpnwHWcJGH2KQ",
+    "views": 1532274,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "14:01"
+   },
+   {
+    "id": "9TYHLfGtWhQ",
+    "title": "Siriに絶対に聞いてはいけないこと聞いてみたら....",
+    "channel": "まいゆず。",
+    "channel_id": "UCUwOFiU6Dd-lacOPsDmxfXg",
+    "views": 1143131,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "9:12"
+   },
+   {
+    "id": "RYW_Ge9l-VQ",
+    "title": "【都市伝説】絶対にSiriに聞いてはいけない言葉を試したらガチで怖すぎた。",
+    "channel": "ティアロ疾風伝",
+    "channel_id": "UCq_amabHgN8_Y5eXYRQOo1w",
+    "views": 1138881,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:01"
+   },
+   {
+    "id": "VpbHZr9SukI",
+    "title": "Siriに『絶対に聞いてはいけないこと』聞いてみたら....",
+    "channel": "マイコちゃん[MAIKO]",
+    "channel_id": "UCiZdDdpVIOFCGTdNoIQkAZg",
+    "views": 1027054,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:31"
+   },
+   {
+    "id": "ZgGiwzkv1NM",
+    "title": "サンダーGETするかSiriに聞いたらiPhone壊しそうになった【究極】#11",
+    "channel": "水溜りボンドの日常",
+    "channel_id": "UCaTFX7ckdowpnwHWcJGH2KQ",
+    "views": 596550,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "14:27"
+   }
+  ],
+  "検証 顔認証 双子 写真 突破": [
+   {
+    "id": "gy7pM_jZ5qw",
+    "title": "[検証] 双子はiPhoneXのFaceIDを突破できるのか？衝撃の結果に！",
+    "channel": "ふみあみ双子チャンネル",
+    "channel_id": "UC_7qMSr1lOHX9j54r59kC9w",
+    "views": 196565,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "10:10"
+   },
+   {
+    "id": "aTm4Xnl1cq4",
+    "title": "【検証】双子芸人ザ・たっちはiPhone Xの顔認証を突破できるのか！？【GameMarket】",
+    "channel": "たっちアカデミー",
+    "channel_id": "UCJXxBR4KOPQwx07CYxT2O5A",
+    "views": 90675,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "4:21"
+   },
+   {
+    "id": "6jVi7BwhaSE",
+    "title": "双子でもスマホの顔認証は見分けられるのか？写真をかざすだけでは突破できない理由を小学生にもわかるように説明してみた【ずんだもんIT解説】",
+    "channel": "ずんだもんIT研究所",
+    "channel_id": "UCTNMnWhUlD3DgBWSQzKiXMw",
+    "views": 30,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "10:39"
+   }
+  ],
+  "検証 指紋認証 どこまで": [
+   {
+    "id": "kDB0yiPg_3U",
+    "title": "iPhone XS／ 顔認証どこまでできるの？／Face IDを検証",
+    "channel": "Samurai Ken / サムライ ケン",
+    "channel_id": "UClwuXkx15r8E85uMHVnvdcg",
+    "views": 2065,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "9:18"
+   }
+  ],
+  "検証 自動ドア 反応 しない": [
+   {
+    "id": "x9otEKcAIXI",
+    "title": "自動ドアなのに、何故か開かない！　何で？",
+    "channel": "QUUちゃんねる",
+    "channel_id": "UCtzQt48r0TPyzjGUlHcefcg",
+    "views": 506619,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:16"
+   }
+  ],
+  "検証 カーナビ 無視 し続けたら": [],
+  "検証 GPS 精度 どこまで": [
+   {
+    "id": "9X-56GCykBY",
+    "title": "Suunto Run 2を実際に使って検証！GPS精度は?バッテリー持ちは？オフラインマップどうなの？",
+    "channel": "Mountain Runner",
+    "channel_id": "UCI2VZT4ePjDxH1pTFN3wy_Q",
+    "views": 15426,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "27:55"
+   },
+   {
+    "id": "XnY8kHyqWOk",
+    "title": "ランニングウォッチのGPS精度を比較！SUUNTO RACE 3Sはどこまで正確？",
+    "channel": "タケゾンチャンネル",
+    "channel_id": "UCq-SBLRWL4-02Z8UzmFenOw",
+    "views": 1531,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:23"
+   }
+  ],
+  "検証 電子レンジ スマホ 入れる 圏外": [],
+  "検証 アルミホイル 電波 遮断 スマホ": [
+   {
+    "id": "b5dGmR_PPek",
+    "title": "アルミホイルを置くだけでWi-Fiが強くなる？都市伝説級の裏ワザをガチ検証！【驚きの結果に震えた！】",
+    "channel": "パソコン博士TAIKI",
+    "channel_id": "UCYhXmcP7xSyGd5RFe15YJOg",
+    "views": 7349027,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "18:29"
+   },
+   {
+    "id": "66N5OIibscU",
+    "title": "てつやをアルミホイル小屋に閉じ込めて圏外にしてみた！",
+    "channel": "東海オンエア",
+    "channel_id": "UCutJqz56653xV2wwSvut_hQ",
+    "views": 3350184,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "18:37"
+   },
+   {
+    "id": "LLU210Ggte8",
+    "title": "質問：アルミホイルで電磁波は本当にカットできますか？",
+    "channel": "ラムダ技術部",
+    "channel_id": "UC8g17oXkRt8buwQL8GU-NSw",
+    "views": 977421,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:21"
+   },
+   {
+    "id": "MqbwtxpDsLM",
+    "title": "【スマホ】貼るだけでは効果無し！？電磁波対策グッズ検証してみた！",
+    "channel": "今日から使える健康知識",
+    "channel_id": "UC116P3VfoGEmOhRNODetbOA",
+    "views": 19048,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "7:34"
+   },
+   {
+    "id": "XegMqHjnmQE",
+    "title": "【検証】アルミホイルでWi-Fiが消滅!? 怪しい噂が衝撃の結果に…！",
+    "channel": "雑学王子ミツル - 役立つ雑学",
+    "channel_id": "UC1bt4jsQi5JDW9tR-qaI4lg",
+    "views": 7545,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:04"
+   },
+   {
+    "id": "iMIRk2X8QaE",
+    "title": "アルミホイルでスマホを包んだら電波通じなくなるん？",
+    "channel": "natto sake",
+    "channel_id": "UCTTrxzuX-GqZzDwv-ZYlvwQ",
+    "views": 2100,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "4:31"
+   },
+   {
+    "id": "54G0wMoOZMM",
+    "title": "アルミホイルをスマホに何枚巻いたら電波遮断できるのか？",
+    "channel": "髮ェ鬚ィ縺。繧?s縺ュ繧",
+    "channel_id": "UCInGbunrRFH0gf0hbx-VnfQ",
+    "views": 361,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:37"
+   }
+  ],
+  "検証 Bluetooth 何メートル 届く": [],
+  "検証 Wi-Fi どこまで 届く 距離": [
+   {
+    "id": "buzc6n0t0Bg",
+    "title": "【飛びすぎ注意】WAVLINK AX3000 屋外仕様 どれくらい飛ぶか検証してみた",
+    "channel": "快適ライフ【便利で快適な生活】",
+    "channel_id": "UCuP3YibzczxjwuvxMzJdp9A",
+    "views": 26792,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:03"
+   },
+   {
+    "id": "fhZmIMVDWfg",
+    "title": "【実験】 BluetoothやAirDropどこまで届く",
+    "channel": "スマホのことならスマホ堂",
+    "channel_id": "UCu-R5YT3aTqw59w9Fxe7cMA",
+    "views": 1315,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:49"
+   }
+  ],
+  "検証 防犯カメラ 映らない": [
+   {
+    "id": "UTCK909_SGY",
+    "title": "【検証】【悪用厳禁】防犯カメラに通信妨害! wifi ネットワークカメラの注意点!",
+    "channel": "DNSりふれくしょん",
+    "channel_id": "UCsnqHhqecDZMtrqhRYPWfTg",
+    "views": 3490,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:54"
+   }
+  ],
+  "検証 翻訳アプリ 何回も 翻訳": [
+   {
+    "id": "2hIq8-yUaCw",
+    "title": "【禁断の検証】1番使える翻訳アプリはどれなのか！1つだけ次元が違う...",
+    "channel": "Kevin's English Room / 掛山ケビ志郎",
+    "channel_id": "UCFbp2XdRpKfk7mYt_uT8dxw",
+    "views": 2317669,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "43:37"
+   },
+   {
+    "id": "Bpmj3UTLRxs",
+    "title": "【禁断の検証】1番使える韓国語翻訳アプリはどれなのか！1つだけ次元が違う...",
+    "channel": "韓国 JIN",
+    "channel_id": "UC4zNRgdhLb7wczrMcfdrsVQ",
+    "views": 12937,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "16:46"
+   }
+  ],
+  "検証 コピー機 コピー したら": [
+   {
+    "id": "mdyggSlv79c",
+    "title": "コピー機で偽札を印刷したら警報なった【検証】",
+    "channel": "水溜りボンド",
+    "channel_id": "UCpOjLndjOqMoffA-fr8cbKA",
+    "views": 8686842,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "6:01"
+   },
+   {
+    "id": "TmN3HdayLNQ",
+    "title": "古い本物のお札をコピー機で印刷したら警報鳴るの？",
+    "channel": "水溜りボンド",
+    "channel_id": "UCpOjLndjOqMoffA-fr8cbKA",
+    "views": 1002153,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "6:14"
+   },
+   {
+    "id": "c4d5xbhsiv4",
+    "title": "【セブンイレブンで白黒コピー】 マルチコピー機の使い方（印刷方法）【Japanese convenience store, Seven-Eleven】How to print | first time",
+    "channel": "コミュ症チャンネル",
+    "channel_id": "UCI8ncQMpTPSJ-TI_5iTZHEA",
+    "views": 112382,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:02"
+   },
+   {
+    "id": "eVevmhPQ7ms",
+    "title": "【プラバン転写】どこのコンビニのコピー機が一番転写向き？ノンアセトン除光液編【検証】",
+    "channel": "めんだこラボ",
+    "channel_id": "UCg_ydv4trA5I_6nI_5EVfOg",
+    "views": 97612,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:52"
+   },
+   {
+    "id": "Z3NtiMDQbMk",
+    "title": "【プラバン転写】どこのコンビニのコピー機が一番転写向き？アセトン＋水入り除光液編【検証】",
+    "channel": "めんだこラボ",
+    "channel_id": "UCg_ydv4trA5I_6nI_5EVfOg",
+    "views": 69325,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:03"
+   },
+   {
+    "id": "eg8QQyP5HIE",
+    "title": "【初心者必見】「ファミリーマート」と「ローソン」のコピー機で免許証を両面コピーするやり方",
+    "channel": "手続きGメン怜田　日常の様々な手続きについて",
+    "channel_id": "UCDHtYGMyYI-N-SjPLlrInIg",
+    "views": 68239,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:45"
+   },
+   {
+    "id": "7Rq3SMpZ77A",
+    "title": "【プラバン転写】コピーの濃度はどれがベスト？【検証】",
+    "channel": "めんだこラボ",
+    "channel_id": "UCg_ydv4trA5I_6nI_5EVfOg",
+    "views": 43622,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "6:17"
+   },
+   {
+    "id": "wTey_E1MoE8",
+    "title": "【検証動画】 お札をコピー機でコピーやってみたらまさかの結果に大笑いwww",
+    "channel": "ハッシュドポテト",
+    "channel_id": "UCkinRS6A2PIk0T2XbAHgSEA",
+    "views": 6119,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "2:51"
+   },
+   {
+    "id": "XoUFL6D-Jec",
+    "title": "車検証コピーしちゃダメ",
+    "channel": "ポチ男チャンネル",
+    "channel_id": "UCwfLHnjA975H7MtVxvy4zuw",
+    "views": 120,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:51"
+   }
+  ],
+  "検証 スキャナー 動かしながら": [],
+  "検証 改札 2枚 重ねて": [],
+  "検証 充電 100% 何時間": [
+   {
+    "id": "FHz8zvJuUic",
+    "title": "【LVYUAN】バッテリー1280Whの満充電に何時間掛かる？リョクエン充電器【検証編】",
+    "channel": "東龍佑來【tameraizamurai】ためやん",
+    "channel_id": "UC_jtujb1ncEqYBIZ1mISHZQ",
+    "views": 1180,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "10:31"
+   }
+  ],
+  "検証 センサー 反応 どこまで 自動": [],
+  "検証 ロボット掃除機 したら": [
+   {
+    "id": "l7WD9AFrF4w",
+    "title": "【ロボット掃除機】全36商品を徹底検証！おすすめの厳選５商品を紹介！【ルンバ】【エコバックス】【アンカー】【ダイソン】",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 314927,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "24:05"
+   },
+   {
+    "id": "KcfNNxnm8L8",
+    "title": "ルンバ880の清掃能力検証！リビング掃除に使ってみた | Roomba880",
+    "channel": "カズチャンネル/Kazu Channel",
+    "channel_id": "UCVPz_nauEJpqPxxvYiOpCHQ",
+    "views": 201305,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "7:54"
+   },
+   {
+    "id": "kVyldGyh8GQ",
+    "title": "ロボット掃除機Panasonicルーロをいろんな場所で使ってみた",
+    "channel": "でんきやYOMEシノズキッチン",
+    "channel_id": "UCJKxRTcrZaed8ktuMXaYIdQ",
+    "views": 159781,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "4:28"
+   },
+   {
+    "id": "XI7OP-ir83M",
+    "title": "irobot roomba577-2　自動掃除機ルンバ577 清掃能力検証テスト2",
+    "channel": "老後の海外移住を考える",
+    "channel_id": "UCYSOuVxxJnPTZdi2ZurQsVA",
+    "views": 111503,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "13:51"
+   },
+   {
+    "id": "a1hK37cJDdQ",
+    "title": "【徹底比較】ロボット掃除機おすすめ8選！吸引力・水拭き・障害物回避のガチ検証で、失敗しない選び方を解説！",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 149433,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "29:53"
+   },
+   {
+    "id": "HtkjxlmHWzk",
+    "title": "【徹底比較】最新ロボット掃除機の大運動会！価格/機能/デザイン/コスパ 完全本音でライフスタイル別おすすめ機種を決定【保存版】",
+    "channel": "くらしちゃん",
+    "channel_id": "UCKETO9fYVav4hdTHZHzEPAg",
+    "views": 105404,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:14"
+   },
+   {
+    "id": "Vo0i0x-zmd4",
+    "title": "【Anker】ロボット掃除機おすすめの新定番。Eufy Robot Vacuum Omni C28 徹底検証。正直これで十分な理由。",
+    "channel": "よしお　プロ目線の暮らし家電とガジェット",
+    "channel_id": "UC15PaSuidJjQAnyWR0TuEYA",
+    "views": 109813,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "27:35"
+   },
+   {
+    "id": "JpDHb_dhLOI",
+    "title": "【ロボット掃除機って本当に必要？】ロボット掃除機の必要性から選び方の基準まで徹底解説！",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 93545,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:54"
+   },
+   {
+    "id": "_2BUCiWJ-zk",
+    "title": "コスパ最強「ルンバ i2」を実際に使って最速レビュー！清掃テストや類似モデルとの比較、デメリットなど、気になる部分を詳しく検証しました",
+    "channel": "レンティオ 公式チャンネル",
+    "channel_id": "UC8JHPH_tQ5x_YIu6yjgDNpQ",
+    "views": 81580,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "13:51"
+   },
+   {
+    "id": "do9iEWsQ8kw",
+    "title": "【徹底比較】ロボット掃除機のおすすめ人気ランキング43選！エコバックス・アンカー・ルンバをご紹介！",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 62778,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "26:24"
+   },
+   {
+    "id": "HW1HKZhObHM",
+    "title": "謎会社「夢グループ」のロボット掃除機を自腹購入！ロボット掃除機の概念が覆った瞬間",
+    "channel": "イワサキ",
+    "channel_id": "UCxdGEB07A4dA5qO8yTo2BDQ",
+    "views": 61352,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:39"
+   },
+   {
+    "id": "liLHXbMJ-rs",
+    "title": "【ガチ検証】ルンバvsダイソン 2大ロボット掃除機、頂上決戦【2019】",
+    "channel": "NewsPicks /ニューズピックス",
+    "channel_id": "UCfTnJmRQP79C4y_BMF_XrlA",
+    "views": 57392,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "6:07"
+   },
+   {
+    "id": "taeW1TnRi2w",
+    "title": "【高性能で安い】最新ロボット掃除機が凄すぎた！【マイベスト徹底検証】",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 60695,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:48"
+   },
+   {
+    "id": "Jz8tRNXvqE0",
+    "title": "【ロボット掃除機】Mova S70 Rollerは水拭き性能が凄すぎた。忖度なしのガチ検証！",
+    "channel": "マイベストのこれヤバ!",
+    "channel_id": "UC-tvirGhzgW0COFrpUiciqg",
+    "views": 60332,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "18:58"
+   }
+  ],
+  "検証 AI カメラ 認識 だませる": [],
+  "検証 QRコード どこまで 汚して 読める": [],
+  "検証 バーコード 読める 限界": [
+   {
+    "id": "ZQQxhyDkgpM",
+    "title": "どのブロックまでならQRコードと読み取ってもらえるのか限界を検証します【マインクラフト】",
+    "channel": "ニスイ(幽)",
+    "channel_id": "UCF0RADEFwANO_TF45GkW46A",
+    "views": 149,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:37"
+   },
+   {
+    "id": "OVtay8X1Ojg",
+    "title": "QRコードはなぜ欠けても読める？ 実際に壊して限界を試してみた",
+    "channel": "よろず調査室",
+    "channel_id": "UCMOP9MZeZ_65FrgDDPT2i6w",
+    "views": 166,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:04"
+   }
+  ],
+  "検証 証明写真機 したら": [
+   {
+    "id": "in1EWVDYSVM",
+    "title": "【撮影検証】証明写真メイク🪞✨これが自然に盛れるメイク術！",
+    "channel": "CABUILD | 就活をもっと楽しく、もっと自分らしく。",
+    "channel_id": "UCUJFxbXU7WaRVJEi13g9FQw",
+    "views": 5174,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:39"
+   },
+   {
+    "id": "bj2SFwl0crM",
+    "title": "【検証】1000円の自撮りが恐怖に変わる。証明写真機に囚われる『幽拐証明写真』は何がヤバいのか？",
+    "channel": "博多オネエのゲーム部屋",
+    "channel_id": "UCpaYHZYDul8Ry7KHKxbXqyg",
+    "views": 15,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "5:26"
+   }
+  ],
+  "検証 コンビニ 機械 裏技 どうなる": [],
+  "検証 タッチパネル 反応 する もの": [],
+  "views": [
+   {
+    "id": "UF53cptEE5k",
+    "title": "SHINee 샤이니 'View' MV",
+    "channel": "SMTOWN",
+    "channel_id": "UCEf_Bc-KVd7onSeifS3py9g",
+    "views": 69385299,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "3:19"
+   },
+   {
+    "id": "oIkhgagvrjI",
+    "title": "Why do YouTube views freeze at 301?",
+    "channel": "Numberphile",
+    "channel_id": "UCoxcjq-8xIDTYp3uz647V5A",
+    "views": 301,
+    "published": "14 年前",
+    "age_days": 5110,
+    "length": "9:48"
+   },
+   {
+    "id": "FOqKN-ouAUE",
+    "title": "One Dance (feat. WizKid & Kyla) - Drake (Official Audio)",
+    "channel": "Drake Media",
+    "channel_id": "UCk4XGYjL1hU9bMccpLJBQGg",
+    "views": 50025838,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:55"
+   },
+   {
+    "id": "KLuTLF3x9sA",
+    "title": "Norway 4K • Scenic Relaxation Film with Peaceful Relaxing Music and Nature Video Ultra HD",
+    "channel": "Relaxation Film、Eterna Vista",
+    "channel_id": null,
+    "views": 42836203,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:59:14"
+   },
+   {
+    "id": "Z9kRVhQzll8",
+    "title": "OVER 794 MILLION VIEWS: the most-watched Blind Auditions of The Voice | TOP 10",
+    "channel": "Best of The Voice",
+    "channel_id": "UCBJh1lBd44OGUd5JrHZQvCQ",
+    "views": 33441001,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "20:42"
+   },
+   {
+    "id": "BHACKCNDMW8",
+    "title": "3 Hours of Amazing Nature Scenery & Relaxing Music for Stress Relief.",
+    "channel": "Cat Trumpet",
+    "channel_id": "UCI-Ho-GaKYbtMzXJWmWAsrg",
+    "views": 32359467,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:00:09"
+   },
+   {
+    "id": "BIBMEMUbZVg",
+    "title": "Eric Church - Hell Of A View (In Studio Performance)",
+    "channel": "Eric Church",
+    "channel_id": "UCO83-v8Iqb9yN2RnyBrZkwQ",
+    "views": 31099012,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:03"
+   },
+   {
+    "id": "s8nCo3RtqRE",
+    "title": "Baby Shark Dance | Celebrate 10 Billion Views! 🏆|  Most Viewed on YouTube | Pinkfong Songs for Kids",
+    "channel": "Baby Shark - Pinkfong Kids’ Songs & Stories",
+    "channel_id": "UCcdwLMPsaU2ezNSJU1nFoBQ",
+    "views": 30881980,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:40:23"
+   },
+   {
+    "id": "q_P8UMMbbdg",
+    "title": "Nipsey Hussle \"Ocean Views\" (WSHH Exclusive - Official Music Video)",
+    "channel": "WORLDSTARHIPHOP",
+    "channel_id": "UC-yXuc1__OzjwpsJPlxYUCQ",
+    "views": 26745933,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "4:19"
+   }
+  ]
+ }
+}
