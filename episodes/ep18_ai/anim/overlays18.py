@@ -31,7 +31,7 @@ B_END = s("11-01") - 0.1    # 原っぱの札（速さ・年・高さはイメ�
 X_FIRST = (3, 6, 7)         # 「札は……」のため：建ったら「×」だけ、数字は言う瞬間に
 T_GLOW50 = wp("10-08", "ここ") - 0.05
 # 3章（下書き v4 の自分の点検）：遠くの塔の札が、空や広場・黒い箱の前に浮いて、どの塔の札か分からなかった → 3章のカットは、出す札を決める
-CH3_SPD = {"B10": set(), "B10b": {5, 6}, "B10e3": set(), "B10c": {6}, "B10c2": set(), "B10d": {6, 7}, "B10e": {7}, "B10e2": set(), "B10f": {7}, "B10g": set(),
+CH3_SPD = {"B10": set(), "B10b": {5, 6}, "B10e3": set(), "B10c": {6}, "B10c2": set(), "B10d": {6, 7}, "B10e2": set(), "B10f": {7}, "B10g": set(),
            "B10h": set(), "B10i": set(), "B10j": set(), "B10k": set(), "B10l": set(), "B11": set()}
 
 
@@ -90,16 +90,21 @@ def ev_list():
     add(s("09-01") + 0.6, e("09-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 3章 S10（絵コンテ_v2.md の 3章の表）
     # 下書き v4 の自分の点検：塔が建った時の「！」は、すぐ次のカット（まるロボの映らない寄り）にかかり、塔の前に浮いた → 出さない（跳ねて驚く動きと音だけ）
+    # v4 のコメント（0:02.8「地面だけボフボフなってるの意味わかんない」）：土ぼこりをやめ、塔が建った時期の時間の線（ユーザーの選択）
+    add(s("10-01") + 0.05, s("10-02") - 0.15, "tl3", dict(phase=1, t_dots=[s("10-01") + 0.15 + 0.35 * j for j in range(4)], t_ghost=wp("10-01", "どんどん") - 0.1))
+    # 試しの絵：10-05 の頭では、前の文の式とカレンダー（言い終わりから 1 秒残す）とまだ重なった → それが消えてから
+    add(e("10-04") + 1.05, e("10-05") + 0.1, "tl3", dict(phase=2, t_1m=wp("10-05", "1か月") - 0.1, t_9=wp("10-05", "9月") - 0.1))
     add(wp("10-04", "10倍") - 0.1, e("10-04") + 1.0, "eq", dict(a="×10", b="× 2.5", c="×25", ts=[wp("10-04", "10倍") - 0.1, wp("10-04", "2倍半") - 0.1, wp("10-04", "2倍半") + 0.5], pos=(640, 160)))
     add(wp("10-04", "1年かかる") - 0.1, e("10-04") + 1.0, "cal", dict(n0=12, n1=0, frac=0.5, lab0="1年", lab1="2週間ほど", unit="か月", t_sh=wp("10-04", "2週間"), pos=(640, 345)))
     add(wp("10-07", "8月") - 0.1, e("10-07") + 1.0, "eq", dict(a="×25", b="× 2", c="×50", ts=[wp("10-07", "8月") - 0.1, wp("10-07", "2倍") - 0.1, wp("10-07", "2倍") + 0.5], pos=(640, 160)))
     add(e("10-07") + 1.0, e("10-08") + 0.5, "card2", dict(pos=(470, 330)))
     add(T_GLOW50 - 0.05, e("10-08") + 0.5, "arrow", dict(p0=(915, 325), p1=(972, 356)))   # 確認役：札と「×50」をつなぐ物がなく「ここ」がどこか分かりにくい → 矢印     # 冒頭（01-07）と同じ形・同じ色の比べの札。自分の点検：0.62 倍では字が 31 点（決まりは 44 以上）・前の式と重なった → 元の大きさで、式が消えてから
     add(wp("10-09", "1年は") - 0.1, e("10-09") + 1.0, "weeks", dict(t52=wp("10-09", "52週") - 0.1, t1w=wp("10-09", "1週間") - 0.05))
-    add(wp("10-11", "30万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="30万体", pos=(840, 160), size=72, bg=ORANGE, fg=WHITE))
-    add(wp("10-12", "20万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="20万体", pos=(400, 160), size=56, bg=LGREY, fg=NAVY))
-    add(wp("10-12", "10万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="＋10万体", pos=(620, 265), size=52, bg=YEL))
-    add(wp("10-12a", "2026年") - 0.1, e("10-12b") + 1.0, "span", dict(ts=[wp("10-12a", "2026年") - 0.1, wp("10-12a", "2027年") - 0.1, wp("10-12b", "1年半") - 0.1, wp("10-12b", "30倍以上") - 0.1]))
+    # v4 のコメント（0:57「単語だけただ並べてるだけなので何が見せたいのか分かんない。3月より急激な速度で増えてることを示したいならそういう表現に」）：
+    #   単語の札（30万体・20万体・＋10万体、×1.5 → ×50 の板）をやめ、棒グラフにした（ユーザーの選択）。数はロボの印の列、速さは塔ごとの棒
+    add(wp("10-11", "30万体") - 0.1, e("10-12") + 1.0, "count", dict(t30=wp("10-11", "30万体") - 0.1, t20=wp("10-12", "20万体") - 0.1, t10=wp("10-12", "10万体") - 0.1))
+    # 一瞬の絵の点検：数のグラフが消えていく所に速さの棒グラフが出て、2 枚が重なった → 数のグラフが消えてから
+    add(e("10-12") + 1.05, e("10-12b") + 1.0, "speedbar", dict(ts=[wp("10-12a", "2026年") - 0.1, wp("10-12a", "2027年") - 0.1, wp("10-12a", "50倍") - 0.1, wp("10-12b", "1年半") - 0.1, wp("10-12b", "30倍以上") - 0.1, wp("10-12a", "1.5倍", end=True) + 0.05]))
     add(e("10-12b") + 1.05, e("10-12c") + 0.3, "pipmov", dict(clip="E02b_pip", src0=PL.T_FAST0 + 0.3, pos=(1010, 270), w=440))   # 確認役：小さくて冒頭の工場と分からず、前の板と重なった → 大きく、板が消えてから
     add(wp("10-12c", "速さそのもの") - 0.1, e("10-12c") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(420, 200), size=52, bg=YEL))
     add(wp("10-13", "点のように") - 0.1, s("11-01") - 0.15, "ring", dict(obj="maru_c"))   # 確認役：走り出すのが分からなかった → カットの終わりまで点を輪で追う
@@ -137,6 +142,8 @@ def sfx_list():
     for t_ in PL.T_GLOW4: L.append((t_, "pi", 0.15))
     L.append((wp("09-09", "朝起きると"), "paper", 0.2))
     # 3章
+    L.append((s("10-01") + 0.15, "pop", 0.15)); L.append((wp("10-01", "どんどん") - 0.1, "pop", 0.12))   # 時間の線（v4 のコメントで、土ぼこりのドンの代わり）
+    L.append((wp("10-05", "1か月") - 0.1, "pi", 0.15)); L.append((wp("10-05", "9月") - 0.1, "pop", 0.18))
     L.append((wp("10-04", "2週間"), "pi", 0.18)); L.append((T_GLOW50, "pi", 0.2)); L.append((wp("10-09", "1週間"), "suck", 0.2))
     L.append((wp("10-11", "30万体") - 0.1, "pop", 0.22)); L.append((wp("10-12", "20万体") - 0.1, "pop", 0.15)); L.append((wp("10-12", "10万体") - 0.1, "pop", 0.15))
     L.append((wp("10-12a", "2026年") - 0.1, "pop", 0.18)); L.append((wp("10-12a", "2027年") - 0.1, "pop", 0.18)); L.append((wp("10-12b", "30倍以上") - 0.1, "pi", 0.18))
@@ -479,6 +486,134 @@ def span_sprite(t, p):
     return im
 
 
+RED = (226, 76, 66)
+
+
+def _dash(d, x0, x1, y, col, w=6, seg=14, gap=10):
+    x = x0
+    while x < x1:
+        d.line((x, y, min(x1, x + seg), y), fill=col, width=w); x += seg + gap
+
+
+def tl3_sprite(t, p):
+    """v4 のコメント（0:02.8 地面の土ぼこり）の代わり（ユーザーの選択「時間の線」）：塔が建った時期を、時間の長さどおりの間かくで並べる。
+    10-01（phase 1）：2026年はじめ・2027年1月・3月・6月の点が順に出て、間に「1年」「2か月」「3か月」。「どんどん」で、先の 8月・9月 をうすい点で見せる。
+    10-05（phase 2）：8月（10-02 で建った）と「2か月」はある。「1か月」で 8月→9月 の間に赤い「1か月」、「9月」で 9月 の点。3か月 → 2か月 → 1か月 を赤で並べる"""
+    W_, H_ = 1220, 270; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+    AX = 118; X0 = 90; mx = lambda n: 270 + (n - 1) * 110        # 2027 年は 1 か月 ＝ 110 点（時間の長さどおり）
+    ph2 = p["phase"] == 2
+    tds = p.get("t_dots", [-1e9] * 4)
+    shown = [t >= tds[j] for j in range(4)]                          # 2026はじめ・1月・3月・6月
+    if ph2: shown = [True] * 4
+    s8 = ph2; s9 = ph2 and t >= p["t_9"]
+    ghost = (not ph2 and t >= p["t_ghost"]) or (ph2 and not s9)
+    GR = (175, 185, 200)
+    xs = [X0, mx(1), mx(3), mx(6)]
+    last = max([xs[j] for j in range(4) if shown[j]] + [X0])
+    if s8: last = mx(8)
+    if s9: last = mx(9)
+    # 線（2026→2027 の間は、はしょった印）
+    if shown[0]: d.line((X0, AX, min(last, 160), AX), fill=NAVY, width=8)
+    if shown[1]:
+        d.line((160, AX, 172, AX - 12), fill=NAVY, width=6); d.line((172, AX - 12, 186, AX + 12), fill=NAVY, width=6); d.line((186, AX + 12, 198, AX), fill=NAVY, width=6)
+        d.line((198, AX, last, AX), fill=NAVY, width=8)
+    if ghost: _dash(d, (mx(8) if s8 else mx(6)) + 18, mx(9), AX, GR)
+    if ghost and not s8: _dash(d, mx(6) + 18, mx(8), AX, GR)
+    f44 = D.font(44); f48 = D.font(48)
+    def dot(x, on):
+        if on: d.ellipse((x - 16, AX - 16, x + 16, AX + 16), fill=ORANGE)
+        else: d.ellipse((x - 14, AX - 14, x + 14, AX + 14), outline=GR, width=5, fill=(255, 255, 255))
+    labs = [("2026年", None), ("1月", None), ("3月", None), ("6月", None)]
+    for j in range(4):
+        if not shown[j]: continue
+        dot(xs[j], True)
+        if j == 0: D.ctext(d, (X0, 168), "2026年", f44, NAVY); D.ctext(d, (X0, 214), "はじめ", f44, NAVY)
+        else: D.ctext(d, (xs[j], 168), labs[j][0], f44, NAVY)
+    # 間の長さ（上の段）
+    ivs = [(1, "1年", X0, mx(1)), (2, "2か月", mx(1), mx(3)), (3, "3か月", mx(3), mx(6))]
+    for j, lab, a_, b_ in ivs:
+        if shown[j]: D.ctext(d, ((a_ + b_) / 2, 56), lab, f48, RED if (ph2 and j == 3) else NAVY)
+    if s8:
+        dot(mx(8), True); D.ctext(d, (mx(8), 168), "8月", f44, NAVY); D.ctext(d, ((mx(6) + mx(8)) / 2, 56), "2か月", f48, RED)
+    elif ghost: dot(mx(8), False); D.ctext(d, (mx(8), 168), "？", f44, GR)
+    if s9: dot(mx(9), True); D.ctext(d, (mx(9), 168), "9月", f44, NAVY)
+    elif ghost: dot(mx(9), False); D.ctext(d, (mx(9), 168), "？", f44, GR)
+    if ph2 and t >= p["t_1m"]: D.ctext(d, ((mx(8) + mx(9)) / 2 + 8, 56), "1か月", f48, RED)
+    # 2027 年のくくり
+    if shown[1]:
+        x1_ = max(mx(6), last); d.line((245, 200, x1_ + 25, 200), fill=NAVY, width=3); d.line((245, 192, 245, 200), fill=NAVY, width=3); d.line((x1_ + 25, 192, x1_ + 25, 200), fill=NAVY, width=3)
+        D.ctext(d, ((245 + x1_ + 25) / 2, 234), "2027年", f44, NAVY)
+    return im
+
+
+def _robo_icon(d, x, y, col, r=13):
+    """小さなロボの印（3D の AI の列と同じ青い玉に、白い目と短い足）"""
+    d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+    d.ellipse((x - r * 0.15, y - r * 0.55, x + r * 0.6, y + r * 0.2), fill=(235, 255, 252))
+    d.line((x - r * 0.45, y + r * 0.8, x - r * 0.45, y + r * 1.35), fill=col, width=3); d.line((x + r * 0.45, y + r * 0.8, x + r * 0.45, y + r * 1.35), fill=col, width=3)
+
+
+def count_sprite(t, p):
+    """v4 のコメント（0:57 単語を並べた札）の代わり（ユーザーの選択「棒グラフ」）：AI の数を、小さなロボの印の列で比べる（印 1 つ ＝ 1万体）。
+    「30万体」で 9月 の列が 30 こ伸びる → 「20万体」で 3月 の列が 20 こ → 「10万体」で 9月 の列の右の 10 こが黄色になり「＋10万体」。
+    試しの絵：印 18 点では丸の列にしか見えなかった → 26 点のロボの形（目と足）。数の札は右はしにそろえる（区切りの点線と重なった）"""
+    W_, H_ = 1200, 340; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+    f44 = D.font(44); BLUE = (70, 130, 210); ST = 27; X1 = 140   # 試しの絵：29 点おきでは 30 こ目が「30万体」の札にかかった
+    _robo_icon(d, 44, 46, BLUE); D.ctext(d, (150, 48), "＝1万体", f44, NAVY)
+    def row(y, n, t0, lab, hi=None):
+        u = min(1.0, max(0.0, (t - t0) / 0.8)); k = int(round(n * u))
+        D.ctext(d, (70, y), lab, f44, NAVY)
+        for j in range(k):
+            _robo_icon(d, X1 + j * ST, y, (255, 180, 20) if (hi is not None and j >= 20 and t >= hi) else BLUE)
+        return k
+    y20, y30 = 130, 222; XL = W_ - 115
+    if t >= p["t20"] and row(y20, 20, p["t20"], "3月") >= 20: _lab(d, XL, y20, "20万体", 48, LGREY, NAVY)
+    if t >= p["t30"] and row(y30, 30, p["t30"], "9月", hi=p["t10"]) >= 30: _lab(d, XL, y30, "30万体", 48, ORANGE, WHITE)
+    if t >= p["t10"] and t >= p["t20"]:
+        xa = X1 + 20 * ST - ST / 2
+        for yy in range(y20 - 26, y30 + 26, 16): d.line((xa, yy, xa, yy + 8), fill=NAVY, width=4)
+        xb = X1 + 29 * ST + ST / 2; Y = 262; c_ = (214, 150, 0)
+        d.line((xa + 4, Y, xb, Y), fill=c_, width=5); d.line((xa + 4, Y - 10, xa + 4, Y), fill=c_, width=5); d.line((xb, Y - 10, xb, Y), fill=c_, width=5)
+        _lab(d, (xa + xb) / 2, 300, "＋10万体", 44, YEL, NAVY)
+    return im
+
+
+SPD_BARS = (("2026年", "はじめ", 1.5, "×1.5"), ("2027年", "1月", 3, "×3"), ("", "3月", 4, "×4"), ("", "6月", 10, "×10"), ("", "8月", 25, "×25"), ("", "9月", 50, "×50"))
+
+
+def speedbar_sprite(t, p):
+    """v4 のコメント（0:57 単語を並べた札「×1.5 → ×50」）の代わり（ユーザーの選択「棒グラフ」）：塔ごとの速さを棒で並べ、急に高くなるのを見せる。
+    「2026年」で ×1.5 の棒 → 間の 4 本が順に伸びる → 「2027年」で ×50 の棒が伸びる。「1年半」で上に両はしの矢印「1年半ほど」、「30倍以上」で右に ×1.5→×50 の高さの差の印と赤い「30倍以上」"""
+    W_, H_ = 1180, 470; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)   # 試しの絵：下の「2026年」「2027年」がくっつき、「30倍以上」が枠にかかった → 広げる
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+    ts = p["ts"]; BASE = 360; SC = 260 / 50.0
+    xs = [95 + 150 * j for j in range(6)]
+    d.line((40, BASE, xs[-1] + 70, BASE), fill=NAVY, width=5)
+    f40 = D.font(40); f44 = D.font(44)
+    tg = [ts[0]] + [ts[5] + 0.22 * j for j in range(4)] + [ts[1]]      # 間の 4 本は「1.5倍」と言い終わってから順に（文ごとの表：言う前に伸びていた）
+    for j, (l1, l2, v, lab) in enumerate(SPD_BARS):
+        D.ctext(d, (xs[j], BASE + 32), l1 if l1 else l2, f40, NAVY)
+        if l1: D.ctext(d, (xs[j], BASE + 76), l2, f40, NAVY)
+        if t < tg[j]: continue
+        u = min(1.0, (t - tg[j]) / (1.0 if j == 5 else 0.35)); h = max(6, v * SC * u)
+        col = ORANGE if j in (0, 5) else (240, 170, 120)
+        d.rectangle((xs[j] - 36, BASE - h, xs[j] + 36, BASE), fill=col)
+        if u >= 1.0 and (j != 5 or t >= ts[2]): D.ctext(d, (xs[j], BASE - h - 30), lab, f44, NAVY)
+    if t >= ts[3]:
+        y_ = 40; d.line((xs[0], y_, xs[5] - 70, y_), fill=NAVY, width=5)
+        d.polygon([(xs[0] - 6, y_), (xs[0] + 14, y_ - 12), (xs[0] + 14, y_ + 12)], fill=NAVY); d.polygon([(xs[5] - 64, y_), (xs[5] - 84, y_ - 12), (xs[5] - 84, y_ + 12)], fill=NAVY)
+        f_ = D.font(44); tw = f_.getlength("1年半ほど") + 30; cx = (xs[0] + xs[5] - 70) / 2
+        d.rectangle((cx - tw / 2, y_ - 26, cx + tw / 2, y_ + 26), fill=(255, 255, 255)); D.ctext(d, (cx, y_), "1年半ほど", f_, NAVY)
+    if t >= ts[4]:
+        xb = xs[5] + 70; y1 = BASE - 1.5 * SC; y2 = BASE - 50 * SC
+        _dash(d, xs[0] + 40, xb, y1, RED, w=4); d.line((xb, y1, xb, y2), fill=RED, width=6)
+        d.polygon([(xb, y2 - 4), (xb - 12, y2 + 18), (xb + 12, y2 + 18)], fill=RED)
+        _lab(d, xb + 105, (y1 + y2) / 2, "30倍以上", 48, RED, WHITE)
+    return im
+
+
 def _think_rows(d, x0, y0, n, blur_u, t, wmax=420):
     """吹き出しの中の行：読める行（紺の線）→ にじんだ光の模様（色の点の波）。blur_u：上から順ににじむ割合（0〜1）"""
     ws = (400, 330, 380, 260, 360)
@@ -771,6 +906,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, weeks_sprite(t, p), 640, 330, k, a)
         elif kind == "span":
             _paste(base, span_sprite(t, p), 640, 330, k, a)
+        elif kind == "tl3":
+            _paste(base, tl3_sprite(t, p), 640, 255, k, a)
+        elif kind == "count":
+            _paste(base, count_sprite(t, p), 640, 290, k, a)
+        elif kind == "speedbar":
+            _paste(base, speedbar_sprite(t, p), 640, 348, k, a)   # 文ごとの表：出る時に左上の年の札にかかった → 下へ
         elif kind == "think":
             _paste(base, think_sprite(t, p), 640, 152, k * 0.8, a)   # 自分の点検：まるロボの足が字幕にかかった → 絵を 0.8 倍で上へ、カメラを下向きに（まるロボを上へ）
         elif kind == "signal":
