@@ -1,0 +1,17 @@
+{
+ "id": "20261206-132144-ep11_v3",
+ "name": "ep11_v3",
+ "kit_branch": "pc-kit/20261206-132144-ep11_v3",
+ "zip": "marurobo_ep11.zip",
+ "ps1": "run_pc_render_ep11.ps1",
+ "only": "X12b,X13b,X13c,X13d,X13e,X13g,X13f,X13h,E14a,E14b,X14c,X14d,X15a,X15c,X15d,X15e,X20c,X20c2,X22b,X22c,E22d,X23a,X23b,X23c,X23d,X23e,X24a,X24b,X24c,X24d,X24e,X24f,X24g,X24h,X25c,X26a,X26b,X26f,X26g,X27e,X28e,X28f,X29a,F29b,F29c,X29d,X29e,F29f,F29g,X30b,X30c,X30e,X30f",
+ "kind": "fix",
+ "order": 11,
+ "frames": 9259,
+ "fresh": true,
+ "out": "render_ep11_v3",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1611\u98db\u884c\u6a5f\u30c8\u30a4\u30ec",
+ "created": "2026-12-06T13:21:44Z"
+}
