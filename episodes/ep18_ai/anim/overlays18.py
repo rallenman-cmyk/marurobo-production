@@ -138,7 +138,7 @@ def ev_list():
     add(wp("15-02", "本当に") - 0.05, e("15-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     add(wp("16-02", "1枚1枚") - 0.1, s("16-05") - 0.05, "dombadge", {})
     add(PL.T_REW0, PL.T_REW0 + PL.T_REW_D + 0.3, "tag", dict(text="◀◀", pos=(120, 80), size=52, bg=NAVY, fg=WHITE))
-    add(s("17-02") + 0.05, e("17-02") + 1.0, "quote", dict(text="「1つでも起きなければ、\n筋書き全体がくずれる」", pos=(640, 125)))
+    add(s("17-02") + 0.05, s("17-03") - 0.05, "quote", dict(text="「1つでも起きなければ、\n筋書き全体がくずれる」", pos=(400, 115)))   # 点検：まん中では、右へ歩くまるロボの頭にかかった → 左へ
     add(PL.T_PULL0 - 0.1, PL.T_PULL1 + 0.3, "ring", dict(obj="dom%d" % PL.DOM_PULL))
     add(s("17-06"), e("17-06") + 0.3, "ring", dict(obj="dom_gap"))
     add(PL.T_PUSH2 + 0.9, PL.T_PUSH2 + 2.2, "bubble", dict(obj="maru_top", icon="!"))
@@ -1198,7 +1198,7 @@ def quote_sprite(text):
     lines = text.split("\n"); f = D.font(44)
     tw = max(f.getlength(x) for x in lines); W_ = int(tw + 150); H_ = 40 + 58 * len(lines) + 10
     im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
     _person(d, 60, H_ / 2 + 4, min(96, H_ - 40), col=(120, 128, 140))
     for j, x in enumerate(lines):
         y = H_ / 2 + (j - (len(lines) - 1) / 2) * 58
@@ -1226,7 +1226,7 @@ def _icon_card(d, cx, cy, kind, col, dx=0):
 def trip_sprite(t, p):
     """17-07：乗りかえの電車が 1 本おくれる（時計の針が進み、赤い「＋」）→ あとの予定の札（バス・宿・ごはん）が、順に右へずれる"""
     W_, H_ = 1120, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
     late = t >= p["t_late"]; ul = min(1.0, max(0.0, (t - p["t_late"]) / 0.6))
     # 電車（左）と時計
     tx = 70 + 40 * ul
@@ -1254,7 +1254,7 @@ def trip_sprite(t, p):
 def smooth_sprite(t, p):
     """17-10a：左「なめらか」＝まっすぐなすべり台を玉がすっと進む／右「つまずき」＝石がごろごろの坂で玉が止まる"""
     W_, H_ = 1000, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
     d.line((W_ / 2, 30, W_ / 2, H_ - 30), fill=(200, 205, 215), width=4)
     f = D.font(44)
     D.ctext(d, (250, 50), "なめらか", f, NAVY)

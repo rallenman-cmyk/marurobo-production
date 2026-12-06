@@ -1,25 +1,23 @@
-# 18本目「もしも、AI が人間より賢くなったら？」：引き継ぎ（2026-12-06、4章 v7 承認 → 折り返し＋5章の下書き）
+# 18本目「もしも、AI が人間より賢くなったら？」：引き継ぎ（2026-12-06、5章の下書き v8 を上げた）
 
 ## いまの状態
-- 台本 v1.0 承認。動く下書きは冒頭〜4章（〜14-03、本編 719.23 秒まで）を全部承認（MARU-AIIF-v7）。
-- 次は S15〜S17（15-01〜17-11、23 文、719.27〜約 824 秒）を MARU-AIIF-v8 として作る。
+- 台本 v1.0 承認。冒頭〜4章（〜14-03）は MARU-AIIF-v7 まで承認ずみ。
+- **折り返し・5章（S15〜S17、15-01〜17-11、23 文）の動く下書きを MARU-AIIF-v8 として上げた。** 動画の 0:00 が本編の 719.23 秒（`assemble.py … --from 719.23 --to 824.4`）。点検表 `点検_v8.md`（関所合格）、版のデータ `review_video/version_v8.json`、`meta/request` を set ずみ。工程の札は「工程:動画レビュー」。ユーザーの確認待ち。
+- 決まったこと：15-01 からの BGM は夕方の曲 F（朝の曲は作らない。19 秒目から入れる）。17-05「ぴたっ」は Whisper が「きたっ」と書くが、このまま上げて耳で聞く（ユーザーの選択）。
 
-## ファイルの場所
-- 表 `絵コンテ_v2.md`、台本 `台本_v1_0.md` の S15〜S17 の映像メモ。
-- 3D・組み立て `anim/`。道具と手順は `handoff_4章まで.md`。
-- 声・描いた絵は container にしかない：`voice/voicevox_up.sh` → `voicevox_maru.py` で声を作り直し（tts_text.json・tweak.json を作業場所へ写す）、`anim/render_all.sh` で描く。BGM は動画レビューの asset（id は `handoff_4章まで.md`）。
-- 動画レビュー https://claude.ai/artifact/S3dTcoRuFr2n7Eg99RiJWi（作品 MARU-AIIF）。
+## 次にすること
+1. v8 のコメントを直す（コメントは動画レビューの `comments`、version_id＝MARU-AIIF-v8）。直したら修正対応表（fixreports）も書く。17-05「ぴたっ」のコメントがあれば、言葉を替える案を質問の画面で出す。
+2. 承認されたら 6章（S18〜、18-01「では、その日は、いつ来るのか。」824.57 秒〜。舞台 D のまま）。
 
-## 決まったこと
-- 13-04 は声に 0.5 秒の間を足した。15-01 は 719.27 秒から。
+## 5章で作った物（くわしくは 絵コンテ_v2.md の S15〜S17 と最後の節）
+- 部屋 A：左のかべに扉（15-03 で外へ開き、朝の光）、15-01 で明るさがもどる（plan18 の T_BACK0/1・A_DOOR_*）。
+- 舞台 D＝朝の原っぱ（scenes18.py の d_field・d_sky）：B と同じ所・塔 2〜7 本・台・黒い箱。20 万体などは出さない。
+- ドミノ 30 枚（dominoes()）：たおれ方は plan18.dom_sim（次の板の背中より前へ行けない計算）。板の絵は anim/dom_icons.py（`python3 anim/dom_icons.py $MARU_WORK/stage/tex18` で作ってから描く。2D の丸い札も同じ絵）。
+- 2D（overlays18.py）：dombadge・quote・trip（電車の絵）・smooth（なめらか／つまずき）・「◀◀」。
 
-## 次にすること（順に）
-1. S15〜S17 の表を書く。
-2. 舞台 D＝朝の原っぱ（B の塔・黒い箱のまま、空と光を朝に）とドミノを作る。
-3. BGM：台本は 15-01 で「明るい曲に替わる」。朝の明るい曲がない。Lyria で 1 曲足すか F を使うか、先に質問の画面で聞く。
-4. 描いて組み、点検表 v8・関所を通して上げる。
+## 作業場所の作り直し（新しいセッション）
+- Blender 4.3.2・字（NotoSansCJKjp-Bold/Black を 700Bold・900Black に置き、NotoSansJP_700Bold.ttf などの名前でも写す）・VOICEVOX（voicevox_up.sh → voicevox_maru.py。tts_text.json・tweak.json を stage/voice/tobari に写す。101 番は終わりに無音を足して 3.351 秒）・BGM は動画レビューの asset（`handoff_4章まで.md`。中身は mp3 なので `-c:a copy -f mp3`）・faster-whisper・pykakasi。
+- 描く：`bash anim/render_all.sh <blender> $MARU_WORK/rd1 <カット…>`（5章の 23 カットで約 40 分）。
 
-## 気をつける所（考えた所）
-- まるロボは遅い（歩く 1 m ≈ 3 秒・180° 向き直り 2.4 秒・跳ねて移る 1.3 秒）。17-03 で抜いてから 17-04 の終わりで押し直すまで約 5.7 秒 → 抜く 1 枚は列の頭の近く（3 枚目ほど）、押す所から 1.4 m 以内。MARU_PLANONLY=1 で遅れを先に見る。
-- 16-06 で押してから 16-08 で塔のふもとに届くまで約 4 秒 → 列は約 16 m・36 枚ほど。
-- 15-02「冒頭の疑問」は工場の小窓（E02b_pip）を出す。
+## 点検の道具（5章で使った）
+tag_overlap_check.py・cover_check.py・hitcheck.py <カット> maru dom0,…,dom29（動く板を相手に）・maru_gap.py <カット> dom_body0（押す所のすき間）・camcheck.py・camdist.py・MARU_PLANONLY=1・line_sheet.py・flash_check.py・sub_hear.py（HEAR_FROM/HEAR_TO）・listen_mix_whisper.py・subs_sync_check.py・pre_upload_gate.py。
