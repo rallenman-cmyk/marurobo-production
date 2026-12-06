@@ -68,7 +68,7 @@ def ev_list():
     add(s("08-05a") + 0.05, e("08-06") + 0.4, "compare", dict(t_now=wp("08-05a", "AI"), t_hat=PL.T_CHEF - 0.1))
     add(s("08-09") + 0.1, e("08-09") + 0.4, "timeline", {})
     add(wp("08-11", "20万体") - 0.1, e("08-11") + 1.0, "tag", dict(text="20万体", pos=(640, 110), size=72, bg=ORANGE, fg=WHITE))
-    add(s("08-12") + 0.1, e("08-12") + 0.4, "pic", dict(kind="copies", pos=(640, 300)))
+    add(s("08-12") + 0.1, e("08-12") + 0.4, "pic", dict(kind="copies", pos=(640, 330)))   # v2：「20万体」を 1 秒残すので、ふちが重ならないよう下へ
     add(wp("08-13", "名人") - 0.1, e("08-13") + 0.4, "pic", dict(kind="meijin", pos=(640, 300), t_split=wp("08-13", "分身")))
     add(s("08-10") + 0.4, e("08-10") + 0.4, "bubble", dict(obj="maru_top", icon="!"))
     add(s("09-02") + 0.3, e("09-02") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
@@ -439,7 +439,7 @@ def chain_sprite(t, p):
         else:
             f_ = D.font(int(96 * kk) + 1); D.ctext(d, (x, 100), "？", f_, D.ORANGE)
         if lab and u > 0.5:
-            f2 = D.font(40); D.ctext(d, (x, 205), lab, f2, NAVY)
+            f2 = D.font(52); D.ctext(d, (x, 207), lab, f2, NAVY)   # 0.85 倍で貼るので 52 → 44（決まりの 44 以上）
     return im
 
 
@@ -520,9 +520,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 q0 = _wh(where, SPD_TAGS[k_ - 1][1], R0, rc) if plan0.get(k_) is not None else None
                 if q0 is not None and (40 <= q0[0] <= 1240 and 40 <= q0[1] <= SUB_TOP - 30):
                     X0, Y0 = _spd_xy(q0, speed_tag(k_, 0.0), plan0[k_])
-                else: X0, Y0 = X1, Y1 + 40
+                else: X0, Y0 = X1, Y1          # 場面に出ていなかった札は、一列の場所でふわっと出す（試し：下から動かすと、動いてくる「×3」と一瞬重なった）
+                fade_ = 1.0 if (X0, Y0) != (X1, Y1) else min(1.0, max(0.0, (t - R0 - 0.5) / 0.3))   # 動いて来る札が並び終わってから出す
                 X, Y = X0 + (X1 - X0) * u_, Y0 + (Y1 - Y0) * u_
-                _paste(base, sp, X, Y, 1.0 + 0.25 * g, a_ * (1.0 if (t >= tg - 0.05 or u_ < 1.0) else 0.45))   # 点検：y 160 では光って大きくなると上の札にかかった
+                _paste(base, sp, X, Y, 1.0 + 0.25 * g, fade_ * a_ * (1.0 if (t >= tg - 0.05 or u_ < 1.0) else 0.45))   # 点検：y 160 では光って大きくなると上の札にかかった
                 if i_ < 3 and u_ >= 1.0:
                     d_ = ImageDraw.Draw(base); x_ = 340 + i_ * 200 + 95
                     d_.polygon([(x_ + 16, 240), (x_, 230), (x_, 250)], fill=NAVY + (int(255 * a_),))
@@ -573,7 +574,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 _paste(base, icon_sprite(kd, 170), 640 + (i - 0.5) * 240, 230, kk, a)
             spr, off = tag_sprite("AIの研究", 52, YEL); _paste(base, spr, 640, 90, k, a)
         elif kind == "chain":
-            _paste(base, chain_sprite(t, p), 640, 165, 1.0, a)
+            _paste(base, chain_sprite(t, p), 640, 128, 0.85, a)   # 試し：うしろの工場のロボが箱で隠れた → 少し小さく、上へ
         elif kind == "compare":
             pp = dict(p); pp["t0"] = t0
             _paste(base, compare_sprite(t, pp), 640, 305, k, a)   # 試し：285 では左上の年の札にふれた
@@ -621,6 +622,8 @@ _CL = _json.load(open(os.path.join(HERE, "clips.json")))
 _CUTS = sorted((v[2], k) for k, v in _CL.items() if k not in PL.PIP_ONLY)
 ROW_END = next(c for c, k in _CUTS if c >= e("08-13a"))                 # 08-13a の一列の札は、次のカット（08-14）の頭まで
 SPD_CANDS = ((70, -10), (-70, -10), (150, -10), (70, -90), (-150, -10), (0, -110), (-70, -90), (150, -90), (-150, -90))
+# v2 の点検：遠くの置き場（250 点はなれた所）を足すと、札が台から離れて空に浮いた → 置き場は塔のそばの 9 か所だけ。
+#   どこに置いてもまるロボの体にかかるカットでは、そのカットの間は出さない（カットの頭で決めるので、カットの途中で消えたり跳んだりはしない）
 _SPD_FIX = {}; _BUB_FIX = {}
 
 
@@ -657,10 +660,11 @@ def _rect(cx, cy, sp, m=6):
 def _hit(r, o): return not (r[2] < o[0] or o[2] < r[0] or r[3] < o[1] or o[3] < r[1])
 
 
-def _maru_rect(where, t, cut):
+def _maru_rect(where, t, cut, m=15):
     mc_, mh_ = _wh(where, "maru_c", t, cut), _wh(where, "maru", t, cut)
     if mc_ is None or mh_ is None: return None
-    mr_ = 0.75 * ((mc_[0] - mh_[0]) ** 2 + (mc_[1] - mh_[1]) ** 2) ** 0.5
+    mr_ = 0.95 * ((mc_[0] - mh_[0]) ** 2 + (mc_[1] - mh_[1]) ** 2) ** 0.5   # v2 の点検：0.75 倍では、体の前の目の上に札がのった（05-05・05-09）→ 体ぜんぶ（体のまん中から頭のてっぺんまでの 0.95 倍の四角）
+    mr_ += m                                         # v2 の点検：遠くの小さなまるロボでは、頭のすぐ上に札が来た → まわりに 15 点のゆとり
     return (mc_[0] - mr_, mc_[1] - mr_, mc_[0] + mr_, mc_[1] + mr_)
 
 
@@ -669,7 +673,7 @@ def _spd_plan(where, cut, c0, c1):
     カットの間 0.25 秒ごとに、まるロボの体・先に決めた札に重ならない置き場を選ぶ。どの置き場でも先の札に重なるなら、そのカットでは出さない（古い札）"""
     if cut in _SPD_FIX: return _SPD_FIX[cut]
     a_, b_ = max(c0, PL.T_TAG_X), min(c1, B_END)
-    ts = [a_ + 0.25 * i for i in range(int(max(0.0, b_ - a_) / 0.25) + 1)]
+    ts = [a_ + 0.125 * i for i in range(int(max(0.0, b_ - a_) / 0.125) + 1)] + [b_ - 0.02]   # カットの終わりまで細かく見る
     plan = {}; done = []
     for k_, ob_, _t in sorted(SPD_TAGS, key=lambda x: -x[0]):
         t_show = _spd_show(k_, -1e9)[0] if k_ != 3 else PL.T_RISE[3] + PL.RISE_D + 0.3
@@ -680,18 +684,20 @@ def _spd_plan(where, cut, c0, c1):
         if not Q: continue
         best, bkey = None, None
         for off in SPD_CANDS:
-            tb = mb = 0
+            tb = mb = m0 = 0
             for x, q in Q.items():
                 r = _rect(*_spd_xy(q, sp, off), sp)
                 mr = _maru_rect(where, x, cut)
                 if mr is not None and _hit(r, mr): mb += 1
+                mr0 = _maru_rect(where, x, cut, 0)
+                if mr0 is not None and _hit(r, mr0): m0 += 1
                 for k2, off2 in done:
                     q2 = _wh(where, SPD_TAGS[k2 - 1][1], x, cut)
                     if q2 is not None and _hit(r, _rect(*_spd_xy(q2, speed_tag(k2, 0.0), off2), speed_tag(k2, 0.0))): tb += 1
-            key_ = (tb, mb)
+            key_ = (tb, m0, mb)          # 先の札に重ならない → 体に重ならない → ゆとり（15 点）にもかからない、の順に選ぶ
             if bkey is None or key_ < bkey: best, bkey = off, key_
-            if key_ == (0, 0): break
-        if bkey[0] > 0: continue                   # どこに置いても新しい札に重なる古い札は、このカットでは出さない
+            if key_ == (0, 0, 0): break
+        if bkey[0] > 0 or bkey[1] > 0: continue    # どこに置いても新しい札・まるロボの体に重なる札は、このカットでは出さない（ゆとりにかかるだけなら出す）
         plan[k_] = best; done.append((k_, best))
     _SPD_FIX[cut] = plan
     return plan
