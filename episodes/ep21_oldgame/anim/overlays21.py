@@ -81,7 +81,7 @@ def ev_list():
     add(wp("10-08", "どうして") - 0.1, e("10-08") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 3章（絵コンテ表 3章）
     add(PL.T_CONT + 0.2, e("11-02") + 0.4, "tag", dict(text="入れ物 ＝ 4 万つぶ（約 40 キロバイト）", pos=(640, 96), size=48, bg=TEAL, fg=WHITE))
-    add(wp("11-03", "カセット") - 0.1, e("11-03") + 0.4, "chip", dict(pos=(1010, 250)))
+    add(wp("11-03", "カセット") - 0.1, e("11-03") + 0.4, "chip", dict(pos=(1010, 250), obj="cont_c", tip=92))   # v3 のコメント（5:51「矢印の向きズレてる」）：入れ物の上 1 cm の点を指し、その手前で止めていたので、奥の白い箱を指して見えた → 入れ物のまん中へ向け、箱の右の面の外（まん中から 92 px）で止める
     add(wp("12-03", "方眼紙") + 0.2, e("12-03") + 0.4, "tag", dict(text="点 ＝ マス", pos=(640, 96), size=56, bg=WHITE))
     add(wp("12-04", "256") - 0.1, e("12-04") + 0.4, "tag", dict(text="横 256 マス", obj="sh_top", dy=-60, size=52, bg=YEL))
     add(wp("12-04", "240") - 0.1, e("12-04") + 0.4, "tag", dict(text="たて 240 マス", obj="sh_left", dy=0, dx=-40, size=52, bg=YEL))
@@ -98,6 +98,14 @@ def ev_list():
     add(wp("13-05", "3画面も") - 0.1, e("13-05") + 0.4, "tag", dict(text="3 画面も入らない", pos=(430, 110), size=64, bg=YEL))
     add(wp("13-06", "8つの世界") - 0.1, e("13-06") + 0.4, "worlds8", dict(pos=(360, 230)))   # まるロボの頭にかからないよう左上へ
     add(wp("13-07", "どうした") - 0.1, e("13-07") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    # ---- 4章（絵コンテ表 4章）
+    add(wp("14-03", "たて") - 0.1, e("14-03") + 0.4, "tag", dict(text="たて 8 × 横 8 マス", pos=(640, 96), size=56, bg=YEL))
+    add(wp("15-01", "はんこ") - 0.1, e("15-01") + 0.4, "tag", dict(text="四角い絵 ＝ はんこ", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    add(s("15-02") - 0.1, e("15-02") + 0.4, "flowers", dict(pos=(300, 250)))
+    for i_, nm_ in enumerate(("空", "地面", "石のブロック", "雲")):   # はんこの名前：上と下に交互に置いて、となりと重ねない
+        add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=44, bg=WHITE))
+    add(wp("15-04", "1つずつ") - 0.1, e("15-04") + 0.4, "tag", dict(text="はんこは 1 つずつ", pos=(640, 96), size=56, bg=YEL))
+    add(PL.T_FF40, PL.T_FF41, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
     return E
 
 
@@ -123,6 +131,9 @@ def sfx_list():
     L.append((wp("12-04", "256") - 0.1, "pop", 0.2)); L.append((wp("12-04", "240") - 0.1, "pop", 0.2)); L.append((wp("12-07", "4マス") - 0.1, "pi", 0.2))
     L.append((wp("12-09", "約1万5千") - 0.1, "pi", 0.22)); L.append((wp("12-10", "3分の1") - 0.1, "pop", 0.2))
     L.append((wp("13-05", "3画面も") - 0.1, "pi", 0.22)); L.append((wp("13-06", "8つの世界") - 0.1, "bubu", 0.15))
+    # 4章
+    L.append((wp("14-03", "たて") - 0.1, "pop", 0.2)); L.append((wp("15-01", "はんこ") - 0.1, "pop", 0.2)); L.append((wp("15-04", "1つずつ") - 0.1, "pop", 0.2))
+    for t_ in PL.T_FLOWER: L.append((t_, "stamp", 0.18))   # 2D の花のはんこ（押した時刻）
     return L
 
 
@@ -256,6 +267,34 @@ def chip_sprite():
     return _cache[key]
 
 
+def flowers_sprite(t):
+    """15-02：はんこ 1 つで、紙に同じ花の絵を 3 回押す（押すたびに花が 1 つ増える）。字なし"""
+    W_, H_ = 420, 270
+    def dr(d, W_, H_):
+        d.rectangle((20, 20, W_ - 20, H_ - 20), fill=(252, 250, 244), outline=(200, 196, 186), width=3)   # 紙
+        xs = [95 + 115 * i for i in range(3)]; yb = 190
+        def flower(cx, cy, r=26):
+            for k in range(5):
+                a_ = 2 * math.pi * k / 5 - math.pi / 2; px, py = cx + r * 0.75 * math.cos(a_), cy + r * 0.75 * math.sin(a_)
+                d.ellipse((px - r * 0.5, py - r * 0.5, px + r * 0.5, py + r * 0.5), fill=(226, 84, 112))
+            d.ellipse((cx - r * 0.35, cy - r * 0.35, cx + r * 0.35, cy + r * 0.35), fill=(250, 206, 72))
+        n = sum(1 for tt in PL.T_FLOWER if tt <= t)
+        for i in range(n): flower(xs[i], yb)
+        # はんこ：次に押す所の上で下がって押し、上がって次へ
+        j = min(n, 2) if n < 3 else 2
+        tp = PL.T_FLOWER[min(n, 2)] if n < 3 else PL.T_FLOWER[2]
+        dt = t - tp
+        x = xs[j] if n < 3 else xs[2]
+        if n < 3 and n > 0:
+            x = xs[n - 1] + (xs[n] - xs[n - 1]) * max(0.0, min(1.0, (t - PL.T_FLOWER[n - 1] - 0.1) / 0.25))
+        lift = 0.0 if abs(dt) < 0.06 else min(1.0, abs(dt) / 0.15)
+        if n >= 3: lift = min(1.0, max(0.0, (t - PL.T_FLOWER[2]) / 0.2))
+        ybot = yb - 30 - 60 * lift
+        d.rectangle((x - 40, ybot - 26, x + 40, ybot), fill=(215, 176, 122), outline=(150, 112, 70), width=3)   # 板
+        d.rectangle((x - 26, ybot - 52, x + 26, ybot - 26), fill=(185, 135, 79), outline=(150, 112, 70), width=3)   # 持ち手
+    return _card_1x(W_, H_, dr)
+
+
 def worlds8_sprite():
     """13-06：8 つの世界の丸（例のゲームの右上と同じ）。1 つも作れない（中が空）"""
     key = ("w8",)
@@ -376,12 +415,14 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             spr = gauge_sprite(t); _paste(base, spr, 1270 - spr.width / 2, 10 + spr.height / 2, 1.0, a)
         elif kind == "chip":
             spr = chip_sprite(); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
-            q = where("cont", t)
+            q = where(p.get("obj", "cont_c"), t)
             if q is not None:
                 d = ImageDraw.Draw(base); x0, y0 = p["pos"][0] - spr.width / 2 + 10, p["pos"][1] + 20
-                ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 40 * math.cos(ang), q[1] - 40 * math.sin(ang)
+                tip = p.get("tip", 40); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - (tip + 30) * math.cos(ang), q[1] - (tip + 30) * math.sin(ang)   # tip：矢じりの先から物のまん中までの長さ
                 d.line((x0, y0, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
                 d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
+        elif kind == "flowers":
+            _paste(base, flowers_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "worlds8":
             _paste(base, worlds8_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "icon":

@@ -116,3 +116,60 @@ def screen4():
 
 screen4()
 print("ok screen4")
+
+
+# ---------------------------------------------------------------- 4章：四角（8 × 8 マス）の絵・四角の画面・押して作る世界
+SKY4, WH4, GR4, BR4 = (126, 200, 240), (248, 248, 248), (79, 168, 74), (168, 114, 74)
+_PUFF = ["........",
+         "...WW...",
+         ".WWWWW..",
+         "WWWWWWW.",
+         "WWWWWWWW",
+         ".WWWWWW.",
+         "..WWWW..",
+         "........"]
+
+
+def tile8(k):
+    """四角 1 つの絵（8 × 8 マス。色は 4 色だけ）。雲と草むらは同じ形（5章：インクの色を変える）"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import plan21 as P
+    im = Image.new("RGB", (8, 8), SKY4); px = im.load()
+    if k in (P.K_CLOUD, P.K_BUSH):
+        col = WH4 if k == P.K_CLOUD else GR4
+        for y in range(8):
+            for x in range(8):
+                if _PUFF[y][x] == "W": px[x, y] = col
+    elif k == P.K_BLOCK:                        # 石のブロック：白い石に、茶の影（下と右）とひび（レンガ・茶の四角は、実在のゲームに似るので使わない）
+        for y in range(8):
+            for x in range(8): px[x, y] = WH4
+        for i in range(8): px[i, 7] = BR4; px[7, i] = BR4
+        px[2, 2] = BR4; px[3, 3] = BR4; px[3, 4] = BR4
+    elif k == P.K_GROUND:                       # 地面：茶に、白い小石の点（レンガの線は、実在のゲームに似るので使わない）
+        for y in range(8):
+            for x in range(8): px[x, y] = BR4
+        for (x, y) in ((1, 1), (5, 2), (2, 5), (6, 6)): px[x, y] = WH4
+    return im
+
+
+def tiles4():
+    import plan21 as P
+    for nm, mp in (("ts", P.ts_map()), ("st", P.st_map())):
+        H, W = len(mp), len(mp[0])
+        pic = Image.new("RGB", (W * 8, H * 8)); kind = Image.new("L", (W, H))
+        for r in range(H):
+            for c in range(W):
+                pic.paste(tile8(mp[r][c]), (c * 8, r * 8)); kind.putpixel((c, r), mp[r][c] * 40)
+        pic.save(os.path.join(OUT, "tiles_%s.png" % nm)); kind.save(os.path.join(OUT, "tiles_%s_kind.png" % nm))
+    # 押して作る世界：四角ごとに絵が出る時刻（16 ビット。REV_T0〜REV_T1 を 0〜65535 に）
+    rv = Image.new("I;16", (P.ST_W, P.ST_H))
+    for r in range(P.ST_H):
+        for c in range(P.ST_W):
+            u = (P.st_reveal(c, r) - REV_T0) / (REV_T1 - REV_T0); rv.putpixel((c, r), int(max(0, min(1, u)) * 65535))
+    rv.save(os.path.join(OUT, "tiles_st_rev.png"))
+    for k in range(5): tile8(k).resize((64, 64), Image.NEAREST).save(os.path.join(OUT, "tile_%d.png" % k))   # はんこの絵（1 つずつ）
+
+
+REV_T0, REV_T1 = 480.0, 510.0                    # 絵が出る時刻の表の幅（秒。シェーダーと同じ）
+tiles4()
+print("ok tiles4")

@@ -1,0 +1,35 @@
+{
+ "created_at": "2026-12-06T01:25:00Z",
+ "created_by": "ai",
+ "from_version": "MARU-OLDGAME-v3",
+ "to_version": "MARU-OLDGAME-v4",
+ "project_id": "MARU-OLDGAME",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmxb3sj3cg3lij1gs",
+   "comment_rev": 1,
+   "explain": "矢印が、入れ物の上 1 cm の何もない点を指し、その手前で止まっていたため、奥の白い箱を指して見えていました。入れ物のまん中へ向け、矢じりの先が箱の右の面にふれる所で止めました。同じ種類の所として、ほかの矢印 2 か所（4:58・5:20ごろ）も拡大して確かめました（指す点は合っています）。",
+   "new_t": 351.7,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDGAME-v4",
+   "original_t": 351.7,
+   "original_t_end": null,
+   "original_text": "矢印の向きズレてる",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmxb3tub01i30xqom",
+   "comment_rev": 1,
+   "explain": "入れ物の上につぶの山がもり上がり、その山のすそから、ふちをこえて外の面にそってこぼれ落ち、下に山ができる形にしました（前は、4 つの面の外につぶが浮いてふっていました）。同じ種類の所として、次の文「まるロボが体でふさごうとしますが、止まりません」も直しました：前はカメラが遠く、こぼれるのが見えず、かぶさるのも文の最後の 1 秒だけでした。まるロボが走ってきて文の 1 秒目からかぶさり、上からのぞきこむ顔の下で、つぶがこぼれ続けて山が広がるのが見える寄りで撮りました。",
+   "new_t": 416.5,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDGAME-v4",
+   "original_t": 416.5,
+   "original_t_end": null,
+   "original_text": "溢れ方は上から溢れる感じにして",
+   "reason": ""
+  }
+ ]
+}

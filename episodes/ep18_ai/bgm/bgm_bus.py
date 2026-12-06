@@ -43,5 +43,11 @@ def make(END, SCST, sr, work):
     for sc, db in sorted(((k, v) for k, v in SECTION_DB.items() if k in SCST), key=lambda kv: SCST[kv[0]]):
         a = int(max(0.0, SCST[sc] - 2.0) * sr); b = a + int(1.5 * sr); g = 10 ** (db / 20.0)
         env[a:b] = np.linspace(cur, g, max(0, min(b, len(y)) - a)); env[b:] = g; cur = g
+    # 3章 11-04「……まっ暗」：BGM をほぼ消す（-16 dB）→ 箱の中は少し低く（-5 dB）→ 外へ出る 11-10 でもとへ（絵コンテ表の 3章）
+    import sys as _s; _s.path.insert(0, os.path.join(HERE, "..", "anim")); import timing as _T
+    KP = [(0.0, 0.0), (_T.s("11-04") - 0.25, 0.0), (_T.s("11-04") + 0.05, -16.0), (_T.s("11-05") - 0.1, -16.0), (_T.s("11-05") + 2.0, -5.0),
+          (_T.s("11-10") - 0.6, -5.0), (_T.s("11-10") + 0.6, 0.0), (len(env) / sr + 1.0, 0.0)]
+    tt = np.arange(len(env)) / sr
+    env = env * 10 ** (np.interp(tt, [k[0] for k in KP], [k[1] for k in KP]) / 20.0)
     y = y * (env[:, None] if np.ndim(y) > 1 else env)
     return y
