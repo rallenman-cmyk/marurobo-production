@@ -28,3 +28,6 @@ episodes/ep16_leak/voice/heard*.json
 # 字幕の中間ファイル（assemble が作り直す）
 episodes/ep16_leak/anim/subs_events*.json
 episodes/ep16_leak/up_v*/
+
+# 聞き取りのモデル（faster-whisper・約 3GB）。作業場所の外で動かすとここに置かれる
+whisper/

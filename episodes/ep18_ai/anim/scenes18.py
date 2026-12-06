@@ -548,10 +548,16 @@ def b_field(cl):
     clouds(); black_box()
     # 10-01：6 本目の建つ所の地面から、土ぼこりが 4 回（間がだんだん短く）
     x6, y6, _h6, r6 = PL.TOWERS[5]; dm2 = _m("dust", "#C9B79A", rough=1.0, alpha=0.55)
+    # 自分の点検：平らな輪は、低いカメラから地平線の細い線にしか見えなかった → 上へふき上がる土けむり（玉 4 つがふくらみながら上がる）
+    dm3 = _m("dust_puff", "#C9B79A", rough=1.0, emit=0.35, alpha=0.6)
     for i_, tt_ in enumerate(PL.T_THUMPS):
-        bpy.ops.mesh.primitive_torus_add(major_radius=r6 * (0.7 + 0.15 * i_), minor_radius=0.35, location=(x6, y6, 0.1)); pu = bpy.context.object; pu.data.materials.append(dm2)
-        key(pu, "scale", -100.0, (0.5, 0.5, 0.5), "CONSTANT"); key(pu, "scale", tt_, (0.5, 0.5, 0.5)); key(pu, "scale", tt_ + 0.7, (1.6, 1.6, 0.5))
-        vis(pu, tt_, tt_ + 0.7); ev(tt_, "dosun", 0.18 + 0.04 * i_, "t6_base")
+        g_ = 1.0 + 0.3 * i_
+        for j_, (ox, oy) in enumerate(((0.0, 0.0), (1.6, 0.8), (-1.5, 0.6), (0.3, -1.4))):
+            pu = sphere(dm3, (x6 + ox, y6 + oy, 0.5), 1.0, seg=16)
+            key(pu, "scale", -100.0, (0.3, 0.3, 0.3), "CONSTANT"); key(pu, "scale", tt_, (0.3, 0.3, 0.3)); key(pu, "scale", tt_ + 0.8, (2.2 * g_, 2.2 * g_, 1.8 * g_))
+            key(pu, ("location", 2), tt_, 0.5); key(pu, ("location", 2), tt_ + 0.8, 1.5 + 1.5 * g_)
+            vis(pu, tt_, tt_ + 0.8)
+        ev(tt_, "dosun", 0.18 + 0.04 * i_, "t6_base")
     track("t6_ground", empty((x6, y6, 0.5)), 0.0)
     # ---- 05 雪玉：まるロボの左前から左奥へ転がり、大きく速くなる
     snm = _m("snow", "#F4F7FB", rough=0.6)
@@ -731,7 +737,8 @@ def b_field(cl):
     M.tilt(wp("11-02", "人は"), 16, d=0.35); M.tilt(e("11-02") + 0.1, 0, d=0.3)
     M.at(s("11-03") + 0.1, look=4)
     M.walk(PL.T_WALKIN0, PL.T_WALKIN1, PL.M_IN)
-    M.backstep(PL.T_BACKOUT, PL.M_IN[1] - PL.M_DOOR[1] + 0.5)
+    # 自分の点検：後ずさりは 1 歩 0.2 m・0.42 秒で、11-11 のあいだに外へ出きらなかった → 11-10（横からの絵で、まるロボは箱のかげ）から下がり始め、1 歩を 0.3 m に
+    M.backstep(PL.T_BACKOUT, PL.M_IN[1] - PL.M_DOOR[1] + 0.05, step=0.30, sw=0.26)
     return M
 
 
@@ -769,9 +776,9 @@ def strange_wall_mat():
     tc = nt.nodes.new("ShaderNodeTexCoord")
     vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.inputs["Scale"].default_value = 2.2; nt.links.new(tc.outputs["Object"], vo.inputs["Vector"])
     nz = nt.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 9.0; nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
-    r1 = nt.nodes.new("ShaderNodeValToRGB"); el = r1.color_ramp.elements; el[0].position, el[0].color = 0.0, srgb("#4A6A74"); el[1].position, el[1].color = 0.045, srgb("#07080C")   # 試しの絵：照らす前からかべ全体に模様が見えた → 暗く（目のライトの所だけ見える）
+    r1 = nt.nodes.new("ShaderNodeValToRGB"); el = r1.color_ramp.elements; el[0].position, el[0].color = 0.0, srgb("#7FC8D4"); el[1].position, el[1].color = 0.06, srgb("#07080C")   # 試しの絵：照らす前からかべ全体に模様が見えた → 地は暗く。v4 の点検：照らした所が白い円にしか見えなかった → 模様の線は明るい青緑・点は紫、光は弱く（白く飛ばさない）
     nt.links.new(vo.outputs["Distance"], r1.inputs["Fac"])
-    r2 = nt.nodes.new("ShaderNodeValToRGB"); el = r2.color_ramp.elements; el[0].position, el[0].color = 0.62, srgb("#07080C"); el[1].position, el[1].color = 0.66, srgb("#5A5078")
+    r2 = nt.nodes.new("ShaderNodeValToRGB"); el = r2.color_ramp.elements; el[0].position, el[0].color = 0.60, srgb("#07080C"); el[1].position, el[1].color = 0.64, srgb("#9A7FE0")
     nt.links.new(nz.outputs["Fac"], r2.inputs["Fac"])
     mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; mx.blend_type = "LIGHTEN"; mx.inputs["Factor"].default_value = 1.0
     nt.links.new(r1.outputs["Color"], mx.inputs[6]); nt.links.new(r2.outputs["Color"], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs["Base Color"])
@@ -829,9 +836,9 @@ def b_box(cl):
     # 目のライト（11-06）：まるロボが右のかべへ向いてから、目の前からかべを照らすスポットの光
     mx, my, _ = PL.C_MARU
     # 試しの絵：+0.42 では体の中にあって、かべを照らさなかった → +0.66
-    bpy.ops.object.light_add(type='SPOT', location=(mx + 0.66, my, 0.70)); sp = bpy.context.object; sp.data.spot_size = R(40); sp.data.spot_blend = 0.35
+    bpy.ops.object.light_add(type='SPOT', location=(mx + 0.66, my, 0.70)); sp = bpy.context.object; sp.data.spot_size = R(40); sp.data.spot_blend = 0.15
     sp.data.color = (0.8, 0.98, 1.0); sp.rotation_euler = (R(90), 0, R(-90)); sp.data.shadow_soft_size = 0.05
-    for t_, v_ in ((-100.0, 0.0), (PL.T_EYE - 0.05, 0.0), (PL.T_EYE + 0.35, 1500.0), (e("11-06") + 1.0, 1500.0), (e("11-06") + 1.6, 0.0)):
+    for t_, v_ in ((-100.0, 0.0), (PL.T_EYE - 0.05, 0.0), (PL.T_EYE + 0.35, 140.0), (e("11-06") + 1.0, 140.0), (e("11-06") + 1.6, 0.0)):
         sp.data.energy = v_; sp.data.keyframe_insert("energy", frame=f(t_))
     ev(PL.T_EYE, "pi", 0.18, "maru_c")
     track("wall_lit", empty((x1, my, 0.9)), 0.0)
@@ -944,16 +951,16 @@ CUTS = [
     ("B09e2", b_field, s("09-09"), C((2.4, -6.0, 1.4), (6.0, 10.0, 6.0), 24), "B"),
     ("B09f2", b_field, s("09-10a"), C((T5[0] - 1.0, T5[1] - 6.6, 1.0), (T5[0] - 2.4, T5[1] - 1.5, 0.6), 28), "B"),
     # ---- 3章 S10・S11（絵コンテ_v2.md の 3章の表）
-    ("B10", b_field, s("10-01") - 0.1, CA(s("10-01") + 0.2, e("10-01") + 0.5, (-6.0, -10.0, 1.8), (14.0, 22.0, 4.0), 24, (-11.0, -19.0, 4.5), (16.0, 24.0, 7.0), 22), "B"),   # 計算で決めた（まるロボと 6 本目の足もとが字幕の帯より上）
+    ("B10", b_field, s("10-01") - 0.1, CA(s("10-01") + 0.2, e("10-01") + 0.3, (-2.0, -10.5, 2.0), (27.5, 31.8, 8.0), 16, (-2.0, -10.5, 2.0), (27.5, 31.8, 3.0), 55), "B"),   # 自分の点検：引く絵では 6 本目の所の土ぼこり（ドン……ドン…ドン・ドン）が遠くて見えなかった → まるロボのうしろから、建つ所へ寄っていく（手前の小さなロボの列より上から）
     ("B10b", b_field, s("10-02") - 0.1, C((-2.0, -10.5, 0.8), (20.0, 24.0, 8.0), 14), "B"),
     ("B10c", b_field, s("10-03") - 0.1, C((T6[0] - 5.5, T6[1] - 8.0, 2.2), (T6[0], T6[1], 1.2), 26), "B"),
     ("B10c2", b_field, s("10-04"), C((T6[0] - 7.0, T6[1] - 9.0, 1.2), (T6[0], T6[1], 30.0), 18, (T6[0] - 9.5, T6[1] - 6.5, 1.2)), "B"),   # 8 秒止まった絵にしない（ゆっくり回る）
     ("B10d", b_field, s("10-05") - 0.1, C((-2.0, -10.5, 0.6), (30.0, 31.0, 14.0), 11), "B"),
     ("B10e", b_field, s("10-06") - 0.1, C((T7[0] + 9.0, T7[1] + 6.5, 2.4), (T7[0], T7[1], 1.4), 26), "B"),   # 試しの絵：手前の黒い箱が画面の 1/3 をふさいだ → 塔のうしろ側から（箱は塔のかげ）
     ("B10e2", b_field, s("10-07"), C((T7[0] + 9.4, T7[1] - 13.5, 1.5), (T7[0], T7[1], 55.0), 16), "B"),
-    ("B10f", b_field, s("10-08"), C((36.0, 24.0, 1.0), (44.0, 41.0, 2.0), 20), "B"),
+    ("B10f", b_field, s("10-08"), C((34.0, 22.0, 0.6), (38.0, 43.0, 2.0), 22), "B"),   # 自分の点検：左の冒頭の比べの札が「×50」を隠した → 7 本目の足もとを右（x 約 1030）へ
     ("B10g", b_field, s("10-09"), CA(s("10-09") + 0.2, e("10-09"), (40.0, 25.0, 2.0), (T7[0], T7[1], 60.0), 18, (41.0, 24.0, 2.0), (T7[0], T7[1], 100.0), 18), "B"),
-    ("B10h", b_field, s("10-10"), CA(s("10-10") + 0.2, e("10-11") + 0.5, (25.0, -12.0, 18.0), (40.0, 60.0, 0.0), 24, (70.0, -30.0, 40.0), (60.0, 100.0, 0.0), 22), "B"),
+    ("B10h", b_field, s("10-10"), CA(s("10-10") + 0.2, s("10-11") + 0.6, (25.0, -12.0, 18.0), (40.0, 60.0, 0.0), 24, (30.0, 20.0, 45.0), (30.0, 125.0, 0.0), 22), "B"),   # 自分の点検：30 万体の広がり（20 万体のはしの向こう）が地平線で見えなかった → 高く上がって、はしの向こうへ広がるのを上から
     ("B10i", b_field, s("10-12"), C((-30.0, -40.0, 45.0), (40.0, 70.0, 0.0), 20), "B"),
     ("B10j", b_field, s("10-12a"), C((97.0, -60.0, 30.0), (26.0, 23.0, 40.0), 24, (100.0, -64.0, 31.0)), "B"),
     ("B10k", b_field, s("10-12c"), C((-6.0, -10.0, 0.7), (12.0, 18.0, 6.0), 14, (-5.6, -9.4, 0.75)), "B"),   # 試しの絵：まるロボが字幕の帯に入った → 計算で置き直した
@@ -964,10 +971,10 @@ CUTS = [
     ("C11", b_box, s("11-04") - 0.15, C((402.7, -2.6, 1.5), (403.3, -5.0, 0.9), 24), "C"),
     ("C11b", b_box, s("11-05") - 0.1, C((399.3, -6.55, 0.5), (404.5, 0.0, 1.5), 14), "C"),
     ("C11c", b_box, s("11-06") - 0.1, C((401.3, -6.6, 1.3), (406.5, -4.6, 0.0), 18), "C"),   # 試しの絵：足が字幕の帯に入った → 少し下を向ける
-    ("C11d", b_box, s("11-06a") - 0.1, C((400.5, -1.4, 0.5), (402.5, -6.0, 1.6), 22, (400.7, -1.2, 0.55)), "C"),
-    ("C11e", b_box, s("11-07") - 0.1, C((406.5, -1.4, 0.5), (404.5, -6.0, 1.6), 22, (406.3, -1.2, 0.55)), "C"),
-    ("C11f", b_box, s("11-08") - 0.1, C((400.2, -0.8, 0.6), (402.6, -6.0, 1.8), 22, (400.4, -0.6, 0.65)), "C"),
-    ("C11g", b_box, s("11-09") - 0.1, C((406.8, -0.8, 0.6), (404.4, -6.0, 1.8), 22, (406.6, -0.6, 0.65)), "C"),
+    ("C11d", b_box, s("11-06a") - 0.1, C((400.5, -1.4, 0.5), (402.5, -6.0, 1.35), 22, (400.7, -1.2, 0.55)), "C"),
+    ("C11e", b_box, s("11-07") - 0.1, C((406.5, -1.4, 0.5), (404.5, -6.0, 1.35), 22, (406.3, -1.2, 0.55)), "C"),
+    ("C11f", b_box, s("11-08") - 0.1, C((400.2, -0.8, 0.6), (402.6, -6.0, 1.55), 22, (400.4, -0.6, 0.65)), "C"),
+    ("C11g", b_box, s("11-09") - 0.1, C((406.8, -0.8, 0.6), (404.4, -6.0, 1.55), 22, (406.6, -0.6, 0.65)), "C"),
     ("B11g", b_field, s("11-10") - 0.1, C((70.0, 44.0, 1.2), (49.0, 41.0, 7.0), 14, (69.5, 43.5, 1.2)), "B"),   # 入口（−y の面）の見えない右うしろから
     ("B11h", b_field, s("11-11") - 0.1, C((53.0, 33.2, 1.9), (50.0, 38.6, 0.9), 24), "B"),
 ]

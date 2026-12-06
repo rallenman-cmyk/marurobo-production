@@ -30,6 +30,9 @@ SPD_VAL = {1: "×1", 2: "×1.5", 3: "×3", 4: "×4", 5: "×10", 6: "×25", 7: "�
 B_END = s("11-01") - 0.1    # 原っぱの札（速さ・年・高さはイメージです）の終わり。3章から 11-01（黒い箱へ下りるカット）の頭まで（2章までの絵は前と同じ：前は e("09-11")＋2.5）
 X_FIRST = (3, 6, 7)         # 「札は……」のため：建ったら「×」だけ、数字は言う瞬間に
 T_GLOW50 = wp("10-08", "ここ") - 0.05
+# 3章（下書き v4 の自分の点検）：遠くの塔の札が、空や広場・黒い箱の前に浮いて、どの塔の札か分からなかった → 3章のカットは、出す札を決める
+CH3_SPD = {"B10": set(), "B10b": {1, 5, 6}, "B10c": {6}, "B10c2": set(), "B10d": {6, 7}, "B10e": {7}, "B10e2": set(), "B10f": {7}, "B10g": set(),
+           "B10h": set(), "B10i": set(), "B10j": set(), "B10k": set(), "B10l": set(), "B11": set()}
 
 
 def ev_list():
@@ -86,17 +89,15 @@ def ev_list():
     add(wp("09-09", "研究者が") - 0.1, e("09-09") + 0.4, "window", dict(t_morning=wp("09-09", "朝起きると"), pos=(640, 360)))
     add(s("09-01") + 0.6, e("09-01") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 3章 S10（絵コンテ_v2.md の 3章の表）
-    for k_ in (6, 7):
-        tb = PL.T_RISE[k_] + PL.RISE_DK[k_] + 0.12
-        add(tb, tb + 2.0, "bubble", dict(obj="maru_top", icon="!"))
+    # 下書き v4 の自分の点検：塔が建った時の「！」は、すぐ次のカット（まるロボの映らない寄り）にかかり、塔の前に浮いた → 出さない（跳ねて驚く動きと音だけ）
     add(wp("10-04", "10倍") - 0.1, e("10-04") + 1.0, "eq", dict(a="×10", b="× 2.5", c="×25", ts=[wp("10-04", "10倍") - 0.1, wp("10-04", "2倍半") - 0.1, wp("10-04", "2倍半") + 0.5], pos=(640, 160)))
     add(wp("10-04", "1年かかる") - 0.1, e("10-04") + 1.0, "cal", dict(n0=12, n1=0, frac=0.5, lab0="1年", lab1="2週間ほど", unit="か月", t_sh=wp("10-04", "2週間"), pos=(640, 345)))
     add(wp("10-07", "8月") - 0.1, e("10-07") + 1.0, "eq", dict(a="×25", b="× 2", c="×50", ts=[wp("10-07", "8月") - 0.1, wp("10-07", "2倍") - 0.1, wp("10-07", "2倍") + 0.5], pos=(640, 160)))
-    add(wp("10-08", "最初に") - 0.1, e("10-08") + 0.5, "card2", dict(pos=(330, 345)))     # 冒頭（01-07）と同じ形・同じ色の比べの札
+    add(e("10-07") + 1.0, e("10-08") + 0.5, "card2", dict(pos=(470, 330)))     # 冒頭（01-07）と同じ形・同じ色の比べの札。自分の点検：0.62 倍では字が 31 点（決まりは 44 以上）・前の式と重なった → 元の大きさで、式が消えてから
     add(wp("10-09", "1年は") - 0.1, e("10-09") + 1.0, "weeks", dict(t52=wp("10-09", "52週") - 0.1, t1w=wp("10-09", "1週間") - 0.05))
-    add(wp("10-11", "30万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="30万体", pos=(840, 110), size=72, bg=ORANGE, fg=WHITE))
-    add(wp("10-12", "20万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="20万体", pos=(400, 110), size=56, bg=LGREY, fg=NAVY))
-    add(wp("10-12", "10万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="＋10万体", pos=(620, 215), size=52, bg=YEL))
+    add(wp("10-11", "30万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="30万体", pos=(840, 160), size=72, bg=ORANGE, fg=WHITE))
+    add(wp("10-12", "20万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="20万体", pos=(400, 160), size=56, bg=LGREY, fg=NAVY))
+    add(wp("10-12", "10万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="＋10万体", pos=(620, 265), size=52, bg=YEL))
     add(wp("10-12a", "2026年") - 0.1, e("10-12b") + 1.0, "span", dict(ts=[wp("10-12a", "2026年") - 0.1, wp("10-12a", "2027年") - 0.1, wp("10-12b", "1年半") - 0.1, wp("10-12b", "30倍以上") - 0.1]))
     add(s("10-12c") + 0.1, e("10-12c") + 0.3, "pipmov", dict(clip="E02b_pip", src0=PL.T_FAST0 + 0.3, pos=(1080, 230), w=300))
     add(wp("10-12c", "速さそのもの") - 0.1, e("10-12c") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(420, 200), size=52, bg=YEL))
@@ -497,7 +498,7 @@ def think_sprite(t, p):
     W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 238), outline=NAVY + (255,), width=5)
     _robot_small(d, 110, 140, 58)
-    _lab(d, 110, 245, "AI", 52, TEAL, WHITE)   # 0.85 倍で貼るので 52（→ 44）
+    _lab(d, 110, 245, "AI", 56, TEAL, WHITE)   # 0.85 倍で貼るので 52（→ 44）
     d.rounded_rectangle((210, 40, 700, 290), radius=24, fill=(240, 246, 252, 255), outline=NAVY + (255,), width=4)
     d.polygon([(212, 160), (180, 178), (212, 192)], fill=NAVY); d.polygon([(216, 164), (190, 178), (216, 188)], fill=(240, 246, 252, 255))
     n = 0 if t < p["t_rows"] else min(6, 1 + int((t - p["t_rows"]) / 0.45))
@@ -521,8 +522,8 @@ def signal_sprite(t, p):
     W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 238), outline=NAVY + (255,), width=5)
     xa, xb = 120, 640
-    _robot_small(d, xa, 140, 58); _lab(d, xa, 245, "AI", 52, TEAL, WHITE)
-    if t >= p["t_b"]: _robot_small(d, xb, 140, 58); _lab(d, xb, 245, "AI", 52, TEAL, WHITE)
+    _robot_small(d, xa, 140, 58); _lab(d, xa, 245, "AI", 56, TEAL, WHITE)
+    if t >= p["t_b"]: _robot_small(d, xb, 140, 58); _lab(d, xb, 245, "AI", 56, TEAL, WHITE)
     if t >= p["t_x"]:
         # 1 つずつ、2 体の間を行き来する（試し：2 つが同じ所で重なった）
         v = (t - p["t_x"]) * 0.55; ph = v % 1.0; right = int(v) % 2 == 0
@@ -648,6 +649,7 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             plan = _spd_plan(where, cut, c0, c1)
             for k_, ob_, t_ in sorted(SPD_TAGS, key=lambda x: -x[0]):
                 if plan.get(k_) is None: continue
+                if cut in CH3_SPD and k_ not in CH3_SPD[cut]: continue
                 t_show, xo = _spd_show(k_, t)
                 if t < t_show - 0.05: continue
                 q = _wh(where, ob_, t, cut)
@@ -762,15 +764,15 @@ def draw(t, base, where, frame_of=None, fontdir=None):
         elif kind == "window":
             _paste(base, window_sprite(t, p), p["pos"][0], p["pos"][1], k, a)
         elif kind == "card2":
-            _paste(base, card_sprite(e("01-08")), p["pos"][0], p["pos"][1], k * 0.62, a)
+            _paste(base, card_sprite(e("01-08")), p["pos"][0], p["pos"][1], k, a)
         elif kind == "weeks":
             _paste(base, weeks_sprite(t, p), 640, 330, k, a)
         elif kind == "span":
             _paste(base, span_sprite(t, p), 640, 330, k, a)
         elif kind == "think":
-            _paste(base, think_sprite(t, p), 640, 178, k * 0.85, a)   # 計算：まるロボの頭（y 355）にかけない
+            _paste(base, think_sprite(t, p), 640, 152, k * 0.8, a)   # 自分の点検：まるロボの足が字幕にかかった → 絵を 0.8 倍で上へ、カメラを下向きに（まるロボを上へ）
         elif kind == "signal":
-            _paste(base, signal_sprite(t, p), 640, 178, k * 0.85, a)
+            _paste(base, signal_sprite(t, p), 640, 152, k * 0.8, a)
         elif kind == "ring":
             cut, c0, c1 = _cut_at(t); q = _wh(where, p["obj"], t, cut)
             if q is None: continue
@@ -841,6 +843,7 @@ def _spd_plan(where, cut, c0, c1):
     ts = [a_ + 0.125 * i for i in range(int(max(0.0, b_ - a_) / 0.125) + 1)] + [b_ - 0.02]   # カットの終わりまで細かく見る
     plan = {}; done = []
     for k_, ob_, _t in sorted(SPD_TAGS, key=lambda x: -x[0]):
+        if cut in CH3_SPD and k_ not in CH3_SPD[cut]: continue
         t_show = _spd_show(k_, -1e9)[0]
         tts = [x for x in ts if x >= t_show - 0.05]
         sp = speed_tag(k_, 0.0)

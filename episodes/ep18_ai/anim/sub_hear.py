@@ -81,6 +81,10 @@ for m, (a, c, t) in enumerate(SUBS):
     ls = [p for p in P if p["start"] < max(c, nx) and p["end"] > a]
     jobs.append(dict(at=round(a, 2), text=t.replace("\\N", ""), lines=[p["no"] for p in ls],
                      seg=tr[int(max(0, a - 0.15) * sr):int(min(nx, c + 0.3) * sr)]))   # 頭は 0.15 秒前から（0.05 秒では「ぺ」の破裂が欠けて「でた」と聞こえた）
+# 3章の下書き：章だけを聞くときは、字幕の表は全部のまま（次の字幕が本当の次になるように。SKILL 19本目）、聞く範囲だけ時刻で選ぶ
+if os.environ.get("HEAR_FROM"):
+    _a, _b = float(os.environ["HEAR_FROM"]), float(os.environ.get("HEAR_TO", "1e9"))
+    jobs = [j for j in jobs if _a <= j["at"] < _b]
 print("聞き取る字幕", len(jobs), "枚", flush=True)
 sys.path.insert(0, os.path.join(H, "..", "..", "..", "skill", "marurobo-video-production", "scripts"))
 import whisper_hear as WH
