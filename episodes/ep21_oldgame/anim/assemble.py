@@ -283,6 +283,12 @@ SCST = {}
 for p in P: SCST.setdefault(T.L[p["no"]]["scene"], p["start"])
 music = bgm_bus.make(T.END + 1, SCST, SR, W)[:N]
 g = np.where(on > 0, 10 ** (-6 / 20), 1.0).astype(np.float32)
+# 7章 21-14：5 人の演奏を聞かせる間は BGM を止める（0.4 秒で下げ、演奏のあと 0.6 秒で戻す）
+if hasattr(_PL, "T_BAND0"):
+    _a, _b = int((_PL.T_BAND0 - 0.4) * SR), int((_PL.T_BAND1 + 0.8) * SR)
+    if _a < N:
+        _r = int(0.4 * SR); g[_a:_a + _r] *= np.linspace(1, 0, _r)[:max(0, min(_r, N - _a))]; g[_a + _r:_b] = 0.0
+        _r2 = int(0.6 * SR); g[_b:_b + _r2] *= np.linspace(0, 1, _r2)[:max(0, min(_r2, N - _b))]
 kk = int(0.4 * SR)   # 0.4 秒の移動平均（累積和で。np.convolve だと何十分もかかる）
 gp = np.pad(g.astype(np.float64), (kk // 2, kk - kk // 2), mode="edge"); cs_ = np.concatenate([[0.0], np.cumsum(gp)])
 g = ((cs_[kk:] - cs_[:-kk]) / kk)[:N].astype(np.float32)
@@ -355,6 +361,7 @@ for (t, kind) in sorted(EV):
     if _run is None or t - _last > 0.6: _run = t
     _last = t
     if t - _run > 3.0: EV[(t, kind)] = 0.0
+_LOUD = {"band": 4, "mel": 9, "bass": 9, "zaza": 9, "tapedon": 9, "same3": 7, "pu": 9}   # 7章：声より何 dB 小さくするか（ほかは 15）。演奏は声を止めて聞かせる（絵コンテ表 7章）
 _von = np.abs(voice) > 0.02; _VREF = float(np.sqrt(np.mean(voice[_von] ** 2))) if _von.any() else 0.07   # 声の出ている所の大きさ（効果音の上の限りに使う）
 SHIFT = {"pop", "pi", "snap", "click", "pipi", "notify"}
 fx = np.zeros(N, np.float32); moves = []; overl = []
@@ -380,7 +387,7 @@ for (t, kind), gain in sorted(EV.items()):
     # 21本目 v1 のコメント（1:28「SEの音量大きい」）：種類ごとに測ると、ジャーン・ドスンが声より 7〜9 dB 下しかなかった（ほかの音も 13〜18 dB 下）
     #   → どの効果音も、いちばん大きい 0.4 秒が、声の出ている所の大きさより 15 dB 以上小さくなるよう、ここで下げる（種類ごとの上の限りの手書きにたよらない）
     _w = max(1, int(0.4 * SR)); _pk = max((np.sqrt(np.mean(x[i:i + _w] ** 2)) for i in range(0, max(1, len(x) - _w + 1), max(1, _w // 4))), default=0.0)
-    _lim = _VREF * 10 ** (-15 / 20) / FX_GAIN
+    _lim = _VREF * 10 ** (-_LOUD.get(kind, 15) / 20) / FX_GAIN   # 7章：楽器・演奏・クイズの音は「聞かせる音」（声のない間に鳴る）なので、上の限りをゆるめる
     if _pk > _lim: x = x * (_lim / _pk)
     dur = len(x) / SR
     # 20本目 下書きの点検：ボタンの「カチッ」（3D の物が鳴らす音）が声をよけて 0.82 秒ずれた。SKILL（12本目）の決まり：

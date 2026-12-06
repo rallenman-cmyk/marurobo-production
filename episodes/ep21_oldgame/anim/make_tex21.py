@@ -190,3 +190,27 @@ def tiles5():
 
 tiles5()
 print("ok tiles5")
+
+
+def tiles6():
+    """6章：主人公のはんこの絵（右向き・左向き）と、小さな押す紙（空の色）"""
+    import plan21 as P
+    def hero(flip):
+        im = Image.new("RGB", (8, 8), SKY4); px = im.load()
+        for y in range(8):
+            for x in range(8):
+                ch = P.HERO8[y][7 - x if flip else x]
+                if ch == "W": px[x, y] = WH4
+                elif ch == "T": px[x, y] = (38, 186, 176)
+                elif ch == "A": px[x, y] = (200, 204, 210)
+        return im
+    hero(False).resize((64, 64), Image.NEAREST).save(os.path.join(OUT, "tile6_hero_r.png"))
+    hero(True).resize((64, 64), Image.NEAREST).save(os.path.join(OUT, "tile6_hero_l.png"))
+    pic = Image.new("RGB", (P.P6_W * 8, P.P6_H * 8))
+    for r in range(P.P6_H):
+        for c in range(P.P6_W): pic.paste(tile8(P.K_SKY), (c * 8, r * 8))
+    pic.save(os.path.join(OUT, "tiles_p6.png"))
+
+
+tiles6()
+print("ok tiles6")
