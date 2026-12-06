@@ -131,6 +131,7 @@ def ev_list():
     # ---- 7章（絵コンテ表 7章）。カットが変わってから出し、次のカットの頭で消す
     RED = (204, 54, 46)
     add(s("19-01") + 0.1, s("19-02") - 0.05, "icon", dict(kind="music", pos=(1090, 220)))
+    add(PL.T_C7_IN + 0.05, s("19-03") - 0.1, "tag", dict(text="入れ物", obj="cont7", dy=-60, size=48, bg=WHITE))   # 3.45 cm の箱は引きの絵では小さいので、名前を付ける
     add(wp("19-04", "10メガ") - 0.1, s("19-05"), "tag", dict(text="録音した曲 1 分 ＝ 約 10 メガ", pos=(640, 96), size=56, bg=YEL))
     add(wp("19-05", "バケツ") - 0.1, s("19-06") - 0.1, "tag", dict(text="約 10 リットル", obj="bucket", dy=-80, size=48, bg=WHITE))
     add(wp("19-06", "250個") - 0.1, s("19-07") - 0.3, "tag", dict(text="入れ物 250 個分", pos=(640, 96), size=60, bg=YEL))
