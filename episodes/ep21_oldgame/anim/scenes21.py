@@ -1183,10 +1183,10 @@ def build_ch7(M, gm):
     ev(PL.T_40_0, "potn", 0.2, "cont7_c")
     # 録音の山：上からつぶがふって、山ができる
     rx, ry, _ = PL.REC
-    rain("rain_rec", (rx - PL.REC_R * 0.8, ry - PL.REC_R * 0.8, rx + PL.REC_R * 0.8, ry + PL.REC_R * 0.8), 1.4, 1.6, 1400, 0.009, gm, PL.T_RAIN0, PL.T_RAIN1, z_floor=0.02, seed=73)
+    rain("rain_rec", (rx - PL.REC_R * 0.8, ry - PL.REC_R * 0.8, rx + PL.REC_R * 0.8, ry + PL.REC_R * 0.8), 1.4, 1.6, 1400, 0.009, gm, PL.T_R7_0, PL.T_R7_1, z_floor=0.02, seed=73)
     pile = cone_pile("rec_pile", PL.REC, PL.REC_R, PL.REC_H, gm, PL.T_PILE0, PL.T_PILE1)
     track("rec", pile, PL.REC_H + 0.05); track("rec_c", pile, PL.REC_H / 2)
-    for i_ in range(2): ev(PL.T_RAIN0 + 0.1 + 2.4 * i_, "sand_heavy", 0.3, "rec_c")
+    for i_ in range(2): ev(PL.T_R7_0 + 0.1 + 2.4 * i_, "sand_heavy", 0.3, "rec_c")
     # 22-08：山から 40 つぶが浮いて、ぱっと消える（プッ）
     for k in range(40):
         a_ = 2 * math.pi * k / 40; r_ = 0.02 + 0.03 * ((k * 7) % 5) / 4
@@ -1217,32 +1217,32 @@ def build_ch7(M, gm):
     track("c250", empty((PL.C250["x0"] + 12 * PL.C250["d"], PL.C250["y0"] + 4.5 * PL.C250["d"], 0.0)), 0.05)
     ev(PL.T_250[0], "pop_many", 0.3, "c250"); ev((PL.T_250[0] + PL.T_250[1]) / 2, "pop_many", 0.25, "c250")
     # ---- S20：大きな楽譜の紙（ひらりと落ちる）・光の玉・ゲーム機の形の箱
-    scr, heads, _ = score_sheet("score", 0.0, 0.0, PL.SC_W, PL.SC_D, PL.SC_NOTES, PL.T_SC0)
-    x0s, y1s = PL.SC[0] - PL.SC_W / 2, PL.SC[1] + PL.SC_D / 2
+    scr, heads, _ = score_sheet("score", 0.0, 0.0, PL.SC7_W, PL.SC7_D, PL.SC7_NOTES, PL.T_SC0)
+    x0s, y1s = PL.SC7[0] - PL.SC7_W / 2, PL.SC7[1] + PL.SC7_D / 2
     for k in range(0, 13):
         t_ = PL.T_SC0 + (PL.T_SC1 - PL.T_SC0) * k / 12; u = k / 12
         key(scr, "location", t_, (x0s + 0.15 * math.sin(u * 7.0) * (1 - u), y1s, 1.1 * (1 - u) ** 1.3), "LINEAR")
         key(scr, "rotation_euler", t_, (0.35 * math.sin(u * 9.0) * (1 - u), 0.25 * math.cos(u * 6.0) * (1 - u), 0.3 * (1 - u)), "LINEAR")
-    track("score", empty((PL.SC[0], PL.SC[1], 0.0)), 0.05); ev(PL.T_SC1, "paper", 0.35, "score")
+    track("score", empty((PL.SC7[0], PL.SC7[1], 0.0)), 0.05); ev(PL.T_SC1, "paper", 0.35, "score")
     for h_, nm_ in heads:                                     # 20-04：「高さ」「長さ」で玉が光る
         for tg in (PL.T_HI, PL.T_LEN):
             emit_set(nm_, tg, 0.001); emit_set(nm_, tg + 0.25, 3.0); emit_set(nm_, tg + 0.9, 0.001)
         nm_.node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (1.0, 0.75, 0.15, 1)
     ball = sphere(_m("g_flowball", "#FFD24A", emit=4.0), PL.sc_note(0), 0.03, seg=20); ball.name = "flowball"   # 20-05：光の玉が左から右へ玉をたどる
-    n_ = len(PL.SC_NOTES)
+    n_ = len(PL.SC7_NOTES)
     for i in range(n_):
         t_ = PL.T_FLOW0 + (PL.T_FLOW1 - PL.T_FLOW0) * i / (n_ - 1); q = PL.sc_note(i)
         key(ball, "location", t_, (q[0], q[1], 0.045), "LINEAR")
         if i < n_ - 1: key(ball, "location", t_ + 0.5 * (PL.T_FLOW1 - PL.T_FLOW0) / (n_ - 1), ((q[0] + PL.sc_note(i + 1)[0]) / 2, (q[1] + PL.sc_note(i + 1)[1]) / 2, 0.09), "LINEAR")
     vis(ball, PL.T_FLOW0, PL.T_FLOW1 + 0.3)
     # 20-07：箱が紙を吸いこむ（紙が小さくなって、箱の上へ）
-    k0 = PL.T_SUCK0
+    k0 = PL.T_SK7_0
     for j, u in enumerate((0.0, 0.5, 1.0)):
-        t_ = PL.T_SUCK0 + (PL.T_SUCK1 - PL.T_SUCK0) * u
+        t_ = PL.T_SK7_0 + (PL.T_SK7_1 - PL.T_SK7_0) * u
         sc_ = (1.0 - 0.97 * u)
         key(scr, "scale", t_, (sc_, sc_, sc_))
-        key(scr, "location", t_, (x0s + (PL.CB[0] - PL.SC_W * sc_ / 2 - x0s) * u, y1s + (PL.CB[1] + PL.SC_D * sc_ / 2 - y1s) * u, (PL.CB_H + 0.02) * u), "BEZIER")
-    vis(scr, PL.T_SC0, PL.T_SUCK1 + 0.05); [vis(o, PL.T_SC0, PL.T_SUCK1 + 0.05) for o in scr.children]
+        key(scr, "location", t_, (x0s + (PL.CB[0] - PL.SC7_W * sc_ / 2 - x0s) * u, y1s + (PL.CB[1] + PL.SC7_D * sc_ / 2 - y1s) * u, (PL.CB_H + 0.02) * u), "BEZIER")
+    vis(scr, PL.T_SC0, PL.T_SK7_1 + 0.05); [vis(o, PL.T_SC0, PL.T_SK7_1 + 0.05) for o in scr.children]
     # ゲーム機の形の箱：灰色の台・上のふた（後ろのふちで開く）・前の 2 つの丸いボタン（字・会社の印なし）
     cbx = empty(PL.CB); cbx.name = "cbox"
     gray = _m("g_cbox", "#C9CDD3", rough=0.45); dark = _m("g_cbox2", "#5A6270", rough=0.5)
@@ -1258,7 +1258,7 @@ def build_ch7(M, gm):
     def all_children(o): return [o] + [c for ch in o.children for c in all_children(ch)]
     [vis(o, PL.T_CB_IN) for o in all_children(cbx)]
     track("cbox", cbx, PL.CB_H + 0.05); track("cbox_c", cbx, PL.CB_H / 2)
-    ev(PL.T_CB_IN, "pop", 0.3, "cbox_c"); ev(PL.T_SUCK0, "suck", 0.3, "cbox_c"); ev(PL.T_LID, "click", 0.3, "cbox_c"); ev(PL.T_LID + 0.4, "shimmer", 0.25, "cbox_c")
+    ev(PL.T_CB_IN, "pop", 0.3, "cbox_c"); ev(PL.T_SK7_0, "suck", 0.3, "cbox_c"); ev(PL.T_LID, "click", 0.3, "cbox_c"); ev(PL.T_LID + 0.4, "shimmer", 0.25, "cbox_c")
     # ---- S21：5 つの楽器（箱から出て、前に並ぶ）
     def flute(name, col, r, h):
         o = empty((0, 0, 0)); o.name = name; m = _m("g_" + name, col, rough=0.35, emit=0.001)
@@ -1370,14 +1370,14 @@ def build_ch7(M, gm):
     M.at(s("19-01") - 0.3, loc=PL.W19, face=FACE(1.0, -0.2), interp="CONSTANT")   # カット（G19）と同じ時刻
     M.run(s("19-01") - 0.1, PL.T_WALK19[1], PL.P_M19)
     M.nod(s("19-02") + 1.6, n=1)
-    M.at(PL.T_RAIN0 + 0.4, face=FACE(PL.REC[0] - PL.P_M19[0], PL.REC[1] - PL.P_M19[1]), look=12)
+    M.at(PL.T_R7_0 + 0.4, face=FACE(PL.REC[0] - PL.P_M19[0], PL.REC[1] - PL.P_M19[1]), look=12)
     M.at(PL.T_PILE1, look=0)
     M.walk(s("19-07") - 0.8, s("19-07") + 0.3, PL.P_PUSH)
     M.push(PL.T_PUSH[0], d=0.06); M.push(PL.T_PUSH[1], d=0.06); M.shake(e("19-07") - 0.5)
-    M.walk(s("20-01") - 0.2, s("20-01") + 2.2, PL.P_M20)
-    M.at(s("20-01") + 3.2, face=FACE(0.2, -1.0), look=10)
+    M.run(s("20-01"), s("20-01") + 2.4, PL.P_M20)                    # 20-01 のカットになってから走る（入れ物の寄りのカメラの前は、そのカメラが映っている間は通らない。2 回に分けて回ると 3〜4 秒遅れた）
+    M.at(s("20-01") + 4.2, face=FACE(0.2, -1.0), look=10)
     M.confused(s("20-02") + 0.6)
-    M.at(PL.T_SC1, face=FACE(PL.SC[0] - PL.P_M20[0], PL.SC[1] - PL.P_M20[1]), look=0)
+    M.at(PL.T_SC1, face=FACE(PL.SC7[0] - PL.P_M20[0], PL.SC7[1] - PL.P_M20[1]), look=0)
     M.run(s("21-01") + 0.2, e("21-01") - 1.4, PL.P_M21)
     M.at(e("21-01") + 1.0, face=FACE(PL.CB[0] - PL.P_M21[0], PL.CB[1] - PL.P_M21[1]))
     M.at(s("21-06"), face=FACE(PL.INST_X[1] - PL.P_M21[0], PL.INST_Y - PL.P_M21[1]))
@@ -1394,7 +1394,7 @@ def build_ch7(M, gm):
     M.walk(PL.T_DOOR0 + 0.3, PL.T_Q1 + 0.3, PL.P_M23b)
     # 23-05：2 つ目の場面。カットが替わる時（とびらのカメラの終わり）に、台の上へ移す（映らない所で。跳び乗ると 3 秒遅れた）
     M.at(s("23-05"), loc=(PL.PF[0] - 0.05, PL.PF[1], PL.PF_H), face=FACE(-1.0, 0.0), interp="CONSTANT")   # カット（G23c）と同じ時刻
-    M.path([(lx - 0.18, py_, PL.PF_H * 0.62), (lx - 0.19, py_, PL.PF_H * 0.3), PL.P_M23c], [PL.T_LAD0 + 0.27, PL.T_LAD0 + 0.54, PL.T_LAD1])
+    M.path([(PL.P_M23c[0], py_, PL.PF_H * 0.62), (PL.P_M23c[0], py_, PL.PF_H * 0.3), PL.P_M23c], [PL.T_LAD0 + 0.27, PL.T_LAD0 + 0.54, PL.T_LAD1])
     M.confused(s("23-06") + 1.2)
     M.at(s("23-08") + 0.1, face=FACE(PL.DOOR[0] - PL.P_M23c[0], PL.DOOR[1] - PL.P_M23c[1] + 0.3))
     M.at(s("23-08") + 1.9, face=FACE(PL.PF[0] - PL.P_M23c[0], 0.3))
@@ -1419,7 +1419,7 @@ CUTS = [
     ("A02c", b_room, s("02-03"), C((1.75, -1.45, 1.6), (-0.4, 0.6, 0.35), 24, (1.65, -1.35, 1.55)), "A"),
     ("A02d", b_room, s("02-05") - 0.1, C((-1.72, -0.52, 0.38), (PL.A_RUN[0], PL.A_RUN[1], 0.28), 35), "A"),
     ("A02e", b_room, s("02-06"), C((1.8, -1.5, 2.32), (-0.5, 0.7, 1.3), 22, (1.75, -1.45, 2.3)), "A"),
-    ("A03", b_room, s("03-01"), CA(PL.T_SUCK0, PL.T_SUCK1, (1.5, -1.3, 2.3), (-0.2, 0.8, 1.5), 24, (1.75, -1.45, 1.75), (-0.4, 0.6, 0.6), 24), "A"),   # 下書き v1：つぶの面（1.98 m）より下から撮り、面が見えず空の部屋に見えた → 面の上から、面と一緒に下りる
+    ("A03", b_room, s("03-01"), CA(PL.T_SK7_0, PL.T_SK7_1, (1.5, -1.3, 2.3), (-0.2, 0.8, 1.5), 24, (1.75, -1.45, 1.75), (-0.4, 0.6, 0.6), 24), "A"),   # 下書き v1：つぶの面（1.98 m）より下から撮り、面が見えず空の部屋に見えた → 面の上から、面と一緒に下りる
     ("A03b", b_room, s("03-02"), C((1.4, -0.3, 0.75), (0.1, 1.35, 0.5), 28), "A"),
     ("A03c", b_room, s("03-03"), C((0.45, 0.98, 0.78), (0.45, 1.78, 0.78), 36, (0.45, 1.06, 0.78), None, None, 9.0), "A"),
     ("A03c2", b_room, s("03-05"), C((-1.1, 0.1, 0.7), (0.35, 1.75, 0.7), 32), "A"),
