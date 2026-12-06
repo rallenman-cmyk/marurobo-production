@@ -85,6 +85,8 @@ def CA(t0_, t1_, loc, tgt, lens, loc1, tgt1, lens1=None, clip=None, clip1=None):
 
 def vis(ob, t_show=None, t_hide=None):
     """見える・見えない。最初に -100 秒のキーを打ってから（SKILL：消す時刻だけ打つと、その前もずっと消える）"""
+    if ob.get("keep_hidden"):   # 本番（20本目から写した）：本物の体の道具が隠した部品（荷台のふち）を、まるロボを見せる命令がまた見せていた → いつも隠す
+        hide_key(ob, -100.0, True); return
     hide_key(ob, -100.0, t_show is not None and t_show > -100)
     if t_show is not None and t_show > -100: hide_key(ob, t_show, False)
     if t_hide is not None: hide_key(ob, t_hide, True)
@@ -245,7 +247,7 @@ def after_phone(M):
         key(par, "scale", PL.T_DIVE0 + (PL.T_DIVE1 - PL.T_DIVE0) * u, (M.s * k,) * 3, "LINEAR")
         key(par, "delta_location", PL.T_DIVE0 + (PL.T_DIVE1 - PL.T_DIVE0) * u, tuple(d), "LINEAR")
     for o in [par] + list(par.children_recursive):
-        if o.type in ("MESH", "CURVE"):
+        if o.type in ("MESH", "CURVE") and not o.get("keep_hidden"):   # 本番：荷台のふち（keep_hidden）は見せない
             vis(o, None, None); hide_key(o, PL.T_DIVE1 + 0.02, True)   # 試しの絵：消す印だけだと、その前もずっと消えていた
     ev(PL.T_DIVE1 - 0.1, "suck", 0.3, "phone")
 
