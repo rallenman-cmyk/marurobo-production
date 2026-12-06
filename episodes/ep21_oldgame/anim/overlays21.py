@@ -106,15 +106,15 @@ def ev_list():
         add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=44, bg=WHITE))
     add(wp("15-04", "1つずつ") - 0.1, e("15-04") + 0.4, "tag", dict(text="はんこは 1 つずつ", pos=(640, 96), size=56, bg=YEL))
     add(PL.T_FF40, PL.T_FF41, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
-    # ---- 5章（絵コンテ表 5章）。どれもカットが変わってから出す（4章の点検の決まり）
-    add(s("17-01") - 0.5, e("17-02") + 0.4, "pip", dict(img="game_still.png", pos=(1060, 230), w=330))   # 冒頭の例のゲームの画面（雲が見える。03-09 の寄りの絵は空ばかりで、何か分からなかった）
-    add(s("17-01") - 0.5, e("17-02") + 0.4, "tag", dict(text="冒頭のヒント", pos=(1060, 96), size=44))
-    add(s("17-03") + 0.15, e("17-04") + 0.4, "inkflowers", dict(pos=(300, 250)))
-    add(s("17-05") + 0.15, e("17-05") + 0.4, "shapecolor", dict(pos=(330, 250)))
-    add(wp("17-06", "インク台") - 0.1, e("17-06") + 0.4, "tag", dict(text="インク台 ＝ 4 色の組み合わせ", pos=(640, 96), size=52, bg=YEL))
-    add(s("17-13") + 1.9, e("17-13") + 0.4, "compare", dict(pos=(640, 300)))
-    add(PL.T_SAME, e("17-13") + 0.4, "tag", dict(text="形は同じ", pos=(640, 96), size=60, bg=YEL))
-    add(wp("17-15", "インク台の数") - 0.2, e("17-15") + 0.4, "ink3", dict(pos=(520, 330)))   # まるロボの頭（右上）にかからない所（640, 270 ではかかった）
+    # ---- 5章（絵コンテ表 5章）。どれもカットが変わってから出し、次のカットの頭で消す（消すのがカットの 0.2 秒前だと、何もない絵が一瞬はさまった・あとだと次の絵に残った）
+    add(s("17-01") - 0.5, s("17-03"), "pip", dict(img="game_still.png", pos=(1060, 230), w=330))   # 冒頭の例のゲームの画面（雲が見える。03-09 の寄りの絵は空ばかりで、何か分からなかった）
+    add(s("17-01") - 0.5, s("17-03"), "tag", dict(text="冒頭のヒント", pos=(1060, 96), size=44))
+    add(s("17-03"), s("17-05"), "inkflowers", dict(pos=(300, 250)))   # カットと同時に出す（0.15 秒あとだと、出る前の 0.12 秒が「一瞬だけ映る絵」になった）
+    add(s("17-05"), s("17-06") - 0.8, "shapecolor", dict(pos=(330, 250)))
+    add(wp("17-06", "インク台") - 0.1, s("17-07"), "tag", dict(text="インク台 ＝ 4 色の組み合わせ", pos=(640, 96), size=52, bg=YEL))
+    add(s("17-13") + 1.9, s("17-14"), "compare", dict(pos=(640, 300)))
+    add(PL.T_SAME, s("17-14"), "tag", dict(text="形は同じ", pos=(640, 96), size=60, bg=YEL))
+    add(wp("17-15", "インク台の数") - 0.2, s("17-16"), "ink3", dict(pos=(520, 330)))   # まるロボの頭（右上）にかからない所（640, 270 ではかかった）
     add(wp("17-16", "2つ目") - 0.1, e("17-16") + 0.6, "tag", dict(text="くふう ②：形と色を別々に", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     return E
 
@@ -145,7 +145,7 @@ def sfx_list():
     L.append((wp("14-03", "たて") - 0.1, "pop", 0.2)); L.append((wp("15-01", "はんこ") - 0.1, "pop", 0.2)); L.append((wp("15-04", "1つずつ") - 0.1, "pop", 0.2))
     for t_ in PL.T_FLOWER: L.append((t_, "stamp", 0.18))   # 2D の花のはんこ（押した時刻）
     # 5章
-    L.append((s("17-01") - 0.5, "pop", 0.2)); L.append((s("17-05") + 0.15, "shimmer", 0.2)); L.append((wp("17-06", "インク台") - 0.1, "pop", 0.2))
+    L.append((s("17-01") - 0.5, "pop", 0.2)); L.append((s("17-05"), "shimmer", 0.2)); L.append((wp("17-06", "インク台") - 0.1, "pop", 0.2))
     for t_ in PL.T_INKFL: L.append((t_, "stamp", 0.18))
     L.append((PL.T_SAME, "shimmer", 0.2)); L.append((wp("17-15", "インク台の数") - 0.2, "pop", 0.2)); L.append((wp("17-16", "2つ目") - 0.1, "pop", 0.22))
     return L
