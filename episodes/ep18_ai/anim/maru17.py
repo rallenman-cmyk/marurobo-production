@@ -101,6 +101,7 @@ class MaruR:
 
     def hops(self, t, n=2, height=0.12, sound=True): self.cmds.append((t, "hops", dict(n=n, height=height, sound=sound)))
     def push(self, t, d=0.3): self.cmds.append((t, "push", dict(d=d)))
+    def flick(self, t, yaw=0.0, d=0.34, up=26.0): self.cmds.append((t, "flick", dict(d=d, yaw=yaw, up=up)))   # 18本目 4章：頭で物をはね上げる（ほかの動きを止めない重ねの動き）。yaw：左が＋
 
     def path(self, pts, ts, silent=True):
         """続けて跳んで移る（kit の hop_path から）。pts：[(x, y, z)]、ts：着く時刻"""
@@ -187,6 +188,9 @@ class MaruR:
                 if not a["sound"]: self.silent.append((t_, p.t))
             elif kind == "back":
                 self._wait_to(p, t, nm); tgt = tuple(p._p[:2] - mm.fwd(p._psi)[:2] * (a["d"] / self.s)); p.back_to(tgt, look=False, step=a.get("step", 0.20), sw=a.get("sw", 0.34))   # 18本目 3章：1 歩の大きさと速さを変えられるように
+            elif kind == "flick":                          # 18本目 4章：物の方へ首を向け（先に 0.12 秒）、頭をはね上げて放る（ぽいっ）。予定の時刻は進めない
+                p.layer(t - 0.2, t + a["d"] + 0.25, lambda u, t0=t, d=a["d"], yw=a["yaw"], up=a["up"]: {
+                    "twist": yw * mm.env(u, t0 - 0.2, 0.12, d + 0.05, 0.2), "pitch": 10.0 * mm.hump(u, t0 - 0.2, 0.2) - up * mm.hump(u, t0, d)})
             elif kind == "push":                           # 前へ体重をかけて押す（ぐっ）
                 p.layer(t, t + a["d"] + 0.2, lambda u, t0=t, d=a["d"]: {"pitch": 22.0 * mm.hump(u, t0, d)})
             elif kind == "face":

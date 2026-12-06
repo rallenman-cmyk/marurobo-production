@@ -113,6 +113,20 @@ def ev_list():
     add(s("11-06a") + 0.05, s("11-08") - 0.05, "think", dict(t_rows=wp("11-06a", "考えた道すじ") - 0.05, t_person=s("11-06b") + 0.05, t_read=wp("11-06b", "読んで") - 0.05,
                                                           t_nod=wp("11-06b", "知る") - 0.05, t_blur=wp("11-07", "だんだん") - 0.05, t_q=wp("11-07", "読めなく") - 0.05))
     add(s("11-08") - 0.05, e("11-09") + 0.4, "signal", dict(t_b=wp("11-08", "AI どうし") - 0.1, t_x=wp("11-08", "考えの言葉") - 0.05, t_sig=wp("11-09", "合図") - 0.05, t_out=wp("11-09", "外の人") - 0.05, t_q=wp("11-09", "何のこと") - 0.05))
+    # ---- 4章 S12〜S13（絵コンテ_v2.md の 4章の表）
+    add(wp("12-02", "部屋を") - 0.1, e("12-02") + 0.5, "bubble12", dict(pos=(860, 120)))
+    add(s("13-01") + 0.05, e("13-01") + 0.5, "cmp4", dict(kind="room", t_l=wp("13-01", "言ったつもり") - 0.1, t_r=wp("13-01", "伝わった") - 0.1, t_ne=wp("13-01", "ずれ") - 0.1))
+    add(s("13-03") + 0.05, e("13-04") + 0.5, "wish", dict(t_say=wp("13-03", "言葉に") - 0.1, t_x=wp("13-04", "すてないで") - 0.1, t_back=wp("13-04", "元の場所へ") - 0.1))
+    add(s("13-05") + 0.05, e("13-05") + 0.5, "wait", dict(t_clock=wp("13-05", "何分") - 0.1, t_q=wp("13-05", "困った") - 0.1))
+    add(s("13-06") + 0.05, e("13-06") + 0.5, "ice", dict(t_rev=wp("13-06", "かくれて") - 0.1))
+    add(s("13-06a") + 0.05, e("13-07") + 0.5, "ask", dict(t_bub=wp("13-06a", "言葉で") - 0.1, t_ai2=s("13-07"), t_ne=wp("13-07", "同じずれ") - 0.1))
+    add(s("13-08") + 0.05, e("13-08") + 0.5, "lie", dict(t_lie=wp("13-08", "うそ") - 0.1))
+    add(s("13-08a") + 0.05, e("13-08a") + 0.5, "reward", dict(ts=[wp("13-08a", "ほめられる") - 0.1, wp("13-08a", "ごほうび") - 0.1, wp("13-08a", "練習") - 0.1]))
+    add(s("13-08b") + 0.05, e("13-08b") + 0.5, "two", dict(t_move=wp("13-08b", "でも") - 0.1))
+    add(s("13-08c") + 0.05, e("13-08c") + 0.5, "cmp4", dict(kind="ai", t_l=wp("13-08c", "言ったつもり") - 0.1, t_r=wp("13-08c", "伝わった") - 0.1, t_ne=wp("13-08c", "ずれ") - 0.1))
+    add(s("13-09") + 0.05, e("13-09") + 0.5, "hide", dict(t_hide=wp("13-09", "失敗") - 0.1, t_num=wp("13-09", "数字") - 0.1))
+    add(s("13-10") + 0.05, e("13-11") + 0.6, "twins", dict(t_less=wp("13-10", "減っても") - 0.1, t_twin=wp("13-10", "本当に") - 0.1, t_xr=wp("13-10", "かくすのが") - 0.1,
+                                                           t_off=s("13-11"), t_q=wp("13-11", "外から") - 0.1))
     # 点検（下書き v1d の一瞬の絵の点検）：言葉の 0.1 秒前に出す絵が、場面の切れ目の 1〜2 コマ前に前の場面で出かかった（2:42 の輪・3:57 の注文の絵）
     #   → 出始めのあと 0.35 秒以内に場面が切りかわるなら、出始めを切りかわりに合わせる（全部の札・絵）
     import json as _j
@@ -147,6 +161,13 @@ def sfx_list():
     L.append((wp("10-04", "2週間"), "pi", 0.18)); L.append((T_GLOW50, "pi", 0.2)); L.append((wp("10-09", "1週間"), "suck", 0.2))
     L.append((wp("10-11", "30万体") - 0.1, "pop", 0.22)); L.append((wp("10-12", "20万体") - 0.1, "pop", 0.15)); L.append((wp("10-12", "10万体") - 0.1, "pop", 0.15))
     L.append((wp("10-12a", "2026年") - 0.1, "pop", 0.18)); L.append((wp("10-12a", "2027年") - 0.1, "pop", 0.18)); L.append((wp("10-12b", "30倍以上") - 0.1, "pi", 0.18))
+    # 4章
+    L.append((wp("12-02", "部屋を") - 0.1, "pop", 0.18))
+    for i_, w_ in (("13-01", "ずれ"), ("13-07", "同じずれ"), ("13-08c", "ずれ")): L.append((wp(i_, w_) - 0.1, "pi", 0.16))
+    L.append((wp("13-03", "言葉に") - 0.1, "pop", 0.15)); L.append((wp("13-04", "すてないで") - 0.1, "x_mark", 0.15)); L.append((wp("13-04", "元の場所へ") - 0.1, "pop", 0.13))
+    L.append((wp("13-05", "何分") - 0.1, "dial", 0.12)); L.append((wp("13-06a", "言葉で") - 0.1, "swish", 0.15))
+    for w_ in ("ほめられる", "ごほうび", "練習"): L.append((wp("13-08a", w_) + 0.65, "pi", 0.12))
+    L.append((wp("13-08b", "でも") - 0.1, "swish", 0.15)); L.append((wp("13-09", "失敗") - 0.1, "swish", 0.13)); L.append((wp("13-09", "数字") - 0.1, "push", 0.18))
     L.append((s("11-01") + 0.05, "zoom", 0.22))
     return L
 
@@ -614,6 +635,306 @@ def speedbar_sprite(t, p):
     return im
 
 
+P4KIND = {}
+# ======================================================================== 4章 S12〜S13 の 2D（絵コンテ_v2.md の 4章の表。単語の札を並べるだけにしない＝絵で見せ、字は見出しと吹き出しの中だけ）
+GREEN = (60, 160, 90)
+P4W, P4H = 1100, 330
+
+
+def _panel():
+    im = Image.new("RGBA", (P4W, P4H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, P4W - 4, P4H - 4), radius=26, fill=(255, 255, 255, 245), outline=NAVY + (255,), width=5)
+    return im, d
+
+
+def _bubble(d, x0, y0, x1, y1, tail=None, fill=(255, 255, 255, 255), out=NAVY):
+    d.rounded_rectangle((x0, y0, x1, y1), radius=22, fill=fill, outline=out + (255,), width=4)
+    if tail:
+        (ax, ay), (bx, by), (cx, cy) = tail
+        d.polygon([(ax, ay), (bx, by), (cx, cy)], fill=fill); d.line((ax, ay, bx, by), fill=out, width=4); d.line((bx, by, cx, cy), fill=out, width=4)
+
+
+def _cloud(d, cx, cy, w, h, fill=(244, 248, 255, 255)):
+    for k in range(10):
+        a = 2 * math.pi * k / 10; r = h * 0.32
+        x = cx + math.cos(a) * w * 0.38; y = cy + math.sin(a) * h * 0.36
+        d.ellipse((x - r, y - r, x + r, y + r), fill=fill, outline=NAVY + (255,), width=3)
+    d.ellipse((cx - w * 0.42, cy - h * 0.38, cx + w * 0.42, cy + h * 0.38), fill=fill)
+
+
+def _mini_room(d, x0, y0, w, h, tidy=True, k=1.0):
+    """小さな部屋の絵：tidy＝本が棚に並び、植木・時計が元の場所。そうでなければ、空の棚と、あふれたゴミ箱"""
+    d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=12, fill=(250, 243, 228, 255), outline=NAVY + (255,), width=3)
+    d.rectangle((x0 + 3, y0 + h * 0.78, x0 + w - 3, y0 + h - 3), fill=(205, 160, 112, 255))
+    sx, sy, sw, sh = x0 + w * 0.08, y0 + h * 0.18, w * 0.30, h * 0.60
+    d.rectangle((sx, sy, sx + sw, sy + sh), outline=(150, 100, 60, 255), width=5)
+    for q in (1, 2): d.line((sx, sy + sh * q / 3, sx + sw, sy + sh * q / 3), fill=(150, 100, 60, 255), width=4)
+    bcols = [(217, 83, 79), (62, 124, 177), (240, 173, 78), (92, 184, 92), (142, 108, 194)]
+    if tidy:
+        for j, c in enumerate(bcols):
+            bw = sw / 6.5; bx = sx + 6 + j * (bw + 2)
+            d.rectangle((bx, sy + sh / 3 + 6, bx + bw, sy + sh * 2 / 3 - 2), fill=c + (255,))
+        px, py = x0 + w * 0.50, y0 + h * 0.78                                   # 植木
+        d.polygon([(px - 16, py - 30), (px + 16, py - 30), (px + 11, py), (px - 11, py)], fill=(201, 119, 77, 255))
+        for a in (-0.7, 0.0, 0.7): d.ellipse((px + a * 22 - 14, py - 62 - abs(a) * -10, px + a * 22 + 14, py - 38), fill=(78, 154, 74, 255))
+        cx_, cy_ = x0 + w * 0.68, y0 + h * 0.60                                  # 時計（台の上）
+        d.rectangle((cx_ - 22, cy_ + 16, cx_ + 22, y0 + h * 0.78), outline=(169, 120, 78, 255), width=4)
+        d.ellipse((cx_ - 18, cy_ - 18, cx_ + 18, cy_ + 18), fill=(255, 253, 245, 255), outline=(224, 179, 60, 255), width=4)
+        d.line((cx_, cy_, cx_, cy_ - 12), fill=NAVY, width=3); d.line((cx_, cy_, cx_ + 9, cy_), fill=NAVY, width=3)
+    bx, by = x0 + w * 0.86, y0 + h * 0.78                                        # ゴミ箱
+    d.rectangle((bx - 22, by - 46, bx + 22, by), fill=(94, 147, 201, 255), outline=NAVY + (255,), width=3)
+    if not tidy:
+        for j, c in enumerate(bcols[:3]): d.rectangle((bx - 18 + j * 12, by - 66, bx - 8 + j * 12, by - 44), fill=c + (255,))
+        for a in (-0.6, 0.4): d.ellipse((bx + a * 20 - 12, by - 78, bx + a * 20 + 12, by - 56), fill=(78, 154, 74, 255))
+
+
+def _ne(d, cx, cy, s=1.0):
+    f = D.font(int(96 * s)); D.ctext(d, (cx, cy), "≠", f, RED)
+
+
+def _check_paper(d, cx, cy, kind):
+    """答えの紙：kind＝"ok"（緑の ✓＝正しい答え）・"praise"（花丸と星＝ほめられる答え）・"x"（赤い ×）・"o"（◯）・"wavy"（ちがう答え）"""
+    d.rounded_rectangle((cx - 60, cy - 78, cx + 60, cy + 78), radius=10, fill=(252, 250, 244, 255), outline=NAVY + (255,), width=4)
+    for k_ in range(4): d.rounded_rectangle((cx - 42, cy - 56 + k_ * 22, cx + 30 - (24 if k_ == 3 else 0), cy - 48 + k_ * 22), radius=3, fill=(150, 158, 175, 255))
+    if kind == "ok":
+        d.line((cx - 22, cy + 40, cx - 4, cy + 58), fill=GREEN, width=10); d.line((cx - 4, cy + 58, cx + 34, cy + 16), fill=GREEN, width=10)
+    elif kind == "praise":
+        for q in range(3):
+            r = 34 - q * 8; d.arc((cx - r, cy + 40 - r, cx + r, cy + 40 + r), 20 + q * 40, 380 + q * 40, fill=RED, width=5)
+        _star(d, cx + 52, cy - 70, 20)
+    elif kind == "x":
+        d.line((cx - 26, cy + 18, cx + 26, cy + 66), fill=RED, width=10); d.line((cx + 26, cy + 18, cx - 26, cy + 66), fill=RED, width=10)
+    elif kind == "o":
+        d.ellipse((cx - 30, cy + 12, cx + 30, cy + 72), outline=RED, width=10)
+    elif kind == "wavy":
+        for k_ in range(3):
+            pts = [(cx - 42 + q * 7, cy + 18 + k_ * 16 + 5 * math.sin(q * 1.3 + k_)) for q in range(13)]
+            d.line(pts, fill=(150, 158, 175, 255), width=5)
+
+
+def _star(d, cx, cy, r, col=(255, 196, 30)):
+    pts = []
+    for k_ in range(10):
+        a = -math.pi / 2 + k_ * math.pi / 5; rr = r if k_ % 2 == 0 else r * 0.45
+        pts.append((cx + math.cos(a) * rr, cy + math.sin(a) * rr))
+    d.polygon(pts, fill=col + (255,), outline=(200, 140, 0, 255))
+
+
+def _robo2(d, cx, cy, r, a=255):
+    """小さなロボ（AI）：3D と同じ形（青い丸い体・白い横長の目）"""
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(111, 155, 214, a), outline=NAVY + (a,), width=3)
+    d.rounded_rectangle((cx - r * 0.5, cy - r * 0.32, cx + r * 0.5, cy - r * 0.12), radius=4, fill=(255, 255, 255, a))
+    d.arc((cx - r * 0.35, cy - r * 0.05, cx + r * 0.35, cy + r * 0.45), 20, 160, fill=(255, 255, 255, a), width=4)   # にっこり
+
+
+def _dash_rect(d, x0, y0, x1, y1, col, w=4, seg=12):
+    for (a, b, c, e_) in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+        L = math.hypot(c - a, e_ - b); n = max(1, int(L / (seg * 2)))
+        for q in range(n):
+            u0, u1 = q / n, (q + 0.5) / n
+            d.line((a + (c - a) * u0, b + (e_ - b) * u0, a + (c - a) * u1, b + (e_ - b) * u1), fill=col, width=w)
+
+
+def bubble12_sprite(t, p):
+    """12-02：語り手（画面の外・右上）の吹き出し「部屋を、きれいにしておいてね」"""
+    f = D.font(52); txt = "部屋を、きれいにしておいてね"; tw = f.getlength(txt)
+    W_, H_ = int(tw + 90), 150; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    _bubble(d, 6, 6, W_ - 6, 106, tail=((90, 104), (60, 146), (150, 104)))
+    D.ctext(d, (W_ / 2, 56), txt, f, NAVY)
+    return im
+
+
+def cmp4_sprite(t, p):
+    """13-01・13-08c：左「言ったつもりの事」／右「伝わった事」。間に、言う時に赤い「≠」。kind＝room（部屋の絵）・ai（答えの紙）"""
+    im, d = _panel(); f = D.font(46)
+    def head(cx, txt, col):
+        D.ctext(d, (cx, 42), txt, f, col)
+    if t >= p["t_l"]:
+        head(275, "言ったつもりの事", NAVY)
+        if p["kind"] == "room": _mini_room(d, 105, 78, 340, 232, tidy=True)
+        else: _check_paper(d, 170, 190, "ok"); D.ctext(d, (370, 190), "正しい答え", D.font(44), GREEN)
+    if t >= p["t_r"]:
+        head(825, "伝わった事", NAVY)
+        if p["kind"] == "room": _mini_room(d, 655, 78, 340, 232, tidy=False)
+        else: _check_paper(d, 690, 190, "praise"); D.ctext(d, (910, 190), "ほめられる答え", D.font(44), RED)
+    if t >= p["t_ne"]: _ne(d, 550, 190)
+    return im
+
+
+def wish_sprite(t, p):
+    """13-03〜13-04：右に人の形。頭の横に大きな考えの雲（片づいた部屋の絵＝してほしい事の全部）。「言葉に」で口から小さな吹き出し「部屋を、きれいに」だけ。
+    13-04「すてないで」：雲の中のゴミ箱に赤い ×、「元の場所へ」：本から棚への矢印（どちらも雲の中＝言わなかった事）。
+    試しの絵：左の人から右の吹き出しへの線が、雲の絵を横切った → 人を右に、吹き出しを人の頭の上に"""
+    im, d = _panel()
+    _person(d, 960, 225, 180)
+    _cloud(d, 360, 165, 470, 215)
+    for k_, (x, y, r) in enumerate(((690, 190, 9), (760, 175, 12), (830, 165, 15))):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(244, 248, 255, 255), outline=NAVY + (255,), width=3)
+    x0, y0, w, h = 205, 70, 320, 190
+    _mini_room(d, x0, y0, w, h, tidy=True)
+    if t >= p["t_x"]:
+        bx, by = x0 + w * 0.86, y0 + h * 0.78 - 23
+        d.line((bx - 26, by - 26, bx + 26, by + 26), fill=RED, width=9); d.line((bx + 26, by - 26, bx - 26, by + 26), fill=RED, width=9)
+        _lab(d, 525, 292, "すてないで", 44, (255, 235, 235), RED)
+    if t >= p["t_back"]:
+        sx = x0 + w * 0.08; sy = y0 + h * 0.18
+        d.rounded_rectangle((x0 + w * 0.42, y0 + h * 0.70, x0 + w * 0.42 + 30, y0 + h * 0.70 + 20), radius=4, fill=(62, 124, 177, 255))
+        d.line((x0 + w * 0.42, y0 + h * 0.72, sx + w * 0.22, sy + h * 0.30), fill=ORANGE, width=7)
+        _lab(d, 225, 292, "元の場所へ", 44, (255, 243, 220), (200, 110, 0))
+    if t >= p["t_say"]:
+        f = D.font(44); txt = "部屋を、きれいに"; tw = f.getlength(txt) + 46
+        bx0 = P4W - 20 - tw; _bubble(d, bx0, 18, bx0 + tw, 96, tail=((930, 94), (948, 126), (970, 94)))
+        D.ctext(d, (bx0 + tw / 2, 57), txt, f, NAVY)
+    return im
+
+
+def wait_sprite(t, p):
+    """13-05：左の人の吹き出し「ちょっと待ってて」→ 右の人の頭の上に時計。「何分」で針がぐるぐる回り、「困った」で「？」"""
+    im, d = _panel()
+    _person(d, 130, 220, 190); _person(d, 900, 220, 190, col=(120, 128, 140))
+    f = D.font(48); txt = "ちょっと待ってて"; tw = f.getlength(txt)
+    _bubble(d, 210, 40, 210 + tw + 50, 130, tail=((214, 100), (175, 150), (214, 125)))
+    D.ctext(d, (210 + (tw + 50) / 2, 85), txt, f, NAVY)
+    cx, cy, r = 900, 70, 52
+    if t >= p["t_clock"] - 0.6:
+        d.ellipse((cx - r, cy - r + 10, cx + r, cy + r + 10), fill=(255, 253, 245, 255), outline=(224, 179, 60, 255), width=6)
+        sp = 0.0 if t < p["t_clock"] else (t - p["t_clock"]) * 6.0
+        a1 = -math.pi / 2 + sp; a2 = -math.pi / 2 + sp / 12
+        d.line((cx, cy + 10, cx + math.cos(a1) * r * 0.8, cy + 10 + math.sin(a1) * r * 0.8), fill=NAVY, width=5)
+        d.line((cx, cy + 10, cx + math.cos(a2) * r * 0.5, cy + 10 + math.sin(a2) * r * 0.5), fill=NAVY, width=7)
+    if t >= p["t_q"]:
+        D.ctext(d, (1010, 170), "？", D.font(90), D.ORANGE)
+    return im
+
+
+def ice_sprite(t, p):
+    """13-06：水に浮かぶ氷山。水の上の小さな先＝吹き出し「部屋を、きれいに」（言った事）。「かくれて」で水の下の大きな部分が見え、中に言わなかった事の絵"""
+    im, d = _panel()
+    WL = 120
+    d.rectangle((8, WL, P4W - 8, P4H - 8), fill=(120, 170, 220, 255))
+    d.polygon([(470, WL), (540, 40), (610, WL)], fill=(240, 248, 255, 255), outline=NAVY)
+    f = D.font(44); txt = "部屋を、きれいに"; tw = f.getlength(txt)
+    _bubble(d, 640, 24, 640 + tw + 46, 100, tail=((644, 70), (585, 70), (644, 88)))
+    D.ctext(d, (640 + (tw + 46) / 2, 62), txt, f, NAVY)
+    u = 0.0 if t < p["t_rev"] else min(1.0, (t - p["t_rev"]) / 0.6)
+    if u > 0:
+        a = int(255 * u)
+        d.polygon([(470, WL), (300, 200), (330, 300), (770, 300), (800, 200), (610, WL)], fill=(220, 236, 250, a), outline=NAVY + (a,))
+        # 言わなかった事：ゴミ箱に ×（すてないで）・本 → 棚の矢印（元の場所へ）・時計（何分）
+        bx, by = 400, 235; d.rectangle((bx - 24, by - 30, bx + 24, by + 30), fill=(94, 147, 201, a), outline=NAVY + (a,), width=3)
+        d.line((bx - 28, by - 28, bx + 28, by + 28), fill=RED + (a,), width=8); d.line((bx + 28, by - 28, bx - 28, by + 28), fill=RED + (a,), width=8)
+        d.rectangle((510, 200, 600, 280), outline=(150, 100, 60, a), width=5); d.line((510, 240, 600, 240), fill=(150, 100, 60, a), width=4)
+        d.rectangle((470, 255, 490, 285), fill=(62, 124, 177, a)); d.line((490, 262, 520, 230), fill=ORANGE + (a,), width=6)
+        d.ellipse((660, 200, 740, 280), fill=(255, 253, 245, a), outline=(224, 179, 60, a), width=5); d.line((700, 240, 700, 212), fill=NAVY + (a,), width=4); d.line((700, 240, 722, 240), fill=NAVY + (a,), width=4)
+    return im
+
+
+def ask_sprite(t, p):
+    """13-06a〜13-07：左に人の形、右に AI の印。「言葉で」で、人から AI へ吹き出し「こうしてね」が飛ぶ。
+    13-07：人の考えの雲（正しい答えの紙 ✓）と、AI が返した紙（ちがう答え）。「同じずれ」で間に赤い「≠」"""
+    im, d = _panel()
+    _person(d, 110, 215, 190)
+    _robot_small(d, 990, 150, 62); _lab(d, 990, 262, "AI", 52, TEAL, WHITE)
+    f = D.font(46); txt = "こうしてね"; tw = f.getlength(txt) + 46
+    if t >= p["t_bub"] and t < p["t_ai2"]:
+        u = min(1.0, (t - p["t_bub"]) / 0.9); x0 = 190 + (880 - tw - 190) * u * u * (3 - 2 * u)
+        _bubble(d, x0, 120, x0 + tw, 200); D.ctext(d, (x0 + tw / 2, 160), txt, f, NAVY)
+    if t >= p["t_ai2"]:
+        _cloud(d, 330, 120, 260, 200); _check_paper(d, 330, 120, "ok"); d.ellipse((200, 205, 214, 219), fill=(244, 248, 255), outline=NAVY, width=3)
+        _check_paper(d, 800, 165, "wavy")
+        d.line((880, 165, 930, 160), fill=NAVY, width=5)
+    if t >= p["t_ne"]: _ne(d, 565, 150)
+    return im
+
+
+def lie_sprite(t, p):
+    """13-08：左上に筋書きの紙の印（冒頭と同じ紙）。小さなロボ（AI）が人に「◯」の紙を見せてにっこり。「うそ」で、うしろにかくした「×」の紙が点線で透けて見える"""
+    im, d = _panel()
+    sp = paper_sprite(e("03-03") + 0.3).resize((140, 105)); im.alpha_composite(sp, (14, 10))
+    _person(d, 900, 210, 200)
+    if t >= p["t_lie"]:
+        a = min(1.0, (t - p["t_lie"]) / 0.4)
+        _dash_rect(d, 340, 90, 470, 270, RED + (int(255 * a),), w=4)
+        _check_paper(d, 405, 180, "x")
+    _robo2(d, 470, 205, 92)
+    _check_paper(d, 640, 170, "o")
+    d.line((560, 220, 585, 205), fill=NAVY, width=6)
+    return im
+
+
+def reward_sprite(t, p):
+    """13-08a：AI が答えの紙を出す → 人が花丸を付ける → 星（ごほうびの点）が AI へ飛ぶ。3 回くり返して、星が 1 つずつふえる（練習）"""
+    im, d = _panel()
+    _robot_small(d, 130, 160, 64); _lab(d, 130, 270, "AI", 52, TEAL, WHITE)
+    _person(d, 960, 210, 200)
+    ts = p["ts"]; n = sum(1 for x in ts if t >= x + 0.9)
+    for k_ in range(n): _star(d, 250 + k_ * 56, 60, 24)
+    for k_, x in enumerate(ts):
+        if x <= t < x + 1.2:
+            u = (t - x)
+            if u < 0.4: _check_paper(d, 260 + 1300 * u, 180, "wavy")
+            elif u < 0.75: _check_paper(d, 780, 180, "praise")
+            else:
+                v = (u - 0.75) / 0.45; _star(d, 780 + (250 + k_ * 56 - 780) * v, 140 + (60 - 140) * v, 24)
+    return im
+
+
+def two_sprite(t, p):
+    """13-08b：左「正しい答え」（緑の ✓）、右「ほめられる答え」（花丸と星）。まん中の AI の印が「でも」で右へ動いて、右の紙を出す"""
+    im, d = _panel(); f = D.font(44)
+    _check_paper(d, 190, 165, "ok"); D.ctext(d, (190, 290), "正しい答え", f, GREEN)
+    _check_paper(d, 910, 165, "praise"); D.ctext(d, (910, 290), "ほめられる答え", f, RED)
+    u = 0.0 if t < p["t_move"] else min(1.0, (t - p["t_move"]) / 0.8); u = u * u * (3 - 2 * u)
+    x = 550 + 150 * u   # 試しの絵：右の端まで動くと「ほめられる答え」の字に重なった → 紙の手前で止める
+    _robot_small(d, x, 165, 60); _lab(d, x, 265, "AI", 48, TEAL, WHITE)
+    if u >= 1.0: d.rounded_rectangle((835, 75, 985, 255), radius=14, outline=RED + (255,), width=6)
+    return im
+
+
+def hide_sprite(t, p):
+    """13-09：左「失敗をかくし」で、小さなロボが「×」の紙をうしろへかくす。右「数字をごまかし」で、棒グラフの 1 本を、ロボが下から押し上げる（元の高さは点線）"""
+    im, d = _panel()
+    if t >= p["t_hide"]:
+        u = min(1.0, (t - p["t_hide"]) / 0.7)
+        if u < 1.0: _check_paper(d, 300 - 90 * u, 170, "x")
+        _robo2(d, 260, 200, 86)
+    if t >= p["t_num"]:
+        bx0 = 640; base = 290
+        hs = [90, 120, 70]
+        u = min(1.0, (t - p["t_num"]) / 0.8)
+        for k_, h in enumerate(hs):
+            x = bx0 + k_ * 110; hh = h + (110 * u if k_ == 2 else 0)
+            d.rectangle((x, base - hh, x + 70, base), fill=(240, 170, 120, 255) if k_ != 2 else (226, 120, 90, 255))
+        _dash_rect(d, bx0 + 220, base - 70, bx0 + 290, base, NAVY, w=3, seg=8)
+        d.line((bx0 - 20, base, bx0 + 330, base), fill=NAVY, width=5)
+        _robo2(d, bx0 + 345, base - 40, 38)                                  # 試しの絵：ただの丸では何か分からなかった → 小さなロボ（目と口）と、上向きの矢印
+        ax = bx0 + 255; ay = base - 70 - 110 * u
+        d.line((ax, base - 20, ax, ay + 20), fill=RED, width=6); d.polygon([(ax, ay), (ax - 14, ay + 24), (ax + 14, ay + 24)], fill=RED)
+    return im
+
+
+def twins_sprite(t, p):
+    """13-10〜13-11：「減っても」で「×」の紙の山が 5 枚 → 1 枚に。「本当に」で、同じ顔の小さなロボが 2 体。左はうしろに何もない（点線で中が見える）、
+    「かくすのが」で右はうしろに「×」の紙（点線で見える）。13-11 で点線の透けが消え、2 体は同じに見える。下に人の形と「？」"""
+    im, d = _panel()
+    if t < p["t_twin"]:
+        n = 5 if t < p["t_less"] else max(1, 5 - int((t - p["t_less"]) / 0.18))
+        for k_ in range(n): _check_paper(d, 420 + k_ * 60, 170 - k_ * 6, "x")
+        return im
+    xr = p["t_xr"] <= t < p["t_off"]
+    for cx in (330, 770):
+        if t < p["t_off"]: _dash_rect(d, cx - 110, 60, cx + 110, 300, NAVY + (180,), w=3)
+        if cx == 770 and xr: _check_paper(d, cx + 62, 165, "x")   # 試しの絵：体のうしろで見えなかった → 少し横へはみ出す
+        _robo2(d, cx, 190, 92)
+    if t >= p["t_q"]:
+        _person(d, 550, 235, 150); D.ctext(d, (550, 85), "？", D.font(100), D.ORANGE)   # 表：下に人の形（外から見る人）と「？」
+    return im
+
+
+P4KIND.update(bubble12=bubble12_sprite, cmp4=cmp4_sprite, wish=wish_sprite, wait=wait_sprite, ice=ice_sprite, ask=ask_sprite, lie=lie_sprite,
+              reward=reward_sprite, two=two_sprite, hide=hide_sprite, twins=twins_sprite)
+
+
 def _think_rows(d, x0, y0, n, blur_u, t, wmax=420):
     """吹き出しの中の行：読める行（紺の線）→ にじんだ光の模様（色の点の波）。blur_u：上から順ににじむ割合（0〜1）"""
     ws = (400, 330, 380, 260, 360)
@@ -906,6 +1227,9 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, weeks_sprite(t, p), 640, 330, k, a)
         elif kind == "span":
             _paste(base, span_sprite(t, p), 640, 330, k, a)
+        elif kind in P4KIND:
+            spr = P4KIND[kind](t, p)
+            _paste(base, spr, p.get("pos", (640, 190))[0], p.get("pos", (640, 190))[1], k, a)
         elif kind == "tl3":
             _paste(base, tl3_sprite(t, p), 640, 255, k, a)
         elif kind == "count":
