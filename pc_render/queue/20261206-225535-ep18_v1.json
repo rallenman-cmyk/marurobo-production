@@ -1,0 +1,17 @@
+{
+ "id": "20261206-225535-ep18_v1",
+ "name": "ep18_v1",
+ "kit_branch": "pc-kit/20261206-225535-ep18_v1",
+ "zip": "marurobo_ep18.zip",
+ "ps1": "run_pc_render_ep18.ps1",
+ "only": "",
+ "kind": "full",
+ "order": 18,
+ "frames": 27447,
+ "fresh": false,
+ "out": "render_ep18_v1",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1618AI\u8ce2\u304f\u30fb6\u7ae0",
+ "created": "2026-12-06T22:55:35Z"
+}
