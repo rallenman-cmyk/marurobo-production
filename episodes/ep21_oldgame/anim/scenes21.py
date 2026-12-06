@@ -594,6 +594,7 @@ def b_game(cl):
     M.at(PL.T_PULL1 + 4.6, look=-10)
     M.confused(wp("10-08", "どうして") + 0.3)
     build_ch3(M, gm)
+    build_ch4(M, gm)
     return M
 
 
@@ -683,7 +684,7 @@ def build_ch3(M, gm):
         tp.data.materials.append(_m("g_wood%d" % i_, "#E8C9A0", rough=0.6))
         lead = sphere(pm, (0, 0.35, 0.025), 0.006, parent=pr)
         kscale(pr, -100.0, 0.001, "CONSTANT"); kscale(pr, PL.T_PENC[i_], 0.001); kscale(pr, PL.T_PENC[i_] + 0.25, 1.0)
-        vis(pr, PL.T_PENC[i_]); [vis(o, PL.T_PENC[i_]) for o in pr.children]
+        vis(pr, PL.T_PENC[i_], PL.T_CH4); [vis(o, PL.T_PENC[i_], PL.T_CH4) for o in pr.children]   # 4章の頭で片づける
         ev(PL.T_PENC[i_], "pop", 0.25, "pencils")
     # ---- 方眼紙の画面 3 枚（原点を奥の左はしに置き、そこから広がる）
     for k_ in range(3):
@@ -707,7 +708,7 @@ def build_ch3(M, gm):
             pts.append((tt, float(PL.painted(tt, k_)) + 0.5)); tt += 1.0 / 24 if k_ == 0 and tt < PL.T_FF0 else 0.125
         _keyval(nv, pts, "CONSTANT")
         kscale(sh, -100.0, (0.001, 0.001, 1.0), "CONSTANT"); kscale(sh, ta, (0.001, 0.001, 1.0)); kscale(sh, tb, (1.0, 1.0, 1.0))
-        vis(sh, ta); vis(bd, ta)
+        vis(sh, ta, PL.T_CH4); vis(bd, ta, PL.T_CH4)   # 4章の頭で片づける
         mid = empty((x0 + PL.SHW / 2, PL.SY1 - PL.SHD / 2, 0)); track("sheet%d" % k_, mid, 2.0)
         if k_ == 0:
             track("sh_top", empty((x0 + PL.SHW / 2, PL.SY1, 0)), 0.5); track("sh_left", empty((x0, PL.SY1 - PL.SHD / 2, 0)), 0.5)
@@ -738,6 +739,192 @@ def build_ch3(M, gm):
     M.backstep(e("13-05") - 0.6, 0.22)                     # しょんぼりで前へ倒れると入れ物に入りこんだ（maru_gap 100 点）→ 先に一歩下がる
     M.gakkuri(s("13-06") + 0.3, e("13-06"))
     M.confused(wp("13-07", "どうした") + 0.2)
+
+
+
+def tile_mat(name, tag, W_, H_, reveal=False):
+    """4章：四角の画面・押して作る世界（tiles_<tag>.png）。値のノード：tgrid（四角の線）・cgrid（マスの細い線）・ring0〜4（その種類の四角の輪）・
+    reveal なら now（場面の時刻。tiles_st_rev.png の時刻より後の四角だけ絵を出す）・frame（まだの所のわくの線）"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; L = nt.links.new
+    b.inputs["Roughness"].default_value = 0.9
+    tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); L(tc.outputs["UV"], sp.inputs[0])
+    def mth(op, a_, b_=None):
+        n = nt.nodes.new("ShaderNodeMath"); n.operation = op
+        for i, v in enumerate((a_, b_)):
+            if v is None: continue
+            if isinstance(v, (int, float)): n.inputs[i].default_value = v
+            else: L(v, n.inputs[i])
+        return n.outputs[0]
+    def img(fn, noncolor):
+        tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(TEX21, fn)); tx.interpolation = 'Closest'
+        if noncolor: tx.image.colorspace_settings.name = "Non-Color"
+        L(tc.outputs["UV"], tx.inputs[0]); return tx
+    def val(nm, v0=0.0):
+        n = nt.nodes.new("ShaderNodeValue"); n.name = nm; n.outputs[0].default_value = v0; return n
+    u = sp.outputs["X"]; v = sp.outputs["Y"]
+    tu = mth("MULTIPLY", u, float(W_)); tv = mth("MULTIPLY", mth("SUBTRACT", 1.0, v), float(H_))
+    fu, fv = mth("FRACT", tu), mth("FRACT", tv)
+    pic = img("tiles_%s.png" % tag, False)
+    col = pic.outputs["Color"]; vals = {}
+    def mix(c_, rgb, fac):
+        mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'; L(c_, mx.inputs[6]); mx.inputs[7].default_value = (*rgb, 1); L(fac, mx.inputs["Factor"]); return mx.outputs[2]
+    if reveal:
+        rv = img("tiles_%s_rev.png" % tag, True)
+        trev = mth("ADD", mth("MULTIPLY", rv.outputs["Color"], 0.0), 0.0)
+        sepc = nt.nodes.new("ShaderNodeSeparateColor"); L(rv.outputs["Color"], sepc.inputs[0])
+        trev = mth("ADD", mth("MULTIPLY", sepc.outputs[0], REV_T1 - REV_T0), REV_T0)
+        vals["now"] = val("now")
+        notyet = mth("GREATER_THAN", trev, vals["now"].outputs[0])
+        col = mix(col, (0.55, 0.74, 0.45), notyet)                      # まだ押していない四角は、地面より少し明るい緑
+        vals["frame"] = val("frame")
+        fe = mth("MAXIMUM", mth("MAXIMUM", mth("LESS_THAN", fu, 0.03), mth("GREATER_THAN", fu, 0.97)), mth("MAXIMUM", mth("LESS_THAN", fv, 0.03), mth("GREATER_THAN", fv, 0.97)))
+        col = mix(col, (0.86, 0.92, 0.82), mth("MULTIPLY", mth("MULTIPLY", fe, notyet), vals["frame"].outputs[0]))
+    # マスの細い線（四角の中の 8 × 8）
+    vals["cgrid"] = val("cgrid")
+    cu, cv = mth("FRACT", mth("MULTIPLY", tu, 8.0)), mth("FRACT", mth("MULTIPLY", tv, 8.0))
+    ce = mth("MAXIMUM", mth("LESS_THAN", cu, 0.06), mth("LESS_THAN", cv, 0.06))
+    col = mix(col, (0.45, 0.48, 0.52), mth("MULTIPLY", ce, vals["cgrid"].outputs[0]))
+    # 四角の線
+    vals["tgrid"] = val("tgrid")
+    te = mth("MAXIMUM", mth("MAXIMUM", mth("LESS_THAN", fu, 0.025), mth("GREATER_THAN", fu, 0.975)), mth("MAXIMUM", mth("LESS_THAN", fv, 0.025), mth("GREATER_THAN", fv, 0.975)))
+    col = mix(col, (0.98, 0.98, 0.98), mth("MULTIPLY", te, vals["tgrid"].outputs[0]))
+    # 同じ種類の四角の輪（ふちの 12 %）
+    kd = img("tiles_%s_kind.png" % tag, True); sk = nt.nodes.new("ShaderNodeSeparateColor"); L(kd.outputs["Color"], sk.inputs[0])
+    kid = mth("ROUND", mth("DIVIDE", mth("MULTIPLY", sk.outputs[0], 255.0), 40.0))
+    re = mth("MAXIMUM", mth("MAXIMUM", mth("LESS_THAN", fu, 0.16), mth("GREATER_THAN", fu, 0.84)), mth("MAXIMUM", mth("LESS_THAN", fv, 0.12), mth("GREATER_THAN", fv, 0.84)))
+    glow = None
+    RINGC = {PL.K_SKY: (0.55, 0.92, 1.0), PL.K_CLOUD: (1.0, 0.72, 0.0), PL.K_BUSH: (0.6, 1.0, 0.5), PL.K_BLOCK: (1.0, 0.72, 0.0), PL.K_GROUND: (1.0, 0.62, 0.3)}
+    for k_, rgb in RINGC.items():
+        vals["ring%d" % k_] = val("ring%d" % k_)
+        mk = mth("MULTIPLY", mth("MULTIPLY", mth("LESS_THAN", mth("ABSOLUTE", mth("SUBTRACT", kid, float(k_))), 0.5), re), vals["ring%d" % k_].outputs[0])
+        if reveal: mk = mth("MULTIPLY", mk, mth("SUBTRACT", 1.0, notyet))
+        col = mix(col, rgb, mk); glow = mk if glow is None else mth("MAXIMUM", glow, mk)
+    L(col, b.inputs["Base Color"]); L(col, b.inputs["Emission Color"])
+    L(mth("ADD", 0.25, mth("MULTIPLY", glow, 1.4)), b.inputs["Emission Strength"])   # 輪は少し光る（光は弱め：台本の注文）
+    return m, vals
+
+
+REV_T0, REV_T1 = 480.0, 510.0                    # make_tex21.py と同じ（絵が出る時刻の表の幅）
+
+
+def tile_plane(name, x0, y1, W_, H_, m):
+    """原点を奥の左はしに置いた、地面に寝かせた板（W_ × H_ の四角）"""
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); sh = bpy.context.object; sh.name = name
+    for vv in sh.data.vertices: vv.co.x = (vv.co.x + 0.5) * W_ * PL.TILE; vv.co.y = (vv.co.y - 0.5) * H_ * PL.TILE
+    sh.location = (x0, y1, 0.004); sh.data.materials.append(m)
+    return sh
+
+
+def stamp(name, kind):
+    """はんこ：30 cm 角・厚さ 9 cm の板（下の面に絵）と、木の持ち手（22 cm 角・4 cm。上に絵）。原点は下の面のまん中"""
+    root = empty((0, 0, 0)); root.name = name
+    wood = _m("g_wood_st", "#D7B07A", rough=0.6); wood2 = _m("g_wood_st2", "#B9874F", rough=0.6)
+    cube(wood, (0, 0, PL.ST_BODY / 2), (PL.TILE, PL.TILE, PL.ST_BODY), parent=root, bevel=0.006)
+    cube(wood2, (0, 0, PL.ST_BODY + PL.ST_GRIP / 2), (PL.ST_GRIP_W, PL.ST_GRIP_W, PL.ST_GRIP), parent=root, bevel=0.006)
+    pm = img_tex_mat("g_tile%d" % kind, "tile_%d.png" % kind, emit=0.2)
+    for n_ in pm.node_tree.nodes:
+        if n_.type == "TEX_IMAGE": n_.interpolation = 'Closest'
+    for z_, s_ in ((PL.ST_TOP + 0.0008, PL.ST_GRIP_W * 0.96), (-0.0006, PL.TILE * 0.98)):
+        bpy.ops.mesh.primitive_plane_add(size=s_, location=(0, 0, z_)); pl = bpy.context.object; pl.data.materials.append(pm); pl.parent = root
+        if z_ < 0: pl.rotation_euler = (math.pi, 0, 0)
+    return root
+
+
+def build_ch4(M, gm):
+    """4章（S14〜S15）：四角の画面・はんこ・押して作る世界。まるロボの動き（絵コンテ表 4章）"""
+    # ---- 四角の画面（入れ物の西）
+    tm, tv_ = tile_mat("g_tscreen", "ts", PL.TS_W, PL.TS_H)
+    ts = tile_plane("tscreen", PL.TSX0, PL.TSY1, PL.TS_W, PL.TS_H, tm)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(PL.TSX0 + PL.TS_W * PL.TILE / 2, PL.TSY1 - PL.TS_H * PL.TILE / 2, 0.002)); bd = bpy.context.object; bd.name = "tscreen_border"
+    bd.scale = (PL.TS_W * PL.TILE + 0.12, PL.TS_H * PL.TILE + 0.12, 1); bd.data.materials.append(_m("g_tsb", "#2C3E66", rough=0.7)); bd.parent = ts; bd.matrix_parent_inverse = ts.matrix_world.inverted()
+    kscale(ts, -100.0, (0.001, 0.001, 1.0), "CONSTANT"); kscale(ts, PL.T_TS0, (0.001, 0.001, 1.0)); kscale(ts, PL.T_TS1, (1.0, 1.0, 1.0))
+    vis(ts, PL.T_TS0); vis(bd, PL.T_TS0); ev(PL.T_TS0, "shimmer", 0.25, "")
+    _keyval(tv_["tgrid"], [(-100.0, 0.0), (PL.T_TGRID, 0.0), (PL.T_TGRID + 0.8, 0.85)])
+    _keyval(tv_["cgrid"], [(-100.0, 0.0), (PL.T_CGRID, 0.0), (PL.T_CGRID + 0.6, 0.6), (e("14-03") + 0.3, 0.6), (e("14-03") + 0.8, 0.0)])
+    _keyval(tv_["ring%d" % PL.K_CLOUD], [(-100.0, 0.0), (PL.T_RING_CLOUD, 0.0), (PL.T_RING_CLOUD + 0.3, 1.0), (e("14-04") + 0.2, 1.0), (e("14-04") + 0.6, 0.0)])
+    _keyval(tv_["ring%d" % PL.K_SKY], [(-100.0, 0.0), (PL.T_RING_SKY, 0.0), (PL.T_RING_SKY + 0.3, 0.7), (e("14-05") + 0.2, 0.7), (e("14-05") + 0.6, 0.0)])
+    ev(PL.T_TGRID, "shimmer", 0.2, ""); ev(PL.T_RING_CLOUD, "pi", 0.2, ""); ev(PL.T_RING_SKY, "shimmer", 0.2, "")
+    zc = PL.ts_c(*PL.ZT); track("zt", empty(zc), 0.0)
+    fr_ = empty(zc); fr_.name = "zt_frame"; om_ = _m("g_ztf", "#F08A24", rough=0.5, emit=0.6)
+    for (dx_, dy_, sx_, sy_) in ((0, PL.TILE / 2, PL.TILE + 0.02, 0.012), (0, -PL.TILE / 2, PL.TILE + 0.02, 0.012), (PL.TILE / 2, 0, 0.012, PL.TILE + 0.02), (-PL.TILE / 2, 0, 0.012, PL.TILE + 0.02)):
+        cube(om_, (dx_, dy_, 0.008), (sx_, sy_, 0.006), parent=fr_)
+    vis(fr_, s("14-03") - 0.2, e("14-03") + 0.4); [vis(o_, s("14-03") - 0.2, e("14-03") + 0.4) for o_ in fr_.children]   # 14-03：「1つの四角」がどれか分かるように; track("ts_mid", empty((PL.TSX0 + PL.TS_W * PL.TILE / 2, PL.TSY1 - PL.TS_H * PL.TILE / 2, 0)), 0.0)
+    # ---- 押して作る世界（入れ物の東。はじめは何もない地面に、うすいわく）
+    sm_, sv_ = tile_mat("g_strip", "st", PL.ST_W, PL.ST_H, reveal=True)
+    st = tile_plane("strip", PL.STX0, PL.STY1, PL.ST_W, PL.ST_H, sm_)
+    _keyval(sv_["now"], [(400.0, 400.0), (600.0, 600.0)])
+    _keyval(sv_["frame"], [(-100.0, 0.0), (PL.T_FRAME, 0.0), (PL.T_FRAME + 0.6, 1.0)])
+    for j_, (k_, t_) in enumerate(zip((PL.K_SKY, PL.K_GROUND, PL.K_BLOCK), PL.T_RING4)):   # 1 種類ずつ順に（次が光ったら前は消す。全部が重なると、順が分からなかった）
+        t_off = PL.T_RING4[j_ + 1] if j_ < 2 else e("15-10") + 1.2
+        _keyval(sv_["ring%d" % k_], [(-100.0, 0.0), (t_, 0.0), (t_ + 0.3, 0.8 if k_ == PL.K_SKY else 1.0), (t_off, 0.8 if k_ == PL.K_SKY else 1.0), (t_off + 0.3, 0.0)])
+        ev(t_, "shimmer", 0.2, "")
+    vis(st, PL.T_FRAME - 0.05); ev(PL.T_FRAME, "shimmer", 0.2, "")
+    track("strip_mid", empty((PL.STX0 + PL.ST_W * PL.TILE / 2, PL.STY1 - PL.ST_H * PL.TILE / 2, 0)), 0.0)
+    # ---- はんこ 4 つ（空・地面・石のブロック・雲）
+    S_ = [stamp("stamp%d" % i, k) for i, k in enumerate(PL.ST_KIND)]
+    def keypath(ob, ts_, fn):
+        for t_ in ts_: key(ob, "location", t_, fn(t_), "LINEAR")
+    def frange(a, b, dt=1 / 24.0):
+        n = max(1, int(round((b - a) / dt))); return [a + (b - a) * i / n for i in range(n + 1)]
+    def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
+    def lerp(p, q, u): return tuple(p[i] + (q[i] - p[i]) * u for i in range(3))
+    def hover(i, t_):
+        """15-03〜15-04：並んで浮かぶ（そろってはねる）"""
+        x, y, z = PL.LINEUP[i]; z += 0.02 * math.sin(2 * math.pi * 0.5 * t_ + i)
+        if PL.T_BOUNCE + 0.08 * i <= t_ <= PL.T_BOUNCE + 0.08 * i + 0.45: z += 0.10 * math.sin(math.pi * (t_ - PL.T_BOUNCE - 0.08 * i) / 0.45)
+        return (x, y, z)
+    home = {}
+    for i, k in enumerate(PL.ST_KIND):
+        if k == PL.K_GROUND: home[i] = PL.PAD
+        else: c_ = PL.st_c(0, PL.ST_HOME[k]); home[i] = (c_[0], c_[1], 0.35)
+    def front_x(t_):
+        """早送りで押していく列（左から何番目の四角まで）"""
+        if t_ <= PL.T_FF40: return 0.0
+        return min(PL.ST_W - 1.0, (PL.ST_W - 1.0) * (t_ - PL.T_FF40) / (PL.T_FF41 - PL.T_FF40))
+    for i, k in enumerate(PL.ST_KIND):
+        ob = S_[i]
+        if k == PL.K_CLOUD:                       # 15-01：雲の四角の絵が浮き上がって、はんこになる → 15-03 で飛んで並ぶ
+            z0 = (zc[0], zc[1], 0.006); z1 = (zc[0], zc[1], 0.40)
+            key(ob, "location", -100.0, z0, "CONSTANT"); key(ob, "location", PL.T_LIFT0, z0)
+            kscale(ob, -100.0, (1.0, 1.0, 0.02), "CONSTANT"); kscale(ob, PL.T_LIFT0, (1.0, 1.0, 0.02)); kscale(ob, PL.T_LIFT0 + 0.6, (1.0, 1.0, 0.02)); kscale(ob, PL.T_LIFT1, (1.0, 1.0, 1.0))
+            keypath(ob, frange(PL.T_LIFT0, PL.T_LIFT0 + 0.9), lambda t_: lerp(z0, z1, ease((t_ - PL.T_LIFT0) / 0.9)))
+            keypath(ob, frange(PL.T_LIFT0 + 0.95, PL.T_STAMP_IN[3] - 0.9, 0.25), lambda t_: (z1[0], z1[1], z1[2] + 0.03 * math.sin(2 * math.pi * 0.4 * (t_ - PL.T_LIFT0))))
+            ob.rotation_euler = (0, 0, 0); key(ob, "rotation_euler", PL.T_LIFT1, (0, 0, 0)); key(ob, "rotation_euler", PL.T_STAMP_IN[3] - 1.0, (0, 0, math.radians(360)))
+            a_ = PL.T_STAMP_IN[3] - 0.9; p_ = (z1[0], z1[1], z1[2] + 0.03 * math.sin(2 * math.pi * 0.4 * (a_ - PL.T_LIFT0)))
+            keypath(ob, frange(a_, PL.T_STAMP_IN[3]), lambda t_: lerp(p_, hover(i, PL.T_STAMP_IN[3]), ease((t_ - a_) / 0.9)))
+            vis(ob, PL.T_LIFT0); [vis(o_, PL.T_LIFT0) for o_ in ob.children_recursive]
+            ev(PL.T_LIFT0 + 0.6, "pop", 0.3, ""); ev(PL.T_STAMP_IN[3] - 0.1, "pop", 0.25, "")
+        else:                                     # 15-03：言葉の時刻に、並ぶ所にぽんと出る
+            key(ob, "location", -100.0, hover(i, PL.T_STAMP_IN[i]), "CONSTANT")
+            kscale(ob, -100.0, 0.001, "CONSTANT"); kscale(ob, PL.T_STAMP_IN[i] - 0.05, 0.001); kscale(ob, PL.T_STAMP_IN[i] + 0.25, 1.0)
+            vis(ob, PL.T_STAMP_IN[i] - 0.05); [vis(o_, PL.T_STAMP_IN[i] - 0.05) for o_ in ob.children_recursive]
+            ev(PL.T_STAMP_IN[i], "pop", 0.25, "")
+        t_in = PL.T_STAMP_IN[i]
+        keypath(ob, frange(t_in, PL.T_TO_PAD0, 0.1), lambda t_, i=i: hover(i, t_))
+        hp = hover(i, PL.T_TO_PAD0)
+        keypath(ob, frange(PL.T_TO_PAD0, PL.T_TO_PAD1), lambda t_, i=i, hp=hp: lerp(hp, home[i], ease((t_ - PL.T_TO_PAD0) / (PL.T_TO_PAD1 - PL.T_TO_PAD0))))
+        track("st%d" % i, ob, 0.0)
+        if k == PL.K_GROUND:                      # まるロボを乗せて押す
+            keypath(ob, frange(PL.T_TO_PAD1 + 0.05, PL.T_FF41 + 0.3), lambda t_: PL.ground_stamp(t_))
+        else:                                     # 持ち場で浮かび、早送りで列にそって右へ（はねながら押す）
+            def fly(t_, i=i):
+                x0_, y0_, z0_ = home[i]
+                c = front_x(t_); z = z0_ - 0.25 * abs(math.sin(math.pi * c)) if t_ > PL.T_FF40 else z0_ + 0.02 * math.sin(2 * math.pi * 0.5 * t_ + i)
+                return (x0_ + c * PL.TILE, y0_, z)
+            keypath(ob, frange(PL.T_TO_PAD1 + 0.05, PL.T_FF41 + 0.3), fly)
+    for k_ in range(3): ev(PL.T_PON[k_], "stamp", 0.45, "st1")
+    tt = PL.T_FF40 + 0.2
+    while tt < PL.T_FF41: ev(tt, "stamp", 0.15, ""); tt += 0.33
+    track("pad", empty(PL.PAD), 0.0)
+    # ---- まるロボ
+    M.walk(PL.T_WALK14, s("14-03"), PL.P_M14)            # 13-07 の首をかしげる（2.7 秒）のあとに歩き出す（s("14-02") + 0.8 では 2 秒遅れた）
+    M.at(s("14-03") + 1.9, face=FACE(-1.0, 0.0)); M.at(s("14-03") + 2.6, look=-12)   # 向きを変えるのは寄りの間（映らない）
+    M.at(PL.T_LIFT0 + 0.4, look=18); M.at(e("15-02"), look=0)
+    M.walk(PL.T_WALK15, PL.T_TO_PAD1 - 0.1, PL.P_M15)
+    M.at(PL.T_TO_PAD1 + 1.0, face=FACE(1.0, 0.0))       # 歩いて着いてから向きを変える（+0.1 では 0.9 秒遅れた）
+    M.jump(PL.T_RIDE, (PL.PAD[0], PL.PAD[1], PL.ST_TOP))
+    g0 = PL.ground_stamp(PL.T_RIDE + 0.05)
+    M.carry(PL.T_RIDE + 0.05, PL.T_FF41 + 0.3, lambda t_: tuple(PL.ground_stamp(t_)[j] - g0[j] for j in range(3)))
 
 
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
@@ -830,9 +1017,23 @@ CUTS = [
     ("G13d", b_game, s("13-05"), C((117.0, -215.0, 150.0), (117.0, -37.0, 0.0), 30), "G"),
     ("G13e", b_game, s("13-06"), C((-0.85, -0.3, 0.55), (0.17, -0.83, 0.25), 32), "G"),   # 見直し：背中から撮っていた → 顔の向く北西から
     ("G13f", b_game, s("13-07"), C((-0.75, -1.85, 0.55), (0.17, -0.83, 0.25), 32), "G"),
+    # ---- 4章（S14〜S15。絵コンテ表 4章）。四角の画面は入れ物の西、押して作る世界は東
+    ("G14", b_game, PL.T_CH4, C((-3.0, -16.0, 9.0), (-4.2, -4.6, 0.0), 30), "G"),            # 14-01：画面が広がり、まるロボが右のふちへ歩く（高い引き）
+    ("G14a", b_game, s("14-02"), C((-5.4, -14.5, 8.0), (-5.4, -5.0, 0.0), 30), "G"),          # 14-02：四角の線
+    ("G14b", b_game, s("14-03") - 1.0, CA(s("14-03") - 1.0, s("14-03") + 0.3, (-5.4, -14.5, 8.0), (-5.4, -5.0, 0.0), 30, (-2.25, -3.75, 0.85), (-2.25, -3.15, 0.0), 45, clip1=0.05), "G"),   # 14-03：雲の四角 1 つへ下りて寄る
+    ("G14c", b_game, s("14-04"), C((-5.4, -12.5, 6.0), (-5.4, -5.2, 0.0), 30), "G"),          # 14-04：同じ絵（雲）が光る（四角が 30 px より大きく見える近さ）
+    ("G14d", b_game, s("14-05"), C((-8.0, -12.0, 6.0), (-5.0, -5.4, 0.0), 30), "G"),          # 14-05：空の四角が光る（角度を変える）
+    ("G15", b_game, s("15-01") - 1.2, C((-1.65, -4.5, 0.95), (-1.75, -3.15, 0.3), 30), "G"),   # 少し上から（浮かぶはんこの上の絵が見える）      # 15-01：雲の絵が浮き上がってはんこになる・見上げるまるロボ（右）
+    ("G15a", b_game, s("15-02"), C((-2.25, -3.9, 1.05), (-2.25, -3.15, 0.42), 40), "G"),     # 上から見下ろして、持ち手の上の絵を見せる（横からでは木の箱にしか見えなかった）       # 15-02：浮かぶはんこの寄り（左上に 2D の花のはんこ）
+    ("G15b", b_game, s("15-03"), C((2.0, -6.7, 1.55), (2.0, -5.0, 0.42), 30), "G"),           # 15-03：4 つのはんこが並ぶ
+    ("G15c", b_game, s("15-04"), C((1.1, -6.6, 1.7), (2.0, -5.0, 0.42), 32), "G"),             # 15-04：そろってはねる
+    ("G15d", b_game, s("15-05"), C((-1.0, -8.5, 2.6), (2.2, -3.6, 0.0), 28), "G"),            # 15-05：世界のわく・はんこが持ち場へ・まるロボが歩く
+    ("G15e", b_game, s("15-06") - 1.0, C((1.1, -5.6, 0.55), (1.1, -4.05, 0.25), 30), "G"),    # 15-06〜15-07：跳び乗って、ぽん × 3
+    ("G15f", b_game, s("15-08") - 0.8, CA(PL.T_FF40 - 0.3, PL.T_FF41, (2.5, -9.0, 3.2), (2.5, -3.0, 0.0), 32, (12.0, -9.0, 3.2), (11.5, -3.0, 0.0)), "G"),   # 15-08：早送り（横についていく）
+    ("G15g", b_game, PL.T_RISE0, CA(PL.T_RISE0, PL.T_RISE1, (12.0, -9.0, 3.2), (11.5, -3.0, 0.0), 32, (6.9, -5.5, 11.5), (6.9, -3.0, 0.0), 30), "G"),   # 15-09〜15-10：上がって、押して作った世界を上から（四角が 30 px）
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("13-07") + 2.5                     # この版（冒頭〜3章）の終わり
+END_T = e("15-10") + 2.0                     # この版（冒頭〜4章）の終わり
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]
