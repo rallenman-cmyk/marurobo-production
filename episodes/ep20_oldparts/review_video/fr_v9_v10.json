@@ -1,0 +1,48 @@
+{
+ "created_at": "2026-12-06T05:12:29Z",
+ "created_by": "ai",
+ "from_version": "MARU-OLDPARTS-v9",
+ "to_version": "MARU-OLDPARTS-v10",
+ "project_id": "MARU-OLDPARTS",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmxb3uiyv48r8o6jo",
+   "comment_rev": 1,
+   "explain": "スマホの画面を 3 コマかけてまぜて替えていたので、ホームの画面と写真がまざった灰色の絵が見えていました。画面は 1 コマで替えるようにしました。また、写真に替わるのが新しいカットの頭から 3 コマあとで、カットが替わってすぐに前の画面が一瞬見えていたので、このカットでは最初から写真の画面にしました（メッセージの画面に替わる所も 1 コマで替わります）。",
+   "new_t": 3.0,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v10",
+   "original_t": 4.7,
+   "original_t_end": null,
+   "original_text": "写真に変わる時一瞬変なの映る",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmxb3x609scak5quf",
+   "comment_rev": 1,
+   "explain": "画面をおおう比べの図が、次の場面より 0.3 秒早く消えていたので、図のうしろのまるロボが見えていました。図を次の文の頭（次の場面の頭）まで出してから消すようにしました。図が場面の替わる直前に消える所 29 か所を全部見て、うしろに別の物が見えるのはこの 1 か所だけでした。",
+   "new_t": 216.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v10",
+   "original_t": 217.9,
+   "original_t_end": null,
+   "original_text": "一瞬まるロボ映るのやめて",
+   "reason": ""
+  },
+  {
+   "action": "fixed",
+   "comment_id": "cmxb456b5gmro51op",
+   "comment_rev": 1,
+   "explain": "「限界」の赤い棒を隠す時刻が、次の場面の頭より遅れていたので、次の場面の頭に棒が映っていました。次の場面では最初から棒を隠すようにしました（前の場面の終わりまでは今までどおり出ています）。同じ種類（場面の頭に消える物・終わりに出る物・画面の絵の急な替わり）を数える道具を作って全カットで数え、ほかに 2 か所（山手線の緑の輪が場面の頭 0.3 秒で消える所、小さな点が場面の頭 0.2 秒で板に替わる所）を見つけて、同じように直しました。",
+   "new_t": 929.3,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDPARTS-v10",
+   "original_t": 930.5,
+   "original_t_end": null,
+   "original_text": "一瞬変な赤い棒3本映るのやめて、",
+   "reason": ""
+  }
+ ]
+}

@@ -106,6 +106,16 @@ def ev_list():
         add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=44, bg=WHITE))
     add(wp("15-04", "1つずつ") - 0.1, e("15-04") + 0.4, "tag", dict(text="はんこは 1 つずつ", pos=(640, 96), size=56, bg=YEL))
     add(PL.T_FF40, PL.T_FF41, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
+    # ---- 5章（絵コンテ表 5章）。どれもカットが変わってから出す（4章の点検の決まり）
+    add(s("17-01") - 0.5, e("17-02") + 0.4, "pip", dict(img="game_still.png", pos=(1060, 230), w=330))   # 冒頭の例のゲームの画面（雲が見える。03-09 の寄りの絵は空ばかりで、何か分からなかった）
+    add(s("17-01") - 0.5, e("17-02") + 0.4, "tag", dict(text="冒頭のヒント", pos=(1060, 96), size=44))
+    add(s("17-03") + 0.15, e("17-04") + 0.4, "inkflowers", dict(pos=(300, 250)))
+    add(s("17-05") + 0.15, e("17-05") + 0.4, "shapecolor", dict(pos=(330, 250)))
+    add(wp("17-06", "インク台") - 0.1, e("17-06") + 0.4, "tag", dict(text="インク台 ＝ 4 色の組み合わせ", pos=(640, 96), size=52, bg=YEL))
+    add(s("17-13") + 1.9, e("17-13") + 0.4, "compare", dict(pos=(640, 300)))
+    add(PL.T_SAME, e("17-13") + 0.4, "tag", dict(text="形は同じ", pos=(640, 96), size=60, bg=YEL))
+    add(wp("17-15", "インク台の数") - 0.2, e("17-15") + 0.4, "ink3", dict(pos=(520, 330)))   # まるロボの頭（右上）にかからない所（640, 270 ではかかった）
+    add(wp("17-16", "2つ目") - 0.1, e("17-16") + 0.6, "tag", dict(text="くふう ②：形と色を別々に", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     return E
 
 
@@ -134,6 +144,10 @@ def sfx_list():
     # 4章
     L.append((wp("14-03", "たて") - 0.1, "pop", 0.2)); L.append((wp("15-01", "はんこ") - 0.1, "pop", 0.2)); L.append((wp("15-04", "1つずつ") - 0.1, "pop", 0.2))
     for t_ in PL.T_FLOWER: L.append((t_, "stamp", 0.18))   # 2D の花のはんこ（押した時刻）
+    # 5章
+    L.append((s("17-01") - 0.5, "pop", 0.2)); L.append((s("17-05") + 0.15, "shimmer", 0.2)); L.append((wp("17-06", "インク台") - 0.1, "pop", 0.2))
+    for t_ in PL.T_INKFL: L.append((t_, "stamp", 0.18))
+    L.append((PL.T_SAME, "shimmer", 0.2)); L.append((wp("17-15", "インク台の数") - 0.2, "pop", 0.2)); L.append((wp("17-16", "2つ目") - 0.1, "pop", 0.22))
     return L
 
 
@@ -295,6 +309,99 @@ def flowers_sprite(t):
     return _card_1x(W_, H_, dr)
 
 
+def _h2(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _flower(d, cx, cy, col, r=26):
+    for k in range(5):
+        a_ = 2 * math.pi * k / 5 - math.pi / 2; px, py = cx + r * 0.75 * math.cos(a_), cy + r * 0.75 * math.sin(a_)
+        d.ellipse((px - r * 0.5, py - r * 0.5, px + r * 0.5, py + r * 0.5), fill=col)
+    d.ellipse((cx - r * 0.35, cy - r * 0.35, cx + r * 0.35, cy + r * 0.35), fill=(250, 206, 72))
+
+
+def _puff(d, x0, y0, cell, c1, c2=None, outline=False):
+    """4章・5章の雲の形（8 × 8 マス）を描く。c2：下の 3 段の色（影）。outline：点線のふちだけ"""
+    _PUFF = PL.PUFF
+    for y in range(8):
+        for x in range(8):
+            if _PUFF[y][x] != "W": continue
+            if outline:
+                for (dx, dy) in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+                    nx, ny = x + dx, y + dy
+                    if not (0 <= nx < 8 and 0 <= ny < 8) or _PUFF[ny][nx] != "W":
+                        X0, Y0 = x0 + x * cell, y0 + y * cell
+                        seg = {(0, -1): (X0, Y0, X0 + cell, Y0), (0, 1): (X0, Y0 + cell, X0 + cell, Y0 + cell), (-1, 0): (X0, Y0, X0, Y0 + cell), (1, 0): (X0 + cell, Y0, X0 + cell, Y0 + cell)}[(dx, dy)]
+                        n = 4
+                        for k in range(0, n, 2):
+                            a0 = k / n; a1 = (k + 1) / n
+                            d.line((seg[0] + (seg[2] - seg[0]) * a0, seg[1] + (seg[3] - seg[1]) * a0, seg[0] + (seg[2] - seg[0]) * a1, seg[1] + (seg[3] - seg[1]) * a1), fill=(30, 40, 70), width=4)
+            else:
+                d.rectangle((x0 + x * cell, y0 + y * cell, x0 + (x + 1) * cell - 1, y0 + (y + 1) * cell - 1), fill=(c2 if (c2 and y >= 5) else c1))
+
+
+def inkflowers_sprite(t):
+    """17-03〜17-04：同じ花のはんこを、赤いインク・青いインクで押す（字なし）"""
+    def dr(d, W_, H_):
+        d.rectangle((20, 20, W_ - 20, H_ - 20), fill=(252, 250, 244), outline=(200, 196, 186), width=3)
+        for i, col in enumerate(((220, 60, 70), (60, 110, 220))):                     # インクのふた付きの小さな台（赤・青）
+            d.rounded_rectangle((40 + i * 90, 36, 110 + i * 90, 66), radius=8, fill=(120, 90, 60)); d.rectangle((48 + i * 90, 42, 102 + i * 90, 60), fill=col)
+        xs = (150, 290); yb = 200; cols = ((220, 60, 70), (60, 110, 220))
+        n = sum(1 for tt in PL.T_INKFL if tt <= t)
+        for i in range(n): _flower(d, xs[i], yb, cols[i])
+        j = min(n, 1); tp = PL.T_INKFL[j]
+        lift = 0.0 if abs(t - tp) < 0.06 else min(1.0, abs(t - tp) / 0.15)
+        if n >= 2: lift = min(1.0, max(0.0, (t - PL.T_INKFL[1]) / 0.2))
+        x = xs[j]; ybot = yb - 30 - 60 * lift
+        d.rectangle((x - 40, ybot - 26, x + 40, ybot), fill=(215, 176, 122), outline=(150, 112, 70), width=3)
+        d.rectangle((x - 26, ybot - 52, x + 26, ybot - 26), fill=(185, 135, 79), outline=(150, 112, 70), width=3)
+        d.rectangle((x - 36, ybot - 4, x + 36, ybot), fill=cols[j])                    # はんこの面についたインク
+    return _card_1x(420, 270, dr)
+
+
+def shapecolor_sprite():
+    """17-05：雲の四角が「形」（白黒のマス）と「色」（4 色のます）に分かれる"""
+    key = ("shapecolor",)
+    if key not in _cache:
+        def dr(d, W_, H_):
+            _puff(d, 30, 40, 20, (40, 44, 56))
+            d.rectangle((30, 40, 190, 200), outline=(150, 156, 170), width=2)
+            D.ctext(d, (110, 228), "形", D.font(40), NAVY)
+            for i, c in enumerate(PL.INK_CLOUD):
+                d.rectangle((240 + (i % 2) * 70, 60 + (i // 2) * 70, 300 + (i % 2) * 70, 120 + (i // 2) * 70), fill=_h2(c), outline=(120, 126, 140), width=2)
+            D.ctext(d, (305, 228), "色", D.font(40), NAVY)
+        _cache[key] = _card_1x(400, 260, dr)
+    return _cache[key]
+
+
+def compare_sprite(t):
+    """17-13：雲と草むらの四角を並べ、雲の形の点線を草むらに重ねる（同じ形）"""
+    def dr(d, W_, H_):
+        c = 22; y0 = 30
+        for i, (c1, c2) in enumerate(((PL.INK_CLOUD[0], PL.INK_CLOUD[1]), (PL.INK_BUSH[0], PL.INK_BUSH[1]))):
+            x0 = 40 + i * 240
+            d.rectangle((x0, y0, x0 + 8 * c, y0 + 8 * c), fill=(126, 200, 240))
+            _puff(d, x0, y0, c, _h2(c1), _h2(c2))
+        u = max(0.0, min(1.0, (t - PL.T_SAME) / 0.8)); u = u * u * (3 - 2 * u)
+        _puff(d, 40 + 240 * u, y0, c, None, outline=True)                               # 点線の形が、雲から草むらへ動いて重なる
+    return _card_1x(500, 240, dr)
+
+
+def ink3_sprite(t):
+    """17-15：雲の形 × インク台 3 組 → 雲・草むら・茶の岩（順に出る）"""
+    def dr(d, W_, H_):
+        c = 14; sets = ((PL.INK_CLOUD[0], PL.INK_CLOUD[1]), (PL.INK_BUSH[0], PL.INK_BUSH[1]), ("#B98A5E", "#7A5536"))
+        d.rectangle((24, 50, 24 + 8 * c, 50 + 8 * c), fill=(235, 238, 244)); _puff(d, 24, 50, c, (40, 44, 56))
+        D.ctext(d, (152, 104), "×", D.font(44), NAVY)
+        for i, (c1, c2) in enumerate(sets):
+            if t < PL.T_INK3[i]: continue
+            x0 = 190 + i * 130
+            d.rectangle((x0, 50, x0 + 8 * c, 50 + 8 * c), fill=(126, 200, 240)); _puff(d, x0, 50, c, _h2(c1), _h2(c2))
+            for k in range(4):
+                cc = (PL.INK_CLOUD, PL.INK_BUSH, ["#B98A5E", "#7A5536", "#C9B79A", "#7EC8F0"])[i][k]
+                d.rectangle((x0 + k * 28, 180, x0 + k * 28 + 24, 200), fill=_h2(cc))
+    return _card_1x(580, 230, dr)
+
+
 def worlds8_sprite():
     """13-06：8 つの世界の丸（例のゲームの右上と同じ）。1 つも作れない（中が空）"""
     key = ("w8",)
@@ -421,6 +528,14 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 tip = p.get("tip", 40); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - (tip + 30) * math.cos(ang), q[1] - (tip + 30) * math.sin(ang)   # tip：矢じりの先から物のまん中までの長さ
                 d.line((x0, y0, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
                 d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
+        elif kind == "inkflowers":
+            _paste(base, inkflowers_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "shapecolor":
+            _paste(base, shapecolor_sprite(), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "compare":
+            _paste(base, compare_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "ink3":
+            _paste(base, ink3_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "flowers":
             _paste(base, flowers_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "worlds8":

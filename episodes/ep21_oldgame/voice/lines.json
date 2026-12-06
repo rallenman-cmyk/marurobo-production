@@ -1110,12 +1110,18 @@
      0,
      "consonant_length",
      1.8
+    ],
+    [
+     4,
+     0,
+     "consonant_length",
+     1.8
     ]
    ],
    "pauses": [
     null,
     0.22,
-    0.32,
+    0.258,
     0.22
    ]
   }

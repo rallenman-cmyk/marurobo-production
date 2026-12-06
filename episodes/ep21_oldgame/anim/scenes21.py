@@ -595,6 +595,7 @@ def b_game(cl):
     M.confused(wp("10-08", "どうして") + 0.3)
     build_ch3(M, gm)
     build_ch4(M, gm)
+    build_ch5(M)
     return M
 
 
@@ -931,6 +932,62 @@ def build_ch4(M, gm):
     M.carry(PL.T_RIDE + 0.05, PL.T_FF41 + 0.3, lambda t_: tuple(PL.ground_stamp(t_)[j] - g0[j] for j in range(3)))
 
 
+
+def build_ch5(M):
+    """5章（S17）：押す紙・インク台・雲のはんこで雲と草むら（絵コンテ表 5章）"""
+    def tmat(nm, fn):
+        m_ = img_tex_mat(nm, fn, emit=0.25)
+        for n_ in m_.node_tree.nodes:
+            if n_.type == "TEX_IMAGE": n_.interpolation = 'Closest'
+        return m_
+    t0 = s("17-01") - 1.0
+    # ---- 押す紙（空 4 段・地面 1 段）と、押してできる雲・草むら
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(PL.P5X0 + PL.P5_W * PL.TILE / 2, PL.P5Y1 - PL.P5_H * PL.TILE / 2, 0.004)); pp = bpy.context.object; pp.name = "p5"
+    pp.scale = (PL.P5_W * PL.TILE, PL.P5_H * PL.TILE, 1); pp.data.materials.append(tmat("g_p5", "tiles_p5.png")); vis(pp, t0)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(pp.location.x, pp.location.y, 0.002)); pb = bpy.context.object; pb.name = "p5_border"
+    pb.scale = (PL.P5_W * PL.TILE + 0.08, PL.P5_H * PL.TILE + 0.08, 1); pb.data.materials.append(_m("g_p5b", "#2C3E66", rough=0.7)); vis(pb, t0)
+    for nm_, fn_, cr_, tp_ in (("print_cloud", "tile5_cloud.png", PL.CLOUD5, PL.T_P1), ("print_bush", "tile5_bush.png", PL.BUSH5, PL.T_P2)):
+        c_ = PL.p5_c(*cr_); bpy.ops.mesh.primitive_plane_add(size=PL.TILE, location=(c_[0], c_[1], 0.006)); pl = bpy.context.object; pl.name = nm_
+        pl.data.materials.append(tmat("g_" + nm_, fn_)); vis(pl, tp_); track(nm_, pl, 0.0)
+    # ---- インク台（4 つのくぼみ。17-09 でくるっと回って、草むらの組に替わる）
+    ink = empty(PL.INKPAD); ink.name = "inkpad"
+    body = cube(_m("g_inkpad", "#B9874F", rough=0.6), (0, 0, PL.INK_H / 2), (PL.INK_W, PL.INK_D, PL.INK_H), parent=ink, bevel=0.008); vis(body, PL.T_INK_IN)
+    t_sw = (PL.T_SWAP + PL.T_SWAP1) / 2                    # 回っている途中（横を向いた所）で、くぼみの色を替える
+    for set_, cols_ in ((0, PL.INK_CLOUD), (1, PL.INK_BUSH)):
+        for i_, col_ in enumerate(cols_):
+            w_ = cube(_m("g_ink%d_%d" % (set_, i_), col_, rough=0.25), ((i_ - 1.5) * 0.145, 0, PL.INK_H + 0.002), (0.12, 0.18, 0.006), parent=ink)
+            if set_ == 0: vis(w_, PL.T_INK_IN, t_sw)
+            else: vis(w_, t_sw)
+    kscale(ink, -100.0, 0.001, "CONSTANT"); kscale(ink, PL.T_INK_IN, 0.001); kscale(ink, PL.T_INK_IN + 0.3, 1.0)
+    key(ink, "rotation_euler", PL.T_SWAP, (0, 0, 0)); key(ink, "rotation_euler", PL.T_SWAP1, (0, 0, 2 * math.pi))
+    track("inkpad", ink, 0.05); ev(PL.T_INK_IN, "pop", 0.3, "inkpad"); ev(PL.T_SWAP, "shimmer", 0.25, "inkpad")
+    # ---- 雲のはんこ（4章の stamp3）：コマちょうどの時刻で動かす（乗るまるロボと半コマずらさない）
+    st = bpy.data.objects["stamp%d" % PL.ST_KIND.index(PL.K_CLOUD)]
+    k0 = math.ceil((PL.T_CD0 - 0.1 - CLOCK["T0"]) * FPS); k1 = math.floor((PL.T_OFF5 + 1.0 - CLOCK["T0"]) * FPS)
+    for k_ in range(k0, k1 + 1):
+        t_ = CLOCK["T0"] + k_ / FPS; key(st, "location", t_, PL.cloud5(t_), "LINEAR")
+    for tp_ in (PL.T_P1, PL.T_P2): ev(tp_, "stamp", 0.45, "st3")
+    # ---- 押して作った世界の雲の四角が光る（17-02）
+    nv_ = bpy.data.materials["g_strip"].node_tree.nodes["ring%d" % PL.K_CLOUD]
+    _keyval(nv_, [(-100.0, 0.0), (PL.T_RING17, 0.0), (PL.T_RING17 + 0.3, 1.0), (e("17-02") + 0.3, 1.0), (e("17-02") + 0.6, 0.0)])
+    ev(PL.T_RING17, "pi", 0.2, "")
+    track("strip_clouds", empty(PL.st_c(30, 1)), 0.0); track("cloud_home", empty(PL.C5_HOME), 0.0)
+    # ---- まるロボ
+    M.jump(PL.T_OFF4, PL.P_M17)
+    M.walk(s("17-05"), s("17-06") + 0.6, PL.P_M17b)
+    M.at(s("17-06") + 1.7, face=FACE(0.0, 1.0))   # 歩き終わってから（+1.0 では 0.7 秒遅れた）
+    M.jump(PL.T_R5, (PL.C5_0[0], PL.C5_0[1], PL.ST_TOP))
+    g5 = PL.cloud5(PL.T_R5 + 0.05)
+    M.carry(PL.T_R5 + 0.05, PL.T_UP2 + 0.05, lambda t_: tuple(PL.cloud5(t_)[j] - g5[j] for j in range(3)))
+    M.jump(PL.T_OFF5, PL.P_M17c)
+    M.surprise(s("17-12") + 0.25)
+    cx_, cy_, _ = PL.p5_c(*PL.CLOUD5); bx_, by_, _ = PL.p5_c(*PL.BUSH5)
+    M.at(s("17-12") + 2.4, face=FACE(cx_ - PL.P_M17c[0], cy_ - PL.P_M17c[1]))   # びっくり（2.3 秒）のあとに、雲 → 草むらと見くらべる（1 回に約 1.4 秒。17-13 の上からの絵の前まで）
+    M.at(s("17-13") + 0.25, face=FACE(bx_ - PL.P_M17c[0], by_ - PL.P_M17c[1]))
+    M.at(s("17-14") + 0.5, face=FACE(0.0, -1.0))
+    M.nod(wp("17-16", "2つ目") + 0.1, n=1)
+
+
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
 #   カメラの近さ：0.40 倍のまるロボからは 0.9 m 以上（camdist.py で数える）。顔の見える側から。同じ絵を 8 秒以上続けない
 TVC = Vector(PL.TV)
@@ -1035,9 +1092,24 @@ CUTS = [
     ("G15e", b_game, s("15-06") - 1.0, C((1.1, -5.6, 0.55), (1.1, -4.05, 0.25), 30), "G"),    # 15-06〜15-07：跳び乗って、ぽん × 3
     ("G15f", b_game, s("15-08") - 0.8, CA(PL.T_FF40 - 0.3, PL.T_FF41, (2.5, -9.0, 3.2), (2.5, -3.0, 0.0), 32, (12.0, -9.0, 3.2), (11.5, -3.0, 0.0)), "G"),   # 15-08：早送り（横についていく）
     ("G15g", b_game, PL.T_RISE0, CA(PL.T_RISE0, PL.T_RISE1, (12.0, -9.0, 3.2), (11.5, -3.0, 0.0), 32, (6.9, -5.5, 11.5), (6.9, -3.0, 0.0), 30), "G"),   # 15-09〜15-10：上がって、押して作った世界を上から（四角が 30 px）
+    ("G17", b_game, e("15-10") + 0.6, C((11.6, -7.2, 2.0), (12.7, -3.4, 0.2), 30), "G"),          # 17-01：まるロボが地面のはんこから下りる（右上に冒頭の小窓）
+    ("G17a", b_game, s("17-02") - 0.05, C((10.05, -3.3, 1.5), (10.05, -2.0, 0.0), 35), "G"),        # 17-02：押して作った世界の雲が光る
+    ("G17b", b_game, s("17-03"), C((12.75, -3.0, 1.2), (12.75, -1.95, 0.35), 35), "G"),            # 17-03：雲のはんこの寄り（左上に 2D：花のはんことインク）
+    ("G17c", b_game, s("17-04"), C((12.2, -3.0, 1.1), (12.75, -1.95, 0.35), 35), "G"),
+    ("G17d", b_game, s("17-05"), C((13.3, -3.0, 1.2), (12.75, -1.95, 0.35), 35), "G"),             # 17-05：形と色（2D）
+    ("G17e", b_game, s("17-06") - 0.8, C((14.6, -5.85, 0.85), (14.6, -4.6, 0.05), 35), "G"),       # 17-06：インク台
+    ("G17f", b_game, s("17-07"), C((13.4, -6.8, 1.9), (14.0, -3.7, 0.1), 28), "G"),                # 17-07：跳び乗る → インク → 空に押す
+    ("G17g", b_game, s("17-08") - 0.3, C((13.6, -4.0, 1.5), (14.3, -2.85, 0.0), 35), "G"),         # 17-08：白い雲
+    ("G17h", b_game, s("17-09"), C((14.6, -6.1, 1.1), (14.55, -4.4, 0.2), 32), "G"),               # 17-09：インク台が替わる（乗っているまるロボの頭が切れないように）
+    ("G17i", b_game, s("17-10"), C((14.2, -6.8, 1.9), (14.6, -3.7, 0.1), 28), "G"),                # 17-10：緑をつけて地面に押す
+    ("G17j", b_game, s("17-11") - 0.3, C((14.5, -4.4, 1.4), (15.15, -3.35, 0.0), 35), "G"),        # 17-11：草むら
+    ("G17k", b_game, s("17-12") - 0.2, C((15.2, -5.2, 1.0), (15.3, -2.9, 0.15), 28), "G"),        # 17-12：びっくり → 見くらべる（南から。まるロボは南西を向いて下りる）
+    ("G17l", b_game, s("17-13") + 1.8, C((14.65, -3.45, 3.0), (14.65, -3.15, 0.0), 40), "G"),     # 紙だけ（35 mm では右上のかどに、まるロボの顔が切れて入った）         # 17-13：上から（2D：形を重ねる）
+    ("G17m", b_game, s("17-14"), C((14.8, -7.2, 2.4), (14.9, -3.5, 0.0), 30), "G"),                # 17-14〜17-15：引き
+    ("G17n", b_game, s("17-16"), C((15.4, -6.0, 1.3), (15.3, -3.4, 0.15), 30), "G"),               # 17-16：くふう②
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("15-10") + 2.0                     # この版（冒頭〜4章）の終わり
+END_T = e("17-16") + 2.0                     # この版（冒頭〜5章）の終わり
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]
