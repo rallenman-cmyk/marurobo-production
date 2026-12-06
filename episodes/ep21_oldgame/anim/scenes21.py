@@ -729,9 +729,10 @@ def build_ch3(M, gm):
     M.at(s("12-07") + 2.5, face=FACE(-1.0, 0.0))
     M.walk(PL.T_FF0 + 0.8, s("12-10") - 0.2, PL.P_C3)
     M.at(s("12-10") + 0.2, face=FACE(PL.CONT[0] - PL.P_C3[0], PL.CONT[1] - PL.P_C3[1])); M.peer(s("12-10") + 0.4, dur=1.8)
-    M.surprise(PL.T_SPILL + 0.1)
-    M.walk(PL.T_SPILL + 1.05, PL.T_SPILL + 2.45, PL.P_PRESS)   # v3 のコメントの見直し：かぶせるのが 13-04 の終わり 1 秒だけだった → 13-04 の頭で入ってきて、1 秒後にはかぶせる   # 見直し：離れたまま傾くだけで、ふさいで見えなかった → 入れ物のとなりへ寄ってからかぶせる（びっくりのあと。早いと 2.5 秒遅れた）
+    # v4：びっくり（2.1 秒）は 13-03 の寄りに映らず（まるロボは画面の外・音も鳴らない）、そのせいで走り出しが 2 秒遅れた → あふれたらすぐ走る
+    M.run(PL.T_SPILL + 0.3, PL.T_SPILL + 2.45, PL.P_PRESS)   # v3 のコメントの見直し：かぶせるのが 13-04 の終わり 1 秒だけだった → 13-04 の頭で入ってきて、1 秒後にはかぶせる。歩くと、びっくりのあとで 2.15 秒遅れた（遅れの記録）→ 急いでふさぎに走る   # 見直し：離れたまま傾くだけで、ふさいで見えなかった → 入れ物のとなりへ寄ってからかぶせる（びっくりのあと。早いと 2.5 秒遅れた）
     M.at(PL.T_SPILL + 2.55, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1]))
+    M.at(PL.T_SPILL + 4.0, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1])); M.at(PL.T_PRESS1 + 1.2, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1]))   # 待ちを 3.2 秒より短く切る（長い待ちには、きょろきょろが自動で入る。かぶさっている最中に入れない）
     M.lean(PL.T_SPILL + 2.7, PL.T_SPILL + 3.4, 42, hold=PL.T_PRESS1 + 0.6 - (PL.T_SPILL + 3.4))   # 0.7 秒でかぶさり、13-04 の終わりまでかぶさったまま（前は 13-04 の終わりにやっと 42 度）
     M.wobble(PL.T_SPILL + 3.2, PL.T_PRESS1 + 0.6, deg=6, period=0.3)
     M.backstep(e("13-05") - 0.6, 0.22)                     # しょんぼりで前へ倒れると入れ物に入りこんだ（maru_gap 100 点）→ 先に一歩下がる
