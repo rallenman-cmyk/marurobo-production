@@ -51,8 +51,10 @@ for m_ in bpy.data.materials:
     for fc in ad.action.fcurves:
         ks = sorted((kp.co[0], kp.co[1]) for kp in fc.keyframe_points)
         vals = [v for _, v in ks]; span = (max(vals) - min(vals)) if vals else 0
+        steps = [k2 for (k1, v1), (k2, v2) in zip(ks, ks[1:]) if k2 - k1 <= 2.01 and span > 0 and abs(v2 - v1) >= 0.3 * span]
         for (k1, v1), (k2, v2) in zip(ks, ks[1:]):
             if k2 - k1 > 2.01 or span <= 0 or abs(v2 - v1) < 0.3 * span: continue
+            if sum(1 for x in steps if abs(x - k2) <= FPS) > 1: continue   # わざと点滅させている光（1 秒の中に何度も替わる）は数えない。1 回だけ替わる物（画面の絵など）を数える
             k = int(round(k2)); where = None
             if fa < k <= fa + W: where, fr = "頭", fa
             elif fb - W <= k < fb: where, fr = "終わり", min(fb - 1, k + 1)
