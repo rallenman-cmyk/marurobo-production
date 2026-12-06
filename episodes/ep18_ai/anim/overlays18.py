@@ -139,8 +139,7 @@ def ev_list():
     add(wp("16-02", "1枚1枚") - 0.1, s("16-05") - 0.05, "dombadge", {})
     add(PL.T_REW0, PL.T_REW0 + PL.T_REW_D + 0.3, "tag", dict(text="◀◀", pos=(120, 80), size=52, bg=NAVY, fg=WHITE))
     add(s("17-02") + 0.05, s("17-03") - 0.05, "quote", dict(text="「1つでも起きなければ、\n筋書き全体がくずれる」", pos=(400, 115)))   # 点検：まん中では、右へ歩くまるロボの頭にかかった → 左へ
-    add(PL.T_PULL0 - 0.1, PL.T_PULL1 + 0.3, "ring", dict(obj="dom%d" % PL.DOM_PULL))
-    add(s("17-06"), e("17-06") + 0.3, "ring", dict(obj="dom_gap"))
+    # v8 のコメント（1:07.4「黄色の丸いらない」）：17-06 の止まった所の黄色の輪をやめた。同じ種類の 17-03（抜く板を追う輪）もやめた
     add(PL.T_PUSH2 + 0.9, PL.T_PUSH2 + 2.2, "bubble", dict(obj="maru_top", icon="!"))
     add(s("17-07") + 0.05, e("17-07") + 0.4, "trip", dict(t_late=wp("17-07", "1本") - 0.1, t_shift=wp("17-07", "あとの予定") - 0.1))
     add(wp("17-08", "予想") - 0.1, e("17-11") + 0.4, "quote", dict(text="予想としては、\nまだ弱い", pos=(330, 125)))
