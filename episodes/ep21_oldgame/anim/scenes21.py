@@ -420,6 +420,7 @@ def b_game(cl):
     _b = gm_big.node_tree.nodes["Principled BSDF"]; _tx = [n_ for n_ in gm_big.node_tree.nodes if n_.type == "TEX_IMAGE"][0]
     gm_big.node_tree.links.new(_tx.outputs["Color"], _b.inputs["Emission Color"]); _b.inputs["Emission Strength"].default_value = 0.45
     M = MaruR(PL.G_LAND, face=0.0, s=PL.MS); track("maru", M.body, 0.25); track("maru_top", M.body, 0.32)
+    maru_cap(M, PL.T_FALL1 + 0.25)   # 2026-12-06 ユーザー「全体通して赤い帽子をまるロボに被せたい」（質問の画面で：赤い帽子＋まるロボの印・ゲームの世界に入ってから）
     # 04-01：空から降りて着く
     M.drop(PL.T_ENTER + 0.05, PL.T_FALL1, 6.0)   # 下書き v1：G04 の頭（T_ENTER）で、まるロボがもう地面に立っていた → 画面に入ったときから空にいて、ふわっと降りる
     M.look_around(PL.T_FALL1 + 0.5)
@@ -828,6 +829,37 @@ def stamp(name, kind):
     for z_, s_ in ((PL.ST_TOP + 0.0008, PL.ST_GRIP_W * 0.96), (-0.0006, PL.TILE * 0.98)):
         bpy.ops.mesh.primitive_plane_add(size=s_, location=(0, 0, z_)); pl = bpy.context.object; pl.data.materials.append(pm); pl.parent = root
         if z_ < 0: pl.rotation_euler = (math.pi, 0, 0)
+    return root
+
+
+def maru_cap(M, t_on):
+    """まるロボの赤い帽子（つばのある帽子。前にまるロボの印＝目の形）。体（torso）の子にして、傾く・跳ぶ・回るに全部ついていく。
+    座標は体の中の大きさ（体の楕円の半径 0.51 × 0.46 × 0.49。前が +y、目は y 0.45〜0.58・高さ 0〜0.3、アンテナは左上 (−0.27, −0.04, 0.38)）。
+    本物のゲームの主人公の帽子（赤い帽子に白い丸と文字 1 つ）には似せない：印は、まるロボの目（紺の輪に青緑）"""
+    red = _m("g_cap", "#D8332B", rough=0.55); red2 = _m("g_cap2", "#B8261F", rough=0.55)
+    root = empty((0, 0, 0)); root.name = "maru cap"; root.parent = M.torso; root.matrix_parent_inverse.identity(); root.location = (0, 0, 0)
+    def child(o, loc, rot=(0, 0, 0)):
+        o.parent = root; o.matrix_parent_inverse.identity(); o.location = loc; o.rotation_euler = rot; return o
+    # 頭をおおう丸い所（半分の楕円）
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0, location=(0, 0, 0)); cr = bpy.context.object; cr.name = "cap crown"
+    import bmesh as _bm
+    bm = _bm.new(); bm.from_mesh(cr.data); _bm.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -1e-4], context="VERTS"); bm.to_mesh(cr.data); bm.free()
+    for v in cr.data.vertices: v.co.x *= 0.40; v.co.y *= 0.38; v.co.z *= 0.24
+    cr.data.materials.append(red); bpy.ops.object.shade_smooth(); child(cr, (0, -0.02, 0.33))
+    # つば（前へ。少し下へ傾ける。目のふち（上のはし 0.295）より上）
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=1.0, depth=1.0, location=(0, 0, 0)); br = bpy.context.object; br.name = "cap brim"
+    br.scale = (0.30, 0.21, 0.024); br.data.materials.append(red2); child(br, (0, 0.42, 0.335), (math.radians(-12), 0, 0))
+    # 上のボタン
+    child(sphere(red2, (0, 0, 0), 0.045), (0, -0.02, 0.565))
+    # まるロボの印（白い丸に、紺の輪と青緑の目）。前の上、面の向き（上へ 53 度）に貼る
+    n_ = Vector((0, 0.6, 0.8)); c0 = Vector((0, 0.271, 0.484)) + n_ * 0.006
+    for r_, col_, dz_ in ((0.13, "#F4F6F8", 0.0), (0.105, "#1E2A3A", 0.004), (0.078, "#3CC7C0", 0.008)):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=r_, depth=0.006, location=(0, 0, 0)); d_ = bpy.context.object; d_.name = "cap mark"
+        d_.data.materials.append(_m("g_capmark_" + col_[1:], col_, rough=0.4, emit=0.15 if col_ == "#3CC7C0" else 0.0)); child(d_, tuple(c0 + n_ * dz_), (math.radians(-36.9), 0, 0))
+    # 出てくる：ぽんと乗る
+    kscale(root, -100.0, 0.001, "CONSTANT"); kscale(root, t_on, 0.001); kscale(root, t_on + 0.25, 1.0)
+    vis(root, t_on); [vis(o_, t_on) for o_ in root.children]
+    ev(t_on, "pop", 0.3, "maru_c")
     return root
 
 
