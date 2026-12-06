@@ -101,7 +101,7 @@ def ev_list():
     # ---- 4章（絵コンテ表 4章）
     add(wp("14-03", "たて") - 0.1, e("14-03") + 0.4, "tag", dict(text="たて 8 × 横 8 マス", pos=(640, 96), size=56, bg=YEL))
     add(wp("15-01", "はんこ") - 0.1, e("15-01") + 0.4, "tag", dict(text="四角い絵 ＝ はんこ", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
-    add(s("15-02") - 0.1, e("15-02") + 0.4, "flowers", dict(pos=(300, 250)))
+    add(s("15-02") + 0.15, e("15-02") + 0.4, "flowers", dict(pos=(300, 250)))   # カットが変わってから出す（0.1 秒前だと、前の絵の上に一瞬出た：flash_check）
     for i_, nm_ in enumerate(("空", "地面", "石のブロック", "雲")):   # はんこの名前：上と下に交互に置いて、となりと重ねない
         add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=44, bg=WHITE))
     add(wp("15-04", "1つずつ") - 0.1, e("15-04") + 0.4, "tag", dict(text="はんこは 1 つずつ", pos=(640, 96), size=56, bg=YEL))

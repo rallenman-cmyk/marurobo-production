@@ -848,7 +848,8 @@ def build_ch4(M, gm):
     fr_ = empty(zc); fr_.name = "zt_frame"; om_ = _m("g_ztf", "#F08A24", rough=0.5, emit=0.6)
     for (dx_, dy_, sx_, sy_) in ((0, PL.TILE / 2, PL.TILE + 0.02, 0.012), (0, -PL.TILE / 2, PL.TILE + 0.02, 0.012), (PL.TILE / 2, 0, 0.012, PL.TILE + 0.02), (-PL.TILE / 2, 0, 0.012, PL.TILE + 0.02)):
         cube(om_, (dx_, dy_, 0.008), (sx_, sy_, 0.006), parent=fr_)
-    vis(fr_, s("14-03") - 0.2, e("14-03") + 0.4); [vis(o_, s("14-03") - 0.2, e("14-03") + 0.4) for o_ in fr_.children]   # 14-03：「1つの四角」がどれか分かるように; track("ts_mid", empty((PL.TSX0 + PL.TS_W * PL.TILE / 2, PL.TSY1 - PL.TS_H * PL.TILE / 2, 0)), 0.0)
+    vis(fr_, s("14-03") - 0.2, e("14-03") + 0.4); [vis(o_, s("14-03") - 0.2, e("14-03") + 0.4) for o_ in fr_.children]   # 14-03：「1つの四角」がどれか分かるように
+    track("ts_mid", empty((PL.TSX0 + PL.TS_W * PL.TILE / 2, PL.TSY1 - PL.TS_H * PL.TILE / 2, 0)), 0.0)
     # ---- 押して作る世界（入れ物の東。はじめは何もない地面に、うすいわく）
     sm_, sv_ = tile_mat("g_strip", "st", PL.ST_W, PL.ST_H, reveal=True)
     st = tile_plane("strip", PL.STX0, PL.STY1, PL.ST_W, PL.ST_H, sm_)
@@ -865,6 +866,9 @@ def build_ch4(M, gm):
     def keypath(ob, ts_, fn):
         for t_ in ts_: key(ob, "location", t_, fn(t_), "LINEAR")
     def frange(a, b, dt=1 / 24.0):
+        if abs(dt - 1 / FPS) < 1e-9:              # コマの時刻ちょうどに打つ（丸めると、乗っているまるロボ（運ばれる親はコマちょうど）と半コマずれ、
+            k0 = math.ceil((a - CLOCK["T0"]) * FPS - 1e-9); k1 = math.floor((b - CLOCK["T0"]) * FPS + 1e-9)   # 速い所で 2〜5 cm 入りこんだ：maru_gap）
+            return [CLOCK["T0"] + k / FPS for k in range(k0, k1 + 1)]
         n = max(1, int(round((b - a) / dt))); return [a + (b - a) * i / n for i in range(n + 1)]
     def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
     def lerp(p, q, u): return tuple(p[i] + (q[i] - p[i]) * u for i in range(3))
