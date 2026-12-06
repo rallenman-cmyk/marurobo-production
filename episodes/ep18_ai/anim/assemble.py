@@ -387,7 +387,7 @@ for (t, kind), gain in sorted(EV.items()):
     #   物が鳴らす音は声と重なっても動かさない。ずらすのは札の音（OV.sfx_list）だけで、札より前へは 0.15 秒まで
     if kind in SHIFT and (round(t, 2), kind) in OVKEYS and voiced(t, t + dur):
         best = None
-        for d_ in np.arange(-0.15, 0.4 + 0.01, 0.02):
+        for d_ in np.arange(-0.15, 0.15 + 0.01, 0.02):   # v2 の点検：+0.41 秒ずれた「ぽん」があった → 決まり（19本目）どおり前後 0.15 秒まで
             if not voiced(t + d_, t + d_ + dur) and (best is None or abs(d_) < abs(best)): best = d_
         if best is not None: moves.append((round(t, 2), kind, round(best, 2))); t += best
         else: overl.append((round(t, 2), kind)); x = x * 0.5      # 言葉の瞬間に出る札の音：ずらせないときは半分の大きさに（声をじゃましない）
