@@ -1,0 +1,775 @@
+{
+ "fetched_at": "2026-12-06T06:08:51.128634+00:00",
+ "sort": null,
+ "queries": {
+  "光線銃 仕組み なぜ 当たる": [
+   {
+    "id": "LQA90hfRUq8",
+    "title": "【レトロゲームの謎】光線銃が液晶テレビで動かない本当の理由【ファミコンのガンコンとブラウン管テレビの秘密】",
+    "channel": "ゆっくりレトロ図書館【琴葉姉妹とずんだもんのゲーム解説】",
+    "channel_id": "UCyV2H9YohDHMji6IoJcjAJw",
+    "views": 19653,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "25:51"
+   },
+   {
+    "id": "XIg4_eefHns",
+    "title": "ファミコンの光線銃は、なぜ今のテレビでは当たらないのか【ゆっくり解説】",
+    "channel": "ゆっくり分解ラボ、昭和タイムズ",
+    "channel_id": null,
+    "views": 569,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "17:34"
+   },
+   {
+    "id": "euyuFnyW8w4",
+    "title": "なぜ光線銃はブラウン管でしか動かないのか【ゆっくり解説】",
+    "channel": "ゆっくりデジタルの裏側",
+    "channel_id": "UCOBwoUZV1RYl5ITFeJSU9SA",
+    "views": 97811,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "16:33"
+   },
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   },
+   {
+    "id": "OJB6RE2D4nU",
+    "title": "【ゆっくり解説】懐かしの光線銃や名作ガンシューティングを紹介",
+    "channel": "メイデンが教える",
+    "channel_id": "UCQe_FaDX3b4RfXfi9t-6iIw",
+    "views": 45013,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:39"
+   },
+   {
+    "id": "q0F9Zcr_wUs",
+    "title": "ファミコンの光線銃はなぜ液晶テレビだと当たらない？『ダックハント』の白い一瞬",
+    "channel": "ずんだのデジばなし",
+    "channel_id": "UCluRhUg0D6VuU8UZgLFPokA",
+    "views": 20,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "18:33"
+   }
+  ],
+  "ガンコン ブラウン管 仕組み 液晶 使えない": [
+   {
+    "id": "LQA90hfRUq8",
+    "title": "【レトロゲームの謎】光線銃が液晶テレビで動かない本当の理由【ファミコンのガンコンとブラウン管テレビの秘密】",
+    "channel": "ゆっくりレトロ図書館【琴葉姉妹とずんだもんのゲーム解説】",
+    "channel_id": "UCyV2H9YohDHMji6IoJcjAJw",
+    "views": 19653,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "25:51"
+   },
+   {
+    "id": "euyuFnyW8w4",
+    "title": "なぜ光線銃はブラウン管でしか動かないのか【ゆっくり解説】",
+    "channel": "ゆっくりデジタルの裏側",
+    "channel_id": "UCOBwoUZV1RYl5ITFeJSU9SA",
+    "views": 97811,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "16:33"
+   },
+   {
+    "id": "rnpXoauT0RU",
+    "title": "ブラウン管テレビの中では、何が起きていた？",
+    "channel": "暮らしの透視図",
+    "channel_id": "UCPzFuohbv53Uce8-FO3wNCA",
+    "views": 218,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:41"
+   },
+   {
+    "id": "NrxSj-v1nl8",
+    "title": "バーチャガンを分解して内部を見る【SEGA SATURN VIRTUAGUN ガンコン】",
+    "channel": "ループデプトのレトロゲーム部屋 /LOOPDEPT",
+    "channel_id": "UCoBj2aV7hwiwBfcg87-l4Qw",
+    "views": 1811,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "9:52"
+   },
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   },
+   {
+    "id": "sZ0lgsHs0Qc",
+    "title": "ブラウン管 【雑談】",
+    "channel": "桜井政博のゲーム作るには",
+    "channel_id": "UC5CTV3JSdrlo5Pa42QkK8SA",
+    "views": 448043,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:01"
+   },
+   {
+    "id": "BdpRChANZp4",
+    "title": "【エモい技術】いまさら聞けないブラウン管テレビの仕組みをこっそり学ぶ。【真空】【電子銃】/How does a CRT TV work?",
+    "channel": "ざっくり科学ちゃんねる",
+    "channel_id": "UCuh0AbhkeAPWoF1ZuLhZeYw",
+    "views": 9296,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:25"
+   },
+   {
+    "id": "ExJDWIHTOkI",
+    "title": "なぜファミコンの光線銃は、最新の液晶テレビでは当たらないのか？【ゆっくり解説】#ファミコン #光線銃 #ゆっくり解説",
+    "channel": "テック文化部",
+    "channel_id": "UCr6ZPjiXmjFXTLShfnPX4Pw",
+    "views": 140,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "14:44"
+   },
+   {
+    "id": "CihfLQpmO4w",
+    "title": "9割が知らない！ファミコンの光線銃が、液晶テレビでは使えない理由【ゆっくり解説】",
+    "channel": "ゆっくりゲーム解説",
+    "channel_id": "UCfNIXTx0COi4miLKoTd6pvg",
+    "views": 1415,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "18:54"
+   },
+   {
+    "id": "78BD4-c_Ffs",
+    "title": "令和にレトロゲームを遊ぶなら液晶？ブラウン管？実際に比べてみた。",
+    "channel": "えむえむレトロ工房",
+    "channel_id": "UC8DAul9auaD9d7Ysnl_qLlw",
+    "views": 926,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "3:49"
+   },
+   {
+    "id": "6TVT4z8aJ_8",
+    "title": "64とプレステは、ブラウン管で見るときれいだった？ 当時のテレビとケーブルを再現して見比べた【ずんだもん解説】",
+    "channel": "レトロゲーム雑学部",
+    "channel_id": "UC2Lt76KTBx-y-9uwfeMa7GQ",
+    "views": 6972,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "8:28"
+   }
+  ],
+  "昔のゲーム 銃 画面 どうやって 判定": [
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   },
+   {
+    "id": "J6ralxR1SwA",
+    "title": "有名なアーケードガンシューティングの稼働年【比較動画】",
+    "channel": "国立大学の劣等生A.M.R",
+    "channel_id": "UCo2YRUQOsNFlQMHJnrR5wdQ",
+    "views": 92970,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:11"
+   },
+   {
+    "id": "LQA90hfRUq8",
+    "title": "【レトロゲームの謎】光線銃が液晶テレビで動かない本当の理由【ファミコンのガンコンとブラウン管テレビの秘密】",
+    "channel": "ゆっくりレトロ図書館【琴葉姉妹とずんだもんのゲーム解説】",
+    "channel_id": "UCyV2H9YohDHMji6IoJcjAJw",
+    "views": 19653,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "25:51"
+   }
+  ],
+  "ブラウン管 じゃないと 遊べない ゲーム 理由": [],
+  "ゲームセンター ガンシューティング 仕組み センサー": [
+   {
+    "id": "OJB6RE2D4nU",
+    "title": "【ゆっくり解説】懐かしの光線銃や名作ガンシューティングを紹介",
+    "channel": "メイデンが教える",
+    "channel_id": "UCQe_FaDX3b4RfXfi9t-6iIw",
+    "views": 45013,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:39"
+   },
+   {
+    "id": "dXe_i6ykBLo",
+    "title": "【ジーエイム】力の限り撃ちまくれ！懐かしゲーセンシューティングをガンコンで遊ぶ【GAIME】",
+    "channel": "マフィア梶田と中村悠一の「わしゃがなTV」",
+    "channel_id": "UCReBAqqC-hc9d70gOftfitg",
+    "views": 343130,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "30:56"
+   },
+   {
+    "id": "OlFe67dHbYQ",
+    "title": "【レトロゲーム】みんな大好き「ガンシューティング」いつの間にか消えたジャンルを振り返る【ガンシューティング】",
+    "channel": "レゲーという何か",
+    "channel_id": "UCcCy6yPYpc5TeVlM5-o_dlg",
+    "views": 30583,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "15:31"
+   },
+   {
+    "id": "e3IUhai8MC8",
+    "title": "レトロゲームが蘇る！液晶モニタでガンコンが使えるワイヤレス・センサー・ドルフィンバー(センサーバー)を検証。マウス対応のあらゆるガンシューティングが遊べる？バーチャコップなどのテストも。",
+    "channel": "もしもガジェット",
+    "channel_id": "UC0wnXlKF4rZuHXO4tZR-F8A",
+    "views": 22086,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "21:49"
+   },
+   {
+    "id": "J6ralxR1SwA",
+    "title": "有名なアーケードガンシューティングの稼働年【比較動画】",
+    "channel": "国立大学の劣等生A.M.R",
+    "channel_id": "UCo2YRUQOsNFlQMHJnrR5wdQ",
+    "views": 92970,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:11"
+   },
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   },
+   {
+    "id": "XYYewC_vNzs",
+    "title": "SNK BEAST BUSTERS をエンディングまで【名作ガンシューティングゲーム、ビーストバスターズ】",
+    "channel": "ループデプトのレトロゲーム部屋 /LOOPDEPT",
+    "channel_id": "UCoBj2aV7hwiwBfcg87-l4Qw",
+    "views": 9007,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "32:53"
+   },
+   {
+    "id": "LQA90hfRUq8",
+    "title": "【レトロゲームの謎】光線銃が液晶テレビで動かない本当の理由【ファミコンのガンコンとブラウン管テレビの秘密】",
+    "channel": "ゆっくりレトロ図書館【琴葉姉妹とずんだもんのゲーム解説】",
+    "channel_id": "UCyV2H9YohDHMji6IoJcjAJw",
+    "views": 19653,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "25:51"
+   },
+   {
+    "id": "lZCiQ6LaX2w",
+    "title": "ガンシューティングにレースは忙しすぎるって！！なナムコの犯人チェイスゲームをクリアするのだ！！【ラッキー＆ワイルド】",
+    "channel": "くにのゲーム実況",
+    "channel_id": "UCvvC7rcvIgXkjgTGDRKohFw",
+    "views": 105147,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "22:43"
+   },
+   {
+    "id": "2ND2_kb8Wjk",
+    "title": "ポリメガ で ガンシューティング が遊べる 夢のコントローラー発売 開封＆ガンコン対応6作品お試しプレイ【Polymega】",
+    "channel": "ばっけんのレトロゲームチャンネル",
+    "channel_id": "UChNaxK2B0Lq07lnOw8yMZ2w",
+    "views": 16770,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "27:58"
+   },
+   {
+    "id": "qGvhdVQSThE",
+    "title": "！グロ注意！ 外国産ガンシューティングゲーム  #MIDWAY ”CarnEvil/カーニビル\" Full Play Gun Shooting Game(Light Gun Game)狂気の遊園地…。",
+    "channel": "WakuWaku VideoGamePark│Ryu(1)Ichi 龍意知│Int.",
+    "channel_id": "UCcuF4vca5lUsCQDZp32VhAA",
+    "views": 138756,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "32:57"
+   },
+   {
+    "id": "3UvQiYvhRCo",
+    "title": "#4K #60fps 怒りのガンシュー \"RAMBO/ランボー” Playthrough #SEGA 2008 LightGun Shooting Games",
+    "channel": "WakuWaku VideoGamePark│Ryu(1)Ichi 龍意知│Int.",
+    "channel_id": "UCcuF4vca5lUsCQDZp32VhAA",
+    "views": 4122,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "40:00"
+   },
+   {
+    "id": "xXeIAkd2lfk",
+    "title": "TAITOガンシューティングシリーズ　オペレーションタイガー　operation tiger プロローグ&オープニング　アーケード筐体での撮影",
+    "channel": "趣味追求アナログ野郎",
+    "channel_id": "UCze9PFs7hmzh8yTG4U0kYVg",
+    "views": 2583,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:29"
+   },
+   {
+    "id": "RB4zsqc5WnU",
+    "title": "やらかすと速攻で新聞沙汰！？ナレーションが神コナミのガンシューティンゲームをクリアするのだ！！【ザ・警察官 新宿２４時】",
+    "channel": "くにのゲーム実況",
+    "channel_id": "UCvvC7rcvIgXkjgTGDRKohFw",
+    "views": 159465,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "17:33"
+   },
+   {
+    "id": "d2jiv4K4UP4",
+    "title": "あの名作が再びプレイできる！液晶対応ガンコンのセット！GAIME タイムクライシスを購入！！達成電器 G'AIM'E Time Crisis",
+    "channel": "TKHero",
+    "channel_id": "UCcGU9y36ZEZsGnWxwqhjL_g",
+    "views": 56599,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "15:59"
+   }
+  ],
+  "Wii リモコン 仕組み センサーバー なぜ": [
+   {
+    "id": "yWoS69F9Sc0",
+    "title": "Wiiのセンサーバーはなぜセンサーではなかったのか",
+    "channel": "おもしろテックラボ",
+    "channel_id": "UCW3sSEjAKyI9PXi4NDk_how",
+    "views": 556,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "12:10"
+   },
+   {
+    "id": "rcVuFcd2lmI",
+    "title": "Wiiのセンサーバーは何を感知していたのか？リモコンが画面を指せた仕組み",
+    "channel": "テクノメトリクス",
+    "channel_id": "UCDS2scH8whsbgjQKzvLWXZw",
+    "views": 19,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "13:12"
+   },
+   {
+    "id": "_tFah6ej3uY",
+    "title": "なぜWiiリモコンには、車のエアバッグと同じ仲間のセンサーが入っていたのか【ゆっくり解説】",
+    "channel": "ゆっくりデジタル解説",
+    "channel_id": "UCusSVPzU9gAbi9uH09tbQ7w",
+    "views": 2261,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "18:22"
+   },
+   {
+    "id": "E4pTD1fJ7K0",
+    "title": "Wiiのリモコンは、テレビの上のセンサーバーから何を読み取っていたのか【ゆっくり解説】",
+    "channel": "なぜコンピュータ研究所",
+    "channel_id": "UCseLix-kv2YmeVkHZrFKVyQ",
+    "views": 459,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "16:06"
+   },
+   {
+    "id": "fW1ALiI4hWw",
+    "title": "wiiリモコンはろうそくの火で動かせるってマジ？？？",
+    "channel": "机上論者かねこ",
+    "channel_id": "UCN23GrkNinNMul8a-GcFxWg",
+    "views": 25123,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "6:03"
+   },
+   {
+    "id": "qBvmTczKAQs",
+    "title": "Wiiリモコンが反応しない時の確認順｜説明書の8項目",
+    "channel": "レトロゲームラボ",
+    "channel_id": "UClw-HyVWrK9DXmwy4qx0cGw",
+    "views": 12,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:09"
+   },
+   {
+    "id": "4SH5OGALX4A",
+    "title": "なぜWiiリモコンはテレビを破壊したのか【ゆっくり解説】",
+    "channel": "デジタル解剖学【ゆっくり解説】",
+    "channel_id": "UCJzLRRfpzL9tlN2Ff0dcNdw",
+    "views": 295,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:56"
+   },
+   {
+    "id": "8Nuae9qIFGo",
+    "title": "なぜWiiリモコンは充電式ではなく「単3乾電池」だったのか？PS3・Switchとの決定的な違い【ゆっくり解説】",
+    "channel": "あの頃のデジタル生活",
+    "channel_id": "UC_jrMDyyB4c773oNUC6K5PQ",
+    "views": 911,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "13:04"
+   },
+   {
+    "id": "8LYdT_xwMzs",
+    "title": "なぜWiiリモコンの音は、電話みたいにガサガサしていたのか【ゆっくり解説】",
+    "channel": "あの頃のデジタル生活",
+    "channel_id": "UC_jrMDyyB4c773oNUC6K5PQ",
+    "views": 9268,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:22"
+   },
+   {
+    "id": "qnxAf6QcTaQ",
+    "title": "【検証】Wiiのセンサーバーはロウソクで代用できる！？検証してみた！",
+    "channel": "isshin_original /いっしん",
+    "channel_id": "UCMzFcUucQw5j1EgCfF7Q9DQ",
+    "views": 379,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "4:50"
+   }
+  ],
+  "ブラウン管 走査線 仕組み スローモーション": [
+   {
+    "id": "3BJU2drrtCM",
+    "title": "スローモーションで見るテレビの仕組み - The Slow Mo Guys",
+    "channel": "The Slow Mo Guys",
+    "channel_id": "UCUK0HBIBWgM2c4vsPhkYY4w",
+    "views": 45718229,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "11:39"
+   },
+   {
+    "id": "JkvOEZ1GB30",
+    "title": "ブラウン管テレビのスローモーション映像",
+    "channel": "datablendpage",
+    "channel_id": "UCuNKdi7yDhGUUGU4R1Kfp-g",
+    "views": 2284,
+    "published": "16 年前",
+    "age_days": 5840,
+    "length": "2:13"
+   },
+   {
+    "id": "rnpXoauT0RU",
+    "title": "ブラウン管テレビの中では、何が起きていた？",
+    "channel": "暮らしの透視図",
+    "channel_id": "UCPzFuohbv53Uce8-FO3wNCA",
+    "views": 218,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:41"
+   },
+   {
+    "id": "sZ0lgsHs0Qc",
+    "title": "ブラウン管 【雑談】",
+    "channel": "桜井政博のゲーム作るには",
+    "channel_id": "UC5CTV3JSdrlo5Pa42QkK8SA",
+    "views": 448043,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:01"
+   },
+   {
+    "id": "K5lx41C2le4",
+    "title": "【昭和の技術の結晶】ブラウン管テレビはどう映る？仕組みとレトロな見方のコツを解説",
+    "channel": "昭和タイムマシン【昭和の豆知識・雑学】",
+    "channel_id": "UCJNvgKAQS7L2uGg3hbPTL2w",
+    "views": 489,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:45"
+   },
+   {
+    "id": "nG9e0GOUzso",
+    "title": "ブラウン管をシューっ!!とさせてみた",
+    "channel": "ganriser",
+    "channel_id": "UC8eannioV0BoBVOM1_yeasw",
+    "views": 12976,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "0:16"
+   },
+   {
+    "id": "BdpRChANZp4",
+    "title": "【エモい技術】いまさら聞けないブラウン管テレビの仕組みをこっそり学ぶ。【真空】【電子銃】/How does a CRT TV work?",
+    "channel": "ざっくり科学ちゃんねる",
+    "channel_id": "UCuh0AbhkeAPWoF1ZuLhZeYw",
+    "views": 9296,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:25"
+   },
+   {
+    "id": "eybjCTr3VXo",
+    "title": "【ディスプレイ戦争】ブラウン管と液晶、本当はどっちが綺麗だったのか",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 23973,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "38:41"
+   }
+  ],
+  "不思議な構造図鑑": [
+   {
+    "id": "KSCmO5W833k",
+    "title": "スマホ写真1枚の100分の1！40KBに巨大な世界を詰め込んだ「伝説のプログラミング」の秘密",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 2508,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "7:12"
+   },
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   },
+   {
+    "id": "vzuJQzYtF90",
+    "title": "ICカードは電池もないのにどうやって0.1秒で改札を通り、2枚重ねやコピーまで見破るのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 220,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "5:02"
+   },
+   {
+    "id": "ekjU0FM5KMI",
+    "title": "【総集編】究極構造を作り出せ！史上最も難解な構造9選",
+    "channel": "化け学のふしぎ【ゆっくり解説】",
+    "channel_id": "UCW_SXldsg7l5NLnsIK1g2Bw",
+    "views": 30408,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:19:39"
+   },
+   {
+    "id": "zUu2xXZp3yU",
+    "title": "サハラ砂漠に巨大な「目」!? この輪はどうできた？【リシャット構造】",
+    "channel": "ほんとにある世界の不思議図鑑",
+    "channel_id": "UCIhTyvoUifGG8JNpmnXrOVQ",
+    "views": 68,
+    "published": "11 時間前",
+    "age_days": 0,
+    "length": "5:07"
+   },
+   {
+    "id": "BQD6WChC7Uk",
+    "title": "Vol.1　不思議な生態！【アリのひみつ大図鑑】／BS11",
+    "channel": "全国無料テレビ BS11",
+    "channel_id": "UC793WyAnqu2VU5m9mplwfpQ",
+    "views": 47200,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:41"
+   }
+  ],
+  "昔のコントローラー 仕組み どうやって": [
+   {
+    "id": "PfRSHzDeiOg",
+    "title": "【進化の歴史】歴代任天堂ゲーム機のコントローラーはどのように進化してきたのか？",
+    "channel": "いく【ゲーム・アニメの雑学小ネタ紹介チャンネル】",
+    "channel_id": "UCnQ5AV_pKSN1zGzB4iG2ryQ",
+    "views": 173024,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "21:04"
+   },
+   {
+    "id": "d5bkcSyqp9w",
+    "title": "なぜ昔のゲーム機やコントローラーはベタベタになったのか【ゆっくり解説】",
+    "channel": "コタエアワセ【ゲームのゆっくり解説】",
+    "channel_id": "UCBawhzR8ZWgE7ZAbaSNYRKg",
+    "views": 395667,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:29"
+   },
+   {
+    "id": "Lw_VcEROTxA",
+    "title": "ジャイロセンサの仕組み。スイッチのコントローラーが傾けて操作できるのはなんで？",
+    "channel": "ざっくり科学ちゃんねる",
+    "channel_id": "UCuh0AbhkeAPWoF1ZuLhZeYw",
+    "views": 5536,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:41"
+   },
+   {
+    "id": "YUhNCxjgvgY",
+    "title": "40年前のゲームの銃は、どうやって画面の中の標的だけを見分けたのか？【不思議な構造図鑑】",
+    "channel": "不思議な構造図鑑",
+    "channel_id": "UC-3bFBKjt8jXdnkEBSNjfOA",
+    "views": 831743,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "5:54"
+   }
+  ],
+  "タッチペン DS 仕組み 画面 なぜ": [
+   {
+    "id": "LhzAjDoWh8w",
+    "title": "なぜDSのタッチペンは、Switchでは使えないのか？【ゆっくり解説】",
+    "channel": "ゆっくりデジタル技術のなぜ",
+    "channel_id": "UC_gilznVS24ZLqfsAavES8g",
+    "views": 601,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "18:34"
+   },
+   {
+    "id": "5WlQ7axPevg",
+    "title": "【DS】タッチパネルが壊れたDSを分解して修理した結果...【修理】【ジャンク】",
+    "channel": "変わったくまさん",
+    "channel_id": "UChxDZaBKzxjqaLjZu9BgSow",
+    "views": 112961,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "7:02"
+   },
+   {
+    "id": "ay7T94Mg4fg",
+    "title": "なぜDSのタッチ画面は2か所を同時に押すと真ん中が反応したのか",
+    "channel": "おもしろテックラボ",
+    "channel_id": "UCW3sSEjAKyI9PXi4NDk_how",
+    "views": 2116,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:07"
+   },
+   {
+    "id": "LiK2HXf7nro",
+    "title": "スクリーン／タッチペンの歴史をゆっくり解説【ニンテンドートリヴィア】",
+    "channel": "ゴーバケーションPRチャンネル",
+    "channel_id": "UCPS7v0ZFARksw5jNN_Hc8JQ",
+    "views": 1123,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:01"
+   },
+   {
+    "id": "kjOqXkeEpw4",
+    "title": "R4・マジコンはなぜDSのセキュリティを突破できた？仕組みから裁判まで解説",
+    "channel": "ネットとコンピュータの裏側",
+    "channel_id": "UC1qLLU--AMMycxNiOzYI_Yw",
+    "views": 117471,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "23:48"
+   },
+   {
+    "id": "zUUSIw7CdSQ",
+    "title": "なぜDSのマイクは風車もないのに「息」がわかり、指でこすっても反応したのか？【ゆっくり解説】",
+    "channel": "あの頃のデジタル生活",
+    "channel_id": "UC_jrMDyyB4c773oNUC6K5PQ",
+    "views": 6085,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "9:12"
+   },
+   {
+    "id": "vvyv3EwPmjI",
+    "title": "DSのタッチ補正、赤い印を押すとなぜほかの場所まで合う？【ゆっくり解説】",
+    "channel": "あの頃のデジタル生活",
+    "channel_id": "UC_jrMDyyB4c773oNUC6K5PQ",
+    "views": 69,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:36"
+   },
+   {
+    "id": "3kumykZXrU8",
+    "title": "Stretch Touch pen for NDSi ストレッチタッチペンDSi",
+    "channel": "ジェットダイスケ/JETDAISUKE",
+    "channel_id": "UC6wKgAlOeFNqmXV167KERhQ",
+    "views": 58796,
+    "published": "17 年前",
+    "age_days": 6205,
+    "length": "1:10"
+   },
+   {
+    "id": "Ai4Z5jAOg3w",
+    "title": "【任天堂】任天堂、歴代タッチペン (DS〜3DS、WiiU、Switch)",
+    "channel": "hijiQuish Game channel",
+    "channel_id": "UCkVLb5hTwgr1wrF-CSbfmqA",
+    "views": 13530,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "9:21"
+   },
+   {
+    "id": "SgrJT5rg2XI",
+    "title": "【エミュレータ】タブレット（Android）でニンテンドーDS！大画面＆2画面連結は熱い、タッチペンもいけちゃう？",
+    "channel": "hijiQuish Game channel",
+    "channel_id": "UCkVLb5hTwgr1wrF-CSbfmqA",
+    "views": 8814,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "10:59"
+   },
+   {
+    "id": "rABmVYNxbGA",
+    "title": "スマホより先に“タッチ”を制した｜ニンテンドーDS、1億5,402万台の物語",
+    "channel": "「ガジェット帖」",
+    "channel_id": "UCXWme2o9381ja21qG87Av7Q",
+    "views": 9,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "4:44"
+   },
+   {
+    "id": "xHSw5qOXwCc",
+    "title": "開発陣は反対してたのになぜニンテンドーDSは2画面になったのか【ゆっくり解説】",
+    "channel": "ゆっくりデジタル解説",
+    "channel_id": "UCusSVPzU9gAbi9uH09tbQ7w",
+    "views": 2361,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "19:55"
+   }
+  ]
+ }
+}

@@ -1,0 +1,4593 @@
+{
+ "fetched_at": "2026-12-06T06:18:22.645916+00:00",
+ "sort": null,
+ "queries": {
+  "AI 歩き方 学習させてみた 強化学習": [
+   {
+    "id": "eVccQ82BekI",
+    "title": "【物理エンジン】強化学習で二足歩行させてみた Reinforcement Learning for Biped Locomotion",
+    "channel": "物理エンジンくん",
+    "channel_id": "UCI2-ki0BQzmQ_tE4mxG8rXQ",
+    "views": 983357,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "5:20"
+   },
+   {
+    "id": "bJhcyzLwIo0",
+    "title": "【物理エンジン】ついに物理的に歩く人工知能を生み出すことに成功した【強化学習】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 216356,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "4:08"
+   },
+   {
+    "id": "I556uKQNmeE",
+    "title": "【強化学習】スーパーマリオブラザーズ1-2面をAIに学習させたら凄すぎた【人工知能】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 485989,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:14"
+   },
+   {
+    "id": "eLGySa_HOKo",
+    "title": "【歩行学習#4】強化学習により超俊足で走るこーじが出来上がった",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 177052,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:32"
+   },
+   {
+    "id": "9fUxjbAgi44",
+    "title": "【強化学習】2足歩行ロボットの歩行動作生成",
+    "channel": "HomeMadeGarbage",
+    "channel_id": "UC8ukKa4PPh0p6I2haaw5-5w",
+    "views": 221,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "2:39"
+   },
+   {
+    "id": "w28r7lcjR5Q",
+    "title": "棒人間AIに歩き方を学習させてみた結果【物理エンジン】",
+    "channel": "セオの人工知能チャンネル",
+    "channel_id": "UCbKO55YY6gjOVDyLNMXn1sw",
+    "views": 1805,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:29"
+   },
+   {
+    "id": "nwPhL3b-diI",
+    "title": "【物理エンジン】強化学習で２足歩行を学習したら奇行種ができた",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 440943,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "4:34"
+   },
+   {
+    "id": "3gin2aRWlVw",
+    "title": "【強化学習】AIにAIを改造させて改善し続けた結果",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 91610,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "5:44"
+   },
+   {
+    "id": "UeeDZ4IxldU",
+    "title": "【強化学習】AIにナルト走りを覚えさせたら人の走り方とほぼ同じ速さだった",
+    "channel": "INTRobots",
+    "channel_id": "UCxZqzL0xboMiaOpVY9uNYXQ",
+    "views": 875,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "6:50"
+   },
+   {
+    "id": "pP6qczNf1aM",
+    "title": "強化学習で学習した芋虫VS遺伝的アルゴリズムで進化した芋虫【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 97788,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:09"
+   },
+   {
+    "id": "ZMz2R3zs9pc",
+    "title": "車に轢かれないように器用に道路を渡るAIを作った【強化学習】【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 267849,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:18"
+   },
+   {
+    "id": "lTEy4W3JMuk",
+    "title": "【こーじの歩行学習#1】強化学習で人間ぽい歩きを目指したけど癖の強い歩き方になってしまった",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 191867,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "4:08"
+   },
+   {
+    "id": "2aXVSHx-KIc",
+    "title": "【物理エンジン】久しぶりに歩く人工知能を作ってみたらかなりナチュラルに歩いた【強化学習】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 27630,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:16"
+   },
+   {
+    "id": "HgdS1fhcXGM",
+    "title": "深層強化学習(PPO)で四足歩行ロボット(Bittle)を動かす",
+    "channel": "matsui",
+    "channel_id": "UCVdpzd-8DbF_P7UjXEyWkLQ",
+    "views": 190,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:50"
+   }
+  ],
+  "AI 学習 物理エンジン 歩く 転ぶ 進化": [
+   {
+    "id": "F0q4SCkHv-c",
+    "title": "【物理エンジン】走る・転ぶ・起き上がる・追いかける、全部を1つのAIにまとめた2足歩行鬼ごっこ",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 7627,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "15:57"
+   },
+   {
+    "id": "nwPhL3b-diI",
+    "title": "【物理エンジン】強化学習で２足歩行を学習したら奇行種ができた",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 440943,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "4:34"
+   },
+   {
+    "id": "bQ3XCVjrHpQ",
+    "title": "物理的に歩くAIに鬼ごっこをさせるため、走ることを学習させる【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 12449,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:33"
+   },
+   {
+    "id": "bJhcyzLwIo0",
+    "title": "【物理エンジン】ついに物理的に歩く人工知能を生み出すことに成功した【強化学習】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 216356,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "4:08"
+   },
+   {
+    "id": "IJmdiA0hka8",
+    "title": "【人工知能】4足歩行をAIに学習させてみた",
+    "channel": "ガジュ丸",
+    "channel_id": "UCxn_YBdntmI_3aePMn184LQ",
+    "views": 7821,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:45"
+   },
+   {
+    "id": "JOFxT9Aix1Y",
+    "title": "【物理エンジン】転んでも起き上がって走る二足歩行AIを作った",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 22446,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "9:08"
+   },
+   {
+    "id": "huLuNpto7uI",
+    "title": "【物理エンジン】AIで作ったチーターは、自分で走り方を覚えられるのか？",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 30274,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:38"
+   },
+   {
+    "id": "5eNwfkdeKwo",
+    "title": "【物理エンジン】こけた状態から立ち上がるAIを作ってみた【強化学習】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 15843,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "5:11"
+   },
+   {
+    "id": "2aXVSHx-KIc",
+    "title": "【物理エンジン】久しぶりに歩く人工知能を作ってみたらかなりナチュラルに歩いた【強化学習】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 27630,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:16"
+   },
+   {
+    "id": "Nmjw1-Xfboc",
+    "title": "AIが考えたプログラムでAIにバク転を学習させる【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 78602,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:47"
+   },
+   {
+    "id": "lPfQ4llrb_s",
+    "title": "【物理エンジン】AIはどのように学習を進めているのか？",
+    "channel": "まっける【物理エンジン】",
+    "channel_id": "UCrmTx0mBqpz6kOtNnpbjF7g",
+    "views": 1669,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:29"
+   },
+   {
+    "id": "eVccQ82BekI",
+    "title": "【物理エンジン】強化学習で二足歩行させてみた Reinforcement Learning for Biped Locomotion",
+    "channel": "物理エンジンくん",
+    "channel_id": "UCI2-ki0BQzmQ_tE4mxG8rXQ",
+    "views": 983357,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "5:20"
+   },
+   {
+    "id": "CICdCEzuXSY",
+    "title": "「落とし穴」を避ける人工知能をつくった【物理エンジン】",
+    "channel": "物理エンジンくん",
+    "channel_id": "UCI2-ki0BQzmQ_tE4mxG8rXQ",
+    "views": 873462,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "5:22"
+   },
+   {
+    "id": "w1MF0Iz0p40",
+    "title": "遺伝的アルゴリズムでブランコの漕ぎ方を学習させた。Long版/物理エンジン【むにむに】",
+    "channel": "むにむに",
+    "channel_id": "UCFDOXTSVu6oBXJciSTiqJ1w",
+    "views": 285329,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "17:37"
+   },
+   {
+    "id": "R_sSgsLBHL0",
+    "title": "進化続けるフィジカルAI　世界初！“遠隔触覚”技術も…人間の繊細な動きを学習",
+    "channel": "TOKYO MX 報道局",
+    "channel_id": "UCJf85jSgFayOSsZfJ051ZKw",
+    "views": 47792,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "3:14"
+   },
+   {
+    "id": "UPjmZheyYTk",
+    "title": "【物理エンジン】人工知能に鳥の飛行を学習させたら蝶々のように美しく羽ばたいた",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 502547,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "6:40"
+   },
+   {
+    "id": "w28r7lcjR5Q",
+    "title": "棒人間AIに歩き方を学習させてみた結果【物理エンジン】",
+    "channel": "セオの人工知能チャンネル",
+    "channel_id": "UCbKO55YY6gjOVDyLNMXn1sw",
+    "views": 1805,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:29"
+   },
+   {
+    "id": "stZUHlrbCJU",
+    "title": "【物理エンジン】もしシャコが人間サイズだったら、パンチで何が壊せる？【Blender + Kimi】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 55330,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "9:55"
+   },
+   {
+    "id": "2xQmXcmN4WY",
+    "title": "【物理エンジン】ネコひねりを人間に学習させてみる【強化学習】",
+    "channel": "物理エンジンくん",
+    "channel_id": "UCI2-ki0BQzmQ_tE4mxG8rXQ",
+    "views": 588932,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "5:42"
+   },
+   {
+    "id": "E5iP8FkcD3k",
+    "title": "【千と千尋】リンが漕ぐ舟をAIに学習させて進み方を調べてみた【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 122086,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:05"
+   }
+  ],
+  "AI かくれんぼ 学習 させてみた": [
+   {
+    "id": "o3LK_rLG_D8",
+    "title": "追いかけるAIと逃げるAIを同時に学習して勝負させてみた結果【強化学習】【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 2124201,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "5:26"
+   },
+   {
+    "id": "CIbf1zH6Fw8",
+    "title": "AIにかくれんぼを覚えさせたら、想定外の攻略法を見つけた",
+    "channel": "ずんだ回路 | AIの仕組み・実験・事件",
+    "channel_id": "UCY7mUcllM1Nfvct4oNdxfaQ",
+    "views": 158,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "10:32"
+   },
+   {
+    "id": "MlZBWa4tXA8",
+    "title": "AIにかくれんぼをさせたら、研究者も想定外の「裏技」を使い始めた【ゆっくり解説】",
+    "channel": "ゆっくり未来研究ちゃんねる",
+    "channel_id": "UCllxrQKXjwEDoI5KwEt_Llg",
+    "views": 81,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:21"
+   },
+   {
+    "id": "C5OzShc8nEY",
+    "title": "学習させたAIにポータルのないエンド要塞攻略させてみた",
+    "channel": "ぽる / ニンゲン1年生",
+    "channel_id": "UCJFzYFSqyNnj2DZXWwPe0Ng",
+    "views": 89987,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "8:41"
+   },
+   {
+    "id": "A7_fxwJNiq8",
+    "title": "AIはかくれんぼを学習することができるのか【Hyper3D WorldGen】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 17079,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "5:47"
+   },
+   {
+    "id": "j2F6WEK3L7M",
+    "title": "AIにかくれんぼを教えたら、箱を乗り物にして追いかけ始めた【ゆっくり解説】",
+    "channel": "企業と商品の裏側",
+    "channel_id": "UCF5uy9Mlf3PgAPSYbe5yq4Q",
+    "views": 5,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:15"
+   },
+   {
+    "id": "rtjtTTdVEus",
+    "title": "AI同士にかくれんぼを何億回もさせたら、研究者も予想しなかった技を見つけた【ゆっくり解説】",
+    "channel": "AI奇行録【ゆっくり解説】",
+    "channel_id": "UCEtamfUJraYNxI9GCH8ikrQ",
+    "views": 1278,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "19:34"
+   },
+   {
+    "id": "rVxedkeOo7w",
+    "title": "OpenAIがかくれんぼを破った",
+    "channel": "Blue Light Technology",
+    "channel_id": "UCo0HooGJc2yVxmeiqBh6Bow",
+    "views": 49629,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:38"
+   }
+  ],
+  "AI 進化 シミュレーション 生き物 学習": [
+   {
+    "id": "HaOH_MS4uAQ",
+    "title": "【ゆっくり解説】AIが生物を作り始めたら、『生命の奇跡』は死ぬ。AIは生命を生み出せるのか？【AI×思考実験】",
+    "channel": "AIと人間の未来【ゆっくり解説】",
+    "channel_id": "UCPARPfCT78W3DhRYOkF67aA",
+    "views": 24002,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "18:31"
+   },
+   {
+    "id": "pP6qczNf1aM",
+    "title": "強化学習で学習した芋虫VS遺伝的アルゴリズムで進化した芋虫【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 97788,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:09"
+   },
+   {
+    "id": "iuaanUMbi6M",
+    "title": "AIの生き物を「5つの世界」で1300世代 進化させたら、まさかの結末に…",
+    "channel": "AI調教チャンネル",
+    "channel_id": "UCuGhy0D8uzwtZPnEniJmIag",
+    "views": 3,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "3:11"
+   },
+   {
+    "id": "1f8FNe6R7Zo",
+    "title": "㊗️ChatGPT4周年 | AIは4年でどれだけ進化した？",
+    "channel": "AGIピル",
+    "channel_id": "UCobPBtjfy1SOZvdFOjTtItw",
+    "views": 241312,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "37:50"
+   },
+   {
+    "id": "2SEzTyZcTs8",
+    "title": "なぜ優しい人は絶滅しないのか？【3D進化シミュレーション】",
+    "channel": "箱庭ラボ",
+    "channel_id": "UCsNWsRJRtICj9Ln7nBAy4Xw",
+    "views": 1556641,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "15:25"
+   },
+   {
+    "id": "RK1eVxbiRK8",
+    "title": "生態系を作る生物進化シミュレーションゲーム 7選【Steam】",
+    "channel": "シミュストラCH【ストラテジー・シミュレーションおすすめゲーム紹介】",
+    "channel_id": "UC4SC8QuPJkKEFVeuFcwqqYg",
+    "views": 1108,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "13:03"
+   },
+   {
+    "id": "DLIgXs89gkw",
+    "title": "進化の過程を3Dシミュレーションで再現してみた!　利己的な遺伝子",
+    "channel": "3D With ai",
+    "channel_id": "UCdm9i4ZFDNIvasntY2NvqTQ",
+    "views": 39,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "16:16"
+   },
+   {
+    "id": "_aIRHEpd64Y",
+    "title": "AI進化シミュレーション：滅亡後に誕生する“第二の知性”",
+    "channel": "崩壊の残響",
+    "channel_id": "UCV6BqgQ9QU--1UNue9Jm1Lg",
+    "views": 1778,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:16"
+   },
+   {
+    "id": "PY76E9VM4Yw",
+    "title": "なぜ頑張っても、誰も楽にならないのか？【3D進化シミュレーション】",
+    "channel": "箱庭ラボ",
+    "channel_id": "UCsNWsRJRtICj9Ln7nBAy4Xw",
+    "views": 16833,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "9:23"
+   },
+   {
+    "id": "YcD3JYzSmfs",
+    "title": "生き物はどこまで大きくなれる？600世代の進化で「中くらい」だけが消えた【進化シミュレーション】",
+    "channel": "まめつぶ実験村",
+    "channel_id": "UC_-7v2g4YB4uhuBZ3uP7BMQ",
+    "views": 49,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "9:32"
+   },
+   {
+    "id": "WhycEQhsIao",
+    "title": "【禁忌の実験】AIに脳をサブスク化したゴキブリの末路…人類を部品に変える『強制進化』がヤバすぎる",
+    "channel": "ゆっくりいきものラボ【ゆっくり解説】",
+    "channel_id": "UCQNo65wL9V8sqp6GhIanAdQ",
+    "views": 25621,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "42:01"
+   }
+  ],
+  "遺伝的アルゴリズム 車 進化 シミュレーション": [
+   {
+    "id": "sckEmXGYt0k",
+    "title": "山道に最適な車の形状はどんな形なのか？【遺伝的アルゴリズム】【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 81462,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:23"
+   },
+   {
+    "id": "pP6qczNf1aM",
+    "title": "強化学習で学習した芋虫VS遺伝的アルゴリズムで進化した芋虫【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 97788,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:09"
+   },
+   {
+    "id": "HodoqOnVMYA",
+    "title": "人工知能論　１１回目　進化的計算　11.2遺伝的アルゴリズム",
+    "channel": "Tomohiro Odaka",
+    "channel_id": "UCcz61ohN0tZE8dhbNQ-7XUg",
+    "views": 157,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "15:00"
+   },
+   {
+    "id": "Givn7sKLq0I",
+    "title": "【人工知能】自動運転の車を作ってみた（遺伝的アルゴリズムとニューラルネットワーク）",
+    "channel": "Keisuke Muto",
+    "channel_id": "UCe7Hkg0KV3UY2w1CZF9i7uA",
+    "views": 3103,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "3:06"
+   },
+   {
+    "id": "73P1fZ7sN0o",
+    "title": "遺伝的アルゴリズム（GA）　実装編【研究で使うPython #35】",
+    "channel": "研究者ゲンキ",
+    "channel_id": "UC0UnEjW_QUMHqjvQXYJ3WhQ",
+    "views": 7251,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "17:25"
+   },
+   {
+    "id": "cEAHzsFUtok",
+    "title": "遺伝的プログラミング（GP）アルゴリズム編【研究で使うPython #36】",
+    "channel": "研究者ゲンキ",
+    "channel_id": "UC0UnEjW_QUMHqjvQXYJ3WhQ",
+    "views": 2217,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "21:15"
+   },
+   {
+    "id": "nQM4lE3tuGY",
+    "title": "遺伝的アルゴリズム（GA）　アルゴリズム編【研究で使うPython #33】",
+    "channel": "研究者ゲンキ",
+    "channel_id": "UC0UnEjW_QUMHqjvQXYJ3WhQ",
+    "views": 15399,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "15:50"
+   },
+   {
+    "id": "sPamVJ0Twh8",
+    "title": "遺伝的アルゴリズムで進化させまくった芋虫が凄すぎた【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 110477,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "4:51"
+   },
+   {
+    "id": "w1MF0Iz0p40",
+    "title": "遺伝的アルゴリズムでブランコの漕ぎ方を学習させた。Long版/物理エンジン【むにむに】",
+    "channel": "むにむに",
+    "channel_id": "UCFDOXTSVu6oBXJciSTiqJ1w",
+    "views": 285329,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "17:37"
+   },
+   {
+    "id": "Xe_euHneE0I",
+    "title": "遺伝的アルゴリズムを用いた単純な自動車の進化のシミュレーション",
+    "channel": "Tutor Salad",
+    "channel_id": "UCicl2hmw2wEwnT_6kJ5Rkxw",
+    "views": 12062,
+    "published": "17 年前",
+    "age_days": 6205,
+    "length": "9:18"
+   },
+   {
+    "id": "7ToNej9ZQyI",
+    "title": "【ゆっくり解説】進化の仕組みと人工知能【遺伝的アルゴリズム】",
+    "channel": "瀬笈【ゆっくり科学解説】",
+    "channel_id": "UCYRzgDvFkWfn8gMCBA5ZEyg",
+    "views": 803,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:27"
+   },
+   {
+    "id": "fFLBjeJe8To",
+    "title": "遺伝的アルゴリズムで育てる「お掃除ロボット」　 進化アルゴ改良版",
+    "channel": "kyuu moro",
+    "channel_id": "UCs5rr7cJkciPvIZvvlcy7xw",
+    "views": 228,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "15:45"
+   },
+   {
+    "id": "cDzeVJIxaAg",
+    "title": "遺伝的アルゴリズムでOneMax問題を解く【研究で使うPython #40】",
+    "channel": "研究者ゲンキ",
+    "channel_id": "UC0UnEjW_QUMHqjvQXYJ3WhQ",
+    "views": 1801,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "23:28"
+   },
+   {
+    "id": "LPoHy-BNG9s",
+    "title": "人工知能論　11章　遺伝的アルゴリズムの実際",
+    "channel": "Tomohiro Odaka",
+    "channel_id": "UCcz61ohN0tZE8dhbNQ-7XUg",
+    "views": 452,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "26:05"
+   },
+   {
+    "id": "QE3SSKBdI00",
+    "title": "遺伝的アルゴリズムで二足歩行の学習 /物理エンジン【むにむに】",
+    "channel": "むにむに",
+    "channel_id": "UCFDOXTSVu6oBXJciSTiqJ1w",
+    "views": 301196,
+    "published": "14 年前",
+    "age_days": 5110,
+    "length": "5:10"
+   },
+   {
+    "id": "0wUV-K-lKro",
+    "title": "【機械学習】遺伝的アルゴリズムでブランコの漕ぎ方を(再)学習",
+    "channel": "むにむに",
+    "channel_id": "UCFDOXTSVu6oBXJciSTiqJ1w",
+    "views": 36430,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:57"
+   },
+   {
+    "id": "6b0f4hiI11k",
+    "title": "【6分で分かる】遺伝的アルゴリズムとは？",
+    "channel": "スタビジ【誰でもAIデータサイエンス】byウマたん",
+    "channel_id": "UC0J7Yk_O3g1-x-xD7xxAE8Q",
+    "views": 11854,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:52"
+   },
+   {
+    "id": "pBTJsYBeCxc",
+    "title": "ズルを減らすのは「罰」と「評判」のどっち？ 掃除魚で確かめた【遺伝アルゴリズム】",
+    "channel": "おさかなシミュレーション【3D水槽】",
+    "channel_id": "UCThvuR7llXsB1wDIyAc2YuQ",
+    "views": 32,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:07"
+   }
+  ],
+  "AI ゲーム 学習 させてみた 何回 クリア": [
+   {
+    "id": "dpyycTh91X8",
+    "title": "【検証】AIにマリオ64はクリア出来るのか？ Can AI Beat Super Mario 64?",
+    "channel": "AIゲーム学習プレイ集",
+    "channel_id": "UCpMIxQWSwRr_xL8MmpY96iQ",
+    "views": 551443,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "33:07"
+   },
+   {
+    "id": "3wE7O5LfKOs",
+    "title": "スーパーマリオをMuse（AI）に学習させてみた【遺伝的アルゴリズム】",
+    "channel": "レトロゲームの謎",
+    "channel_id": "UCQGD-sI76kWwulQpYu_uBkQ",
+    "views": 5683,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "13:53"
+   },
+   {
+    "id": "6eKK3TaBVVA",
+    "title": "【検証】AIはPlague Inc.の最高難易度で人類を滅亡させられるのか？",
+    "channel": "てさんのAI観戦席",
+    "channel_id": "UCZrxekK68OKdecIGsFXzUPg",
+    "views": 407314,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "23:30"
+   },
+   {
+    "id": "jAUz88-x8yo",
+    "title": "【検証】AIマリオ100人で初代マリオはクリア出来るのか？#1 まさかの1-2で全滅…",
+    "channel": "AI育成ラボ",
+    "channel_id": "UCpYvH2J_GQp83ghzqqV4diQ",
+    "views": 1046,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "9:22"
+   },
+   {
+    "id": "XmEvdqJWGNc",
+    "title": "童話で育てたAIに算数ばかり教えたら、どうなる？【小さなAI 30体で実験】",
+    "channel": "カクっこ実験島",
+    "channel_id": "UCuorOSmMzu9jf54Sc5gv_rQ",
+    "views": 19935,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "10:03"
+   },
+   {
+    "id": "Hsmo6M0kVss",
+    "title": "【プログラミング学習なし】ゲーム開発素人がAIを駆使してスマホ用アクションRPGを作ってみた記録。【Unity】【Claude】【ChatGPT】【Gemini】【Tripo】",
+    "channel": "素人がAIで作ってみた",
+    "channel_id": "UCrvFX1u6DFCWCRr5mwtgD9A",
+    "views": 311087,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "1:20:37"
+   },
+   {
+    "id": "1IPxYJ6_uEY",
+    "title": "ChatGPTとClaudeに『グランツーリスモ』を本気で作らせてみた",
+    "channel": "Made in AI.",
+    "channel_id": "UCJ0Cebwpjn2Svqk1ixdtaUw",
+    "views": 160596,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:54"
+   },
+   {
+    "id": "C5OzShc8nEY",
+    "title": "学習させたAIにポータルのないエンド要塞攻略させてみた",
+    "channel": "ぽる / ニンゲン1年生",
+    "channel_id": "UCJFzYFSqyNnj2DZXWwPe0Ng",
+    "views": 89987,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "8:41"
+   },
+   {
+    "id": "i8mTC8Hdsu8",
+    "title": "直進すらできないAIは、何回で空中アスレチックをクリアできるのか？【強化学習】",
+    "channel": "AIラボ",
+    "channel_id": "UC_ijEZnoYnekZtukIlQTOKw",
+    "views": 1012,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "4:12"
+   },
+   {
+    "id": "I556uKQNmeE",
+    "title": "【強化学習】スーパーマリオブラザーズ1-2面をAIに学習させたら凄すぎた【人工知能】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 485989,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:14"
+   },
+   {
+    "id": "FmKe-pVRIco",
+    "title": "【Unity×AI】ループエンジニアリングでゲーム改善！「おまかせ改善」と何が違うのか比較してみた",
+    "channel": "AIゲームクリエイターズ",
+    "channel_id": "UCaXZz4zmobwrD42JAoeF93A",
+    "views": 7237,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "20:50"
+   },
+   {
+    "id": "UmHwKXpdGx0",
+    "title": "最新AIにマイクラを141時間やらせたらどうなったか？【ゆっくり解説】",
+    "channel": "AI深層部【ゆっくり解説】",
+    "channel_id": "UCQP9fKUP_T5iIimDGbJneyQ",
+    "views": 365237,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "15:55"
+   },
+   {
+    "id": "e6QUkaS6I2E",
+    "title": "AIだけでマイクラをさせたら、どうなる？【7日後、大群襲来】",
+    "channel": "AIたちのアフターファイブ",
+    "channel_id": "UCcECYepxAccD0f46z3vg2uQ",
+    "views": 151892,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "28:52"
+   },
+   {
+    "id": "3gin2aRWlVw",
+    "title": "【強化学習】AIにAIを改造させて改善し続けた結果",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 91610,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "5:44"
+   },
+   {
+    "id": "4Ts-D4ruaKw",
+    "title": "小さなAIを4択で学習させたら、A・B・C・D全部書いて99点を取るようになったって知ってる？大きなAIでも起きる「抜け道」の理由を、手元の実験で確かめてみた",
+    "channel": "へくしる公式ちゃんねる",
+    "channel_id": "UCuKsxWxgMiDr_-XVRd0-65A",
+    "views": 10,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "13:42"
+   },
+   {
+    "id": "mfQZlVIh4kY",
+    "title": "AIにクレーンゲームを攻略させてみた",
+    "channel": "一応調べた",
+    "channel_id": "UCkDO50gOGKkXXKKWAVNNr3Q",
+    "views": 1171,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "8:36"
+   },
+   {
+    "id": "bfFuD87Wbuk",
+    "title": "最先端AIだけでAmong Usをやらせたらアツすぎた【再投稿】",
+    "channel": "Wing Assembler",
+    "channel_id": "UCzQN5_9hZhTapckb1pghbug",
+    "views": 454756,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "36:21"
+   },
+   {
+    "id": "aQAmW7a8IMI",
+    "title": "【検証】11人の話せるAIは本当に協力してハードコアを生き残れるのか？【マイクラ】",
+    "channel": "AIたちの箱庭",
+    "channel_id": "UCKXLeEFq-SNY-Pa7QLqc5xQ",
+    "views": 968553,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "42:24"
+   },
+   {
+    "id": "qUjslOnP2jY",
+    "title": "スーパーマリオブラザースをAIに学習させてみた【強化学習】",
+    "channel": "ガジュ丸",
+    "channel_id": "UCxn_YBdntmI_3aePMn184LQ",
+    "views": 17039,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:59"
+   },
+   {
+    "id": "o3LK_rLG_D8",
+    "title": "追いかけるAIと逃げるAIを同時に学習して勝負させてみた結果【強化学習】【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 2124201,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "5:26"
+   }
+  ],
+  "AI 1000回 練習 させたら 上手くなる": [
+   {
+    "id": "ZgF5DjIhPqg",
+    "title": "【GPTやめて】AIガチ勢は「喋るだけ」で全ての仕事が終わる時代に。初心者向けにガチ勢基礎を全部まとめた",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 102673,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "48:39"
+   },
+   {
+    "id": "HRmTZn3Hucs",
+    "title": "AIに1000回学習させたら469回目に異変が…！初見100コースでも検証【AI攻略ラボ】",
+    "channel": "AI攻略ラボ",
+    "channel_id": "UC2VBpL-zcWOZEiD3inHdv9Q",
+    "views": 4,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:22"
+   },
+   {
+    "id": "HuBZi1dagE4",
+    "title": "AIに1,000ドル渡して「稼いで」と言った結果｜「100万ドル稼いで」ベンチマーク",
+    "channel": "AGIピル",
+    "channel_id": "UCobPBtjfy1SOZvdFOjTtItw",
+    "views": 67268,
+    "published": "16 時間前",
+    "age_days": 0,
+    "length": "32:10"
+   },
+   {
+    "id": "Tgqe0rpzgJI",
+    "title": "【99%がやってない】Geminiでコレ続けたら気づいたら英語がスラスラ話せるようになった！",
+    "channel": "AIで時短ペラペラ英語 | 超進学校教師みなと",
+    "channel_id": "UC4l_Xj42vdPjuQTj4UY2o1Q",
+    "views": 88442,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "20:25"
+   },
+   {
+    "id": "jq5QELzpo9M",
+    "title": "2048をAIに累計1000万回学習させたら…どこまで進化？【本物の強化学習】",
+    "channel": "AI攻略ラボ",
+    "channel_id": "UC2VBpL-zcWOZEiD3inHdv9Q",
+    "views": 23,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:21"
+   },
+   {
+    "id": "blA3Uo2A0LI",
+    "title": "【脱初心者】やってたら時間を無駄にする3つのAIの使い方と正しい使い方をセットで教えるで",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 85540,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "46:50"
+   },
+   {
+    "id": "lC5jxpYmatE",
+    "title": "【ガチ勢への道】ガチ便利なAIテクニックを正しいカタチで身につけろ！",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 98725,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "56:31"
+   },
+   {
+    "id": "t9uSEpW5ExI",
+    "title": "【AIは平気で嘘をつく】使うほど頭が悪くなる人と天才みたいに伸びる人の決定的な違い",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 56180,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "48:15"
+   },
+   {
+    "id": "B5DXlsmvViw",
+    "title": "【検証】１０００時間イラストを描いたらどのくらい上達するの？",
+    "channel": "さかつき",
+    "channel_id": "UCGrhbhsNRpjXJARONEQ20Fw",
+    "views": 1116459,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "15:54"
+   },
+   {
+    "id": "26MGuVIJh4A",
+    "title": "【未来でガチ伸びる】AI時代で天才と呼ばれる人間になるための必須条件をまとめた",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 113791,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "54:03"
+   },
+   {
+    "id": "977Q-wPbeD4",
+    "title": "【3700万回再生】Geminiを使ってどんな外国語でも半年でマスターしてしまう方法の効果を最大化！1ヶ月で英語がスラスラ出るようになる5つの原則と中学英語だけのAI独学術!【ChatGPT超え】",
+    "channel": "挫折者専門の英会話コーチ | まるちゃん",
+    "channel_id": "UCx_5vD56IWIRm3kqGnLdm7w",
+    "views": 33609,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "16:07"
+   }
+  ],
+  "ロボット どうやって 歩き方 覚える シミュレーション 練習": [
+   {
+    "id": "8emZ_9GjDdI",
+    "title": "【G1】 歩行学習 シミュレーション（イテレーション1.6万）",
+    "channel": "株式会社クフウシヤ",
+    "channel_id": "UCQ9pXtvwcAmRur2Lz7xg_Qg",
+    "views": 504,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:34"
+   },
+   {
+    "id": "jrq9QhCCFAo",
+    "title": "AIが練習で覚えた歩き方を本番で使う 練習(train)と本番(play)の違いを知ろう",
+    "channel": "フィジカルAI研究所",
+    "channel_id": "UCmn35zP2vLNNyp5i7i5mT_g",
+    "views": 2,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:19"
+   },
+   {
+    "id": "Ai_Z4eAGStU",
+    "title": "ロボットはどうやって仕事を覚えるのか｜遠隔操作・シミュレーション・作業映像・データ共有【フィジカルAI】",
+    "channel": "RoboSapiens",
+    "channel_id": "UCjDepIbT3B_NZuAsAoxCnNw",
+    "views": 13,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "6:41"
+   },
+   {
+    "id": "8-MFEizwiAc",
+    "title": "ロボットを甘やかす vs スパルタで育てる、転ばないのはどっち？｜フィジカルAIを本当に学習させてみた",
+    "channel": "ナゾ再現ラボ〜日常の謎を、再現する〜",
+    "channel_id": "UCgqq4vqBxg97treBTKlLpDQ",
+    "views": 355,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "6:59"
+   },
+   {
+    "id": "rKPozzoPJuE",
+    "title": "モーターなしで坂を歩き下りる2本脚ロボット｜重力だけで歩く「受動歩行」｜物理シミュレータMuJoCo",
+    "channel": "フィジカルAIロボット研究所",
+    "channel_id": "UC6N21zfHRu__6puuu5lg3dQ",
+    "views": 1006,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "0:57"
+   },
+   {
+    "id": "RkgEWJmTNEg",
+    "title": "【ずんだもん解説】強化学習を1から｜四足ロボットが自分で二足歩行を覚えるまで【失敗も全部見せる】",
+    "channel": "乱蛇体",
+    "channel_id": "UCgCcUmjE3w5CnKKkVFJ4UHA",
+    "views": 25,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:23"
+   },
+   {
+    "id": "8KKwkFNbQyM",
+    "title": "重力だけで歩ける受動歩行ロボット #DigInfo",
+    "channel": "ikinamo Japan",
+    "channel_id": "UCjGStT5Wk2xBYfNYDxY6fXQ",
+    "views": 1095794,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "1:45"
+   },
+   {
+    "id": "TxmFK_-I8d8",
+    "title": "4足歩行ロボットが足を1本ずつ上げて歩く｜伏せから最高速0.9m/sまで｜ラテラルシーケンス・ウォーク｜Spot × Webots",
+    "channel": "タクのロボット実験室",
+    "channel_id": "UCoCb5aQ0KDsdS7A_rzyRX4g",
+    "views": 89,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "4:35"
+   },
+   {
+    "id": "gLzpmHeJA2A",
+    "title": "【AIで動く！】声と顔に反応する二足歩行ロボットKHR-2HV｜TurboWarpでプログラミング【神戸ロボットクラブ】",
+    "channel": "神戸ロボットクラブ",
+    "channel_id": "UCMSCh39By_4mZAZFeq8S2eQ",
+    "views": 72,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "14:20"
+   },
+   {
+    "id": "-kNnJMbZKGE",
+    "title": "お手本の記録で覚える動きが変わる!走る頭と歩く頭のHumanoidで走ると歩くの違いを知ろう",
+    "channel": "フィジカルAI研究所",
+    "channel_id": "UCmn35zP2vLNNyp5i7i5mT_g",
+    "views": 8,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "5:42"
+   }
+  ],
+  "ニューラルネットワーク 仕組み 可視化 3D": [
+   {
+    "id": "tc8RTtwvd5U",
+    "title": "ニューラルネットワークの仕組み | Chapter 1, 深層学習（ディープラーニング）",
+    "channel": "3Blue1BrownJapan",
+    "channel_id": "UCBevyiJ2ierZY-0yZhfLrmQ",
+    "views": 684149,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "17:53"
+   },
+   {
+    "id": "d48txCoqakE",
+    "title": "【6分で分かる】CNN（畳み込みニューラルネットワーク）について解説！",
+    "channel": "スタビジ【誰でもAIデータサイエンス】byウマたん",
+    "channel_id": "UC0J7Yk_O3g1-x-xD7xxAE8Q",
+    "views": 38990,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "5:49"
+   },
+   {
+    "id": "1hbvFlZjZgc",
+    "title": "【完全図解】10分で理解できる！ニューラルネットワークの基本【初心者向け】",
+    "channel": "NekoAllergy's AI",
+    "channel_id": "UCbCHn_q5MUAz5ZDNA-wKsug",
+    "views": 31062,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "10:01"
+   },
+   {
+    "id": "82iquNMVg5w",
+    "title": "AIの頭の中を3Dで見てみた｜ニューラルネットワークを文系にも分かるように【見てわかるAIのしくみ #1】",
+    "channel": "いとこんテック",
+    "channel_id": "UCuCnMgkVWP6SPuqMiJ5Sy0Q",
+    "views": 1015,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:41"
+   },
+   {
+    "id": "KlZ-QmPteqM",
+    "title": "GPTとは何か Transformerの視覚化 | Chapter 5, Deep Learning",
+    "channel": "3Blue1BrownJapan",
+    "channel_id": "UCBevyiJ2ierZY-0yZhfLrmQ",
+    "views": 456421,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "26:36"
+   },
+   {
+    "id": "_pSGs1IT92g",
+    "title": "【ChatGPT講座/特別編】AIの基礎となるニューラルネットワークについて解説",
+    "channel": "川口デジタル教室",
+    "channel_id": "UCdqAgAaQTxQzdcOV5z8W8gg",
+    "views": 969,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "6:34"
+   },
+   {
+    "id": "xzzTYL90M8s",
+    "title": "高校数学からはじめる深層学習入門(畳み込みニューラルネットワークの理解)",
+    "channel": "予備校のノリで学ぶ「大学の数学・物理」",
+    "channel_id": "UCqmWJJolqAgjIdLqK3zD1QQ",
+    "views": 438861,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "55:35"
+   },
+   {
+    "id": "a7KuSYqoAbE",
+    "title": "【完全図解】Part06 「ニューラルネットワーク凄い」【ネコでも分かる機械学習】",
+    "channel": "NekoAllergy's AI",
+    "channel_id": "UCbCHn_q5MUAz5ZDNA-wKsug",
+    "views": 2684,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:06"
+   },
+   {
+    "id": "XE3jt55KZ94",
+    "title": "【完全図解】ディープラーニング Part1（ニューラルネットワークって？）【初心者向け】",
+    "channel": "NekoAllergy's AI",
+    "channel_id": "UCbCHn_q5MUAz5ZDNA-wKsug",
+    "views": 1204,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:21"
+   },
+   {
+    "id": "F2W4HYRXkvs",
+    "title": "はじめてのニューラルネットワーク。基本的な原理がかわる！",
+    "channel": "データサイエンスLab.",
+    "channel_id": "UC9CZ_z2S17I46EjoOtlYrRw",
+    "views": 3574,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:50"
+   },
+   {
+    "id": "0AX3KSKjyog",
+    "title": "深層学習の仕組み, 勾配降下 | Chapter 2, 深層学習（ディープラーニング）",
+    "channel": "3Blue1BrownJapan",
+    "channel_id": "UCBevyiJ2ierZY-0yZhfLrmQ",
+    "views": 241821,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "19:41"
+   },
+   {
+    "id": "r8bbe273vEs",
+    "title": "Deep Learning入門：ニューラルネットワーク学習の仕組み",
+    "channel": "Neural Network Console",
+    "channel_id": "UCRTV5p4JsXV3YTdYpTJECRA",
+    "views": 121369,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "13:02"
+   },
+   {
+    "id": "O3qm6qZooP0",
+    "title": "Deep Learning入門：ニューラルネットワーク設計の基礎",
+    "channel": "Neural Network Console",
+    "channel_id": "UCRTV5p4JsXV3YTdYpTJECRA",
+    "views": 188937,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "18:38"
+   },
+   {
+    "id": "AOVQFcf0zaw",
+    "title": "【CNN】畳み込みニューラルネットワークの基本「第1話 CNNって何？いいところ2つ！」",
+    "channel": "NekoAllergy's AI",
+    "channel_id": "UCbCHn_q5MUAz5ZDNA-wKsug",
+    "views": 5807,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:17"
+   },
+   {
+    "id": "LPxdsJkfzrE",
+    "title": "【深層学習の素材】たった1分でニューラルネットワーク",
+    "channel": "Matterhorn",
+    "channel_id": "UCV-3m49FdXdC-Nmo32fTNCA",
+    "views": 5810,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:28"
+   },
+   {
+    "id": "LLeRUZS1Rh8",
+    "title": "【ディープラーニング入門】畳み込みニューラルネットワークとは何か？",
+    "channel": "MATLAB Japan",
+    "channel_id": "UC5AM_mmJScY8fvA6Elewx3w",
+    "views": 1051,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "4:45"
+   },
+   {
+    "id": "FIy_uXghdbE",
+    "title": "【生成AIパスポート 2027年対応】第3回：ニューラルネットワークとディープラーニングの仕組み",
+    "channel": "生成AIパスポート対策講座",
+    "channel_id": "UCk4BX2mnePgyeW0oWPeYVYg",
+    "views": 0,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "9:21"
+   },
+   {
+    "id": "T2fCn6p19po",
+    "title": "ニューラルネットワークの仕組みは、マッチ箱で分かる。#141",
+    "channel": "ゆるコンピュータ科学ラジオ",
+    "channel_id": "UCpLu0KjNy616-E95gPx7LZg",
+    "views": 204164,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "40:42"
+   },
+   {
+    "id": "vr_PLdbm464",
+    "title": "CNN(畳込みニューラルネットワーク)における畳込みの仕組み[G検定・中級]",
+    "channel": "ITエンジニア ノイ",
+    "channel_id": "UCBKfJIMVWXd3ReG_FDh31Aw",
+    "views": 2186,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "7:29"
+   },
+   {
+    "id": "lMGPCCQ3g3w",
+    "title": "【まずはここから】世界で一番わかりやすいニューラルネットワーク入門",
+    "channel": "MQL5でEA作ろうチャンネル",
+    "channel_id": "UCkgUOLF3aqD-yugkcaGzryQ",
+    "views": 170,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "3:01"
+   }
+  ],
+  "AI 自動運転 学習 シミュレーション 自作": [
+   {
+    "id": "S32a94bqrxg",
+    "title": "LiDARだけを見るAIで準優勝｜本番コースを学習させない自動運転【自動運転AIチャレンジ2026】",
+    "channel": "Raptor",
+    "channel_id": "UC_MlRLZq_Q1c8uHqah5W7Aw",
+    "views": 357,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "9:44"
+   },
+   {
+    "id": "K_ToeWGitbk",
+    "title": "自動運転 AI チャレンジ 2026 解説［01：導入編］",
+    "channel": "(公社)自動車技術会",
+    "channel_id": "UCBiCTrI4NxABhpit_5qA9rA",
+    "views": 2484,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "27:46"
+   },
+   {
+    "id": "-1ipvXoHzj8",
+    "title": "自動運転AIが「運転」を覚える仕組み、実は誰も教えてくれなかった",
+    "channel": "自動運転ちゃんねる",
+    "channel_id": "UCrYRV4J3msgK8jZc6RJfP8Q",
+    "views": 23,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "10:04"
+   },
+   {
+    "id": "VTusSp88tNk",
+    "title": "AIが運転を学ぶ様子をご覧ください🚗🤖 | ゼロから学ぶ自動運転車（プレビュー）",
+    "channel": "Tutorial Horizon",
+    "channel_id": "UCXtGbm7XIGViDsonju00aqg",
+    "views": 593,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "1:14"
+   },
+   {
+    "id": "q0k0hRhFEGQ",
+    "title": "【AI×自動運転】開発の裏側を公開！自動運転事業5つの柱とは？【加藤真平】",
+    "channel": "ReHacQ−リハック−【公式】",
+    "channel_id": "UCG_oqDSlIYEspNpd2H4zWhw",
+    "views": 80081,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "58:45"
+   },
+   {
+    "id": "kxhHsBeDHwU",
+    "title": "【自動運転AIチャレンジ2026】シミュレーション決勝ダイジェスト（2026年9月19日）",
+    "channel": "(公社)自動車技術会",
+    "channel_id": "UCBiCTrI4NxABhpit_5qA9rA",
+    "views": 354,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "2:29"
+   },
+   {
+    "id": "UsOmBIWz2k0",
+    "title": "【自動運転AIチャレンジ2026】実車両決勝ダイジェスト(2026年9月20日)",
+    "channel": "(公社)自動車技術会",
+    "channel_id": "UCBiCTrI4NxABhpit_5qA9rA",
+    "views": 989,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:36"
+   },
+   {
+    "id": "KbPdUuC6_xI",
+    "title": "トヨタが最新の自動運転技術を公開　AIが信号などのインフラと連携｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 121259,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:07"
+   },
+   {
+    "id": "TdLJcfPB0xM",
+    "title": "【自動運転②】End-to-End自動運転とは",
+    "channel": "人工知能学会(JSAI) 公式チャンネル",
+    "channel_id": "UCcwBbkwoc6utubVho0Jlr2w",
+    "views": 2350,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:26"
+   }
+  ],
+  "ポリゴン数 比較 キャラクター 歴代": [
+   {
+    "id": "yiNQXeqnhUE",
+    "title": "なぜゲーム機はポリゴン数を宣伝しなくなったのか？【ゆっくり解説】",
+    "channel": "ゆっくりデジタル解説",
+    "channel_id": "UCusSVPzU9gAbi9uH09tbQ7w",
+    "views": 5595,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "20:24"
+   },
+   {
+    "id": "d-TjgLGUEUM",
+    "title": "セガサターン vs プレイステーション　ポリゴンゲーム対決　3作品",
+    "channel": "HYのレトロ系チャンネル",
+    "channel_id": "UCSz0ROHiqqKTbWsxrZw8ixg",
+    "views": 24542,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:15"
+   },
+   {
+    "id": "CGJtysbZszc",
+    "title": "【3DCG】あなたはどっち派？四角、三角ポリゴンの使い分けも解説【CGデザイナー/モデリング/キャラ/トポロジー】",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 62231,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:17"
+   },
+   {
+    "id": "g-THfYQSF58",
+    "title": "頂点分割を理解する：ポリゴン数がなぜ嘘をつくのか",
+    "channel": "MeshBites",
+    "channel_id": "UCd1cz7hAIX2e17u68e8iNQg",
+    "views": 158,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "9:54"
+   },
+   {
+    "id": "81poCClYSaY",
+    "title": "ポリゴン数による出力の違い 20231124",
+    "channel": "株式会社 立体造形工房",
+    "channel_id": "UC504XIsvmdH9CbrkKmigsBA",
+    "views": 642,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:19"
+   }
+  ],
+  "ローポリ ハイポリ 違い ポリゴン数 増やすと": [
+   {
+    "id": "INrK4F5cdAY",
+    "title": "【Blender初心者向け】ローポリの家を作ろう！｜モデリング制作過程",
+    "channel": "LAID-BACK",
+    "channel_id": "UCu2ko9iaNGY4ufnPKsxU0YQ",
+    "views": 1199,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "16:37"
+   },
+   {
+    "id": "V_3gyUnhJu8",
+    "title": "【3DCG】プロが解説！ポリゴン構成気を付けるべきポイント【CGデザイナー/モデリング/トポロジ】",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 57226,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "14:34"
+   },
+   {
+    "id": "JINQ9tSNthU",
+    "title": "【ZBrush初心者講座】ハイポリとローポリを両立しよう！神機能「サブディビジョン」を解説 ！(後編) 【フィギュア製作講座】",
+    "channel": "フィギュア製作ch ( ZBrush / Blender ) ",
+    "channel_id": "UCCaOZhIWd5qB1wUOtcohOMw",
+    "views": 637,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:26"
+   },
+   {
+    "id": "qNZN-zTX5G0",
+    "title": "【Blender】少ないポリゴンで自由な形状を！Low Poly効率UP『Subdivision Surface活用術』",
+    "channel": "CG Creator / MagicDigiArts",
+    "channel_id": "UC9QzZLPtj2SOcTfJKcspp3w",
+    "views": 561,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:04"
+   },
+   {
+    "id": "eqSjW04DjgY",
+    "title": "脱モデリング素人！トポロジーを理解して最適なモデリング方法を覚えよう！！",
+    "channel": "CG放浪記",
+    "channel_id": "UC3-kSBDnBCg2-vyVxziCoTw",
+    "views": 44854,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:17"
+   },
+   {
+    "id": "Y9jOIFNQacE",
+    "title": "【Blender】PS1風・ローポリ風にレンダリングする方法",
+    "channel": "MAKOTO",
+    "channel_id": "UC5Oa9Q4At0vyKjujI92fmXQ",
+    "views": 4926,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:40"
+   },
+   {
+    "id": "VAPh4IwSYas",
+    "title": "Mayaで学ぶ ローポリキャラクター モデリング～用途から考えるモデル制作～｜Autodesk Days 2026",
+    "channel": "CGWORLD",
+    "channel_id": "UCm2iIpDcoLA4YYURkB84jEQ",
+    "views": 224,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "50:37"
+   },
+   {
+    "id": "Ly2NQya4FyE",
+    "title": "【ZBrush初心者講座】三角ポリゴンと四角ポリゴンを理解しよう！(中編) 【フィギュア製作講座】",
+    "channel": "フィギュア製作ch ( ZBrush / Blender ) ",
+    "channel_id": "UCCaOZhIWd5qB1wUOtcohOMw",
+    "views": 571,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:33"
+   },
+   {
+    "id": "bmdWBrIZYNs",
+    "title": "【Blender実況Tutorial】ブレンダーはローポリでハイポリのようなモデリングが出来る！",
+    "channel": "TomoChannel",
+    "channel_id": "UCbmZTgf6PlKUZuncjDQGQXA",
+    "views": 7489,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "16:01"
+   },
+   {
+    "id": "Ir-aV8L05mU",
+    "title": "【Blender】ローポリワールドの作り方を解説！簡単にかわいい世界を作れます！【初心者OK】",
+    "channel": "カサハラ CG",
+    "channel_id": "UCLYwMiF874DFoF6fkumzhxg",
+    "views": 14622,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "15:30"
+   },
+   {
+    "id": "jS7Jwbs048Y",
+    "title": "【Blender】AI生成3Dモデルのポリゴン数を減らす方法！リメッシュで綺麗なメッシュに変換",
+    "channel": "シロ 3D CG",
+    "channel_id": "UCvA6KrzSgDHoPr19W8QxWKg",
+    "views": 10587,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:21"
+   },
+   {
+    "id": "y0NslJj1C3w",
+    "title": "🇯🇵 07: Painterでハイポリからローポリへのマップのベイク | ターンテーブル・フォトグラメトリー・チュートリアルシリーズ",
+    "channel": "Francesco Milanese | 3D Modeler",
+    "channel_id": "UC_d-6YNNvgIPbMuA4vYMBkw",
+    "views": 195,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:41"
+   },
+   {
+    "id": "Hp7VWk8Bn8U",
+    "title": "ローポリモデリング『△ポリゴンについて』",
+    "channel": "かさもとch.配信中",
+    "channel_id": "UCNB-4gJkhovQquwvkEEoYJw",
+    "views": 6162,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "14:35"
+   }
+  ],
+  "ゲーム キャラ ポリゴン 進化 比較 昔 今": [
+   {
+    "id": "CmxKE_oqfq0",
+    "title": "ポリゴン時代のドット絵進化の歴史 [徹底解説]",
+    "channel": "おもしろテックラボ",
+    "channel_id": "UCW3sSEjAKyI9PXi4NDk_how",
+    "views": 8145,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "24:28"
+   },
+   {
+    "id": "yiNQXeqnhUE",
+    "title": "なぜゲーム機はポリゴン数を宣伝しなくなったのか？【ゆっくり解説】",
+    "channel": "ゆっくりデジタル解説",
+    "channel_id": "UCusSVPzU9gAbi9uH09tbQ7w",
+    "views": 5595,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "20:24"
+   }
+  ],
+  "解像度 比較 8K 4K 違い 見える なぜ": [
+   {
+    "id": "HZJicLtAJfU",
+    "title": "動画の解像度は何を選ぶ？4Kと8Kの違いを画面サイズで決める",
+    "channel": "UniFab Japan",
+    "channel_id": "UCP4Wf2Ax0esoel3go5wsYkA",
+    "views": 110,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:27"
+   },
+   {
+    "id": "rt0fSGGsM5A",
+    "title": "Sony α7R5 ニッチな疑問 その5.2  α7シリーズの動画解像度比較　8K 4K  4K  super35  オーバーサンプリングの違いは？　α74  α7S3 ではどうなの？",
+    "channel": "ツ〜ログのログの話",
+    "channel_id": "UCxZPDe4VPtluqpN0SXOHtrg",
+    "views": 2874,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "5:08"
+   },
+   {
+    "id": "QOaU5IICPuY",
+    "title": "HD vs. 4K vs. 8K 映像を比べてみた｜PowerDVD",
+    "channel": "PowerDirector Japan - 動画編集",
+    "channel_id": "UCRPFJ4MeCSEJiu6FUiAPAzw",
+    "views": 29689,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:31"
+   },
+   {
+    "id": "dnX5kaPK5fU",
+    "title": "4K・8K放送、なぜ流行らない？“超高精細”映像技術の光と影",
+    "channel": "神曲☆新曲チャンネル",
+    "channel_id": "UCjsDQuyfUz2S638znAPBRNQ",
+    "views": 554,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:01"
+   },
+   {
+    "id": "zPYIgTV8y4U",
+    "title": "今さら聞けない動画の画質設定を徹底解説｜高画質の秘密はここにあった。ビットレート・All-Intra・4K/8K",
+    "channel": "AKIYA MOVIE",
+    "channel_id": "UCXeGg0Pv1hAkAUYrhyf0aVg",
+    "views": 147111,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "19:50"
+   },
+   {
+    "id": "xShchShEOic",
+    "title": "解像度は4 Kから8 Kまで：どのような違いがあり、どのように選択するか｜Wondershare Recoverit",
+    "channel": "Wondershare Recoverit データ復元",
+    "channel_id": "UCwc4nP0dv00ohZLuCzgi7aw",
+    "views": 881,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:14"
+   },
+   {
+    "id": "WW6J3lR1bfU",
+    "title": "【BF2042】画質ヤバ過ぎ！4K/フルHD画質比較！PC視聴推奨【PS5/PS4/バトルフィールド2042/アデルゲームズ/AdeleGames】",
+    "channel": "アデル【ゲーム実況・解説】",
+    "channel_id": "UCxNOuSOImi7_KIGB2Xbnxjw",
+    "views": 81983,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:22"
+   },
+   {
+    "id": "4ovc749b46w",
+    "title": "画像比較 4K(2160p) vs 2K(1080p) Rev4",
+    "channel": "Pile251",
+    "channel_id": "UClNC8oJ9PDXhQ-iDQgouOUA",
+    "views": 74928,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "2:21"
+   },
+   {
+    "id": "MfXd_-VKYXE",
+    "title": "NHKがBS再編を検討。4K・8K放送はなぜ広がらなかった？テレビを買った人への影響",
+    "channel": "MIRAI LAB",
+    "channel_id": "UC_i3IFIrDBUS68WQV94oESA",
+    "views": 469,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "6:19"
+   },
+   {
+    "id": "Y1KracUBjGs",
+    "title": "4K比較動画",
+    "channel": "ASTRODESIGN",
+    "channel_id": "UCxQsGoc2bhkafgm8CdPduzA",
+    "views": 1167,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:06"
+   },
+   {
+    "id": "pfNN9uZ5yos",
+    "title": "4Kと8K：違いは何？どちらの解像度を選ぶべきか？",
+    "channel": "Wondershare Recoverit Data Recovery",
+    "channel_id": "UCPkF6XZltX9gu0jTygOU7Pw",
+    "views": 5634,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:17"
+   },
+   {
+    "id": "0n8GNZQDp3I",
+    "title": "【超初心者向け】4KかフルHDで迷ってる人は必ず見てください！",
+    "channel": "Joe Iwayama",
+    "channel_id": "UC99QTj8CdIgDGnS6PiCZxFA",
+    "views": 67905,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:50"
+   },
+   {
+    "id": "BBAz29PZhAw",
+    "title": "2K（民生用HDR-CX700V）と4K（α6500）の映像の違い：紫陽花26秒",
+    "channel": "エクシーやなぎだのIT活用",
+    "channel_id": "UCAlP2vWtiz_x7_rPbKBiU4A",
+    "views": 21220,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:27"
+   },
+   {
+    "id": "1Gp1rc3wUXM",
+    "title": "4K vs 8K — 違いがわかりますか?",
+    "channel": "Explaining Tech Like You're Five",
+    "channel_id": "UC1L_jbFKsmzqPzBhTSfL_9g",
+    "views": 94384,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:32"
+   },
+   {
+    "id": "GtysALEg10g",
+    "title": "4KとfullHDの簡単な比較",
+    "channel": "RyotaM",
+    "channel_id": "UCJmNQ248xE-lQorsP6lkjDw",
+    "views": 4262,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:16"
+   },
+   {
+    "id": "wMovAfzqf3c",
+    "title": "VR動画の4Kと8Kの画質を比較してみた。　(株式会社Qukuri AR部)",
+    "channel": "くくり",
+    "channel_id": "UC5HGuQM-FTcJy_31QBuQd4A",
+    "views": 633,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "2:20"
+   },
+   {
+    "id": "tWDfVqWx9A8",
+    "title": "4k vs フルHD 映像比較 (Data:4k sample movie by sony)",
+    "channel": "Pile251",
+    "channel_id": "UClNC8oJ9PDXhQ-iDQgouOUA",
+    "views": 136426,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "2:21"
+   },
+   {
+    "id": "r2R_aKx92x8",
+    "title": "Sony α7RV ニッチな購入理由と疑問 その5  選べる解像度と動画の解像度の8K, 4K, 4K super35 オーバーサンプリングの違いは？　#a7rv #a7rv #a7r5 #α7R5",
+    "channel": "ツ〜ログのログの話",
+    "channel_id": "UCxZPDe4VPtluqpN0SXOHtrg",
+    "views": 3259,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:50"
+   }
+  ],
+  "ドット 解像度 上げ続けたら": [
+   {
+    "id": "MdB0JVViDmA",
+    "title": "【ひろはすドット絵講座】#2 ドット絵に最適な解像度とは？",
+    "channel": "ひろはす ゲームクリエイター養成所",
+    "channel_id": "UCmrZx6L5NT_onReOmWhO3ug",
+    "views": 50592,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:43"
+   },
+   {
+    "id": "JCh_I5Tq6f0",
+    "title": "ドットで描いた自作のモンスターで強敵の弱点を突くゲーム【AIドット絵バトル】",
+    "channel": "牛沢",
+    "channel_id": "UCZMRuagdTBKmmrFtSMN48Xw",
+    "views": 971840,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "37:13"
+   },
+   {
+    "id": "7SGOfacafA0",
+    "title": "悪天候のドット絵メイキング【ゆっくり実況】",
+    "channel": "A火ゆ ",
+    "channel_id": "UCp-ln54BuxUv5SuMuttIiVQ",
+    "views": 26808,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "12:19"
+   },
+   {
+    "id": "z5Y6l9WORI4",
+    "title": "【 AIドット絵バトル 】最強のモンスター考えてみた🤣🤣🤣ｗｗｗ【 猫又おかゆ/ホロライブ 】",
+    "channel": "Okayu Ch. 猫又おかゆ",
+    "channel_id": "UCvaTdHTWBGv3MKj3KVqJVCw",
+    "views": 243947,
+    "published": "1 か月前 に配信済み",
+    "age_days": 30,
+    "length": "2:10:44"
+   },
+   {
+    "id": "F1aBlhxBEz0",
+    "title": "ドット絵で天下を取ってみる【AIドット絵バトル】",
+    "channel": "ぼくわた裏チャンネル",
+    "channel_id": "UCvD1tDf1reoZABvq_GIk3fA",
+    "views": 2752,
+    "published": "8 日前 に配信済み",
+    "age_days": 8,
+    "length": "1:54:19"
+   },
+   {
+    "id": "8iJHgZOxbAo",
+    "title": "【比較】Photoshopの生成アップスケールVSスーパー解像度【違いと使い分け徹底解説】",
+    "channel": "Mappy Photo",
+    "channel_id": "UCmCcoVD8ya5ie59lfrbWkWg",
+    "views": 20859,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:09"
+   },
+   {
+    "id": "TU2FgUiFgd8",
+    "title": "【A火ゆのドット塾】＃1 キャンバスサイズの選び方【ゆっくり実況】",
+    "channel": "A火ゆ ",
+    "channel_id": "UCp-ln54BuxUv5SuMuttIiVQ",
+    "views": 21791,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:26"
+   },
+   {
+    "id": "buY5PZXQkHk",
+    "title": "【初心者あるある】ドット絵の魅力を下げてしまう行動がコレです",
+    "channel": "ドット絵の学校",
+    "channel_id": "UCSB4Qt3zh4TIe5mfeJ5-7wA",
+    "views": 4882,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "14:31"
+   },
+   {
+    "id": "Ik613QEPHoI",
+    "title": "【Photoshop講座】これで解決！小さい画像の解像度はこうやって上げる！「スーパーズーム」【2023】",
+    "channel": "psgips",
+    "channel_id": "UC8uJ7olA7s1kla89hc5aYeA",
+    "views": 61556,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:50"
+   },
+   {
+    "id": "gYWiGYC-8_s",
+    "title": "ドット絵の作り方はココ直すと急成長します",
+    "channel": "ドット絵の学校",
+    "channel_id": "UCSB4Qt3zh4TIe5mfeJ5-7wA",
+    "views": 17810,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "30:57"
+   }
+  ],
+  "物理演算 シミュレーション 1万個 落としてみた": [
+   {
+    "id": "NyYY58Secxw",
+    "title": "1万個のボールを同時に落としたらどうなる？",
+    "channel": "もしもサークル | 思考実験シミュレーション",
+    "channel_id": "UCb9ZgM70XrWU6YhNUq6oijA",
+    "views": 4,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "6:02"
+   },
+   {
+    "id": "pIZNUQgi6Jk",
+    "title": "【検証】物理演算で豆腐を1万回落としたら、音が曲になって世界が壊れた",
+    "channel": "ヌルのバグチャンス",
+    "channel_id": "UC8h-bzj8nBLRzJar5GVg1rA",
+    "views": 5,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "2:37"
+   },
+   {
+    "id": "E9cmZc7X8bY",
+    "title": "玉を800個落としたら、どこにたまる？物理シミュレーションで見る「正規分布」【ガルトンボード】",
+    "channel": "DEKITA! できた! | AI Video Lab",
+    "channel_id": "UCJ6YalHFG4uuJ1ZLoq9loGg",
+    "views": 29,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "0:58"
+   },
+   {
+    "id": "fWHUS9CIwC4",
+    "title": "【物理エンジン】今の世界は偶然？人類の歴史を1000回やり直した結果【シミュレーション】",
+    "channel": "もしもシミュレーター",
+    "channel_id": "UCfMUCQKNRovpYMfVxH2H8cw",
+    "views": 171578,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "31:34"
+   },
+   {
+    "id": "rSjaPBaTXwk",
+    "title": "どれが一番マシ？アレックス vs 物理シミュレーション",
+    "channel": "ゴリランド",
+    "channel_id": "UCcmcZmmqMgE7_HbaRuUpduw",
+    "views": 59052518,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "0:21"
+   }
+  ],
+  "物理エンジン ボール 100万個": [
+   {
+    "id": "bSNZYP_-s_M",
+    "title": "重力加速度を変更することでマッハ100を高精度で物理演算することを可能にした【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 571967,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "6:00"
+   },
+   {
+    "id": "7ivPJAHWeBY",
+    "title": "【物理エンジン】鉛筆が立つ確率を100万本で試してみた結果",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 637037,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "3:50"
+   },
+   {
+    "id": "Q7J08h6ZROU",
+    "title": "【物理エンジン】球を45度で投げたら本当に飛距離が最大になるのか試した結果【空気抵抗なし】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 1215973,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "4:34"
+   },
+   {
+    "id": "8qdwr3AErYU",
+    "title": "【物理エンジン】月を消した亀仙人は、なぜ吹っ飛ばない？ かめはめ波の反動を物理検証【ドラゴンボール検証】",
+    "channel": "ニュートンくん【物理エンジン】",
+    "channel_id": "UCENaRfLyvyWORfGEQ2eYEdA",
+    "views": 111209,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "4:28"
+   },
+   {
+    "id": "O5YtYJJWpqc",
+    "title": "スーパーボール何個重ねて落とせば宇宙まで跳ね返るのか？【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 242810,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:14"
+   },
+   {
+    "id": "os3Jr6sc8a4",
+    "title": "サンジがサッカーボールを蹴ったら何m飛ぶ？【物理エンジン】",
+    "channel": "とぅもの物理エンジン",
+    "channel_id": "UCF3aLNuT8tISuqeNnLbN8AA",
+    "views": 8665,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "2:43"
+   },
+   {
+    "id": "fFkRSsdx0pg",
+    "title": "Unity ボール転がし part1 物理エンジン",
+    "channel": "おはよう日本ch",
+    "channel_id": "UCPKYWdLw7TYsnrrZJ19j-Ng",
+    "views": 391,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "1:32"
+   },
+   {
+    "id": "sg24wfg_RfI",
+    "title": "【物理エンジン】東京タワーの高さからスーパーボールを重ねて落としたらどうなるの？【すっとびボール】",
+    "channel": "悪の科学者 ドクター・デリート",
+    "channel_id": "UCXfPuftTvgu8rlo5dj6YP9Q",
+    "views": 419,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:03"
+   },
+   {
+    "id": "j_BLGwyJhvU",
+    "title": "【物理エンジン】ヤシマ作戦の陽電子砲は鉄板を何枚貫けるのか【エヴァ検証】",
+    "channel": "ニュートンくん 2nd、ニュートンくん【物理エンジン】",
+    "channel_id": null,
+    "views": 3424,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "4:06"
+   },
+   {
+    "id": "QTaB3oEYyp8",
+    "title": "【物理エンジン】「ブラッシュボール→アウトローは腰が引けて打てなくなる」を再現して検証",
+    "channel": "UTF(プログラミング&物理エンジン)",
+    "channel_id": "UCW1MKIolpmnkpJLXfZmcrIg",
+    "views": 411,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:35"
+   }
+  ],
+  "3Dプリンター 仕組み なぜ 作れる": [
+   {
+    "id": "os4ceOgzKuY",
+    "title": "初心者必見！3Dプリンターの基礎知識を教えます",
+    "channel": "たま工作室 / tama DIY",
+    "channel_id": "UCKV7f1lmHiCOJlcptw6LfVA",
+    "views": 34063,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "7:00"
+   },
+   {
+    "id": "2gcAU-ZwS6E",
+    "title": "【初心者入門】3Dプリンターの使い方・やり方を解説！造形物ができるまでの仕組み・構造も分かる",
+    "channel": "3DプリンターCUBE",
+    "channel_id": "UC62E8WMh6TlEEasj1VJ9CuQ",
+    "views": 28991,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "16:27"
+   },
+   {
+    "id": "CaEAPr-09I0",
+    "title": "3Dプリンターは立体をどう作る？細い樹脂の線を重ねる仕組み【なぜ？】",
+    "channel": "いつものナゼ",
+    "channel_id": "UC1_jI3jPqnXnGCEeZnqFsow",
+    "views": 8,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "5:26"
+   },
+   {
+    "id": "CjC85OrWe34",
+    "title": "3Dプリンタはどうやってプリントしてるか?",
+    "channel": "poli-Studio",
+    "channel_id": "UCILw_L__w4PL85ZieF8uAtw",
+    "views": 3174,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "3:57"
+   },
+   {
+    "id": "jkipczm8WwE",
+    "title": "【超入門】3Dプリンターで何ができる？仕組み・種類・始め方をやさしく解説",
+    "channel": "TokyoMakers 東京九段工作ラボ",
+    "channel_id": "UCyXyXJb2qlgFQ4PHn4TKxYA",
+    "views": 17492,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "12:33"
+   },
+   {
+    "id": "eJaIdk4d450",
+    "title": "【3Dプリンター選び】間違えると地獄！？FDM式と光造形式では実は用途が全く違います",
+    "channel": "倹約DIY",
+    "channel_id": "UCSdMtfw8Zl3knWN3XI9vn_A",
+    "views": 50165,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:12"
+   },
+   {
+    "id": "vIcy_F0pxZE",
+    "title": "【基礎から解説】光造形3Dプリンター！前編 仕組みから選び方、導入方法まで解説！ELEGOO SATURN2 8K",
+    "channel": "Tsukasa-3D",
+    "channel_id": "UCo0kpfZYpbSJ1enGCNG0UgA",
+    "views": 204900,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "53:51"
+   },
+   {
+    "id": "2Q3tr-0EqZE",
+    "title": "☆本編 絞り出すだけで、なぜ複雑な形が作れる？ 3Dプリンターの仕組みを1本の絞り袋から6つの工夫で組み上げる【部品から組み上げる　すごい機械ラボ】",
+    "channel": "ハカセの調査ラボ",
+    "channel_id": "UCFWPkezEEw7g0-t07UaHeQA",
+    "views": 15,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "5:52"
+   },
+   {
+    "id": "rSbBVOw5p50",
+    "title": "コンクリ製で高い耐震性…『3Dプリンター住宅』石川県珠洲市でお披露目会 50平方mで完成まで48時間 (2024年10月2日)",
+    "channel": "石川テレビ公式チャンネル",
+    "channel_id": "UCA5dBoYZe7dgvk4cTl5PLSg",
+    "views": 1467863,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:53"
+   },
+   {
+    "id": "SsCxeVD9StY",
+    "title": "光造形3Dプリンター 正直な話をします【家で使わない理由と代替案】",
+    "channel": "まーの3Dプリント研究所",
+    "channel_id": "UC7ey5jZ3MJ6PSEhyHBpZp0w",
+    "views": 9761,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "14:11"
+   },
+   {
+    "id": "kJzEfBdgN4U",
+    "title": "【初心者向け】3Dプリンターはどうやって立体を作る？ FDM/FFF方式の仕組みを初心者向けに解説",
+    "channel": "例のニッパー",
+    "channel_id": "UCc5Dwpje7atRctRU1nhGpIg",
+    "views": 85,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "11:15"
+   },
+   {
+    "id": "Lu8yflA5f_g",
+    "title": "【完全保存版】2025年ゼロから始める3Dプリンター入門",
+    "channel": "TokyoMakers 東京九段工作ラボ",
+    "channel_id": "UCyXyXJb2qlgFQ4PHn4TKxYA",
+    "views": 131007,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "24:24"
+   }
+  ],
+  "3Dプリンター 家 建てる 仕組み": [
+   {
+    "id": "rSbBVOw5p50",
+    "title": "コンクリ製で高い耐震性…『3Dプリンター住宅』石川県珠洲市でお披露目会 50平方mで完成まで48時間 (2024年10月2日)",
+    "channel": "石川テレビ公式チャンネル",
+    "channel_id": "UCA5dBoYZe7dgvk4cTl5PLSg",
+    "views": 1467863,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:53"
+   },
+   {
+    "id": "t6hftAqc04U",
+    "title": "【2023年大流行】問い合わせ殺到物件の3Dプリンター住宅について住宅のプロが徹底解説！",
+    "channel": "職人社長の家づくり工務店",
+    "channel_id": "UCI-_lpDZ6fsRbNjo-FzxBuA",
+    "views": 116430,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "12:47"
+   },
+   {
+    "id": "0vUUQlCaFTw",
+    "title": "国内初の２階建て　３Ｄプリンター住宅　大工の人手不足解消や価格の抑制に期待",
+    "channel": "khb東日本放送",
+    "channel_id": "UCkW_baVbq6aGPWeYY4hOPCA",
+    "views": 165471,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:46"
+   },
+   {
+    "id": "iH1kbmDyU2A",
+    "title": "3Dプリンターで家が建つ？550万円の家から耐震ビルまで、建設3Dプリンティングのリアル",
+    "channel": "まーの3Dプリント研究所",
+    "channel_id": "UC7ey5jZ3MJ6PSEhyHBpZp0w",
+    "views": 2771,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "17:30"
+   },
+   {
+    "id": "dvZdJideuCs",
+    "title": "3Dプリンター住宅は問題だらけ？現在の技術・制度の限界を徹底解説！",
+    "channel": "理想の住まい研究所",
+    "channel_id": "UC7T0gWl55IZH8_xwA3a6uDw",
+    "views": 113231,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:27"
+   },
+   {
+    "id": "NNNZVYT-lVs",
+    "title": "【最新】3Dプリンター住宅は家づくりを変える？工期・価格・デザイン・人手不足を徹底解説！",
+    "channel": "まちゃもり",
+    "channel_id": "UCRpzQGDWlHaZl6Ed7Cr2Npg",
+    "views": 2189,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:05"
+   },
+   {
+    "id": "jqb6BWbvaeY",
+    "title": "【SDGs】“最短2日”3Dプリンター住宅　破格の550万円　問い合わせ殺到【スーパーJチャンネル】(2023年9月19日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 3966769,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:26"
+   },
+   {
+    "id": "VtBMgCCRqFg",
+    "title": "【３Dプリンター住宅の最新情報！新モデルの価格は？】【最新実験の詳細や未来の３Dプリンター住宅の方向性は？】社長、株を語る＃47【新しいお家の形】",
+    "channel": "Lib Work社長の投資&株 Ch",
+    "channel_id": "UCrZiP3BJwX_wZpILrKTcINA",
+    "views": 7524,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "8:51"
+   },
+   {
+    "id": "FpX2zbWD8nY",
+    "title": "【国内初】3Dプリンターで\"土にかえる家\"を建築！土壁でコスト約3割減の可能性も",
+    "channel": "熊本県民テレビ KKT公式チャンネル",
+    "channel_id": "UCHVgNZeav4snXQs93TyNp8g",
+    "views": 7365,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:14"
+   },
+   {
+    "id": "gWg3cJcKql0",
+    "title": "本当に住み心地いいの？3Dプリンタ愛好家が3Dプリンターハウスに泊って構造も含めて体で検証！//serendix50",
+    "channel": "かける工房",
+    "channel_id": "UCWl8KGRk8pDAOe9DMGJR1yw",
+    "views": 126095,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:36"
+   },
+   {
+    "id": "pmSg6qLJwlI",
+    "title": "【衝撃】3Dプリンター住宅の製造現場に潜入！家づくりの常識が変わる？",
+    "channel": "職人社長の家づくり工務店",
+    "channel_id": "UCI-_lpDZ6fsRbNjo-FzxBuA",
+    "views": 114162,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "13:50"
+   },
+   {
+    "id": "HiAzi8PUw8w",
+    "title": "世界で注目されている3Dプリンター住宅！日本で3Dプリンター住宅はなぜ普及しない？",
+    "channel": "まちゃもり",
+    "channel_id": "UCRpzQGDWlHaZl6Ed7Cr2Npg",
+    "views": 90989,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "15:12"
+   },
+   {
+    "id": "cMke86eDlaQ",
+    "title": "環境に優しい「３Ｄプリント住宅」とは【ＳＤＧｓ】",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 218156,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:20"
+   },
+   {
+    "id": "0wzlFNP_a1Y",
+    "title": "【3Dプリンター住宅を特別取材】”車を買う値段”で家を建てる時代に／工場潜入でわかった製造工程のヒミツ／搬入から完成までわずか22時間52分の衝撃／住宅産業の完全ロボット化の時代が到来？",
+    "channel": "新建ハウジング 公式チャンネル",
+    "channel_id": "UCicTh-6XxQpOFDGzkM70NvA",
+    "views": 142891,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:10"
+   },
+   {
+    "id": "6v20d1px8fU",
+    "title": "【デジタル×建築】３Ｄプリンターで作る万博会場のトイレ　意外とデータ通りには仕上がらない？",
+    "channel": "ABCテレビニュース",
+    "channel_id": "UCPW-5qfYGNR8XYrvESrqJKA",
+    "views": 130924,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:48"
+   },
+   {
+    "id": "GP9WgUmYKug",
+    "title": "超進化！建設3Dプリンター 建築費高騰...人手不足...印刷で解決【NIKKEI NEWS NEXT】",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 15758,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "4:45"
+   },
+   {
+    "id": "PvsCfUVYaZs",
+    "title": "3Dプリント住宅は、建築の未来を担うはずだった。なぜ、失敗し始めたのか？",
+    "channel": "昔の人の知恵",
+    "channel_id": "UCYJ2D_D1q7_sYGorIB2_6iA",
+    "views": 223751,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "26:25"
+   },
+   {
+    "id": "Zgypv0LMx1g",
+    "title": "300万円で買える！3Dプリンター住宅の実態とは？【ずんだもん＆ゆっくり解説】",
+    "channel": "ずんだ探検隊",
+    "channel_id": "UCF27uipT8xmfaIALkQ14hKA",
+    "views": 57069,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:26"
+   },
+   {
+    "id": "TrqhTC6Zi_w",
+    "title": "3Dプリンターで作った住宅の値段は550万円　50平方メートルの広さでトイレ・キッチン・風呂付き",
+    "channel": "CBCニュース【CBCテレビ公式】",
+    "channel_id": "UCh5mvJtIWycou5b8smpBuxA",
+    "views": 215604,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:30"
+   },
+   {
+    "id": "dLdsQk6Cj9Y",
+    "title": "未来の暮らしがここに？　3Dプリンターで “国内初” 100㎡規模の土壁の家",
+    "channel": "RKK NEWS DIG",
+    "channel_id": "UCG1ApxYbWaC9xUxgHCWyR5Q",
+    "views": 4724,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:56"
+   }
+  ],
+  "3Dスキャン スマホ 仕組み 写真から 3D": [
+   {
+    "id": "XwpJFbVD5zs",
+    "title": "iPhoneが3Dスキャナーに！アプリと活用方法を徹底解説",
+    "channel": "Tsukasa-3D",
+    "channel_id": "UCo0kpfZYpbSJ1enGCNG0UgA",
+    "views": 235705,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "19:40"
+   },
+   {
+    "id": "7au4ho8H0RQ",
+    "title": "iPhoneで3Dスキャンして3Dプリントできるか試してみました！【Scaniverse】",
+    "channel": "こーのっちゃんねる",
+    "channel_id": "UC-fUayCO_r0tBnqcKE50fYA",
+    "views": 10759,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:03"
+   },
+   {
+    "id": "W5j7KOXUkzY",
+    "title": "【3Dプリンター×生成AI】スマホの3Dスキャンで失敗したくない人へ。写真1枚から完璧なフィギュアを作る禁断の裏技。【Tripo AI / Polycam】",
+    "channel": "まーの3Dプリント研究所",
+    "channel_id": "UC7ey5jZ3MJ6PSEhyHBpZp0w",
+    "views": 1062,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "11:10"
+   },
+   {
+    "id": "fOkkbE7ro0Q",
+    "title": "話題の「3Dスキャンアプリ」Scaniverseがすごい！(引越しの時、絶対使って)",
+    "channel": "amity_sensei",
+    "channel_id": "UCcXtyjK8wagT5LWS5bBgPPQ",
+    "views": 40888,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "8:09"
+   },
+   {
+    "id": "YJ7RK49aVeg",
+    "title": "Z32×DIY｜018｜iPhoneの3Dスキャナと3Dプリンタで内装カバーをつくる",
+    "channel": "Craft27Tokyo",
+    "channel_id": "UCYnUQZ5rF_iJENzX6wQEyyQ",
+    "views": 27506,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "11:24"
+   },
+   {
+    "id": "qyPv07reKUc",
+    "title": "スマホ 3Dスキャン対決 結局どれが最強? 以外にも?? カメラ vs FaceID vs LiDER",
+    "channel": "かける工房",
+    "channel_id": "UCWl8KGRk8pDAOe9DMGJR1yw",
+    "views": 18628,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:35"
+   },
+   {
+    "id": "YGRF7DWB-DU",
+    "title": "iPhone・iPadで使える3DスキャンアプリScaniverseの使い方解説！【3dscannerapp / スキャニバース】",
+    "channel": "佐藤辰則 / スマホ・AI教室",
+    "channel_id": "UCe-biKii3ibY_m1kJBC7cSQ",
+    "views": 34706,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "7:34"
+   },
+   {
+    "id": "f6EojCiY6Lg",
+    "title": "iPhoneだけで3Dスキャンできるアプリがヤバすぎた",
+    "channel": "ぷらぐら",
+    "channel_id": "UC9yE5zNQtT-sItF53GfQs7w",
+    "views": 42394,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:07"
+   },
+   {
+    "id": "_Ma4PG55SFw",
+    "title": "＃6【スマホで３Dスキャン】→AR化して写真が撮れる！？【Scaniverse】",
+    "channel": "土地家屋調査士「チロ太」",
+    "channel_id": "UCbuyHpO7p7UQTl5gIOVnUHw",
+    "views": 264,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "7:04"
+   },
+   {
+    "id": "ncYIW4ngs8Y",
+    "title": "約100万円の業務用ハンディ3DスキャナーとiPhoneアプリで3Dデータ比較してみた。",
+    "channel": "日本3Dプリンター",
+    "channel_id": "UCOVYB61BRpRw6hIfgT26wNA",
+    "views": 32938,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "5:22"
+   },
+   {
+    "id": "PVRkonALSVY",
+    "title": "【WIDAR3.0】スマホ一つで簡単3Dスキャン＆編集も！ Android版もついにリリースの最新3Dスキャンアプリで遊んでみた【スマホアプリ】",
+    "channel": "それつくちゃんねる / SoreTsuku",
+    "channel_id": "UC8cSSL7VfdfKXcvZFC7b7XQ",
+    "views": 11081,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:36"
+   },
+   {
+    "id": "1ln38MMTF9g",
+    "title": "実車3Dスキャンでオリジナルラジコンカーを作ろう【Revopoint MIRACO活用編】",
+    "channel": "Tsukasa-3D",
+    "channel_id": "UCo0kpfZYpbSJ1enGCNG0UgA",
+    "views": 15358,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:52"
+   },
+   {
+    "id": "sX1kjH8V6Ls",
+    "title": "【MetroY Pro】Revopointの最新ブルーレーザー3Dスキャナーを徹底実機レビュー！黒い物体も金属もスプレー不要でスキャンできるって本当！？産業レベルの高額機種顔負けの実力を体感せよ！",
+    "channel": "Age of 3DP / ウノケン【3Dプリンター】",
+    "channel_id": "UCWZdzk2YNtvM43vVmPkGGdQ",
+    "views": 9442,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "21:08"
+   },
+   {
+    "id": "k2pkWMWbWTU",
+    "title": "TrueDepthカメラ専用3Dスキャンアプリ「Capture: 3D Scan Anything」の紹介",
+    "channel": "Mac Otakara",
+    "channel_id": "UCh6Y9RAtqJSC7AcoFKZK-9w",
+    "views": 8429,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:35"
+   },
+   {
+    "id": "axdPIc6FqQU",
+    "title": "スマホで無料の3Dスキャンを実現する5つのコツ",
+    "channel": "Product Design Online",
+    "channel_id": "UCooViVfi0DaWk_eqxIXXiOQ",
+    "views": 751771,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:23"
+   },
+   {
+    "id": "3sMsGhZwv-0",
+    "title": "【3Dスキャナー完全攻略ガイド!?】選び方から、誰も教えてくれなかったCNC加工まで",
+    "channel": "ひとりラボ",
+    "channel_id": "UCZCwRdkZEujmHGF9Z2rpEig",
+    "views": 12549,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:34"
+   },
+   {
+    "id": "ZFiIG_vl1Bs",
+    "title": "【Scaniverse】iPhoneの最新機能を使った新しい思い出の残し方を提案します！3次元データを簡単に作成できる立体スキャナアプリ",
+    "channel": "ためになるAppleの話",
+    "channel_id": "UCIu9bc_ZLLmIZ1r_3UXi4PA",
+    "views": 48618,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "15:29"
+   },
+   {
+    "id": "qgCP1E1r8ls",
+    "title": "スマホで始める3Dスキャン入門",
+    "channel": "iwamah",
+    "channel_id": "UC3BUZKazX5eCs0GH7hBVn4Q",
+    "views": 1466,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "53:35"
+   }
+  ],
+  "1秒間に 世界で 起きていること インターネット": [
+   {
+    "id": "4K5SWePuJ94",
+    "title": "【1秒】60年ぶりに長さ変わる…ってどゆこと？人類の進歩？量子物理学者・野村泰紀×ひろゆき｜アベプラ",
+    "channel": "ABEMA Prime #アベプラ【公式】",
+    "channel_id": "UCB1dgsqLiEp57oDAyNV_vww",
+    "views": 697670,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "34:59"
+   },
+   {
+    "id": "-A1qRhnlsUU",
+    "title": "もし、あなたにかかる重さが1秒ごとに1人分増えたら。先に止まるのは、脳ではない",
+    "channel": "知の探査室",
+    "channel_id": "UCUOH0wDoQv9JyaN0kpsYb4w",
+    "views": 0,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "9:55"
+   },
+   {
+    "id": "Km5E4iTiqVY",
+    "title": "インターネットが繋がる0.2秒に、何が起きているのか？",
+    "channel": "ゆるコンピュータ科学ラジオ",
+    "channel_id": "UCpLu0KjNy616-E95gPx7LZg",
+    "views": 410453,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "39:00"
+   },
+   {
+    "id": "GVc7YdJuqX0",
+    "title": "もし酸素が5秒消えたら？「ビルが崩れる」はどこまで本当か",
+    "channel": "ひもとくサイエンス",
+    "channel_id": "UCIR7P-qJbNA23shxchgp5mg",
+    "views": 129,
+    "published": "20 時間前",
+    "age_days": 0,
+    "length": "16:05"
+   },
+   {
+    "id": "apAvGeoGEyo",
+    "title": "なぜ「1秒」増えただけでネットの一部が止まったのか｜うるう秒とマイナスの時間",
+    "channel": "ITのなぜ図鑑 - 動く図解で3分納得",
+    "channel_id": "UCdLH9JN5jYqNEIPvZixKzYQ",
+    "views": 9,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "2:44"
+   },
+   {
+    "id": "exyrMNFLFV8",
+    "title": "1秒の正体｜あなたの一秒は、二百年前の地球で決まっている",
+    "channel": "学びたい大人のための大学",
+    "channel_id": "UCQtzlTB_b-C_gHZ59r9yiKQ",
+    "views": 8147,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "54:02"
+   },
+   {
+    "id": "ZQX-mcYHYw0",
+    "title": "【AI時代】宇宙138億年の最後の100分の1秒｜AIが「知能の値段」を変える世界で残る価値とは",
+    "channel": "知るセカ研究所",
+    "channel_id": "UCzaSuEdqxA3tpex5S5cSzxA",
+    "views": 648,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "14:51"
+   },
+   {
+    "id": "5DWG02R8Jq8",
+    "title": "プランク時間の正体とは…そして、なぜ1秒を144回切った先で物理学は言葉を失うのか｜時間の最小単位｜量子重力｜ブラックホール｜物理学",
+    "channel": "眠れる銀河",
+    "channel_id": "UCSFP7oBYj5jAp_DUdZUVARA",
+    "views": 6331,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "1:00:42"
+   },
+   {
+    "id": "wk1pVcRrenk",
+    "title": "1秒で即翻訳 世界最速の「同時通訳」アプリを生み出せたワケ【橋本幸治の理系通信】",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 161273,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:21"
+   },
+   {
+    "id": "DWdvM9g_Cpc",
+    "title": "「1秒」って誰が決めた？ 実は〇〇億回も数えていた",
+    "channel": "ふしギア",
+    "channel_id": "UCXcfsW6np9pUvY0pCPR-jlg",
+    "views": 47,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "7:26"
+   },
+   {
+    "id": "rwFRHatcxtg",
+    "title": "【時間で読む世界史⑥】2027年に消える？！1分が61秒だった日｜原子時計とうるう秒の世界史",
+    "channel": "グシャの世界史探究授業",
+    "channel_id": "UCbPydaTmVjII3FWvFMxwcDA",
+    "views": 50,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "7:26"
+   },
+   {
+    "id": "76MBZLfmNB4",
+    "title": "最新AIの出した答え【あなたはそもそも存在しない】シュミレーション仮説をAIにガチで計算させたら怖くなりました。",
+    "channel": "あんずのAIガチ検証",
+    "channel_id": "UCBrclfIpMltNM1k31GMIutg",
+    "views": 29962,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "29:06"
+   },
+   {
+    "id": "YiFtAsLJ_64",
+    "title": "もしも地球の自転が「たった1秒間」だけ完全にストップしたら？",
+    "channel": "微睡み雑学・科学チャンネル",
+    "channel_id": "UC0AswauonDOVJ4iUBm8T78Q",
+    "views": 1145,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:07"
+   },
+   {
+    "id": "yxUVuQJtdkQ",
+    "title": "１秒の間に起きていること",
+    "channel": "まにらん",
+    "channel_id": "UCIo-hBfy6iuvToS6G1nS1Kw",
+    "views": 9477,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:26"
+   },
+   {
+    "id": "1ckUjjR-J38",
+    "title": "もしも世界中のインターネットが1週間止まったら？【アニメ】",
+    "channel": "もしも映画館",
+    "channel_id": "UC5gvrw53g7YFZXd-4By6nIg",
+    "views": 20,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "2:27"
+   },
+   {
+    "id": "4uyqlL1vBj4",
+    "title": "なぜ世界は「うるう秒」を廃止したのか【時間の科学】",
+    "channel": "考えすぎる葦",
+    "channel_id": "UCwkAl3Fxd69mDEcQjX7NZsQ",
+    "views": 39131,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "19:26"
+   },
+   {
+    "id": "S6en106CniE",
+    "title": "太陽の25倍の星が、爆発せずに消えた｜1秒でブラックホールになるまで",
+    "channel": "パルサー",
+    "channel_id": "UCSBRWukVLmJapjS--oXW4pA",
+    "views": 348311,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "13:44"
+   },
+   {
+    "id": "j_uU-CNVjss",
+    "title": "1秒間に地球で起きていること SCALE ep10　#1million",
+    "channel": "SCALE",
+    "channel_id": "UClpJql4wUH3Qx-17fdGBDWA",
+    "views": 155,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "4:20"
+   },
+   {
+    "id": "D9pQZVsmCt0",
+    "title": "もしも時間の速さが止まらなかったら？【1秒＝1日→1年→10¹⁰⁰年】",
+    "channel": "もしもの世界【棒人間アニメ】",
+    "channel_id": "UCb09mU2uEuWhqEoKmYITzMw",
+    "views": 2199,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:03"
+   },
+   {
+    "id": "D8o-Br1CWI4",
+    "title": "もしも、1秒に1人ずつ『関西のおばちゃん』に変身していったら？",
+    "channel": "もしもワールド",
+    "channel_id": "UCsIbdCCYj4DdCG0QRGpeN7w",
+    "views": 1,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "6:16"
+   }
+  ],
+  "1秒 スマホ の中 何が起きている 何回 計算": [],
+  "CPU 1秒 何回 計算 人間 だったら 何年": [
+   {
+    "id": "BQDYCEbeWKc",
+    "title": "【過去問】プロセッサの処理能力は使用率を掛ける｜1秒あたりの件数を求める｜平成25年秋期 問9｜基本情報技術者試験",
+    "channel": "IT図解Lab",
+    "channel_id": "UCoM2CtrgFjKyBSo-xHfnddw",
+    "views": 8,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:52"
+   },
+   {
+    "id": "rvE2z6IVp6c",
+    "title": "【爆熱の限界】なぜCPUは『速さ』を捨てて『数』を増やしたのか？クロック神話の崩壊とマルチコアの夜明け【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 109996,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "24:04"
+   },
+   {
+    "id": "8C2tgTSrEEM",
+    "title": "CPU技術の進化 50年でどれだけ速くなった？【ゆっくり解説】",
+    "channel": "よろずごと ゆっくり解説ch",
+    "channel_id": "UCEzMMSXw2PGOTeiRzREBFqg",
+    "views": 379629,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "22:09"
+   },
+   {
+    "id": "wd1NyLs9LHw",
+    "title": "【A試験_ハードウェア】04. CPUの性能指標 | 基本情報技術者試験",
+    "channel": "【基本情報技術者試験YouTuber】すーさん",
+    "channel_id": "UCIBlbPP3I-C9tYLMHLUYQXQ",
+    "views": 144200,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "13:23"
+   },
+   {
+    "id": "EY13d5ehbQk",
+    "title": "なぜCPUは10GHzにならない？クロック周波数が20年前からあまり変わらない理由【ずんだもん】",
+    "channel": "ディープIT・PCトレンドラボ",
+    "channel_id": "UCyU-hoikUPtr9DN9D4gbJ1A",
+    "views": 69804,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "18:44"
+   },
+   {
+    "id": "kujJLzxE0WA",
+    "title": "CPUの実行時間の計算｜クロック周波数が2倍でも半分になるとは限らない理由｜基本情報技術者試験",
+    "channel": "IT図解Lab",
+    "channel_id": "UCoM2CtrgFjKyBSo-xHfnddw",
+    "views": 0,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "16:05"
+   },
+   {
+    "id": "EEuVyBrGFnI",
+    "title": "【初心者】コンピュータの仕組み。CPU、メモリって何だ？どうやって0と1で動くの？",
+    "channel": "直也テック",
+    "channel_id": "UCtiDTuG40ZOarubtFm1fbzg",
+    "views": 123983,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "17:21"
+   },
+   {
+    "id": "Y47IZC_cMvY",
+    "title": "CPUの「GHz」があまり増えないのに、パソコンが速くなる理由",
+    "channel": "ずんだずんだ大先生",
+    "channel_id": "UCITfj2TKjModO4mY2uzn7yg",
+    "views": 1916,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "7:56"
+   },
+   {
+    "id": "7OgKvhHPIOc",
+    "title": "CPUのクロックは、なぜ昔ほど伸びなくなった？｜発熱の壁とコアが増えた理由",
+    "channel": "アナデジ図鑑",
+    "channel_id": "UCWLczC5YRsLwsHC3v6HKhEw",
+    "views": 708,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "5:19"
+   },
+   {
+    "id": "MzlixLc3D0s",
+    "title": "レジスタ・クロック信号・クロック周波数・マルチコアプロセッサ【情報I基礎】3-2 CPUとメモリの仕組み",
+    "channel": "せかチャン - 世界一わかりやすい情報科チャンネル",
+    "channel_id": "UC57H40XcMcL4Lbp_Uq2MVaQ",
+    "views": 103649,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:58"
+   }
+  ],
+  "コンピューター 時間 人間の時間 換算 1秒": [
+   {
+    "id": "ftvzMG043C0",
+    "title": "【時間・分・秒を変換】計算式はどうやる？公式をご紹介！",
+    "channel": "数スタ～数学をイチからていねいに～",
+    "channel_id": "UC9cjAeqsZ34zuJlAhPHX2zQ",
+    "views": 47572,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "9:52"
+   },
+   {
+    "id": "VcuQv1FoSWA",
+    "title": "12時間ストップウォッチ（秒単位）【アナログ表示（１秒毎に秒針が進む）】【チクタク音】",
+    "channel": "Self Learning",
+    "channel_id": "UCilpmyC280EXtION7Bhyokw",
+    "views": 135166,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "12:00:00"
+   },
+   {
+    "id": "HDVSiOUBfTw",
+    "title": "「うるう秒」廃止→「うるう時間」導入へ…人命関わるシステム影響の懸念を解消か　次の調整は約7000年後【Nスタ解説】｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 258630,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "6:02"
+   },
+   {
+    "id": "stIkH9UDVV8",
+    "title": "1秒動画！？お蔵入りや録画ミスをイジるTOP4",
+    "channel": "TOP4切り抜きチャンネル【公式】",
+    "channel_id": "UCLVNRjDG8lUNc89Zo8WFq1w",
+    "views": 725123,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "8:43"
+   },
+   {
+    "id": "U10f0RdgqRw",
+    "title": "1分が61秒になった日。うるう秒はなぜ世界のサーバーを止め、廃止されるのか",
+    "channel": "がちもとさん",
+    "channel_id": "UCKiGs_dNSVYR8G4DcUDcn6A",
+    "views": 5,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "3:51"
+   },
+   {
+    "id": "D9pQZVsmCt0",
+    "title": "もしも時間の速さが止まらなかったら？【1秒＝1日→1年→10¹⁰⁰年】",
+    "channel": "もしもの世界【棒人間アニメ】",
+    "channel_id": "UCb09mU2uEuWhqEoKmYITzMw",
+    "views": 2199,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:03"
+   },
+   {
+    "id": "4K5SWePuJ94",
+    "title": "【1秒】60年ぶりに長さ変わる…ってどゆこと？人類の進歩？量子物理学者・野村泰紀×ひろゆき｜アベプラ",
+    "channel": "ABEMA Prime #アベプラ【公式】",
+    "channel_id": "UCB1dgsqLiEp57oDAyNV_vww",
+    "views": 697670,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "34:59"
+   },
+   {
+    "id": "tQw8zSlrz5k",
+    "title": "時間には最小の瞬間が存在するのか？",
+    "channel": "宇宙の夜",
+    "channel_id": "UCWQUHiAqRK9QBfbln3K03cg",
+    "views": 35668,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "1:04:57"
+   }
+  ],
+  "スパコン 計算 人間 何年 かかる 比較": [
+   {
+    "id": "qXF8JEUwFTU",
+    "title": "スパコン京VS現在世界1位のスパコンの性能差はどれくらいちがうのか？",
+    "channel": "ITのウラガワ",
+    "channel_id": "UCQMlgWoOAhud0yusfPPcJqA",
+    "views": 8066,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:54"
+   },
+   {
+    "id": "bXnk493JxxI",
+    "title": "【世界初の4冠】日本のスパコン「富岳」はなぜ世界を驚かせたのか",
+    "channel": "ジャパンディスカバリー【海外の反応】",
+    "channel_id": "UCEkYEiJxSM5rueiR8ciUOcg",
+    "views": 8284,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "26:15"
+   },
+   {
+    "id": "sG1jUpLmV8s",
+    "title": "スパコンランキングTOP5｜富岳は何位？1位はどこ？",
+    "channel": "メルたま未来ラボ",
+    "channel_id": "UCvaPdvH_p0vTiDqj5J4EFTA",
+    "views": 270,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "4:33"
+   },
+   {
+    "id": "a8C-cov2slY",
+    "title": "【スーパーコンピュータ】2025年6月時点のスパコンの世界ランキング｜中国って・・・",
+    "channel": "ガシャガシャ",
+    "channel_id": "UCN-I3nFkR4rJxLZThEW8bZQ",
+    "views": 1794,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:35"
+   },
+   {
+    "id": "Hh26qhcV1r4",
+    "title": "スパコンで100万年かかる計算、どうやって普通のノートPCで解いたの？【量子コンピューター vs 人間の知恵】",
+    "channel": "Y-h. Taguchi",
+    "channel_id": "UCVMiBXZGTps8Ml2y1K8IqbQ",
+    "views": 132,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "6:57"
+   },
+   {
+    "id": "njwb6L7BQFc",
+    "title": "スパコンって何？ 何をそんなに計算しているの？",
+    "channel": "レチカ - 世界のなぜを解く",
+    "channel_id": "UCzGN3aC5wT_56aihnYHlfeQ",
+    "views": 10,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "3:16"
+   }
+  ],
+  "そろばん 電卓 コンピューター 計算 速さ 対決": [
+   {
+    "id": "Kt_XCDwwcTg",
+    "title": "【キラビト！傑作選】爆速で超正確！日本一の電卓計算がズゴすぎる！",
+    "channel": "めざましテレビチャンネル",
+    "channel_id": "UCrrsHarrLoiLTqu1LHxDJpw",
+    "views": 1428,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "1:41"
+   },
+   {
+    "id": "t_9EKhM9MPU",
+    "title": "そろばんと電卓どっちが早いか！？対決 #あるある #そろばん",
+    "channel": "楽珠そろばんチャンネル",
+    "channel_id": "UCdw0izjGWJUOuscvlLpM9gQ",
+    "views": 238,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:07"
+   },
+   {
+    "id": "wgkm_NeRTJk",
+    "title": "【熱戦！】0.1秒を争う\"計算の格闘技\"！そろばん日本一の座は誰の手に『every.特集』",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 1560170,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "8:26"
+   },
+   {
+    "id": "Um25Fu5EA7Y",
+    "title": "「電卓VSそろばん」勝つのはどっちだ！？ (Calculator VS Human Calculator)",
+    "channel": "プロそろばんプレイヤー🧮",
+    "channel_id": "UCwM_hMGY8RAQ02PWkCoHePw",
+    "views": 10876,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:08"
+   },
+   {
+    "id": "G8rLWIADy1A",
+    "title": "【驚異のスピード】暗算検定10段！そろばん\"スーパーキッズ\"の実力は　宮崎　NNNセレクション",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 10507,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "9:52"
+   },
+   {
+    "id": "s-599HN7oGQ",
+    "title": "テレビ出演の藤田先生　そろばん日本一VS電卓日本一",
+    "channel": "新潟会計ビジネス専門学校【NABIチャンネル】NABI",
+    "channel_id": "UCZXmiXkWwC8uj74MdLr0Twg",
+    "views": 2177,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "1:03"
+   }
+  ],
+  "人工衛星 数 可視化 地球 周り 何個": [
+   {
+    "id": "lh-LGlfLn1A",
+    "title": "地球を周回している「人工衛星の数」はどれくらいなのか？",
+    "channel": "宇宙某所",
+    "channel_id": "UCEpqNv0WH41Q-BHBhenIUAw",
+    "views": 2578,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "17:59"
+   },
+   {
+    "id": "JJKhDvyad8o",
+    "title": "【ゆっくり解説】地球を周回している「人工衛星の数」はどれくらいなのか？",
+    "channel": "ゆっくり宇宙ハンター",
+    "channel_id": "UCYfRLHr9ne0n8lmxRocliAA",
+    "views": 3176,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "17:28"
+   },
+   {
+    "id": "OFOwj04A6v0",
+    "title": "【世界地図】国別人工衛星の数…日本は何番目に多い？",
+    "channel": "区域外観測所【データ可視化マップ】",
+    "channel_id": "UCL4kaxZNvBcbHChUoICFMsw",
+    "views": 953,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:18"
+   }
+  ],
+  "スターリンク 衛星 数 見える 列 正体": [
+   {
+    "id": "SgzSkvMGZwc",
+    "title": "「火の玉？UFOじゃない？」夜空にナゾの光の列…全国各地で目撃　専門家「正体は人工衛星スターリンク・トレイン」",
+    "channel": "フジテレビ 報道【公式】",
+    "channel_id": "UCMbyctUUzWY8oRtXPKe6l5g",
+    "views": 8475,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "3:06"
+   },
+   {
+    "id": "a9MgXQGUV7U",
+    "title": "日本版Starlinkの正体　NTT・三菱電機ら始動",
+    "channel": "宇宙係【宇宙開発と天文のなぜ】",
+    "channel_id": "UCaD2aIxyHgydD5Y6kPHKNgw",
+    "views": 43293,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:17"
+   },
+   {
+    "id": "CBg3wMb81ng",
+    "title": "【空を埋め尽くす4万機】スターリンクが世界を支配？スペースXが放つ「宇宙ネット革命」の驚愕メカニズム",
+    "channel": "すご テクノロジー",
+    "channel_id": "UCR9TmeidaUyjIk--mKaYEBw",
+    "views": 8283,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "12:22"
+   },
+   {
+    "id": "N7kvs3nFQdA",
+    "title": "夜空に輝く光の列　鹿児島県内でも複数の動画が　一体その正体は？　専門家に聞く (23/05/29 19:00)",
+    "channel": "鹿児島ニュースKTS",
+    "channel_id": "UCqPDZgcJtyPFhJM4qx-PuKg",
+    "views": 85995,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:21"
+   },
+   {
+    "id": "XEel6-Yrq-8",
+    "title": "【銀河鉄道?】夜空に流れるスターリンク衛星　県内で複数の目撃情報！",
+    "channel": "熊本県民テレビ KKT公式チャンネル",
+    "channel_id": "UCHVgNZeav4snXQs93TyNp8g",
+    "views": 33258,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:39"
+   },
+   {
+    "id": "AOcDsMYLe_Y",
+    "title": "直線に並んだ光の点　夜空に輝く人工衛星スターリンク　北海道内で目撃相次ぐ？",
+    "channel": "HTB北海道ニュース",
+    "channel_id": "UCSWOnDD1KIriGmyQ7SgNA4A",
+    "views": 102067,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:03"
+   },
+   {
+    "id": "OVJHAAloieU",
+    "title": "スターリンクが東京の空でいつ見えるか一発でわかる神アプリを実演解説",
+    "channel": "〔毎日更新〕今日飛んでる人工衛星ナビ",
+    "channel_id": "UCdzlbcy7z8oyoKA3JCqqGvg",
+    "views": 201,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "2:44"
+   },
+   {
+    "id": "YViWxfqnBqY",
+    "title": "県内各地で目撃！夜空に現れた光の列「『銀河鉄道』みたい」「UFOの帰省ラッシュ？」その正体は？(abnステーション　2026.01.07）",
+    "channel": "長野朝日放送",
+    "channel_id": "UCXS-XXaDHDyjYcFqy7UFp4g",
+    "views": 781779,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "3:01"
+   },
+   {
+    "id": "ZBrILSbtMDg",
+    "title": "「流れ星と思ったが連なっていて」空を見上げて目撃された『ナゾの一列の光』の正体は？ あのイーロン・マスク氏が関与―毎月打ち上げられている“衛星”だった…北海道別海町",
+    "channel": "北海道ニュースUHB",
+    "channel_id": "UCpQs_warGhUzJhBdwLfF34g",
+    "views": 10956,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:38"
+   },
+   {
+    "id": "ozM-KDHvVYQ",
+    "title": "なぜ空はイーロン・マスクの衛星だらけになったのか",
+    "channel": "チズウラ",
+    "channel_id": "UCtPH22XQ_5u8b8CZ_9amLaw",
+    "views": 376,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "4:32"
+   },
+   {
+    "id": "UEyoooDCZC0",
+    "title": "話題のスターリンク衛星を地上望遠鏡で観測するとどうなる？ --- 天文学観測と社会発展の共存",
+    "channel": "宇宙・天文を最先端のデータで手軽に楽しむ",
+    "channel_id": "UC-LWDHUmMV5KV2ZRBAoNlHg",
+    "views": 5684,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "10:17"
+   },
+   {
+    "id": "1qjMYpbpQjE",
+    "title": "【2026年11月29日】03:49スターリンク通過を徹底解説 高度86°・北東→南西",
+    "channel": "〔毎日更新〕今日飛んでる人工衛星ナビ",
+    "channel_id": "UCdzlbcy7z8oyoKA3JCqqGvg",
+    "views": 13,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "9:13"
+   },
+   {
+    "id": "sT9ZeudcdQs",
+    "title": "「スターリンクトレイン」まさに銀河鉄道　都内からもくっきり",
+    "channel": "毎日新聞",
+    "channel_id": "UCI4mta4pWhYhPSLhjmUAfZQ",
+    "views": 73936,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:59"
+   }
+  ],
+  "宇宙ゴミ 可視化 地球 周り": [
+   {
+    "id": "jF1JgBSgRQs",
+    "title": "宇宙ゴミはなぜ1億個もあるのか？#119",
+    "channel": "ゆる天文学ラジオ",
+    "channel_id": "UCTlKWBfsrHX8CXQfZb8VvAQ",
+    "views": 160514,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "40:26"
+   },
+   {
+    "id": "3andZdx5n0I",
+    "title": "宇宙ゴミ回収、なぜ儲かるの？",
+    "channel": "ゆる天文学ラジオ",
+    "channel_id": "UCTlKWBfsrHX8CXQfZb8VvAQ",
+    "views": 92488,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "26:50"
+   },
+   {
+    "id": "7ieWsQ-qSls",
+    "title": "【宇宙ゴミが引き起こす大惨事】スペースデブリ回収で宇宙版ロードサービスを目指す/宇宙が持続利用不可能な根本的理由/ケスラーシンドロームはゆっくり起こっている/2030年までに軌道上サービスを当たり前に",
+    "channel": "PIVOT 公式チャンネル",
+    "channel_id": "UC8yHePe_RgUBE-waRWy6olw",
+    "views": 126672,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "50:12"
+   },
+   {
+    "id": "afsIgBnvftc",
+    "title": "「人生かけてやってみる価値がある」人工衛星やロケット残骸･･･4万個以上といわれる“宇宙ゴミ”除去技術を日本の企業が世界初開発【Bizスクエア】",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 75031,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:01"
+   },
+   {
+    "id": "gmzzfWP_njY",
+    "title": "スペースデブリがもたらす問題　なぜ人間は宇宙にゴミを捨てるのか？【日本科学情報】【宇宙】",
+    "channel": "日本科学情報",
+    "channel_id": "UCU0KURiKTupBYVCK8rgG7Rw",
+    "views": 512144,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "15:29"
+   },
+   {
+    "id": "8X3QQB_W8XY",
+    "title": "もし地球の軌道に宇宙ゴミを散らかしたら？",
+    "channel": "もし〜だったら - What If Japanese",
+    "channel_id": "UCZsNFZoQReRLkDb3AsqZKDg",
+    "views": 551,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "4:49"
+   }
+  ],
+  "本当の縮尺 太陽系 作ってみた": [
+   {
+    "id": "UGGVhqyYgIM",
+    "title": "本当の縮尺で、太陽系を端から端まで歩くと？",
+    "channel": "ものさし天文台",
+    "channel_id": "UC2WeAoTwkFTq-3fh6cTlzTg",
+    "views": 6,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "7:12"
+   },
+   {
+    "id": "UkWUIKrxD_s",
+    "title": "【実写】太陽系の本当の姿｜人類未踏の惑星の謎は、なぜ解けたのか？",
+    "channel": "宇宙の実話",
+    "channel_id": "UCd3nllcIEtZHorWrVzsWF6Q",
+    "views": 25229,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "40:08"
+   },
+   {
+    "id": "jtg3fUJJW1w",
+    "title": "ゆっくり解説】地球を1.3cmまで縮めて、太陽系の大きさを分かりやすく理解しよう！【宇宙】",
+    "channel": "ゆっくりたこやきチャンネル",
+    "channel_id": "UC0cFp58eQtehkPaUl-grVSA",
+    "views": 6548,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:16"
+   },
+   {
+    "id": "BMu-lwm5lyE",
+    "title": "実写で感じる！想像以上にスッカスカすぎる本当の太陽系の姿【ゆっくり解説】",
+    "channel": "ゆっくり宇宙教室",
+    "channel_id": "UCr8W7upKLTEg2ae9EtU76Ig",
+    "views": 44420,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "25:07"
+   },
+   {
+    "id": "O_MZ8tda_1I",
+    "title": "メイキング・オブ：縮尺1/100億の太陽系を作ってみた",
+    "channel": "To Scale:",
+    "channel_id": "UCPdA3AvoSH-d96mLaEjhZyw",
+    "views": 561175,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "3:25"
+   },
+   {
+    "id": "fxTPXw7aRUs",
+    "title": "地球を1mmに縮めると宇宙はどれほど広い？太陽系・銀河・観測可能な宇宙を模型で解説",
+    "channel": "銀河探査局",
+    "channel_id": "UCXT9a_J2JEUQHsNdmPJ47zw",
+    "views": 25,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "27:51"
+   },
+   {
+    "id": "r9n_3OLuik8",
+    "title": "宇宙の大きさはどれくらい？地球を1mmに圧縮して宇宙のスケールを再現してみた",
+    "channel": "銀河の秘密",
+    "channel_id": "UCHyDHNlDvalV3v-y07Tt5rw",
+    "views": 33,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "1:09:04"
+   }
+  ],
+  "インターネット 地図 可視化 全体 形": [
+   {
+    "id": "rwdxzrXRQmA",
+    "title": "【中上級者向け】地図・階層化をグラフで表現？！複雑なデータを可視化する最強のグラフ",
+    "channel": "ユースフル / 実務変革のプロ",
+    "channel_id": "UCRpRQ48LGfMpYojZo7Srabg",
+    "views": 11225,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "7:42"
+   },
+   {
+    "id": "plHy1DyddAc",
+    "title": "【Googleマップ】右か左か迷ったら？「青い丸」の意味と歩き出す前の確認方法【初心者向け】",
+    "channel": "埼玉スマホ教室",
+    "channel_id": "UCKeSbR4kQK4RAPsrLVKJjCQ",
+    "views": 237068,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "15:31"
+   }
+  ],
+  "世界 データ通信 可視化 リアルタイム 地図": [
+   {
+    "id": "zZ3wD4pbQC8",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "Rascal Indoors",
+    "channel_id": "UC4L4cRYAjIfgO-JQTRmnOjw",
+    "views": 9,
+    "published": "23 時間前 に配信済み",
+    "age_days": 0,
+    "length": "2:16"
+   },
+   {
+    "id": "VBYP5pXKHQM",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "Rascal Indoors",
+    "channel_id": "UC4L4cRYAjIfgO-JQTRmnOjw",
+    "views": 2,
+    "published": "1 日前 に配信済み",
+    "age_days": 1,
+    "length": "1:01:21"
+   },
+   {
+    "id": "e6FYSJs1BSA",
+    "title": "【データ可視化】最強のブラウザは？14年を地図で早送りしてみた",
+    "channel": "ドット地球史",
+    "channel_id": "UC4GMxJZd9oAiW_XSPZJxMGA",
+    "views": 37,
+    "published": "18 時間前",
+    "age_days": 0,
+    "length": "1:59"
+   },
+   {
+    "id": "xmLCiTYQF4A",
+    "title": "地球の姿を準リアルタイムで可視化～3D空間×時間で導く洞察",
+    "channel": "NTT DATA PR",
+    "channel_id": "UCeDiFmWz85aBkz_l39T4SNA",
+    "views": 451,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "0:49"
+   },
+   {
+    "id": "Bidea_-twTo",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "Rascal Indoors",
+    "channel_id": "UC4L4cRYAjIfgO-JQTRmnOjw",
+    "views": 2,
+    "published": "1 日前 に配信済み",
+    "age_days": 1,
+    "length": "7:12"
+   },
+   {
+    "id": "5mAiu0UgknE",
+    "title": "【データ可視化】世界の領土を地図で早送りしてみた",
+    "channel": "ドット地球史",
+    "channel_id": "UC4GMxJZd9oAiW_XSPZJxMGA",
+    "views": 6502,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "3:48"
+   },
+   {
+    "id": "Lc123UtLApU",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "sleepyrac（らっく）",
+    "channel_id": "UCbdccnro9G43bqaVve9IBfg",
+    "views": 4,
+    "published": "5 日前 に配信済み",
+    "age_days": 5,
+    "length": "3:21"
+   },
+   {
+    "id": "GqOi6ZLm3KI",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "Rascal Indoors",
+    "channel_id": "UC4L4cRYAjIfgO-JQTRmnOjw",
+    "views": 7,
+    "published": "9 日前 に配信済み",
+    "age_days": 9,
+    "length": "0:38"
+   },
+   {
+    "id": "QNaLJ5vJGyI",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "sleepyrac（らっく）",
+    "channel_id": "UCbdccnro9G43bqaVve9IBfg",
+    "views": 0,
+    "published": "5 日前 に配信済み",
+    "age_days": 5,
+    "length": "4:04"
+   },
+   {
+    "id": "mySiizUZjAU",
+    "title": "【2035年の世界地図】GDPでは測れない「本当に強い国」の条件｜米国・中国・日本の未来",
+    "channel": "ビジネステック経済地図",
+    "channel_id": "UCQe7LIuPaw5HhDkglD7IAJw",
+    "views": 211,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "22:02"
+   },
+   {
+    "id": "WO7Rlj9CXlk",
+    "title": "暗号技術に解読リスク 米情報機関が警告【モーサテ】",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 65827,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "0:37"
+   },
+   {
+    "id": "fFnq7AkENgs",
+    "title": "【24時間LIVE】世界ニュースマップ｜リアルタイム株価・為替・AI世界経済レーダー【作業用 / 環境映像】",
+    "channel": "Rascal Indoors",
+    "channel_id": "UC4L4cRYAjIfgO-JQTRmnOjw",
+    "views": null,
+    "published": "",
+    "age_days": null,
+    "length": ""
+   },
+   {
+    "id": "OFOwj04A6v0",
+    "title": "【世界地図】国別人工衛星の数…日本は何番目に多い？",
+    "channel": "区域外観測所【データ可視化マップ】",
+    "channel_id": "UCL4kaxZNvBcbHChUoICFMsw",
+    "views": 953,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:18"
+   },
+   {
+    "id": "adgdwlHGUJM",
+    "title": "東京都のデータセンター113か所を地図で見る｜23区と多摩地域・大型計画・都のガイドライン【2026年12月】",
+    "channel": "日本のデータセンターマップ",
+    "channel_id": "UClxcdCpfYOfvJj9PZGyJvkA",
+    "views": 0,
+    "published": "49 分前",
+    "age_days": 0,
+    "length": "4:45"
+   },
+   {
+    "id": "6U1VipeDtLA",
+    "title": "【世界地図】日本のスマホ代（通信費）は、世界で何番目に高いのか",
+    "channel": "データで学ぶ地図",
+    "channel_id": "UCEZ9Opo60F3iyCu5LzRJUYw",
+    "views": 4026,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "3:04"
+   }
+  ],
+  "飛行機 位置 リアルタイム 可視化 世界 何機": [],
+  "スマホ 画面 顕微鏡 拡大 画素": [
+   {
+    "id": "cUmyaNuh4mY",
+    "title": "シリーズ史上最大倍率★スマホ用顕微鏡レンズMH-X250",
+    "channel": "ミクロハンター@スマホで顕微鏡",
+    "channel_id": "UCnF02EX_pobFSR9X76xjX0A",
+    "views": 3638,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:49"
+   },
+   {
+    "id": "BjcSUHc5Jxk",
+    "title": "スマホが一瞬で顕微鏡に！300倍拡大可能なスマホレンズ「PhoneMicro」",
+    "channel": "シンズ・ストア",
+    "channel_id": "UCPtyVp1_GOOyWTWryiObi4A",
+    "views": 892,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:05"
+   },
+   {
+    "id": "vmaSCKbeXdg",
+    "title": "激安顕微鏡が最強ジャンク修理ツールに変身したよ",
+    "channel": "おじおじの穴",
+    "channel_id": "UCGJigZanL60gLLtXbldNVgQ",
+    "views": 130779,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "15:02"
+   },
+   {
+    "id": "hoFJnUA_ZYg",
+    "title": "液晶ディスプレイを顕微鏡で拡大して観察した：理科実験 【麻布科学実験教室】",
+    "channel": "麻布科学実験教室 Azabu Science School Channel",
+    "channel_id": "UCr7DEpgY1O45aE2dlo46bBA",
+    "views": 1751,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "0:58"
+   },
+   {
+    "id": "F_vzghyPD4c",
+    "title": "あなたのスマホが、研究レベルの「顕微鏡」に大変身！！！",
+    "channel": "宅配ボックス名品館",
+    "channel_id": "UCyj1GCzlS7yTmjm2moSMt1w",
+    "views": 960,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:36"
+   },
+   {
+    "id": "bCE1AfefGAk",
+    "title": "【デジタル顕微鏡】Jiusion 2K HD versionの解像度は4300円とは思えません【使い方レビュー】",
+    "channel": "HGG 激熱 DRIVE!!",
+    "channel_id": "UCJaKSWAlq_dSFB5CdEw2Olg",
+    "views": 36251,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "20:36"
+   },
+   {
+    "id": "0t9q5EOLygk",
+    "title": "Amazonで買える産業用デジタル顕微鏡HAYEAR 5MP USBデジタル顕微鏡が凄かった。",
+    "channel": "すほりんアクアリウム",
+    "channel_id": "UCZlnESA0mh4UHXVB_1Awg1A",
+    "views": 41582,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "13:23"
+   },
+   {
+    "id": "rj_H1boCxzc",
+    "title": "「スマホで見る生物顕微鏡HJ-MCR」：手のひらサイズで最大1000倍拡大！いつでもどこでも、あなたのスマホが高性能顕微鏡に変身。生命の奥深い世界を、手軽に探索しよう。 #short",
+    "channel": "測定器の佐藤商事",
+    "channel_id": "UCF_SA0C24u1fGxyu0yRCMOg",
+    "views": 197,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:07"
+   },
+   {
+    "id": "XXA6FFohCu8",
+    "title": "DIPLE　スマホ画面が顕微鏡に早変わり！細菌でもコロナウイルスでもスマホで見てみよう！",
+    "channel": "【シンガポール在住】起業家 & 金融投資家の起業家育成チャンネル",
+    "channel_id": "UCqkTCyONPg1YObkqLZNY_ng",
+    "views": 293,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "9:35"
+   },
+   {
+    "id": "Ox0YaphKjMY",
+    "title": "スマホで最大200倍ズーム！ ミクロの世界が楽しめる顕微鏡レンズ「PhoneMicro5」",
+    "channel": "bouncy / バウンシー",
+    "channel_id": "UCpVOQFVfphVD88VaPNF8XVQ",
+    "views": 1446,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:42"
+   },
+   {
+    "id": "qYzdwXwJvx4",
+    "title": "iPhone用60倍顕微鏡(Mobile Phone Microscope)",
+    "channel": "Digital Wackys Channel",
+    "channel_id": "UCl-X0b1CD6ulPr8q458gsSQ",
+    "views": 5961,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "4:05"
+   },
+   {
+    "id": "CFBm-WTtBZ8",
+    "title": "デジタル顕微鏡（マイクロスコープ・携帯式・最大500倍・500万画素）",
+    "channel": "サンワダイレクト",
+    "channel_id": "UCJZWbDf0AG-pEX41mCREELg",
+    "views": 4956,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "0:50"
+   },
+   {
+    "id": "WIXg83SW5dM",
+    "title": "[ダイソー]１００円ショップにデジタル顕微鏡？が売られていました「耳かきカメラ」",
+    "channel": "何でもDIY",
+    "channel_id": "UCjIEYZB0AbQU7L_lWg_n4Aw",
+    "views": 183116,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:14"
+   },
+   {
+    "id": "c8wvK-HlZ5E",
+    "title": "小さすぎて見えない細かい作業にも便利！激安のデジタル拡大鏡をご紹介します！",
+    "channel": "倹約DIY",
+    "channel_id": "UCSdMtfw8Zl3knWN3XI9vn_A",
+    "views": 109869,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "13:34"
+   },
+   {
+    "id": "jF7jVYsSfV0",
+    "title": "【2026年版】スマホ画面拡大鏡 おすすめTop 5 | 目が疲れない大画面視聴の決定版",
+    "channel": "TheJPCorner",
+    "channel_id": "UCSqC3LaE2eEj8lq9TL-YZlw",
+    "views": 4780,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "6:58"
+   },
+   {
+    "id": "ftLkGoPjseg",
+    "title": "【開封】評価 星4つ★★★★￥2500-のスマホ拡大スクリーン(スマホ拡大鏡)買ってみた!!～辛坊の旅～",
+    "channel": "【辛坊治郎公式YouTube】「辛坊の旅」",
+    "channel_id": "UCtvUmxFdt0w8k332djBGRiA",
+    "views": 83449,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "7:55"
+   }
+  ],
+  "写真 拡大 し続ける ドット 画素 正体": [
+   {
+    "id": "Qw3oCDDZryM",
+    "title": "# 201「画素、ピクセル、ドットは ナニが違うの？ どう使い分けるの？？」【写真家 諏訪光二】",
+    "channel": "SUWA CHANNEL【写真家 諏訪光二】",
+    "channel_id": "UCrYOVMdjLojdtcIjeYtrHyQ",
+    "views": 1716,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:41"
+   },
+   {
+    "id": "yHwjM_-28lw",
+    "title": "＃  203「写真データの拡大・縮小 画像解像度（画素数）を変更する！」【写真家 諏訪光二】",
+    "channel": "SUWA CHANNEL【写真家 諏訪光二】",
+    "channel_id": "UCrYOVMdjLojdtcIjeYtrHyQ",
+    "views": 4731,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "17:34"
+   },
+   {
+    "id": "5-Yg_4sxbmI",
+    "title": "【Photoshop講座】画像解像度VS生成アップスケール徹底比較「拡大するにはどっちを使う？」",
+    "channel": "Mappy Photo",
+    "channel_id": "UCmCcoVD8ya5ie59lfrbWkWg",
+    "views": 5987,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "8:06"
+   },
+   {
+    "id": "eHeFXFFPEIc",
+    "title": "【必須の知識】デザインの質を向上させるための画像のピクセルと解像度について【Adobe Illustrator】",
+    "channel": "プロのデザイン講座うえのくん",
+    "channel_id": "UCz2pXojCQO5HVHrGA1jCw4g",
+    "views": 6454,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:31"
+   }
+  ],
+  "断面 アニメーション 仕組み 3D 機械 中": [
+   {
+    "id": "j9o6wNU3fQU",
+    "title": "3Dスマート精密工作機械企業プロモーションビデオ 3D工業用機械アニメーション",
+    "channel": "創達アニメーション",
+    "channel_id": "UCsyfrbAsLn5kMhBATOS2rtA",
+    "views": 7,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "0:26"
+   },
+   {
+    "id": "LK6YUHnvNhM",
+    "title": "【Blender】ロボットアームの3Dモデリングとアニメーション！チュートリアル 『Demiriya』",
+    "channel": "DEMIRIYA",
+    "channel_id": "UCaJHMaj5_fxO9hpPAye6rWA",
+    "views": 21810,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "59:50"
+   }
+  ],
+  "スマホ 巨大化 中 歩く 3D": [
+   {
+    "id": "OwHKPKioCbA",
+    "title": "【この企画ヤベェ】巨大化？声変化？ダメな奴は編集でめちゃくちゃにされるバトル！",
+    "channel": "ROF-MAO / ろふまおチャンネル【にじさんじ】",
+    "channel_id": "UCwi4P78SVunSYAGrvC9aKcw",
+    "views": 1740137,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "12:14"
+   }
+  ],
+  "もしも スマホ サイズ 人間 小さく なったら": [
+   {
+    "id": "3ua5Ei4hMUI",
+    "title": "もしも、透明人間になれる能力を手に入れたら？【人間の本性】",
+    "channel": "MoshiAnime",
+    "channel_id": "UCVE22YEbVxX7rlART1co6FQ",
+    "views": 54327,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "11:13"
+   },
+   {
+    "id": "wccSrcOdUi4",
+    "title": "もしも身体がどんどん小さくなったらどうなるのか？",
+    "channel": "もしもを現実に",
+    "channel_id": "UCrfV66sucKlT-0id_HoL-qQ",
+    "views": 739,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "3:31"
+   },
+   {
+    "id": "fn-GKbuFvbE",
+    "title": "もしも体が小さくなったら？身長1センチで過ごした半日",
+    "channel": "科学シネマ",
+    "channel_id": "UCr2zm_e96bFGmPUpgpGgm1g",
+    "views": 24,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "7:43"
+   }
+  ],
+  "ロボット 目線 一人称 どう見えている": [],
+  "ロボット掃除機 目線 カメラ 視点": [
+   {
+    "id": "YZGXPqMp3So",
+    "title": "ルンバの目線/ルンバS9+の掃除の様子/廊下編",
+    "channel": "こう everyday/米どころ新潟 田舎生活",
+    "channel_id": "UC4YqxLz3VHr3RhtQTRXlrzg",
+    "views": 178,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:53"
+   },
+   {
+    "id": "kK7XnUF5ZXE",
+    "title": "【ロボット掃除機】カメラ搭載で近未来的！ルンバではなくDEEBOT OZMO T8 AIVIを買いました。外出先からペットも見守れます。【賃貸脇山】",
+    "channel": "DIY 賃貸PC",
+    "channel_id": "UCXDPA0CW5p_avT-xKAVCV7Q",
+    "views": 7687,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "13:35"
+   },
+   {
+    "id": "KdYIMsr7nIg",
+    "title": "2眼カメラ搭載の最新お掃除ロボット！「Roborock S6MaxV」は障害物を避けて掃除する！水拭きまでお任せ！",
+    "channel": "UZUMAX",
+    "channel_id": "UCsuv_Yt6IvZRnPXdaZ374QQ",
+    "views": 7101,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "13:28"
+   },
+   {
+    "id": "oW6EBVjs4gc",
+    "title": "モップ洗いは全自動！ごみ収集も全自動！操作可能な見守りカメラ機能付き最高峰ロボット掃除機がキタ！DEEBOT X1 OMNI(ディーボット　エックスワン　オムニ）",
+    "channel": "ともさん",
+    "channel_id": "UC-8udhbheRG8eg3s-6AFmXA",
+    "views": 5972,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "20:42"
+   },
+   {
+    "id": "fP63RbV04tQ",
+    "title": "AI＆2眼カメラ搭載で障害物を賢く避けるロボット掃除機 - Roborock S6 MaxV開封/インプレ",
+    "channel": "TATE〜旧バイヤーチャンネル24〜",
+    "channel_id": "UCV8pfc5jd_vpBDSxEuUQMjA",
+    "views": 2893,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "12:51"
+   },
+   {
+    "id": "p-MYdmyBWj4",
+    "title": "ルンバにカメラを置いて、ルンバ目線になってみる",
+    "channel": "しろメロ チャンネル",
+    "channel_id": "UC_V70FC2k-wfNOVtpbeagYw",
+    "views": 366,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "6:50"
+   },
+   {
+    "id": "1_Gc3Yq0krI",
+    "title": "【Trif0　Ollie】ペット監視カメラ付きロボット掃除機　7,000円OFFクーポン付き🎵",
+    "channel": "【黒苺のモノづくり】",
+    "channel_id": "UCTeUW3ck6GGGnDU7gr6gMjg",
+    "views": 2082,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:51"
+   },
+   {
+    "id": "r2Cpz2W9aXY",
+    "title": "Roborock ロボロック S6 MaxV ロボット掃除機",
+    "channel": "SoftBank SELECTION",
+    "channel_id": "UCJwCBIdp13mtZEz7qx4zAXA",
+    "views": 22803,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "5:35"
+   },
+   {
+    "id": "UkcfSjN0PL8",
+    "title": "【レビュー】二眼カメラ搭載「Roborock S6 MaxV」を使ってみた",
+    "channel": "rbbtodaycom",
+    "channel_id": "UCfVwkzye2togwkBlNHQgJ5A",
+    "views": 4392,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:31"
+   },
+   {
+    "id": "VZGG_HcQHtU",
+    "title": "見守りカメラ・ロボット掃除機持ってる人は絶対見て 本気でヤバいことが起きてます",
+    "channel": "キリン【考察系youtuber】",
+    "channel_id": "UCZ6AXSKWO2AIi5RkSRlPP2A",
+    "views": 173500,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "24:26"
+   }
+  ],
+  "ドローン レース 一人称 視点 なぜ 速い": [
+   {
+    "id": "RnWqIiq6Ro4",
+    "title": "FPVドローンレースに出場してきた！",
+    "channel": "あすみドローンチャンネル",
+    "channel_id": "UCLX_qFX9ebsOYcuHFox1Xzg",
+    "views": 2013,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "12:18"
+   },
+   {
+    "id": "HKfyWLxa0Ng",
+    "title": "“競技としてのドローン”  誰よりも早く…大好きなドローンレースを盛り上げたい！",
+    "channel": "読売テレビニュース",
+    "channel_id": "UCv7_krlrre3GQi79d4guxHQ",
+    "views": 84640,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:35"
+   },
+   {
+    "id": "v9ADMitcz3c",
+    "title": "毎日ドローン2024 337/365 Drone Racing Practice at JDC",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 31,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:00"
+   },
+   {
+    "id": "GlKn0H5bY8E",
+    "title": "毎日ドローン2024 246/365 Drone Racing Practice at Velocidrone",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 72,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:49"
+   },
+   {
+    "id": "27u4Dw_aWi4",
+    "title": "【PV】FPVドローンレース_YZRacing",
+    "channel": "Yuzuiro FPV",
+    "channel_id": "UCTN87hmBqVdqxnCTF4ttVWg",
+    "views": 833,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:31"
+   },
+   {
+    "id": "HBamd5YV8L8",
+    "title": "【2026/03/04】DCLthegame Drone Race Practice | #MADX #毎日ドローン2026 Day 63 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 211,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "0:56"
+   },
+   {
+    "id": "8tF9YUiU2p0",
+    "title": "【ドローンからの映像で操作】｢FPVドローン｣　石川・小松市でレース　障害物くぐりタイム競う",
+    "channel": "テレビ金沢NEWS",
+    "channel_id": "UCzeRR8rMI8IkjqGx_MFlUjQ",
+    "views": 14490,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:41"
+   },
+   {
+    "id": "jXk0GUVGrrE",
+    "title": "【2025/08/22】JDLR5 Drone Race Practice | #MADX #毎日ドローン2025 Day 233 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 48,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:07"
+   },
+   {
+    "id": "byJZ0pMoKkA",
+    "title": "【2026/06/29】DCLthegame Drone Race Practice | #MADX #毎日ドローン2026 Day 180 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 83,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "0:48"
+   },
+   {
+    "id": "WMsvLLEUM10",
+    "title": "【ドローンレース】ＦＰＶを始めてちょうど半年。ターンの比較をしてみました。",
+    "channel": "Yuki FPV",
+    "channel_id": "UCqxq7V3WGM-sc839CdAEGrA",
+    "views": 157,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:53"
+   },
+   {
+    "id": "cj8iB2ZLOXw",
+    "title": "【2026/06/06】DCLthegame Drone Race Practice | #MADX #毎日ドローン2026 Day 157 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 135,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "0:58"
+   },
+   {
+    "id": "TpJ4iSb4l80",
+    "title": "毎日ドローン2024 340/365 Drone Racing Practice at JDC",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 19,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:00"
+   },
+   {
+    "id": "mAYOj2nYo3g",
+    "title": "毎日ドローン2024 102/365 Drone Racing Practice at Velocidrone",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 30,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:59"
+   },
+   {
+    "id": "pdZMBtCpjYc",
+    "title": "【2026/03/03】DCLthegame Drone Race Practice | #MADX #毎日ドローン2026 Day 62 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 89,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "0:50"
+   },
+   {
+    "id": "1wTg8Ail2ig",
+    "title": "【ドローンレース】ＦＰＶを始めて８ヶ月目",
+    "channel": "Yuki FPV",
+    "channel_id": "UCqxq7V3WGM-sc839CdAEGrA",
+    "views": 113,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "1:51"
+   },
+   {
+    "id": "r6YzTqoPWSo",
+    "title": "毎日ドローン2024 243/365 Drone Racing Practice at Velocidrone",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 95,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:41"
+   },
+   {
+    "id": "ZTxoULwcpLQ",
+    "title": "毎日ドローン2024 339/365 Drone Racing Practice at JDC",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 21,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "1:07"
+   },
+   {
+    "id": "zyysyBhNRCo",
+    "title": "【VLOG】韓国のドローンレースの実態を取材してきました！前編",
+    "channel": "Hajime Drone / はじめししょー",
+    "channel_id": "UCVJA6awN1t20BjMBFld7XYg",
+    "views": 738,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:31"
+   },
+   {
+    "id": "z8AqXMe99lw",
+    "title": "【2026/06/19】DCLthegame Drone Race Practice | #MADX #毎日ドローン2026 Day 170 of 365",
+    "channel": "MAD X",
+    "channel_id": "UChR_Rr43Prb8kaaW2TsW3Vg",
+    "views": 95,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "0:51"
+   }
+  ],
+  "迷路 ロボット 最速 マイクロマウス": [
+   {
+    "id": "SmjBqZxyK2c",
+    "title": "【迷路ロボット】第25回全日本マイクロマウス大会 優勝 「Min4」",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 3464,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "2:03"
+   },
+   {
+    "id": "ETK3VtbK2LU",
+    "title": "【迷路ロボット】第25回全日本マイクロマウス大会 「琥珀」",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 534,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "2:17"
+   },
+   {
+    "id": "sNZHusE-zkA",
+    "title": "第40回 全日本マイクロマウス大会 Micromouse2019 マイクロマウス部門　最速走行",
+    "channel": "NVS",
+    "channel_id": "UCDkGOo9VQFjijIDZJidoNmg",
+    "views": 19022,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:23"
+   },
+   {
+    "id": "mfjmIzosmg4",
+    "title": "【ゆっくり解説】絶対にハマる...マイクロマウス「高速で迷路を解く」",
+    "channel": "化け学のふしぎ【ゆっくり解説】",
+    "channel_id": "UCW_SXldsg7l5NLnsIK1g2Bw",
+    "views": 17914,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:56"
+   },
+   {
+    "id": "eMsAMzBMjEA",
+    "title": "第40回 全日本マイクロマウス大会 Micromouse2019 ロボトレース部門　最速走行",
+    "channel": "NVS",
+    "channel_id": "UCDkGOo9VQFjijIDZJidoNmg",
+    "views": 48970,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:50"
+   },
+   {
+    "id": "Ui2kf1pWiGA",
+    "title": "マイクロマウス研修（槇原）迷路完走 【Pi:Co Classic3】",
+    "channel": "ロボット開発室 株式会社アールティ",
+    "channel_id": "UCS1xoZ9xCLndiixh07oGegg",
+    "views": 151,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:22"
+   },
+   {
+    "id": "QGwko2y2qh0",
+    "title": "全日本学生マイクロマウス優勝マシンの走り",
+    "channel": "名古屋工学院専門学校",
+    "channel_id": "UCS1gqkh4ATBwcORPLLRxWcw",
+    "views": 3398,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:13"
+   },
+   {
+    "id": "uW04FWN10es",
+    "title": "マイクロマウス大会2014　フレッシュマンクラス優勝　最短走行",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 1657,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "0:26"
+   },
+   {
+    "id": "oXT90m-HOns",
+    "title": "世界初! 斜め探索マイクロ マウス「三式改」",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 1116,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "0:58"
+   },
+   {
+    "id": "B8cC3wzbP3Y",
+    "title": "マイクロマウス2005 最速マウス「BR3」",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 221,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "1:14"
+   },
+   {
+    "id": "WfIsiGk5Gmk",
+    "title": "マイクロマウス「ミツキラビット」　迷路走行",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 319,
+    "published": "14 年前",
+    "age_days": 5110,
+    "length": "0:42"
+   },
+   {
+    "id": "T8XWejV_lCc",
+    "title": "ハーフサイズマイクロマウス，フル迷路で走行",
+    "channel": "おびやまロボット研究所",
+    "channel_id": "UCSnqeML8slLj5nnnxv4rQgw",
+    "views": 1016,
+    "published": "18 年前",
+    "age_days": 6570,
+    "length": "0:10"
+   },
+   {
+    "id": "P3Rs6Q73AXs",
+    "title": "第26回全日本マイクロマウス大会 二足歩行マウス「中とろ」",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 314,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "2:29"
+   },
+   {
+    "id": "1h93M9aNDzA",
+    "title": "第32回マイクロマウス競技会 ロボトレース優勝（最速走行）",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 1584,
+    "published": "14 年前",
+    "age_days": 5110,
+    "length": "0:33"
+   },
+   {
+    "id": "UjbpPXk_EWg",
+    "title": "第46回 全日本マイクロマウス全日本大会 ロボトレース競技 4位 【TLR4】",
+    "channel": "tutui kento",
+    "channel_id": "UCuZyLGGjguFtuK0PfNOTCBA",
+    "views": 465,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "0:21"
+   },
+   {
+    "id": "kMOssi5IcP0",
+    "title": "2019 Japan halfsize micromouse 1st prize- Fantom2nd fastest run, by 松井 祐樹",
+    "channel": "JUING-HUEI",
+    "channel_id": "UCAjJRCYYiLTUDGwT662tr9g",
+    "views": 9714432,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:40"
+   },
+   {
+    "id": "UXwCXLqPM88",
+    "title": "d-satoのマイクロマウス研修　スラローム走行での4x4迷路走破　その2【Pi:Co Classic3】",
+    "channel": "ロボット開発室 株式会社アールティ",
+    "channel_id": "UCS1xoZ9xCLndiixh07oGegg",
+    "views": 119,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "1:33"
+   },
+   {
+    "id": "gu2vX886Oj8",
+    "title": "MicroMouse NTF demonstration with All Japan 2009 maze",
+    "channel": "robolaboN",
+    "channel_id": "UCIRpTNz4WgszkLUfp_JTDdg",
+    "views": 214156,
+    "published": "16 年前",
+    "age_days": 5840,
+    "length": "0:13"
+   },
+   {
+    "id": "JVvfSzCGDAs",
+    "title": "第1回マイクロマウス・デンソーカップ（2024）こじまうす19 5th run",
+    "channel": "kojimouse",
+    "channel_id": "UCb0eyS3ICU3WTIAWqe0mYFg",
+    "views": 622,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:09"
+   },
+   {
+    "id": "ioqH8ttuDzo",
+    "title": "第31回マイクロマウス競技会　エキスパート優勝ロボット（第2走行）",
+    "channel": "ロボット・ファン.net",
+    "channel_id": "UC3nb9_5W2ndd4WH0mKho9dw",
+    "views": 6202,
+    "published": "15 年前",
+    "age_days": 5475,
+    "length": "1:32"
+   }
+  ],
+  "ルービックキューブ ロボット 最速 仕組み": [
+   {
+    "id": "9bnzIw0hzHw",
+    "title": "三菱電機の「パズルキューブを最速で解くロボット」ギネス世界記録™を更新",
+    "channel": "Mitsubishi Electric - Global",
+    "channel_id": "UCkDaGvT5PvALPg9sjhVEusA",
+    "views": 197388,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "1:15"
+   },
+   {
+    "id": "9rOV35XQlQI",
+    "title": "ルービックキューブ、ロボットが0.305秒で完成　ギネス認定、三菱電機の若手が開発",
+    "channel": "神戸新聞社（kobedigital)",
+    "channel_id": "UCVJEQtHfgk2zn-BLlLpk9VA",
+    "views": 39798,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:54"
+   },
+   {
+    "id": "iNLpAZNfoW0",
+    "title": "パズルキューブを0.305秒で解く…ギネス世界記録更新　三菱電機開発のロボット【スーパーJチャンネル】(2024年5月23日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 264629,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:29"
+   },
+   {
+    "id": "Qr-3cfrU5jY",
+    "title": "ルービックキューブを瞬時に解くロボット",
+    "channel": "日本経済新聞",
+    "channel_id": "UCHL12woHGeiqAqLrK-pJe7g",
+    "views": 632555,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "0:27"
+   },
+   {
+    "id": "eQSg1fYUzNc",
+    "title": "0.305秒！一瞬でそろうルービックキューブ　三菱電機が技術を駆使",
+    "channel": "朝日新聞",
+    "channel_id": "UCMKvT0YVLufHMdGLH89J1oA",
+    "views": 119982,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:41"
+   },
+   {
+    "id": "59qgzzSD1tk",
+    "title": "「パズルキューブを最速で解くロボット」ギネス世界記録™認定",
+    "channel": "Mitsubishi Electric - Global",
+    "channel_id": "UCkDaGvT5PvALPg9sjhVEusA",
+    "views": 526667,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:49"
+   },
+   {
+    "id": "H7bSfu5NvEA",
+    "title": "ルービックキューブを0.305秒で解くロボット「TOKUFASTbot」",
+    "channel": "GIGAZINE（ギガジン）",
+    "channel_id": "UCLG4GhUwi3kzjxyzRbndyNA",
+    "views": 3635,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:06"
+   },
+   {
+    "id": "0Eyyy9GgbFE",
+    "title": "ギネス世界記録™を達成　パズルキューブを最速で解くロボット",
+    "channel": "Mitsubishi Electric - Global",
+    "channel_id": "UCkDaGvT5PvALPg9sjhVEusA",
+    "views": 863578,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:28"
+   },
+   {
+    "id": "X_lBXqlTFRo",
+    "title": "三菱電機のパズルキューブを最速で解くロボット「TOKUFASTbot」",
+    "channel": "ITmedia",
+    "channel_id": "UCLg3KwJJtuWBco2Lui0EqLw",
+    "views": 1070,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "0:08"
+   },
+   {
+    "id": "3se5CVwPaIM",
+    "title": "海外「まばたきより速い！」三菱電機のロボットが0.081秒でキューブを解き世界記録奪還に世界中が騒然",
+    "channel": "世界の衝撃ニッポン【海外の反応】",
+    "channel_id": "UC9JmzzgWoEPS9Q4TbI31jSQ",
+    "views": 4,
+    "published": "14 時間前",
+    "age_days": 0,
+    "length": "12:26"
+   },
+   {
+    "id": "7_xdefKTQiw",
+    "title": "ルービックキューブ【GAN ROBOT】全自動ルービックキューブマシン！勝負じゃ！w",
+    "channel": "YAMI CUBES",
+    "channel_id": "UCMj3EYCrIgLipiPseapE-yg",
+    "views": 773248,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "31:02"
+   },
+   {
+    "id": "bT3fbYLvys4",
+    "title": "このロボットはルービックキューブを世界記録の時間で解きます!",
+    "channel": "Cube For Speed",
+    "channel_id": "UCAcLx67GTdR0-nkS8ZhC3OA",
+    "views": 623809,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:36"
+   },
+   {
+    "id": "nlQvNlm3F9Y",
+    "title": "「僕の愛と情熱の結晶」三菱電機が開発したロボットが『０．３０５秒でルービックキューブ６面揃える』でギネス世界記録（2024年5月23日）",
+    "channel": "MBS NEWS",
+    "channel_id": "UCkKJhKO73xF1pK5h9R82ZGQ",
+    "views": 171442,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:30"
+   },
+   {
+    "id": "qWEOp_0kJGA",
+    "title": "ルービックキューブを0.081秒で解く！三菱電機はなぜ世界記録を奪還できたのか？",
+    "channel": "世界が見る日本の技術",
+    "channel_id": "UCkFNWqZOZSzkwguZ4uKaOpw",
+    "views": 112,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "10:43"
+   }
+  ],
+  "ロボット 群れ 協力 1000台 キロボット": [
+   {
+    "id": "vPXzkANf3UE",
+    "title": "Kilobots: 1000 台のロボットの群れ - Kilobots は何ができるのか?",
+    "channel": "Science online",
+    "channel_id": "UCIPftaIcoELueSZD8lgjDHQ",
+    "views": 765,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "1:06"
+   },
+   {
+    "id": "xK54Bu9HFRw",
+    "title": "Programmable self-assembly in a thousand-robot swarm",
+    "channel": "Harvard University",
+    "channel_id": "UCLv7Gzc3VTO6ggFlXY0sOyw",
+    "views": 3107845,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "2:03"
+   },
+   {
+    "id": "dDsmbwOrHJs",
+    "title": "1000台の小型ロボットが群がり、自然を凌駕できるか？ | Deep Look",
+    "channel": "Deep Look",
+    "channel_id": "UC-3SbfTPJsL8fJAPKiVqBLg",
+    "views": 850241,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "3:45"
+   },
+   {
+    "id": "ss8IHX6LWPs",
+    "title": "Swarm Of 1,000 Kilobots Cooperates Like An Ant Colony",
+    "channel": "Point Technology",
+    "channel_id": "UCD7i9Gee58gxN-hUCL82HJg",
+    "views": 721,
+    "published": "12 年前",
+    "age_days": 4380,
+    "length": "4:01"
+   },
+   {
+    "id": "MLiTS9mSVSg",
+    "title": "Figure 03の量産はどこまで進んだ？「1,000台」と「1時間に1台」を公式発表から整理",
+    "channel": "アクチュオン | フィジカルAI & ガジェットメディア",
+    "channel_id": "UCRLbVxFG3IUKPdRnJIKpqmw",
+    "views": 16152,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:40"
+   }
+  ],
+  "アリ 群れ アルゴリズム ロボット 協力 シミュレーション": [
+   {
+    "id": "KcTQiMJIgTE",
+    "title": "考えないアリの群れが、なぜか最短の道を見つけてしまう理由【アリ200匹を3Dシミュレーション】",
+    "channel": "ちいさな実験室",
+    "channel_id": "UCtRCRp6ajrP8ziJ9Kq1DOCg",
+    "views": 862,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "16:05"
+   },
+   {
+    "id": "EhZXZfM83QM",
+    "title": "蟻の行列が出来る仕組みが凄すぎる【蟻コロニー最適化】【物理エンジン】",
+    "channel": "こーじ",
+    "channel_id": "UCrkqNT0_Fd5_TIWdjey6K0A",
+    "views": 48876,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "4:19"
+   },
+   {
+    "id": "vD7DapAW5GA",
+    "title": "蟻コロニー最適化（ACO）アルゴリズム編【研究で使うPython #49】",
+    "channel": "研究者ゲンキ",
+    "channel_id": "UC0UnEjW_QUMHqjvQXYJ3WhQ",
+    "views": 3329,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "20:22"
+   },
+   {
+    "id": "RizT3XGVq_E",
+    "title": "アリに学べ！ロボットの集団行動最適化プロジェクト",
+    "channel": "academist",
+    "channel_id": "UCBoGH-TW-6_Oq9nFxbLozrw",
+    "views": 1270,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "2:22"
+   },
+   {
+    "id": "vOFX2Dk_Etc",
+    "title": "なぜ働かないアリは絶滅しないのか【100匹の巣で3Dシミュレーション】",
+    "channel": "箱庭ラボ",
+    "channel_id": "UCsNWsRJRtICj9Ln7nBAy4Xw",
+    "views": 139573,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "15:58"
+   },
+   {
+    "id": "wzX6fO8aHyY",
+    "title": "【アリ社会の公共財ジレンマ問題に迫る】進化生態学者・土畑重人／働きアリは遺伝子的に働いている／女王アリの決まり方／アリ研究とAIの関係性【EXTREME SCIENCE】",
+    "channel": "PIVOT 公式チャンネル",
+    "channel_id": "UC8yHePe_RgUBE-waRWy6olw",
+    "views": 216527,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:24:26"
+   }
+  ]
+ }
+}
