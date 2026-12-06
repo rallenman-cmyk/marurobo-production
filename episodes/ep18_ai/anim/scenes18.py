@@ -1318,6 +1318,78 @@ def dominoes():
     return DOMS
 
 
+def _emat(name, base, ecol, rough=0.6):
+    """光らせる材質（1 つずつ別に作る。光は emit_set で時刻に打つ）"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = srgb(base); b.inputs["Roughness"].default_value = rough
+    b.inputs["Emission Color"].default_value = srgb(ecol); b.inputs["Emission Strength"].default_value = 0.0
+    return m
+
+
+def _pin(name, x, col, t_show):
+    """旗の印：細い白い棒（高さ PIN_H）の先に、色の旗（+x の向き）。root は地面。pop で出る"""
+    root = empty((x, PL.R_PIN_Y, 0.0)); root.name = name
+    cyl(_m("pin_pole", "#F4F1EA", rough=0.4), (0, 0, PL.PIN_H / 2), 0.028, PL.PIN_H, parent=root, verts=16)
+    sphere(_m("pin_knob", "#F4F1EA", rough=0.4), (0, 0, PL.PIN_H + 0.02), 0.045, parent=root, seg=16)
+    cube(_m("pin_flag_" + name, col, rough=0.5), (0.22, 0, PL.PIN_H - 0.15), (0.40, 0.025, 0.28), bevel=0.01, parent=root)
+    cyl(_m("pin_foot", "#F4F1EA", rough=0.5), (0, 0, 0.012), 0.13, 0.024, parent=root, verts=24)
+    pop(root, t_show, d=0.4)
+    track(name + "_top", root, PL.PIN_H + 0.12)
+    return root
+
+
+def g_ruler():
+    """6章：年の物さし（地面の紺の帯）・目もり・旗・「20年」の矢印・光の広がり。帯は左はし（今）から右へのびて出る"""
+    L = PL.ryx(PL.R_Y1) - PL.RX0
+    def t_at(x): return PL.T_RULER0 + max(0.0, min(1.0, (x - PL.RX0) / L)) * (PL.T_RULER1 - PL.T_RULER0)
+    # 試しの絵：帯を空の親の下に付けて親の大きさを動かしたら、帯は初めから全部見えていた → 帯そのものの横の大きさと場所を動かす（左はしは今の所のまま）
+    rb = cube(_m("ruler_body", "#2B3A67", rough=0.7), (PL.RX0 + L / 2, PL.RY, PL.R_TH / 2), (L, PL.R_W, PL.R_TH)); rb.name = "ruler"
+    for t_, u_, ip in ((-100.0, 0.002, "CONSTANT"), (PL.T_RULER0, 0.002, "BEZIER"), (PL.T_RULER1, 1.0, "BEZIER")):
+        key(rb, ("scale", 0), t_, L / 2 * u_, ip); key(rb, ("location", 0), t_, PL.RX0 + L / 2 * u_, ip)
+    vis(rb, PL.T_RULER0)
+    ev(PL.T_RULER0, "zoom_in", 0.16, "ruler_mid")
+    tm = _m("ruler_tick", "#F4F1EA", rough=0.5)
+    for yr in range(PL.R_Y0, PL.R_Y1 + 1):
+        x = PL.ryx(yr); big = yr % 5 == 0; dec = yr % 10 == 0
+        ln = PL.R_W * (0.95 if dec else (0.6 if big else 0.3)); y0 = PL.RY + PL.R_W / 2 - ln / 2 - 0.02
+        if dec: y0 = PL.RY
+        tk = cube(tm, (x, y0, PL.R_TH + 0.002), (0.07 if big else 0.035, ln, 0.004))
+        vis(tk, t_at(x))
+        if dec or yr == 2025: track("ylab_%d" % yr, empty((x, PL.R_LAB_Y, 0.0)), 0.0)
+    track("ruler_mid", empty((PL.RX0 + L / 2, PL.RY, 0.0)), 0.0)
+    # 光の広がり（帯の上のうすい板。地は帯と同じ紺で、光だけがのる）：橙＝2027 から右へ、うすくなる／青＝2047 のまわり
+    for k in range(16):
+        x0 = PL.ryx(2027) + k * PL.R_YR; g = 4.0 * (1 - k / 16) ** 1.3     # 試しの絵：1.8 では紺の上でうすい桃色にしか見えなかった
+        m = _emat("spread_o%d" % k, "#2B3A67", "#FF8A1E")
+        sp_ = plane(m, (x0 + PL.R_YR / 2, PL.RY, PL.R_TH + 0.0015), (PL.R_YR, PL.R_W * 0.92)); vis(sp_, PL.T_RULER1)   # 試しの絵：地の紺の板が、帯の出る前から見えていた
+        t_ = PL.T_SPREAD27 + PL.T_SPREAD27_D * k / 16; emit_set(m, t_, 0.0); emit_set(m, t_ + 0.4, g)
+    for k in range(-14, 18):
+        x0 = PL.ryx(2047) + k * PL.R_YR; g = 3.2 * math.exp(-((k + 0.5) / 9.0) ** 2)
+        m = _emat("spread_b%d" % (k + 14), "#2B3A67", "#4C8DFF")
+        sp_ = plane(m, (x0 + PL.R_YR / 2, PL.RY, PL.R_TH + 0.003), (PL.R_YR, PL.R_W * 0.7)); vis(sp_, PL.T_RULER1)
+        t_ = PL.T_SPREAD47 + PL.T_SPREAD47_D * abs(k + 0.5) / 22; emit_set(m, t_, 0.0); emit_set(m, t_ + 0.4, g)
+    ev(PL.T_SPREAD27, "shimmer", 0.16, "ruler_mid"); ev(PL.T_SPREAD47, "shimmer", 0.16, "ruler_mid")
+    # 旗
+    p27 = _pin("pin27", PL.ryx(2027), "#F08A2E", PL.T_PIN27); ev(PL.T_PIN27 + 0.1, "thud", 0.22, "pin27_top")
+    p47 = _pin("pin47", PL.ryx(2047), "#3F7FE0", PL.T_PIN47); ev(PL.T_PIN47 + 0.1, "thud", 0.22, "pin47_top")
+    p60 = _pin("pin60", PL.ryx(2060), "#5E6672", PL.T_PIN60); ev(PL.T_PIN60 + 0.1, "thud", 0.16, "pin60_top")   # 試しの絵：うすい灰は空と同じ色で、旗が見えなかった
+    key(p60, ("location", 0), PL.T_SLIDE60, PL.ryx(2060)); key(p60, ("location", 0), PL.T_SLIDE60 + PL.SLIDE60_D, PL.ryx(2047) + 0.32)
+    ev(PL.T_SLIDE60, "slide", 0.2, "pin60_top")
+    vis(p60, PL.T_PIN60, PL.T_PIN60_OFF)
+    # 「20年」の矢印（帯の手前の地面）：まん中から左右へのびる
+    am = _m("arrow20", "#FFFFFF", rough=0.5, emit=0.6)
+    ar = empty(((PL.ryx(2027) + PL.ryx(2047)) / 2, PL.R_ARW_Y, 0.006)); ar.name = "arrow20"
+    half = (PL.ryx(2047) - PL.ryx(2027)) / 2 - 0.1
+    cube(am, (0, 0, 0), (2 * half - 0.4, 0.09, 0.008), parent=ar)
+    for sg in (-1, 1):
+        bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.2, radius2=0.0, depth=0.008, location=(sg * (half - 0.17), 0, 0))
+        h_ = bpy.context.object; h_.data.materials.append(am); h_.parent = ar; h_.rotation_euler = (0, 0, R(0 if sg > 0 else 180))
+    key(ar, "scale", -100.0, (0.001, 1, 1), "CONSTANT"); key(ar, "scale", PL.T_ARROW20, (0.001, 1, 1)); key(ar, "scale", PL.T_ARROW20 + 0.5, (1, 1, 1))
+    vis(ar, PL.T_ARROW20)
+    track("arrow20", ar, 0.0)
+    return p27, p47, p60
+
+
 def d_field(cl):
     """5章：朝の原っぱ（B と同じ所。台・塔 2〜7 本・黒い箱は建ったまま）・ドミノの列・まるロボ"""
     d_sky()
@@ -1340,6 +1412,7 @@ def d_field(cl):
         cyl(sm, (0, 0, h / 2 + 0.04), r * 0.86, 0.08, verts=8, parent=ob)
         track("t%d_base" % k, empty((x, y, 0.0)), 0.6); track("t%d_top" % k, empty((x, y, h)), 0.0)
     black_box()
+    g_ruler()
     D_ = dominoes()
     # ---- まるロボ
     def fc(p, q): return FACE(q[0] - p[0], q[1] - p[1])
@@ -1374,6 +1447,32 @@ def d_field(cl):
     M.nod(s("17-09") + 0.6, n=1)
     M.at(wp("17-10", "危ない"), face=fl_ - 28, look=14); M.at(s("17-10a") + 0.3, face=fl_, look=18)
     M.at(s("17-11") + 0.3, face=fl_ + 28, look=14); M.at(s("17-11") + 1.3, face=fl_ - 28); M.tilt(s("17-11") + 2.6, 18, d=0.35); M.tilt(e("17-11") + 0.3, 0, d=0.3)
+    # ---- 6章 S18〜S19（絵コンテ_v2.md の 6章の表）：年の物さしの上を歩く。カメラは南（−y）から＝face 0 がカメラの方
+    f0 = 0.0
+    M.at(s("18-01") + 0.2, face=FACE(-0.45, -1), look=6); M.tilt(s("18-01") + 1.4, 14, d=0.35); M.tilt(e("18-01") + 0.2, 0, d=0.3)
+    M.walk(PL.T_ON0, e("18-02") + 0.2, PL.M_ON)                                          # 物さしの左はし（今）へ
+    M.walk(PL.T_27WALK0, PL.T_27WALK1, PL.M_27)                                          # 帯の上を 2027 へ
+    M.at(PL.T_PIN27 + 1.0, face=FACE(-0.7, -1), look=22)                                # 左の旗を見上げる
+    M.at(wp("18-04", "冒頭") + 0.2, face=FACE(-0.5, -1), look=24)                              # 左上の紙を見上げる
+    M.peer(s("18-05") + 0.2, dur=1.4)
+    M.nod(wp("18-06", "真ん中") + 0.3, n=1)
+    M.tilt(s("18-07") + 0.9, 16, d=0.35); M.tilt(e("18-07") + 0.2, 0, d=0.3)
+    M.at(s("18-08") + 0.3, face=f0, look=22)
+    M.at(wp("18-09", "おくれる") + 0.1, face=f0 - 22); M.at(wp("18-09", "早く") + 0.1, face=f0 + 22)   # 絵の右（おくれる）→ 左（早い）を目で追う（画面の右＝まるロボの左）
+    M.at(s("18-10") + 0.3, face=f0); M.nod(wp("18-10", "少しあと") + 0.2, n=1)
+    M.at(s("18-11") + 0.4, face=FACE(1, -0.6), look=-4)                                  # 右の橙の広がりを見る
+    M.at(s("19-01") + 0.3, face=FACE(1, -0.3), look=8)                                   # 右（先）を向く
+    M.at(s("19-02") + 0.3, face=f0, look=22); M.nod(s("19-04") + 1.0, n=1)
+    M.at(e("19-04") + 0.1, face=FACE(1, -0.2), look=6)                                   # 予定の遅れ：19-05 の頭からでは 1.4 秒おくれた
+    M.walk(PL.T_47WALK0, PL.T_47WALK1, PL.M_47)                                          # 2047 へ（遠い）
+    M.at(PL.T_PIN60 + 0.3, look=10); M.surprise(PL.T_SLIDE60 + PL.SLIDE60_D + 0.1)
+    M.tilt(s("19-08") + 1.0, 16, d=0.35); M.tilt(e("19-08") + 0.1, 0, d=0.3)             # 予定の遅れ：驚く動きのあとの向き直りが 2 秒おくれた → 向きは変えず、首だけかしげる
+    M.at(s("19-09") + 0.3, face=f0 - 25, look=22)                                       # 左の札（画面の左＝まるロボの右…カメラから見て左）
+    M.at(s("19-10") + 0.3, face=f0 + 25, look=22); M.confused(wp("19-10", "34年後") + 0.4)
+    M.at(wp("19-10a", "聞き方") , face=f0, look=20)                                    # 予定の遅れ：目をくるくる（3.7 秒）のあとに向き直る
+    M.surprise(wp("19-11", "2倍") + 0.1)
+    M.nod(e("19-12") - 0.8, n=1)
+    M.at(s("19-13") + 0.3, face=f0 - 10, look=4); M.tilt(s("19-13") + 1.6, 18, d=0.35)
     return M
 
 
@@ -1556,9 +1655,32 @@ CUTS = [
     ("D17j", d_field, s("17-10") - 0.05, C(DX(0, 0.0, 3.6, 1.0), DX(0, -0.5, 0, 1.15), 24, DX(0, 0.1, 3.4, 1.0)), "D"),
     ("D17k", d_field, s("17-10a") - 0.05, C(DX(6, -6.0, 6.0, 4.0), DX(10, 0, 0, 3.0), 24), "D"),
     ("D17l", d_field, s("17-11") - 0.05, C(DX(0, 0.4, 3.3, 0.85), DX(0, -0.5, 0, 1.2), 24), "D"),
+    # ---- 6章 S18〜S19（年の物さし。カメラは南から：左が今、右が先）。カメラは cam6.py で数で決めた（2D の板を出すカットは、まるロボの頭が y 345 より下・足が字幕の帯より上）
+    ("G18", d_field, s("18-01") - 0.05, C((1.2, -9.4, 1.8), (2.9, -2.6, 0.9), 28, (1.5, -9.3, 1.8)), "D"),
+    ("G18b", d_field, s("18-02") - 0.05, C((10.0, -19.0, 4.2), (9.5, -4.6, 0.3), 24, (9.6, -18.8, 4.1)), "D"),
+    ("G18c", d_field, s("18-03") - 0.05, C((6.04, -10.2, 1.5), (3.64, -4.8, 0.85), 28, (5.79, -10.1, 1.5)), "D"),
+    ("G18d", d_field, s("18-04") - 0.05, C((-0.05, -11.06, 1.0), (1.62, -3.8, 1.4), 24, (0.15, -10.96, 1.0)), "D"),   # 試しの絵：右から撮ると、紙を見上げるまるロボが背中を向けた → 左前から
+    ("G18e", d_field, s("18-06") - 0.05, C((1.56, -12.44, 1.0), (1.26, -4.2, 1.5), 26, (1.81, -12.36, 1.0)), "D"),
+    ("G18f", d_field, s("18-07") - 0.05, C((4.42, -12.49, 1.0), (4.99, -4.27, 1.5), 26, (4.17, -12.41, 1.0)), "D"),
+    ("G18g", d_field, s("18-08") - 0.05, C((3.12, -12.35, 1.0), (3.12, -4.6, 1.45), 26, (3.32, -12.25, 1.0)), "D"),
+    ("G18h", d_field, s("18-09") - 0.05, C((4.93, -12.38, 1.0), (4.96, -4.14, 1.5), 26, (4.73, -12.3, 1.0)), "D"),
+    ("G18i", d_field, s("18-10") - 0.05, C((1.31, -12.38, 1.0), (1.28, -4.14, 1.5), 26, (1.51, -12.3, 1.0)), "D"),
+    ("G18j", d_field, s("18-11") - 0.05, C((4.82, -10.33, 1.0), (4.36, -4.2, 0.85), 24, (5.07, -10.23, 1.0)), "D"),   # 試しの絵：まるロボが左はしで切れた
+    ("G19", d_field, s("19-01") - 0.05, C((17.0, -10.5, 1.8), (8.0, -4.8, 0.5), 26, (16.7, -10.5, 1.8)), "D"),
+    ("G19b", d_field, s("19-02") - 0.05, C((4.13, -12.28, 1.0), (4.8, -4.36, 1.45), 26, (3.93, -12.2, 1.0)), "D"),
+    ("G19c", d_field, s("19-03") - 0.05, C((1.86, -12.24, 1.0), (1.45, -4.3, 1.45), 26, (2.06, -12.16, 1.0)), "D"),
+    ("G19d", d_field, s("19-05") - 0.05, CA(PL.T_PAN0, s("19-06") + 0.4, (3.84, -10.0, 1.4), (4.04, -4.8, 0.7), 26, (9.0, -17.5, 2.8), (7.8, -4.8, 0.4), 24), "D"),   # 19-05：右へすべる（ため）→ 2027〜2047 が入る引き
+    ("G19e", d_field, s("19-07") - 0.05, C((16.6, -11.6, 1.5), (15.6, -4.6, 1.1), 26, (16.8, -11.5, 1.5)), "D"),
+    ("G19f", d_field, s("19-08") - 0.05, C((14.2, -9.8, 1.0), (11.8, -5.0, 0.8), 28, (14.05, -9.7, 1.0)), "D"),
+    ("G19g", d_field, s("19-09") - 0.05, C((11.88, -12.35, 1.0), (11.88, -4.6, 1.45), 26, (12.08, -12.25, 1.0)), "D"),
+    ("G19h", d_field, s("19-10") - 0.05, C((10.32, -12.44, 1.0), (10.02, -4.2, 1.5), 26, (10.57, -12.36, 1.0)), "D"),
+    ("G19i", d_field, s("19-10a") - 0.05, C((13.44, -12.44, 1.0), (13.74, -4.2, 1.5), 26, (13.19, -12.36, 1.0)), "D"),
+    ("G19j", d_field, s("19-11") - 0.05, C((12.39, -12.33, 1.0), (11.78, -4.61, 1.45), 26, (12.54, -12.23, 1.0)), "D"),
+    ("G19k", d_field, s("19-12") - 0.05, C((10.62, -12.24, 1.0), (10.21, -4.3, 1.45), 26, (10.82, -12.16, 1.0)), "D"),
+    ("G19l", d_field, s("19-13") - 0.05, C((11.5, -24.0, 6.5), (11.0, -4.6, 0.2), 24, (11.1, -23.7, 6.3)), "D"),
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("17-11") + 1.5                     # この版の終わり（5章の下書き v8 から）
+END_T = e("19-13") + 1.5                     # この版の終わり（6章の下書き v10 から）
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]

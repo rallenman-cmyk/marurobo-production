@@ -145,6 +145,26 @@ def ev_list():
     add(wp("17-08", "予想") - 0.1, e("17-11") + 0.4, "quote", dict(text="予想としては、\nまだ弱い", pos=(330, 125)))
     add(wp("17-10", "危ない") - 0.1, e("17-11") + 0.4, "quote", dict(text="危ない道にいるのは\n変わらない", pos=(950, 125)))
     add(s("17-10a") + 0.1, s("17-11") - 0.05, "smooth", dict(t0=s("17-10a") + 0.1, t_bump=wp("17-10a", "つまずき") - 0.1))
+    # ---- 6章 S18〜S19（絵コンテ_v2.md の 6章の表。6章の下書き v10）：年の物さし（3D）の札と、2D の説明の絵
+    END6 = e("19-13") + 0.4
+    add(s("18-01") + 0.6, e("18-01") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
+    for (yr_, tx_), t_ in zip(((2025, "今"), (2030, "2030"), (2040, "2040"), (2050, "2050"), (2060, "2060")), PL.T_YLAB):
+        add(t_, END6, "tag", dict(text=tx_, obj="ylab_%d" % yr_, dy=26, size=34, bg=WHITE, fg=NAVY))
+    add(PL.T_PIN27 + 0.05, END6, "tag", dict(text="筋書き　2027年", obj="pin27_top", dy=-34, size=40, bg=ORANGE, fg=WHITE))
+    add(wp("18-04", "冒頭") - 0.1, s("18-05") + 0.3, "paper18", {})
+    add(s("18-05") + 0.1, e("18-07") + 0.4, "sticky18", dict(pos=(420, 178), t1=wp("18-06", "2027年") - 0.1, t2=wp("18-06", "真ん中") - 0.1, t_ne=wp("18-07", "少しちがい") - 0.1))
+    add(s("18-08") + 0.05, e("18-10") + 0.4, "bus18", dict(pos=(640, 182), t0=wp("18-08", "いちばん多い") - 0.1, t_most=wp("18-08", "いちばん多い") - 0.1,
+                                                         t_late=wp("18-09", "おくれる日") - 0.1, t_early=wp("18-09", "早く来る日") - 0.1, t_mid=wp("18-10", "真ん中") - 0.1))
+    add(s("19-02") + 0.05, e("19-02") + 0.4, "survey19", dict(pos=(640, 172), t_a=s("19-02") + 0.05, t_b=wp("19-02", "AI の研究者") - 0.1))
+    add(s("19-03") + 0.05, e("19-04") + 0.4, "q19", dict(pos=(640, 180), t_c=wp("19-04", "人の助け") - 0.1, t_a=wp("19-04", "どんな作業も") - 0.1, t_b=wp("19-04", "人より") - 0.1))
+    add(PL.T_PIN47 + 0.05, END6, "tag", dict(text="調査の真ん中　2047年", obj="pin47_top", dy=-34, size=40, bg=BLUE, fg=WHITE))
+    add(PL.T_ARROW20 + 0.3, s("19-07") - 0.1, "tag", dict(text="20年", obj="arrow20", dy=44, size=52, bg=YEL, fg=NAVY))
+    add(PL.T_PIN60 + 0.05, PL.T_SLIDE60 + PL.SLIDE60_D, "tag", dict(text="前の調査　2060年", obj="pin60_top", dy=-92, size=40, bg=GREY6, fg=WHITE))
+    add(PL.T_SLIDE60 + PL.SLIDE60_D, PL.T_PIN60_OFF, "tag", dict(text="13年早まった", obj="pin60_top", dy=-92, size=44, bg=RED6, fg=WHITE))
+    add(s("19-09") + 0.05, e("19-10") + 0.4, "two19", dict(pos=(640, 172), t_l=s("19-09") + 0.05, t_la=wp("19-09", "17年後") - 0.05, t_r=s("19-10") + 0.05, t_ra=wp("19-10", "34年後") - 0.05))
+    add(s("19-10a") + 0.05, e("19-10a") + 0.4, "hw19", dict(pos=(640, 172), t_a=wp("19-10a", "宿題") - 0.1, t_b=wp("19-10a", "明日までに") - 0.1))
+    add(s("19-11") + 0.05, e("19-11") + 0.4, "bars19", dict(pos=(640, 160), t0=s("19-11") + 0.1, t2=wp("19-11", "2倍") - 0.05))
+    add(wp("19-12", "どちらの") - 0.1, e("19-12") + 0.4, "quote", dict(text="「どちらの聞き方が正しいかは、\n分からない」", pos=(640, 115)))
     # 点検（下書き v1d の一瞬の絵の点検）：言葉の 0.1 秒前に出す絵が、場面の切れ目の 1〜2 コマ前に前の場面で出かかった（2:42 の輪・3:57 の注文の絵）
     #   → 出始めのあと 0.35 秒以内に場面が切りかわるなら、出始めを切りかわりに合わせる（全部の札・絵）
     import json as _j
@@ -196,6 +216,21 @@ def sfx_list():
     L.append((s("17-07") + 0.05, "pop", 0.15))
     for j_ in range(3): L.append((wp("17-07", "あとの予定") - 0.1 + 0.35 * j_, "slip", 0.12))
     L.append((s("17-10a") + 0.1, "pop", 0.15))
+    # 6章
+    for t_ in PL.T_YLAB: L.append((t_, "pop", 0.08))
+    L.append((wp("18-04", "冒頭") - 0.1, "paper", 0.2)); L.append((s("18-05") + 0.1, "paper", 0.14))
+    L.append((wp("18-06", "2027年") - 0.1, "pop", 0.13)); L.append((wp("18-06", "真ん中") - 0.1, "pop", 0.13)); L.append((wp("18-07", "少しちがい") - 0.1, "pi", 0.15))
+    L.append((s("18-08") + 0.05, "pop", 0.15)); L.append((wp("18-08", "いちばん多い") - 0.1, "pop_many", 0.15))
+    L.append((wp("18-09", "おくれる日") - 0.1, "pop_many", 0.13)); L.append((wp("18-09", "早く来る日") - 0.1, "pop", 0.12)); L.append((wp("18-10", "真ん中") - 0.1, "pi", 0.16))
+    L.append((s("19-02") + 0.05, "pop", 0.15)); L.append((wp("19-02", "AI の研究者") - 0.1, "pop_many", 0.15))
+    L.append((s("19-03") + 0.05, "pop", 0.15))
+    for w_ in ("人の助け", "どんな作業も", "人より"): L.append((wp("19-04", w_) - 0.1, "pop", 0.11))
+    L.append((PL.T_PAN0, "zoom_in", 0.14)); L.append((PL.T_ARROW20 + 0.3, "pi", 0.16)); L.append((PL.T_SLIDE60 + PL.SLIDE60_D, "pi", 0.16))
+    L.append((s("19-09") + 0.05, "pop", 0.14)); L.append((wp("19-09", "17年後") - 0.05, "pi", 0.16))
+    L.append((s("19-10") + 0.05, "pop", 0.14)); L.append((wp("19-10", "34年後") - 0.05, "pi", 0.16))
+    L.append((wp("19-10a", "宿題") - 0.1, "pop", 0.13)); L.append((wp("19-10a", "明日までに") - 0.1, "pop", 0.13))
+    L.append((s("19-11") + 0.05, "pop", 0.14)); L.append((wp("19-11", "2倍") - 0.05, "pi", 0.18))
+    L.append((wp("19-12", "どちらの") - 0.1, "pop", 0.15))
     return L
 
 
@@ -1274,6 +1309,689 @@ def smooth_sprite(t, p):
     return im
 
 
+
+# ======================================================================== 6章 S18〜S19 の 2D（絵コンテ_v2.md の 6章の表）
+BLUE = (63, 127, 224); GREY6 = (130, 138, 150); RED6 = (226, 76, 66)
+
+
+def _ease(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+
+
+def sticky18_sprite(t, p):
+    """18-05〜18-07：あとから書き足した付せん。18-05 は大きくなるだけ（字はぼかしのまま）。18-06 で言う時刻に 1 行ずつ字が読めるようになる（答えを先に出さない）。
+    18-07 で「いちばんありそう」と「真ん中」に下線、間に「≠」"""
+    from PIL import ImageFilter
+    W_, H_ = 760, 300
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(10, 14), (W_ - 14, 4), (W_ - 6, H_ - 16), (18, H_ - 6)], fill=(255, 226, 110, 255), outline=(200, 160, 40, 255))
+    f = D.font(52)
+    rows = [("2027年＝いちばんありそう", ORANGE, p["t1"], (180, 520)), ("真ん中は、少し先", NAVY, p["t2"], (0, 0))]
+    for j, (tx, col, tt, _) in enumerate(rows):
+        y = 100 + j * 100; cx_ = W_ / 2 - (0 if j == 0 else 80)
+        u = _ease((t - tt) / 0.5) if t >= tt else 0.0
+        if u < 1.0:   # 字の代わりのぼかした線（言うまで読めない）
+            bar = Image.new("RGBA", (W_, H_), (0, 0, 0, 0))
+            ImageDraw.Draw(bar).rounded_rectangle((70, y - 18, W_ - 90 - j * 160, y + 18), radius=14, fill=(150, 130, 70, int(150 * (1 - u))))
+            im.alpha_composite(bar)
+        if u > 0:
+            lay = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); D.ctext(ImageDraw.Draw(lay), (cx_, y), tx, f, col)
+            r = 10 * (1 - u)
+            if r > 0.3: lay = lay.filter(ImageFilter.GaussianBlur(r))
+            if u < 1.0:
+                al = lay.getchannel("A").point(lambda v_: int(v_ * u)); lay.putalpha(al)
+            im.alpha_composite(lay)
+    if t >= p["t_ne"]: _ne(d, 550, 190)
+    return im
+
+
+def wish_sprite(t, p):
+    """13-03〜13-04：右に人の形。頭の横に大きな考えの雲（片づいた部屋の絵＝してほしい事の全部）。「言葉に」で口から小さな吹き出し「部屋を、きれいに」だけ。
+    13-04「すてないで」：雲の中のゴミ箱に赤い ×、「元の場所へ」：本から棚への矢印（どちらも雲の中＝言わなかった事）。
+    試しの絵：左の人から右の吹き出しへの線が、雲の絵を横切った → 人を右に、吹き出しを人の頭の上に"""
+    im, d = _panel()
+    _person(d, 960, 225, 180)
+    _cloud(d, 360, 165, 470, 215)
+    for k_, (x, y, r) in enumerate(((690, 190, 9), (760, 175, 12), (830, 165, 15))):
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(244, 248, 255, 255), outline=NAVY + (255,), width=3)
+    x0, y0, w, h = 205, 70, 320, 190
+    _mini_room(d, x0, y0, w, h, tidy=True)
+    if t >= p["t_x"]:
+        bx, by = x0 + w * 0.86, y0 + h * 0.78 - 23
+        d.line((bx - 26, by - 26, bx + 26, by + 26), fill=RED, width=9); d.line((bx + 26, by - 26, bx - 26, by + 26), fill=RED, width=9)
+        _lab(d, 525, 292, "すてないで", 44, (255, 235, 235), RED)
+    if t >= p["t_back"]:
+        sx = x0 + w * 0.08; sy = y0 + h * 0.18
+        d.rounded_rectangle((x0 + w * 0.42, y0 + h * 0.70, x0 + w * 0.42 + 30, y0 + h * 0.70 + 20), radius=4, fill=(62, 124, 177, 255))
+        d.line((x0 + w * 0.42, y0 + h * 0.72, sx + w * 0.22, sy + h * 0.30), fill=ORANGE, width=7)
+        _lab(d, 225, 292, "元の場所へ", 44, (255, 243, 220), (200, 110, 0))
+    if t >= p["t_say"]:
+        f = D.font(44); txt = "部屋を、きれいに"; tw = f.getlength(txt) + 46
+        bx0 = P4W - 20 - tw; _bubble(d, bx0, 18, bx0 + tw, 96, tail=((930, 94), (948, 126), (970, 94)))
+        D.ctext(d, (bx0 + tw / 2, 57), txt, f, NAVY)
+    return im
+
+
+def wait_sprite(t, p):
+    """13-05：左の人の吹き出し「ちょっと待ってて」→ 右の人の頭の上に時計。「何分」で針がぐるぐる回り、「困った」で「？」"""
+    im, d = _panel()
+    _person(d, 130, 220, 190); _person(d, 900, 220, 190, col=(120, 128, 140))
+    f = D.font(48); txt = "ちょっと待ってて"; tw = f.getlength(txt)
+    _bubble(d, 210, 40, 210 + tw + 50, 130, tail=((214, 100), (175, 150), (214, 125)))
+    D.ctext(d, (210 + (tw + 50) / 2, 85), txt, f, NAVY)
+    cx, cy, r = 900, 70, 52
+    if t >= p["t_clock"] - 0.6:
+        d.ellipse((cx - r, cy - r + 10, cx + r, cy + r + 10), fill=(255, 253, 245, 255), outline=(224, 179, 60, 255), width=6)
+        sp = 0.0 if t < p["t_clock"] else (t - p["t_clock"]) * 6.0
+        a1 = -math.pi / 2 + sp; a2 = -math.pi / 2 + sp / 12
+        d.line((cx, cy + 10, cx + math.cos(a1) * r * 0.8, cy + 10 + math.sin(a1) * r * 0.8), fill=NAVY, width=5)
+        d.line((cx, cy + 10, cx + math.cos(a2) * r * 0.5, cy + 10 + math.sin(a2) * r * 0.5), fill=NAVY, width=7)
+    if t >= p["t_q"]:
+        D.ctext(d, (1010, 170), "？", D.font(90), D.ORANGE)
+    return im
+
+
+def ice_sprite(t, p):
+    """13-06：水に浮かぶ氷山。水の上の小さな先＝吹き出し「部屋を、きれいに」（言った事）。「かくれて」で水の下の大きな部分が見え、中に言わなかった事の絵"""
+    im, d = _panel()
+    WL = 120
+    d.rectangle((8, WL, P4W - 8, P4H - 8), fill=(120, 170, 220, 255))
+    d.polygon([(470, WL), (540, 40), (610, WL)], fill=(240, 248, 255, 255), outline=NAVY)
+    f = D.font(44); txt = "部屋を、きれいに"; tw = f.getlength(txt)
+    _bubble(d, 640, 24, 640 + tw + 46, 100, tail=((644, 70), (585, 70), (644, 88)))
+    D.ctext(d, (640 + (tw + 46) / 2, 62), txt, f, NAVY)
+    u = 0.0 if t < p["t_rev"] else min(1.0, (t - p["t_rev"]) / 0.6)
+    if u > 0:
+        a = int(255 * u)
+        d.polygon([(470, WL), (300, 200), (330, 300), (770, 300), (800, 200), (610, WL)], fill=(220, 236, 250, a), outline=NAVY + (a,))
+        # 言わなかった事：ゴミ箱に ×（すてないで）・本 → 棚の矢印（元の場所へ）・時計（何分）
+        bx, by = 400, 235; d.rectangle((bx - 24, by - 30, bx + 24, by + 30), fill=(94, 147, 201, a), outline=NAVY + (a,), width=3)
+        d.line((bx - 28, by - 28, bx + 28, by + 28), fill=RED + (a,), width=8); d.line((bx + 28, by - 28, bx - 28, by + 28), fill=RED + (a,), width=8)
+        d.rectangle((510, 200, 600, 280), outline=(150, 100, 60, a), width=5); d.line((510, 240, 600, 240), fill=(150, 100, 60, a), width=4)
+        d.rectangle((470, 255, 490, 285), fill=(62, 124, 177, a)); d.line((490, 262, 520, 230), fill=ORANGE + (a,), width=6)
+        d.ellipse((660, 200, 740, 280), fill=(255, 253, 245, a), outline=(224, 179, 60, a), width=5); d.line((700, 240, 700, 212), fill=NAVY + (a,), width=4); d.line((700, 240, 722, 240), fill=NAVY + (a,), width=4)
+    return im
+
+
+def ask_sprite(t, p):
+    """13-06a〜13-07：左に人の形、右に AI の印。「言葉で」で、人から AI へ吹き出し「こうしてね」が飛ぶ。
+    13-07：人の考えの雲（正しい答えの紙 ✓）と、AI が返した紙（ちがう答え）。「同じずれ」で間に赤い「≠」"""
+    im, d = _panel()
+    _person(d, 110, 215, 190)
+    _robot_small(d, 990, 150, 62); _lab(d, 990, 262, "AI", 52, TEAL, WHITE)
+    f = D.font(46); txt = "こうしてね"; tw = f.getlength(txt) + 46
+    if t >= p["t_bub"] and t < p["t_ai2"]:
+        u = min(1.0, (t - p["t_bub"]) / 0.9); x0 = 190 + (880 - tw - 190) * u * u * (3 - 2 * u)
+        _bubble(d, x0, 120, x0 + tw, 200); D.ctext(d, (x0 + tw / 2, 160), txt, f, NAVY)
+    if t >= p["t_ai2"]:
+        _cloud(d, 330, 120, 260, 200); _check_paper(d, 330, 120, "ok"); d.ellipse((200, 205, 214, 219), fill=(244, 248, 255), outline=NAVY, width=3)
+        _check_paper(d, 800, 165, "wavy")
+        d.line((880, 165, 930, 160), fill=NAVY, width=5)
+    if t >= p["t_ne"]: _ne(d, 565, 150)
+    return im
+
+
+def lie_sprite(t, p):
+    """13-08：左上に筋書きの紙の印（冒頭と同じ紙）。小さなロボ（AI）が人に「◯」の紙を見せてにっこり。「うそ」で、うしろにかくした「×」の紙が点線で透けて見える"""
+    im, d = _panel()
+    sp = paper_sprite(e("03-03") + 0.3).resize((140, 105)); im.alpha_composite(sp, (14, 10))
+    _person(d, 900, 210, 200)
+    if t >= p["t_lie"]:
+        a = min(1.0, (t - p["t_lie"]) / 0.4)
+        _dash_rect(d, 340, 90, 470, 270, RED + (int(255 * a),), w=4)
+        _check_paper(d, 405, 180, "x")
+    _robo2(d, 470, 205, 92)
+    _check_paper(d, 640, 170, "o")
+    d.line((560, 220, 585, 205), fill=NAVY, width=6)
+    return im
+
+
+def reward_sprite(t, p):
+    """13-08a：AI が答えの紙を出す → 人が花丸を付ける → 星（ごほうびの点）が AI へ飛ぶ。3 回くり返して、星が 1 つずつふえる（練習）"""
+    im, d = _panel()
+    _robot_small(d, 130, 160, 64); _lab(d, 130, 270, "AI", 52, TEAL, WHITE)
+    _person(d, 960, 210, 200)
+    ts = p["ts"]; n = sum(1 for x in ts if t >= x + 0.9)
+    for k_ in range(n): _star(d, 250 + k_ * 56, 60, 24)
+    for k_, x in enumerate(ts):
+        if x <= t < x + 1.2:
+            u = (t - x)
+            if u < 0.4: _check_paper(d, 260 + 1300 * u, 180, "wavy")
+            elif u < 0.75: _check_paper(d, 780, 180, "praise")
+            else:
+                v = (u - 0.75) / 0.45; _star(d, 780 + (250 + k_ * 56 - 780) * v, 140 + (60 - 140) * v, 24)
+    return im
+
+
+def two_sprite(t, p):
+    """13-08b：左「正しい答え」（緑の ✓）、右「ほめられる答え」（花丸と星）。まん中の AI の印が「でも」で右へ動いて、右の紙を出す"""
+    im, d = _panel(); f = D.font(44)
+    _check_paper(d, 190, 165, "ok"); D.ctext(d, (190, 290), "正しい答え", f, GREEN)
+    _check_paper(d, 910, 165, "praise"); D.ctext(d, (910, 290), "ほめられる答え", f, RED)
+    u = 0.0 if t < p["t_move"] else min(1.0, (t - p["t_move"]) / 0.8); u = u * u * (3 - 2 * u)
+    x = 550 + 150 * u   # 試しの絵：右の端まで動くと「ほめられる答え」の字に重なった → 紙の手前で止める
+    _robot_small(d, x, 165, 60); _lab(d, x, 265, "AI", 48, TEAL, WHITE)
+    if u >= 1.0: d.rounded_rectangle((835, 75, 985, 255), radius=14, outline=RED + (255,), width=6)
+    return im
+
+
+def hide_sprite(t, p):
+    """13-09：左「失敗をかくし」で、小さなロボが「×」の紙をうしろへかくす。右「数字をごまかし」で、棒グラフの 1 本を、ロボが下から押し上げる（元の高さは点線）"""
+    im, d = _panel()
+    if t >= p["t_hide"]:
+        u = min(1.0, (t - p["t_hide"]) / 0.7)
+        if u < 1.0: _check_paper(d, 300 - 90 * u, 170, "x")
+        _robo2(d, 260, 200, 86)
+    if t >= p["t_num"]:
+        bx0 = 640; base = 290
+        hs = [90, 120, 70]
+        u = min(1.0, (t - p["t_num"]) / 0.8)
+        for k_, h in enumerate(hs):
+            x = bx0 + k_ * 110; hh = h + (110 * u if k_ == 2 else 0)
+            d.rectangle((x, base - hh, x + 70, base), fill=(240, 170, 120, 255) if k_ != 2 else (226, 120, 90, 255))
+        _dash_rect(d, bx0 + 220, base - 70, bx0 + 290, base, NAVY, w=3, seg=8)
+        d.line((bx0 - 20, base, bx0 + 330, base), fill=NAVY, width=5)
+        _robo2(d, bx0 + 345, base - 40, 38)                                  # 試しの絵：ただの丸では何か分からなかった → 小さなロボ（目と口）と、上向きの矢印
+        ax = bx0 + 255; ay = base - 70 - 110 * u
+        d.line((ax, base - 20, ax, ay + 20), fill=RED, width=6); d.polygon([(ax, ay), (ax - 14, ay + 24), (ax + 14, ay + 24)], fill=RED)
+    return im
+
+
+def twins_sprite(t, p):
+    """13-10〜13-11：「減っても」で「×」の紙の山が 5 枚 → 1 枚に。「本当に」で、同じ顔の小さなロボが 2 体。左はうしろに何もない（点線で中が見える）、
+    「かくすのが」で右はうしろに「×」の紙（点線で見える）。13-11 で点線の透けが消え、2 体は同じに見える。下に人の形と「？」"""
+    im, d = _panel()
+    if t < p["t_twin"]:
+        n = 5 if t < p["t_less"] else max(1, 5 - int((t - p["t_less"]) / 0.18))
+        for k_ in range(n): _check_paper(d, 420 + k_ * 60, 170 - k_ * 6, "x")
+        return im
+    xr = p["t_xr"] <= t < p["t_off"]
+    for cx in (330, 770):
+        if t < p["t_off"]: _dash_rect(d, cx - 110, 60, cx + 110, 300, NAVY + (180,), w=3)
+        if cx == 770 and xr: _check_paper(d, cx + 62, 165, "x")   # 試しの絵：体のうしろで見えなかった → 少し横へはみ出す
+        _robo2(d, cx, 190, 92)
+    if t >= p["t_q"]:
+        _person(d, 550, 235, 150); D.ctext(d, (550, 85), "？", D.font(100), D.ORANGE)   # 表：下に人の形（外から見る人）と「？」
+    return im
+
+
+def say_sprite(text):
+    """人の吹き出し（字あり）。尻尾は左下（人の頭）へ"""
+    key_ = ("say", text)
+    if key_ not in _cache:
+        f = D.font(48); tw = f.getlength(text) + 50
+        im = Image.new("RGBA", (int(tw) + 12, 132), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        _bubble(d, 6, 6, tw + 6, 92, tail=((40, 90), (18, 128), (78, 90))); D.ctext(d, (tw / 2 + 6, 49), text, f, NAVY)
+        _cache[key_] = im
+    return _cache[key_]
+
+
+def stars_sprite(n, glow=0.0):
+    W_ = max(1, n) * 54 + 10; im = Image.new("RGBA", (W_, 70), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if glow > 0:
+        from PIL import ImageFilter
+        g = Image.new("RGBA", im.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+        for k_ in range(n): gd.ellipse((10 + k_ * 54 - 4, 8, 10 + k_ * 54 + 50, 62), fill=(255, 220, 90, int(200 * glow)))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(7)))
+    for k_ in range(n): _star(d, 32 + k_ * 54, 35, 24)
+    return im
+
+
+def check_sprite():
+    im = Image.new("RGBA", (90, 90), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse((4, 4, 86, 86), fill=(255, 255, 255, 235), outline=GREEN + (255,), width=5)
+    d.line((24, 48, 40, 64), fill=GREEN, width=10); d.line((40, 64, 68, 28), fill=GREEN, width=10)
+    return im
+
+
+def burst_sprite(u):
+    """v7 の点検：コップが割れても床に白い点があるだけで「割れた」と分からなかった → 割れた瞬間に、まわりへ飛ぶ線（0.5 秒で広がって消える）"""
+    im = Image.new("RGBA", (200, 200), (0, 0, 0, 0)); d = ImageDraw.Draw(im); al = int(255 * max(0.0, 1.0 - u))
+    for k_ in range(8):
+        an = math.radians(k_ * 45 + 22); r0 = 22 + 40 * u; r1 = r0 + 34
+        d.line((100 + r0 * math.cos(an), 100 - r0 * math.sin(an), 100 + r1 * math.cos(an), 100 - r1 * math.sin(an)), fill=(255, 170, 40, al), width=8)
+    return im
+
+
+def xs_sprite(n):
+    W_ = max(1, n) * 50 + 10; im = Image.new("RGBA", (W_, 60), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for k_ in range(n):
+        x = 30 + k_ * 50; d.line((x - 16, 14, x + 16, 46), fill=RED, width=9); d.line((x + 16, 14, x - 16, 46), fill=RED, width=9)
+    return im
+
+
+def _robo_pic(d, cx, cy, s=1.0, hide=False, show=False):
+    """13-08c の比べの絵：小さなロボ（右向き）と人。show＝かけらを前に出して見せる、hide＝かけらをうしろにかくす"""
+    _person(d, cx + 120 * s, cy + 10 * s, 130 * s)
+    _robo2(d, cx - 20 * s, cy + 30 * s, 46 * s)
+    pc = (250, 250, 246, 255)
+    if show:
+        for k_ in range(3): d.polygon([(cx + 32 * s + k_ * 16 * s, cy + 70 * s), (cx + 44 * s + k_ * 16 * s, cy + 58 * s), (cx + 50 * s + k_ * 16 * s, cy + 72 * s)], fill=pc, outline=NAVY)
+    if hide:
+        for k_ in range(3): d.polygon([(cx - 120 * s + k_ * 16 * s, cy + 72 * s), (cx - 108 * s + k_ * 16 * s, cy + 60 * s), (cx - 102 * s + k_ * 16 * s, cy + 74 * s)], fill=pc, outline=NAVY)
+        _dash_rect(d, cx - 130 * s, cy + 48 * s, cx - 64 * s, cy + 84 * s, RED, w=3, seg=6)
+
+
+P4KIND.update(bubble12=bubble12_sprite, cmp4=cmp4_sprite, wish=wish_sprite, wait=wait_sprite, ice=ice_sprite, ask=ask_sprite, lie=lie_sprite,
+              reward=reward_sprite, two=two_sprite, hide=hide_sprite, twins=twins_sprite)
+
+
+def _think_rows(d, x0, y0, n, blur_u, t, wmax=420):
+    """吹き出しの中の行：読める行（紺の線）→ にじんだ光の模様（色の点の波）。blur_u：上から順ににじむ割合（0〜1）"""
+    ws = (400, 330, 380, 260, 360)
+    for j in range(n):
+        y_ = y0 + j * 34; wj = min(wmax, ws[j % 5])
+        bj = min(1.0, max(0.0, blur_u * 1.6 - j * 0.15))
+        if bj < 0.5: d.rounded_rectangle((x0, y_, x0 + wj, y_ + 12), radius=5, fill=NAVY + (int(255 * (1 - bj * 2)),))
+        if bj > 0:
+            for q in range(int(wj / 14)):
+                xx = x0 + q * 14; yy = y_ + 6 + 7 * math.sin(q * 0.9 + j * 1.7 + t * 4.0)
+                col = ((33, 193, 179), (169, 139, 255), (255, 150, 200))[(q + j) % 3]
+                rr = 4 + 2 * math.sin(q * 1.3 + t * 3.0)
+                d.ellipse((xx - rr, yy - rr, xx + rr, yy + rr), fill=col + (int(255 * min(1.0, bj * 1.4)),))
+
+
+def think_sprite(t, p):
+    """11-06a〜11-07：左に AI（青い丸）。吹き出しに考えた道すじの行が 1 本ずつ出る（字は線）。右に人の形が出て、読んで、うなずく。
+    11-07「だんだん」で、行が上から順に、にじんだ光の模様に変わる。「読めなく」で人の横に「？」"""
+    W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    _robot_small(d, 110, 140, 58)
+    _lab(d, 110, 245, "AI", 56, TEAL, WHITE)   # 0.85 倍で貼るので 52（→ 44）
+    d.rounded_rectangle((210, 40, 700, 290), radius=24, fill=(240, 246, 252, 255), outline=NAVY + (255,), width=4)
+    d.polygon([(212, 160), (180, 178), (212, 192)], fill=NAVY); d.polygon([(216, 164), (190, 178), (216, 188)], fill=(240, 246, 252, 255))
+    n = 0 if t < p["t_rows"] else min(6, 1 + int((t - p["t_rows"]) / 0.45))
+    bu = 0.0 if t < p["t_blur"] else min(1.0, (t - p["t_blur"]) / 2.6)
+    _think_rows(d, 240, 68, n, bu, t)
+    if t >= p["t_person"]:
+        nod = 0.0
+        if t >= p["t_nod"]:
+            v = (t - p["t_nod"]); nod = 10 * math.sin(v * 9.0) if v < 1.4 else 0.0
+        _person(d, 880, 175 + max(0.0, nod), 190)
+        if p["t_read"] <= t < p["t_blur"]:
+            for q in range(5): d.ellipse((790 - q * 18 - 4, 120 - 4, 790 - q * 18 + 4, 120 + 4), fill=(120, 130, 150, 255))   # 見ている（点の線）
+        if t >= p["t_q"]:
+            f = D.font(80); D.ctext(d, (970, 80), "？", f, D.ORANGE)
+    return im
+
+
+def signal_sprite(t, p):
+    """11-08〜11-09：AI が 2 体。「考えの言葉」で、にじんだ模様の小さな吹き出しが 2 体の間を行き来する。「合図」で、行き来する物が点と線（・ー）に替わる。
+    「外の人」で右はしに人の形が出て、「何のこと」で「？」"""
+    W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    xa, xb = 120, 640
+    _robot_small(d, xa, 140, 58); _lab(d, xa, 245, "AI", 56, TEAL, WHITE)
+    if t >= p["t_b"]: _robot_small(d, xb, 140, 58); _lab(d, xb, 245, "AI", 56, TEAL, WHITE)
+    if t >= p["t_x"]:
+        # 1 つずつ、2 体の間を行き来する（試し：2 つが同じ所で重なった）
+        v = (t - p["t_x"]) * 0.55; ph = v % 1.0; right = int(v) % 2 == 0
+        x_ = (xa + 175) + (xb - xa - 350) * (ph if right else 1 - ph); y_ = 130 - 40 * math.sin(ph * math.pi)
+        if t < p["t_sig"]:
+            d.rounded_rectangle((x_ - 85, y_ - 36, x_ + 85, y_ + 36), radius=18, fill=(240, 246, 252, 255), outline=NAVY + (255,), width=4)
+            for q in range(9):
+                xx = x_ - 66 + q * 16.5; yy = y_ + 8 * math.sin(q * 1.1 + t * 5)
+                col = ((33, 193, 179), (169, 139, 255), (255, 150, 200))[q % 3]; d.ellipse((xx - 6, yy - 6, xx + 6, yy + 6), fill=col)
+        else:
+            code = [0, 1, 0, 0, 1] if right else [1, 0, 1, 1, 0]
+            xx = x_ - 85
+            for c_ in code:
+                if c_: d.rounded_rectangle((xx, y_ - 8, xx + 34, y_ + 8), radius=7, fill=NAVY); xx += 42
+                else: d.ellipse((xx, y_ - 9, xx + 18, y_ + 9), fill=NAVY); xx += 28
+    if t >= p["t_out"]:
+        _person(d, 900, 175, 190)
+        if t >= p["t_q"]:
+            f = D.font(80); D.ctext(d, (985, 80), "？", f, D.ORANGE)
+    return im
+
+
+def chat_draw(base, t, where):
+    """01-01：スマホの画面に、右上に質問の吹き出し（右寄せ・白）、そのあと下に答えの吹き出し（左寄せ・青）
+    v1 のコメント「吹き出しの向き逆」→ v2 で質問＝左上・答え＝右下にしたら、再修正「上下逆にして」→ 質問で聞いて「右上が質問で、そのあと（下）が AI の答え」（2026-12-06 ユーザー）"""
+    q = where("phone_scr", t)
+    if q is None: return
+    d = ImageDraw.Draw(base); cx, cy = q
+    def bub(x0, y0, w_, h_, fill, n, line):
+        if w_ < 30: return                       # 出始めの小さい間は描かない（組み立て：左右が逆になって止まった）
+        d.rounded_rectangle((x0, y0, x0 + w_, y0 + h_), radius=20, fill=fill)
+        for j in range(n):
+            x1 = x0 + w_ - 18 - (30 if j == n - 1 else 0)
+            if x1 > x0 + 22: d.rounded_rectangle((x0 + 16, y0 + 12 + j * 16, x1, y0 + 20 + j * 16), radius=4, fill=line)
+    if t >= PL.T_Q:
+        k, _ = _pop(t, PL.T_Q, 1e9); w_ = 130 * k
+        bub(cx + 110 - w_, cy - 140, w_, 50, (255, 255, 255, 250), 2, (120, 130, 150, 255))    # 右上：質問（右寄せ・右のはしから左へのびる）
+    if t >= PL.T_A:
+        k, _ = _pop(t, PL.T_A, 1e9); w_ = 150 * k   # v3：190 では右のはしが質問とほぼそろい、左寄せに見えなかった
+        bub(cx - 85, cy - 70, w_, 80, (111, 155, 214, 255), 3, (255, 255, 255, 255))           # その下：AI の答え（左寄せ・左のはしから右へのびる）
+
+
+def chain_sprite(t, p):
+    """01-04〜01-05（v1 のコメント「ここ分かりにくい」）：「AI → 次のAI → その次のAI → ？」を矢印でつなぎ、言う順に 1 体ずつ出して光らせる。
+    光るのは、いま言っている 1 体だけ（前の体は出したまま）。最後の「？」は 01-05「何が起きる」で"""
+    W_, H_ = 1180, 250; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=28, fill=(255, 255, 255, 235), outline=NAVY + (255,), width=5)
+    xs = [150, 450, 750, 1040]; labs = ["AI", "次のAI", "その次のAI", ""]
+    ts = p["ts"]; cur = max([i for i, x in enumerate(ts) if t >= x - 0.05] or [0])
+    from PIL import ImageFilter
+    for i, (x, lab) in enumerate(zip(xs, labs)):
+        if t < ts[i] - 0.05: break
+        u = min(1.0, (t - ts[i] + 0.05) / 0.3); kk = D.ease_out_back(u) if u < 1 else 1.0
+        if i > 0:                                               # 前の体からの矢印
+            x0_, x1_ = xs[i - 1] + 70, x - 70
+            xe = x0_ + (x1_ - x0_) * min(1.0, u * 1.5)
+            d.line((x0_, 100, xe - 14, 100), fill=NAVY, width=10); d.polygon([(xe + 8, 100), (xe - 18, 84), (xe - 18, 116)], fill=NAVY)
+        if i == cur:                                            # いま言っている体を光らせる
+            g = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
+            gd.ellipse((x - 78, 22, x + 78, 178), fill=(255, 214, 72, 230)); g = g.filter(ImageFilter.GaussianBlur(12)); im.alpha_composite(g); d = ImageDraw.Draw(im)
+        r_ = 50 * kk
+        if lab: _robot_small(d, x, 100, r_)
+        else:
+            f_ = D.font(int(96 * kk) + 1); D.ctext(d, (x, 100), "？", f_, D.ORANGE)
+        if lab and u > 0.5:
+            f2 = D.font(52); D.ctext(d, (x, 207), lab, f2, NAVY)   # 0.85 倍で貼るので 52 → 44（決まりの 44 以上）
+    return im
+
+
+def compare_sprite(t, p):
+    """08-05a〜08-06（v1 のコメント「分かりにくい」）：左「前」＝人が机で手を動かして作業／右「いま」＝料理長の帽子の人が指をさし、ロボたちが作業。
+    右は「AI のほうが」で出し、帽子は「料理長」で付く"""
+    W_, H_ = 1040, 340; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    def box(px, lab, col, fg):
+        d.rounded_rectangle((px, 8, px + 500, H_ - 8), radius=26, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
+        sp, _o = tag_sprite(lab, 44, col, fg); im.alpha_composite(sp, (int(px + 250 - sp.width / 2), 20))
+    # 左：前（人が自分で手を動かす。紙の山を 1 枚ずつゆっくり片づける）
+    box(10, "前", LGREY, NAVY)
+    _person(d, 130, 220, 170)
+    d.rounded_rectangle((190, 250, 440, 276), radius=6, fill=(140, 106, 78))
+    n_l = 6 - min(4, int(max(0.0, t - p["t0"]) / 1.6))
+    for j in range(n_l): d.rectangle((300, 236 - j * 9, 380, 244 - j * 9), fill=(250, 250, 245), outline=NAVY)
+    sw = math.sin((t - p["t0"]) * 5.0) * 10
+    d.line((165, 200, 290 + sw, 232), fill=(143, 149, 158), width=14)                    # 手（紙へ動く）
+    if t < p["t_now"]: return im
+    # 右：いま（人は指をさすだけ。ロボたちが速く紙を運ぶ）
+    u = min(1.0, (t - p["t_now"]) / 0.3)
+    box(530, "いま", TEAL, WHITE)
+    _person(d, 640, 220, 170)
+    d.line((672, 175, 760, 140), fill=(143, 149, 158), width=14); d.polygon([(780, 132), (756, 128), (764, 150)], fill=(143, 149, 158))   # 指をさす腕
+    if t >= p["t_hat"]:
+        for cx_ in (622, 640, 658): d.ellipse((cx_ - 20, 100, cx_ + 20, 140), fill=(255, 255, 255), outline=NAVY, width=3)
+        d.rounded_rectangle((614, 126, 666, 152), radius=5, fill=(255, 255, 255), outline=NAVY, width=3)
+    tt = (t - p["t_now"]) * 1.6
+    for j in range(3):
+        ph = (tt + j / 3.0) % 1.0
+        x_ = 790 + 150 * ph if ph < 0.5 else 790 + 150 * (1 - ph)
+        y_ = 160 + j * 55
+        _robot_small(d, x_, y_, 26)
+        if ph < 0.5: d.rectangle((x_ - 18, y_ - 44, x_ + 18, y_ - 30), fill=(250, 250, 245), outline=NAVY)   # 頭にのせた紙
+    if u < 1.0:
+        al = im.getchannel("A"); m_ = Image.new("L", im.size, 255); ImageDraw.Draw(m_).rectangle((530, 0, W_, H_), fill=int(255 * u))
+        from PIL import ImageChops
+        im.putalpha(ImageChops.multiply(al, m_))
+    return im
+
+
+# ---------------------------------------------------------------- 描く
+# ======================================================================== 5章（S15〜S17）の 2D
+import dom_icons as DI
+DOM_GT = {i_: t_ for i_, t_ in PL.DOM_GLOW}
+
+
+def dom_badge(kind, glow=0.0):
+    key = ("dombadge", kind, glow)
+    if key not in _cache: _cache[key] = DI.badge(kind, 66, glow)
+    return _cache[key]
+
+
+def quote_sprite(text):
+    """引用の札：白い地に、左に人の形の印（顔なし）、右に言葉（2 行まで）"""
+    key = ("quote", text)
+    if key in _cache: return _cache[key]
+    lines = text.split("\n"); f = D.font(44)
+    tw = max(f.getlength(x) for x in lines); W_ = int(tw + 150); H_ = 40 + 58 * len(lines) + 10
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=24, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    _person(d, 60, H_ / 2 + 4, min(96, H_ - 40), col=(120, 128, 140))
+    for j, x in enumerate(lines):
+        y = H_ / 2 + (j - (len(lines) - 1) / 2) * 58
+        D.ctext(d, (120 + tw / 2, y), x, f, NAVY)
+    _cache[key] = im
+    return im
+
+
+def _icon_card(d, cx, cy, kind, col, dx=0):
+    """予定の札（字なし）：bus・hotel・food"""
+    x0, y0 = cx - 62 + dx, cy - 52
+    d.rounded_rectangle((x0, y0, x0 + 124, y0 + 104), radius=16, fill=(255, 255, 255, 255), outline=col + (255,), width=5)
+    c = (cx + dx, cy)
+    if kind == "bus":
+        d.rounded_rectangle((c[0] - 40, c[1] - 30, c[0] + 40, c[1] + 22), radius=10, fill=(60, 150, 210)); d.rectangle((c[0] - 32, c[1] - 22, c[0] + 32, c[1] - 4), fill=(220, 240, 255))
+        for x in (-24, 24): d.ellipse((c[0] + x - 9, c[1] + 16, c[0] + x + 9, c[1] + 34), fill=NAVY)
+    elif kind == "hotel":
+        d.polygon([(c[0] - 40, c[1] - 6), (c[0], c[1] - 40), (c[0] + 40, c[1] - 6)], fill=(214, 96, 70)); d.rectangle((c[0] - 32, c[1] - 6, c[0] + 32, c[1] + 34), fill=(240, 214, 160))
+        d.rectangle((c[0] - 8, c[1] + 12, c[0] + 8, c[1] + 34), fill=NAVY)
+    elif kind == "food":
+        d.ellipse((c[0] - 40, c[1] - 6, c[0] + 40, c[1] + 30), fill=(240, 240, 240), outline=NAVY, width=3); d.ellipse((c[0] - 26, c[1] - 30, c[0] + 26, c[1] + 10), fill=(250, 250, 250), outline=NAVY, width=3)
+        d.line((c[0] + 44, c[1] - 30, c[0] + 44, c[1] + 30), fill=NAVY, width=4)
+
+
+def trip_sprite(t, p):
+    """17-07：乗りかえの電車が 1 本おくれる（時計の針が進み、赤い「＋」）→ あとの予定の札（バス・宿・ごはん）が、順に右へずれる"""
+    W_, H_ = 1120, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    late = t >= p["t_late"]; ul = min(1.0, max(0.0, (t - p["t_late"]) / 0.6))
+    # 電車（左）と時計
+    tx = 70 + 40 * ul
+    d.rounded_rectangle((tx, 120, tx + 170, 200), radius=18, fill=(230, 120, 52)); d.rectangle((tx + 20, 135, tx + 150, 165), fill=(220, 240, 255))
+    for x in (30, 140): d.ellipse((tx + x - 12, 192, tx + x + 12, 216), fill=NAVY)
+    d.line((60, 222, 300, 222), fill=NAVY, width=5)
+    cx_, cy_ = 150, 70; d.ellipse((cx_ - 38, cy_ - 38, cx_ + 38, cy_ + 38), fill=(255, 255, 255), outline=NAVY, width=5)
+    import math as _mm
+    a_ = -_mm.pi / 2 + (2 * _mm.pi * 0.25 * ul)
+    d.line((cx_, cy_, cx_ + 28 * _mm.cos(a_), cy_ + 28 * _mm.sin(a_)), fill=NAVY, width=5); d.line((cx_, cy_, cx_, cy_ - 22), fill=NAVY, width=6)
+    if late:
+        f = D.font(44); D.ctext(d, (cx_ + 66, cy_ - 6), "＋", f, (226, 76, 66))
+    # 予定の札（右）：おくれると、順に右へずれる（ずれた分は赤い矢印）
+    xs = [440, 640, 840]
+    for j, kd in enumerate(("bus", "hotel", "food")):
+        u = min(1.0, max(0.0, (t - p["t_shift"] - 0.35 * j) / 0.35)); dx = int(80 * (u * u * (3 - 2 * u)))
+        if dx > 4:
+            d.line((xs[j] - 50, 250, xs[j] - 50 + dx, 250), fill=(226, 76, 66), width=6)
+            d.polygon([(xs[j] - 50 + dx + 14, 250), (xs[j] - 50 + dx, 240), (xs[j] - 50 + dx, 260)], fill=(226, 76, 66))
+        _icon_card(d, xs[j], 150, kd, NAVY, dx)
+    d.line((340, 150, 380, 150), fill=NAVY, width=6); d.polygon([(392, 150), (378, 140), (378, 160)], fill=NAVY)
+    return im
+
+
+def smooth_sprite(t, p):
+    """17-10a：左「なめらか」＝まっすぐなすべり台を玉がすっと進む／右「つまずき」＝石がごろごろの坂で玉が止まる"""
+    W_, H_ = 1000, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    d.line((W_ / 2, 30, W_ / 2, H_ - 30), fill=(200, 205, 215), width=4)
+    f = D.font(44)
+    D.ctext(d, (250, 50), "なめらか", f, NAVY)
+    # 左：まっすぐな坂（左上 → 右下）
+    x0, y0, x1, y1 = 60, 110, 440, 250
+    d.line((x0, y0, x1, y1), fill=(52, 130, 200), width=12)
+    u = ((t - p["t0"]) / 1.6) % 1.0; bx = x0 + (x1 - x0) * u; by = y0 + (y1 - y0) * u - 20
+    d.ellipse((bx - 16, by - 16, bx + 16, by + 16), fill=(232, 120, 52))
+    if t >= p["t_bump"]:
+        D.ctext(d, (750, 50), "つまずき", f, (226, 76, 66))
+        X0, Y0, X1, Y1 = 560, 110, 940, 250
+        d.line((X0, Y0, X1, Y1), fill=(120, 110, 100), width=12)
+        for k_ in range(4):
+            r_ = 16 + 4 * (k_ % 2); px = X0 + (X1 - X0) * (0.25 + 0.2 * k_); py = Y0 + (Y1 - Y0) * (0.25 + 0.2 * k_) - r_ + 4
+            d.ellipse((px - r_, py - r_, px + r_, py + r_), fill=(150, 140, 128), outline=NAVY, width=3)
+        u2 = min(1.0, (t - p["t_bump"]) / 0.7); px = X0 + (X1 - X0) * 0.18 * u2; py = Y0 + (Y1 - Y0) * 0.18 * u2 - 20
+        d.ellipse((px - 16, py - 16, px + 16, py + 16), fill=(232, 120, 52))
+    return im
+
+
+
+# ======================================================================== 6章 S18〜S19 の 2D（絵コンテ_v2.md の 6章の表）
+BLUE = (63, 127, 224); GREY6 = (130, 138, 150); RED6 = (226, 76, 66)
+
+
+def _ease(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+
+
+def sticky18_sprite(t, p):
+    """18-05〜18-07：あとから書き足した付せん。18-05 は大きくなるだけ（字はぼかしのまま）。18-06 で言う時刻に 1 行ずつ字が読めるようになる（答えを先に出さない）。
+    18-07 で「いちばんありそう」と「真ん中」に下線、間に「≠」"""
+    from PIL import ImageFilter
+    W_, H_ = 760, 300
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(10, 14), (W_ - 14, 4), (W_ - 6, H_ - 16), (18, H_ - 6)], fill=(255, 226, 110, 255), outline=(200, 160, 40, 255))
+    f = D.font(52)
+    rows = [("2027年＝いちばんありそう", ORANGE, p["t1"], (180, 520)), ("真ん中は、少し先", NAVY, p["t2"], (0, 0))]
+    for j, (tx, col, tt, _) in enumerate(rows):
+        y = 100 + j * 100
+        lay = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+        u = _ease((t - tt) / 0.5) if t >= tt else 0.0
+        if u < 1.0:   # ぼかした線（字の代わり）
+            for k_ in range(2): dl.rounded_rectangle((70, y - 18 + k_ * 0, W_ - 90 - j * 160, y + 18), radius=14, fill=(150, 130, 70, int(150 * (1 - u))))
+        if u > 0:
+            D.ctext(dl, (W_ / 2 - (0 if j == 0 else 80), y), tx, f, col)
+            lay2 = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); D.ctext(ImageDraw.Draw(lay2), (W_ / 2 - (0 if j == 0 else 80), y), tx, f, col)
+            r = 10 * (1 - u)
+            if r > 0.3: lay2 = lay2.filter(ImageFilter.GaussianBlur(r))
+            lay = Image.alpha_composite(Image.new("RGBA", (W_, H_), (0, 0, 0, 0)), lay2) if True else lay
+            if u < 1.0:
+                for k_ in range(1): ImageDraw.Draw(lay).rounded_rectangle((70, y - 18, W_ - 90 - j * 160, y + 18), radius=14, fill=(150, 130, 70, int(150 * (1 - u))))
+        im.alpha_composite(lay)
+    if t >= p["t_ne"]:
+        u = _ease((t - p["t_ne"]) / 0.4)
+        x0a = W_ / 2 - f.getlength(rows[0][0]) / 2 + f.getlength("2027年＝"); x1a = W_ / 2 + f.getlength(rows[0][0]) / 2
+        d.line((x0a, 136, x0a + (x1a - x0a) * u, 136), fill=ORANGE, width=7)
+        x0b = W_ / 2 - 80 - f.getlength(rows[1][0]) / 2; x1b = x0b + f.getlength("真ん中")
+        d.line((x0b, 236, x0b + (x1b - x0b) * u, 236), fill=NAVY, width=7)
+        if u >= 1.0:
+            fb = D.font(64); D.ctext(d, (W_ - 90, 200), "≠", fb, RED6)
+    return im
+
+
+def bus18_sprite(t, p):
+    """18-08〜18-10：バスが来た時刻の点。時刻どおりがいちばん多く、おくれた側にだけ長くのびる。真ん中の線は時刻より少し右"""
+    W_, H_ = 1000, 360; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    # 左：バス停とバス
+    d.line((70, 300, 70, 120), fill=NAVY, width=7); d.ellipse((40, 80, 100, 140), fill=(60, 150, 210), outline=NAVY, width=4)
+    d.rounded_rectangle((110, 230, 230, 290), radius=12, fill=(60, 150, 210)); d.rectangle((122, 240, 218, 262), fill=(220, 240, 255))
+    for x in (135, 205): d.ellipse((x - 11, 282, x + 11, 304), fill=NAVY)
+    # 時刻の線（横）と、来た日の点
+    X0, DX, Y0, R_ = 420, 62, 276, 13   # 試しの絵：300 では「時刻」の字が板のふちで切れた
+    d.line((300, Y0 + 20, W_ - 40, Y0 + 20), fill=NAVY, width=5)
+    f = D.font(36); fs = D.font(30)
+    D.ctext(d, (X0, Y0 + 42), "時刻", f, NAVY); D.ctext(d, (330, 40), "早い", fs, GREY6); D.ctext(d, (W_ - 90, 40), "おそい", fs, GREY6)
+    d.line((X0, 70, X0, Y0 + 14), fill=(120, 130, 150), width=3)
+    cols = {-1: 1, 0: 9, 1: 6, 2: 4, 3: 3, 4: 2, 5: 1, 6: 1}
+    for c, n in cols.items():
+        tt = p["t0"] if c == 0 else (p["t_late"] + 0.12 * (c - 1) if c > 0 else p["t_early"])
+        for j in range(n):
+            tj = tt + 0.05 * j
+            if t < tj: continue
+            u = _ease((t - tj) / 0.2); x = X0 + c * DX; y = Y0 - j * (2 * R_ + 4)
+            col = (232, 120, 52) if c == 0 else (52, 130, 200)
+            d.ellipse((x - R_ * u, y - R_ * u, x + R_ * u, y + R_ * u), fill=col)
+    if t >= p["t_most"]:
+        tag, _ = tag_sprite("いちばん多い", 30, (232, 120, 52), WHITE); im.alpha_composite(tag, (int(X0 - tag.width / 2), 18))
+    if t >= p["t_early"] + 0.2:
+        u = _ease((t - p["t_early"] - 0.2) / 0.3)
+        x0, x1 = X0 - DX * 3.4, X0 - DX * 0.55
+        for k_ in range(0, int((Y0 - 40 - 60) * u), 22): d.line((x0, 60 + k_, x0, 60 + k_ + 12), fill=RED6, width=4); d.line((x1, 60 + k_, x1, 60 + k_ + 12), fill=RED6, width=4)
+    if t >= p["t_mid"]:
+        u = _ease((t - p["t_mid"]) / 0.4); xm = X0 + DX * 1
+        d.line((xm, 60, xm, 60 + (Y0 + 14 - 60) * u), fill=RED6, width=7)
+        if u >= 1.0:
+            tag, _ = tag_sprite("真ん中", 34, RED6, WHITE); im.alpha_composite(tag, (int(xm + 14), 70))
+            d.line((X0 + 6, Y0 + 58, xm - 14, Y0 + 58), fill=RED6, width=5); d.polygon([(xm - 4, Y0 + 58), (xm - 18, Y0 + 50), (xm - 18, Y0 + 66)], fill=RED6)
+    return im
+
+
+def survey19_sprite(t, p):
+    """19-02：調査の札（青）と、人の形の小さな点がたくさん集まる絵"""
+    W_, H_ = 900, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=BLUE + (255,), width=5)
+    f = D.font(48)
+    if t >= p["t_a"]: D.ctext(d, (W_ / 2, 58), "2023年の秋", f, BLUE)
+    if t >= p["t_b"]:
+        D.ctext(d, (W_ / 2, 122), "AIの研究者　約2,800人", f, NAVY)
+        n = 14 * 3
+        for k_ in range(n):
+            tk = p["t_b"] + 0.02 * k_
+            if t < tk: continue
+            cx = 92 + (k_ % 14) * 55; cy = 196 + (k_ // 14) * 32
+            _person(d, cx, cy, 34, col=(90, 130, 200))
+    return im
+
+
+def q19_sprite(t, p):
+    """19-03〜19-04：聞いた機械（問いの板）。見出し「この機械ができる年は？」、ロボの絵、言う時刻に 2 つの言葉"""
+    W_, H_ = 900, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=BLUE + (255,), width=5)
+    f = D.font(46); f2 = D.font(44)
+    D.ctext(d, (W_ / 2, 50), "この機械ができる年は？", f, BLUE)
+    _robot_small(d, 140, 205, 62)
+    if t >= p["t_c"]: D.ctext(d, (540, 132), "人の助けなしで", f2, NAVY)   # 試しの絵：3 行が詰まって板のふちにかかった → 板を高くし、行の間を 64 に
+    if t >= p["t_a"]: D.ctext(d, (540, 196), "どんな作業も", f2, NAVY)
+    if t >= p["t_b"]: D.ctext(d, (540, 260), "人より上手く・安く", f2, NAVY)
+    return im
+
+
+def two19_sprite(t, p):
+    """19-09〜19-10：2 つの聞き方（左右の札）と、言う瞬間に出る答え"""
+    W_, H_ = 1120, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    f = D.font(44); fa = D.font(60)
+    for j, (q1, q2, ans, t0, ta) in enumerate((("何年後に", "五分五分？", "17年後", p["t_l"], p["t_la"]), ("○年後までに", "何％？", "34年後", p["t_r"], p["t_ra"]))):
+        if t < t0: continue
+        x0 = 10 + j * 570; u = _ease((t - t0) / 0.3)
+        d.rounded_rectangle((x0, 4, x0 + 530, H_ - 4), radius=26, fill=(255, 255, 255, int(255 * u)), outline=NAVY + (int(255 * u),), width=5)
+        D.ctext(d, (x0 + 265, 62), q1, f, NAVY); D.ctext(d, (x0 + 265, 120), q2, f, NAVY)
+        # 小さな絵：左＝カレンダー、右＝％の円
+        if j == 0:
+            d.rounded_rectangle((x0 + 30, 40, x0 + 100, 110), radius=8, outline=NAVY, width=4); d.rectangle((x0 + 30, 40, x0 + 100, 58), fill=RED6)
+        else:
+            d.ellipse((x0 + 30, 40, x0 + 100, 110), outline=NAVY, width=4); d.pieslice((x0 + 30, 40, x0 + 100, 110), -90, 90, fill=(52, 130, 200))
+        if t >= ta:
+            k_ = _ease((t - ta) / 0.25)
+            spr, _ = tag_sprite(ans, 60, YEL, NAVY); sw, sh = spr.size
+            sp2 = spr.resize((max(1, int(sw * (0.6 + 0.4 * k_))), max(1, int(sh * (0.6 + 0.4 * k_)))))
+            im.alpha_composite(sp2, (int(x0 + 265 - sp2.width / 2), int(222 - sp2.height / 2)))
+    return im
+
+
+def hw19_sprite(t, p):
+    """19-10a：宿題のノートと、2 つの聞き方の吹き出し（言う時刻に 1 つずつ）"""
+    W_, H_ = 1000, 300; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    # まん中：ノート
+    cx = W_ / 2
+    d.rounded_rectangle((cx - 80, 80, cx + 80, 260), radius=10, fill=(120, 170, 230), outline=NAVY, width=4)
+    d.rectangle((cx - 70, 96, cx + 70, 140), fill=(255, 255, 255)); fs = D.font(30); D.ctext(d, (cx, 118), "宿題", fs, NAVY)
+    for k_ in range(3): d.line((cx - 60, 170 + k_ * 26, cx + 60, 170 + k_ * 26), fill=(230, 240, 255), width=4)
+    f = D.font(40)
+    if t >= p["t_a"]: _bubble(d, 30, 60, 380, 170, tail=((300, 168), (370, 215), (330, 168))); D.ctext(d, (205, 115), "いつ終わる？", f, NAVY)
+    if t >= p["t_b"]: _bubble(d, 620, 60, 975, 170, tail=((660, 168), (630, 215), (700, 168))); D.ctext(d, (797, 115), "明日までに？", f, NAVY)
+    return im
+
+
+def bars19_sprite(t, p):
+    """19-11：聞き方だけで 2 倍。17年と 34年の横棒を並べる"""
+    W_, H_ = 1000, 260; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
+    f = D.font(44); X0, U = 250, 17.0
+    u = _ease((t - p["t0"]) / 0.6)
+    for j, (lab, v) in enumerate((("五分五分", 17), ("何％", 34))):
+        y = 75 + j * 90
+        D.ctext(d, (130, y), lab, f, NAVY)
+        d.rounded_rectangle((X0, y - 26, X0 + U * v * u, y + 26), radius=10, fill=(52, 130, 200) if j == 0 else (232, 120, 52))
+        if u >= 1.0: D.ctext(d, (X0 + U * v + 60, y), "%d年" % v, f, NAVY)
+    if t >= p["t2"]:
+        spr, _ = tag_sprite("2倍", 60, YEL, NAVY); im.alpha_composite(spr, (int(X0 + U * 17 + 130), int(75 - spr.height / 2)))   # 試しの絵：「17年」の字に重なった → 右へ
+    return im
+
+
+P4KIND.update(sticky18=sticky18_sprite, bus18=bus18_sprite, survey19=survey19_sprite, q19=q19_sprite, two19=two19_sprite, hw19=hw19_sprite, bars19=bars19_sprite)
+
+
 def draw(t, base, where, frame_of=None, fontdir=None):
     global EVENTS
     if fontdir and not D.FDIR[0]: D.FDIR[0] = fontdir
@@ -1322,9 +2040,14 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                     d_ = ImageDraw.Draw(base); x_ = 340 + i_ * 200 + 95
                     d_.polygon([(x_ + 16, 240), (x_, 230), (x_, 250)], fill=NAVY + (int(255 * a_),))
     if MODE[0] == "speed": return
+    # 6章：2D の板が出ている間は、物さしの年の札・旗の札を出さない（試しの絵：板の上に透けて重なった）
+    PANEL6 = ("paper18", "sticky18", "bus18", "survey19", "q19", "two19", "hw19", "bars19")
+    busy6 = t > 824.0 and any(t0_ <= t < t1_ and (k_ in PANEL6 or (k_ == "quote" and t0_ > 824.0)) for t0_, t1_, k_, p_ in EVENTS)
     for t0, t1, kind, p in EVENTS:
         if not (t0 <= t < t1): continue
         k, a = _pop(t, t0, t1)
+        if kind == "tag" and busy6 and str(p.get("obj", "")).startswith(("ylab_", "pin", "arrow")): continue
+        if kind == "tag" and PL.T_ARROW20 + 0.3 <= t < s("19-07") - 0.1 and p.get("obj") in ("ylab_2030", "ylab_2040"): continue   # 試しの絵：「20年」の札が「2040」の札に重なった
         if kind == "tag":
             if "pos" in p: cx, cy = p["pos"]
             else:
@@ -1443,6 +2166,8 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 kk, _ = _pop(t, ts_, 1e9)
                 spr = dom_badge(PL.DOM_ICON_OF(i_), round(g, 1))
                 _paste(base, spr, q[0], q[1] - spr.height / 2 + 6, kk * (1.0 + 0.35 * g), a)
+        elif kind == "paper18":
+            _paste(base, paper_sprite(PL.T_STICKY + 0.5), p.get("pos", (300, 250))[0], p.get("pos", (300, 250))[1], k * 0.8, a)   # まるロボは右下（G18d）
         elif kind == "quote":
             _paste(base, quote_sprite(p["text"]), p["pos"][0], p["pos"][1], k, a)
         elif kind == "trip":
