@@ -1,7 +1,7 @@
 # 21本目（昔のゲームの小ささ）：時刻・数・置き場所（scenes21.py・overlays21.py・game21.py・assemble.py が同じ物を読む）
 #   時刻は声の本当の時刻（timing.s・e・wp）から。絵コンテ表：../絵コンテ_v1.md
 #   座標：A（部屋）＝ x 右・y 奥・z 上（m）。G（ゲームの世界）＝ 同じ向き。まるロボは 0.40 倍（高さ約 0.46 m）
-import os, sys
+import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from timing import s, e, wp, END
 
@@ -181,3 +181,88 @@ def painted(t, k):
 def grains(t):
     """入れ物にたまったつぶ（4 マスで 1 つぶ）"""
     return sum(painted(t, k) for k in range(3)) // 4
+
+
+# ======================================================================== 4章（S14〜S15）：四角の画面・はんこ（絵コンテ表 4章）
+TILE = 0.30                                          # 四角 1 つ（8 × 8 マス。1 マス 3.75 cm）。はんこの大きさ
+CELL4 = TILE / 8
+K_SKY, K_CLOUD, K_BUSH, K_BLOCK, K_GROUND = 0, 1, 2, 3, 4     # 四角の絵の種類（はんこ）
+TS_W, TS_H = 32, 30                                  # 四角の画面（横 32 × たて 30 の四角 ＝ 256 × 240 マス）
+TSX0, TSY1 = -10.2, -0.9                             # 画面の左はし（x）・奥のはし（y。絵の上）。入れ物の西
+def ts_map():
+    """画面の四角の種類（上の段から）：空・雲 3 つずつ 3 か所・石のブロック 3 つ・草むら 3 つずつ 2 か所・地面 4 段"""
+    m = [[K_SKY] * TS_W for _ in range(TS_H)]
+    for r, c0 in ((4, 5), (3, 17), (7, 25)):
+        for c in range(c0, c0 + 3): m[r][c] = K_CLOUD
+    for c in range(13, 16): m[18][c] = K_BLOCK
+    for c0 in (3, 21):
+        for c in range(c0, c0 + 3): m[25][c] = K_BUSH
+    for r in range(26, 30): m[r] = [K_GROUND] * TS_W
+    return m
+def ts_c(c, r): return (TSX0 + (c + 0.5) * TILE, TSY1 - (r + 0.5) * TILE, 0.0)
+ZT = (26, 7)                                         # 14-03 で寄る雲の四角（右上の雲のまん中）
+ST_W, ST_H = 40, 10                                  # 押して作る世界（横 40 × たて 10 の四角）
+STX0, STY1 = 0.9, -1.5                               # 左はし・奥のはし（入れ物の東。3章の方眼紙のあった所）
+ROW_G = 8                                            # まるロボが押す地面の段（上から 9 段目）
+def st_map():
+    """押して作る世界の四角の種類：空・雲（1 段目）・石のブロック（5 段目）・地面（下 2 段）。草むらは 5章（インク）までは出さない"""
+    m = [[K_SKY] * ST_W for _ in range(ST_H)]
+    for c in (4, 5, 6, 16, 17, 18, 29, 30, 31): m[1][c] = K_CLOUD
+    for c in (9, 10, 11, 22, 23, 34, 35, 36): m[5][c] = K_BLOCK
+    for r in (8, 9): m[r] = [K_GROUND] * ST_W
+    return m
+def st_c(c, r): return (STX0 + (c + 0.5) * TILE, STY1 - (r + 0.5) * TILE, 0.0)
+ST_BODY, ST_GRIP, ST_GRIP_W = 0.09, 0.04, 0.26      # はんこ：板の厚さ・持ち手の厚さ・持ち手の幅
+ST_TOP = ST_BODY + ST_GRIP                          # まるロボが乗る高さ
+PAD = (STX0 - 0.15, STY1 - (ROW_G + 0.5) * TILE, 0.0)   # 地面のはんこが置かれる所（世界の左はしの外）
+P_M13 = (P_PRESS[0] + 0.22, P_PRESS[1], 0.0)          # 13-07 の終わりのまるロボ（入れ物の東。一歩下がったあと）
+P_M14 = (TSX0 + (ZT[0] + 4.0) * TILE, TSY1 - (ZT[1] + 0.5) * TILE, 0.0)   # 14-01：画面の上、寄る雲の四角の 1.2 m 右（15-01 で、浮かぶはんこと一緒に映る。画面の外では 2 m はなれて、一緒に映らなかった）
+P_M15 = (PAD[0] - 0.40, PAD[1], 0.0)                 # 15-05：地面のはんこの左（跳び乗る前）
+LINE_Z = 0.45                                        # 15-03：4 つのはんこが並んで浮かぶ高さ
+LINEUP = [(1.25 + 0.5 * i, -5.0, LINE_Z) for i in range(4)]   # 空・地面・石のブロック・雲（押して作る世界の手前）
+ST_KIND = [K_SKY, K_GROUND, K_BLOCK, K_CLOUD]
+ST_HOME = {K_SKY: 3, K_CLOUD: 1, K_BLOCK: 5}          # 早送りで、空・雲・石のブロックのはんこが浮かんで進む段
+
+T_CH4 = e("13-07") + 0.5                             # 4章の頭（方眼紙を片づけ、四角の画面を出す）
+T_TS0 = T_CH4 + 0.2; T_TS1 = T_TS0 + 1.2             # 画面が奥から手前へ広がる
+T_WALK14 = e("13-07") + 0.2                          # まるロボが画面のふちへ歩き出す
+T_TGRID = wp("14-02", "小さな四角") - 0.3             # 四角の線が出る（0.8 秒で広がる）
+T_CGRID = s("14-03") - 0.3                           # マスの細い線が出る
+T_RING_CLOUD = wp("14-04", "同じ絵")                  # 雲の四角が順に光る（0.12 秒おき）
+T_RING_SKY = wp("14-05", "空だけ")                    # 空の四角が一斉に光る
+T_LIFT0 = wp("15-01", "この四角い絵") - 0.1; T_LIFT1 = T_LIFT0 + 1.3   # 雲の絵が浮き上がり、はんこになる
+T_FLOWER = [wp("15-02", "同じ絵") + 0.1 + 0.55 * i for i in range(3)]  # 2D：花のはんこを押す
+T_STAMP_IN = [wp("15-03", "空"), wp("15-03", "地面"), wp("15-03", "石のブロック"), wp("15-03", "雲")]   # はんこが並ぶ（雲は飛んでくる）
+T_BOUNCE = wp("15-04", "1つずつ")                    # そろってはねる
+T_FRAME = s("15-05") + 0.2                           # 世界のわくが出る
+T_TO_PAD0 = s("15-05") + 0.8; T_TO_PAD1 = e("15-05") + 0.3   # はんこが持ち場へ（地面のはんこは PAD へ下りる）
+T_WALK15 = s("15-04") + 0.5                          # まるロボが世界の左はしへ歩き出す
+T_RIDE = wp("15-06", "跳び乗って") + 0.25             # まるロボがはんこに着く
+T_PON = [wp("15-07", "ぽん", 0), wp("15-07", "ぽん", 1), wp("15-07", "ぽん", 2)]   # 言葉の「ぽん」の頭 ＝ はんこが着く
+T_FF40 = s("15-08") + 0.1; T_FF41 = s("15-09") - 0.4    # 早送り
+T_RISE0 = s("15-09") - 0.2; T_RISE1 = s("15-10") - 0.3  # カメラが上がる
+T_RING4 = [wp("15-10", "同じはんこ") + 0.0, wp("15-10", "同じはんこ") + 0.9, wp("15-10", "使われて")]   # 空 → 地面 → 石のブロック
+
+
+def st_reveal(c, r):
+    """押して作る世界の四角に絵が出る時刻"""
+    if r == ROW_G and c < 3: return T_PON[c]
+    u = max(0, c - 3) / (ST_W - 4)
+    return T_FF40 + 0.15 + u * (T_FF41 - T_FF40 - 0.3)
+
+
+def ground_stamp(t):
+    """地面のはんこの場所（まるロボが乗ってから：ぽんで 1 つずつ右へ跳び、早送りで右はしまで）。z は地面からの高さ"""
+    x0, y0, _ = PAD
+    if t <= T_PON[0] - 0.45: return (x0, y0, 0.0)
+    pts = [(T_PON[k], STX0 + (k + 0.5) * TILE) for k in range(3)]
+    xa, ta = x0, None
+    for k, (tp, xk) in enumerate(pts):
+        if t <= tp:
+            t0_ = tp - 0.45; u = max(0.0, (t - t0_) / 0.45)
+            return (xa + (xk - xa) * (u * u * (3 - 2 * u)), y0, 0.16 * math.sin(math.pi * u))
+        xa = xk
+    if t <= T_FF40: return (xa, y0, 0.0)
+    if t >= T_FF41: return (STX0 + (ST_W - 0.5) * TILE, y0, 0.0)
+    c = 2 + (ST_W - 3) * (t - T_FF40) / (T_FF41 - T_FF40)     # 早送り：1 つ 0.11 秒で右へ
+    return (STX0 + (c + 0.5) * TILE, y0, 0.06 * abs(math.sin(math.pi * c)))
