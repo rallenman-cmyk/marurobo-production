@@ -252,7 +252,7 @@ def dark_world():
 def b_dark(cl):
     """S01〜S02：暗がりに浮かぶスマホ。まるロボが見上げ、跳んで小さくなって画面の中へ → 02-01 で出てくる → 題 → スマホを頭に"""
     dark_world()
-    states = [(0.0, os.path.join(TEX20, "ph_home.png")), (PL.T_PHOTO, os.path.join(TEX20, "ph_photo.png")), (PL.T_MSG, os.path.join(TEX20, "ph_msg.png"))]
+    states = [(0.0, os.path.join(TEX20, "ph_home.png")), (PL.T_PHOTO if CLIPNAME != "A01b" else 3.0, os.path.join(TEX20, "ph_photo.png")), (PL.T_MSG, os.path.join(TEX20, "ph_msg.png"))]   # v9 のあとの点検：写真に替わるのが A01b の頭の 3 コマあとで、新しいカットで前の画面が一瞬見えた → A01b では最初から写真（A01 はそのまま）
     ph, sm = phone_obj(states=states, white_at=(PL.T_DIVE1 - 0.5, PL.T_DIVE1))
     # 浮かぶ（ゆっくり上下 1 cm）
     for k in range(0, 60):
@@ -1045,6 +1045,8 @@ def ch4(M, gl, cab, ph):
     fb2.inputs["Base Color"].default_value = srgb("#8BD23A"); fb2.inputs["Alpha"].default_value = 0.4; fb2.inputs["Emission Color"].default_value = srgb("#8BD23A"); fb2.inputs["Emission Strength"].default_value = 0.3
     fme.materials.append(fmat); fo = bpy.data.objects.new("yama_fill", fme); col.objects.link(fo)
     vis(fo, PL.T_YAMA + 1.6, s("12-07") + 0.3)
+    if CLIPNAME == "D12d":   # v9 のあとの点検（blink_check）：D12d の頭 0.33 秒だけ緑の輪が映って消えた → このカットでは最初から出さない
+        for o_ in (yo, fo): hide_key(o_, s("12-07") - 0.5, True)   # 前の「出す」キーのあと・カットの頭より前に、消すキーを打つ
     ev(PL.T_YAMA, "zoom", 0.25, "")
     # ---- 13：地上へ戻る → 見くらべる（頭の上のスマホと列）→ 見上げる → 首をかしげる → うなずく
     # 確認役：黒目が少し動くだけで「見くらべる」が見えなかった → 頭のスマホを大きく見上げ（30°）、列の方へ体ごと 45° 向き、また見上げる
@@ -1409,6 +1411,9 @@ def ch7(M, gl, ph):
         grid.append(o)
     for o in [big7] + grid: vis(o, s("19-08") + 0.15, None)       # 3 回目：19-08 の頭 1.3 秒、小さな点だけ → 文の頭から板（ちかちかは「速く」から）
     for o in (plate7, dot7): vis(o, None, s("19-08") + 0.15)
+    if CLIPNAME == "H19h":   # v9 のあとの点検（blink_check）：H19h の頭 0.2 秒だけ小さな点が映り、板に替わった → このカットでは最初から板
+        for o in [big7] + grid: hide_key(o, s("19-08") - 0.5, False)   # カットの頭より前に替えておく
+        for o in (plate7, dot7): hide_key(o, s("19-08") - 0.5, True)
     for i, m_ in enumerate(gd):
         t_ = PL.T_FAST7 + 0.05 * i; on = True
         while t_ < e("19-08") + 0.8:
@@ -1540,7 +1545,8 @@ def ch7(M, gl, ph):
     fr7 = _empty_fast((WX, my, 0.0), "limit7_root")
     cube(rm7, (0.0, 0.0, 0.13), (0.028, 0.028, 0.26), parent=fr7)   # 3 回目：引きの絵で 390px 1.5px → 太く   # 立てた細い棒（描いた絵：0.2 m の板では、寄ったカットで大きな赤い板に見えた）
     cube(rm7, (0.0, 0.0, 0.002), (0.028, 0.3, 0.004), parent=fr7)  # 床の上の赤い線（箱の奥行きより長く）
-    vis(fr7, PL.T_SHR7[0] - 0.3, s("21-03") - 0.15)   # v9 のコメント「一瞬変な赤い棒3本映るのやめて」：21-03 の 0.1 秒あとに隠していて、次のカット（H21b、21-03 の 0.05 秒前から）の頭に棒が映った → カットの頭より前に隠す
+    vis(fr7, PL.T_SHR7[0] - 0.3, s("21-03") + 0.1)
+    if CLIPNAME == "H21b": hide_key(fr7, s("21-03") - 0.5, True)   # v9 のコメント「一瞬変な赤い棒3本映るのやめて」：21-03 の 0.1 秒あとに隠していて、次のカット（H21b、21-03 の 0.05 秒前から）の頭に棒が映った → H21b では最初から隠す（時刻を早めると、前のカット H21a の終わりの 0.1 秒前に消えた）
     track("box7", _empty_fast((mx, my, 0.0), "box7_c"), 0.09); track("limit7", fr7, 0.0); track("limit7_top", fr7, 0.3)
     # 21-03〜21-06：粒の模型（大きく見せる所。まるロボから 1.6 m 右の床。首の所を大きくした物）
     ax0, ay0 = mx - 1.9, my - 0.4
