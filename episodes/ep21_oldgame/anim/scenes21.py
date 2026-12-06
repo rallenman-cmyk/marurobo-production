@@ -597,6 +597,7 @@ def b_game(cl):
     build_ch3(M, gm)
     build_ch4(M, gm)
     build_ch5(M)
+    build_ch6(M)
     return M
 
 
@@ -817,19 +818,23 @@ def tile_plane(name, x0, y1, W_, H_, m):
     return sh
 
 
-def stamp(name, kind):
-    """はんこ：30 cm 角・厚さ 9 cm の板（下の面に絵）と、木の持ち手（22 cm 角・4 cm。上に絵）。原点は下の面のまん中"""
+def stamp(name, kind, img=None, pics=False):
+    """はんこ：30 cm 角・厚さ 9 cm の板（下の面に絵）と、木の持ち手（22 cm 角・4 cm。上に絵）。原点は下の面のまん中。
+    img：絵の画像（6章の主人公）。pics=True のときは (root, 上の絵, 下の絵) を返す（絵を替えるため）"""
     root = empty((0, 0, 0)); root.name = name
     wood = _m("g_wood_st", "#D7B07A", rough=0.6); wood2 = _m("g_wood_st2", "#B9874F", rough=0.6)
     cube(wood, (0, 0, PL.ST_BODY / 2), (PL.TILE, PL.TILE, PL.ST_BODY), parent=root, bevel=0.006)
     cube(wood2, (0, 0, PL.ST_BODY + PL.ST_GRIP / 2), (PL.ST_GRIP_W, PL.ST_GRIP_W, PL.ST_GRIP), parent=root, bevel=0.006)
-    pm = img_tex_mat("g_tile%d" % kind, "tile_%d.png" % kind, emit=0.2)
+    fn = img or ("tile_%d.png" % kind)
+    pm = img_tex_mat("g_" + os.path.splitext(fn)[0], fn, emit=0.2)
     for n_ in pm.node_tree.nodes:
         if n_.type == "TEX_IMAGE": n_.interpolation = 'Closest'
+    pls = []
     for z_, s_ in ((PL.ST_TOP + 0.0008, PL.ST_GRIP_W * 0.96), (-0.0006, PL.TILE * 0.98)):
         bpy.ops.mesh.primitive_plane_add(size=s_, location=(0, 0, z_)); pl = bpy.context.object; pl.data.materials.append(pm); pl.parent = root
         if z_ < 0: pl.rotation_euler = (math.pi, 0, 0)
-    return root
+        pls.append(pl)
+    return (root, pls[0], pls[1]) if pics else root
 
 
 def maru_cap(M, t_on):
@@ -1020,6 +1025,83 @@ def build_ch5(M):
     M.nod(wp("17-16", "2つ目") + 0.1, n=1)
 
 
+def build_ch6(M):
+    """6章（S18）：鏡・主人公のはんこ（右向き・左向き）・左右ひっくり返す（絵コンテ表 6章）"""
+    def tmat(nm, fn):
+        m_ = img_tex_mat(nm, fn, emit=0.25)
+        for n_ in m_.node_tree.nodes:
+            if n_.type == "TEX_IMAGE": n_.interpolation = 'Closest'
+        return m_
+    t0 = s("18-01") - 1.0
+    # ---- 鏡：木のわくと、映る面（東西を向く。地面の下からせり上がる）
+    mx, my, _ = PL.MIRROR; W_, H_ = PL.MIR_W, PL.MIR_H
+    mir = empty((mx, my, -H_ - 0.3)); mir.name = "mirror"
+    wood = _m("g_mirwood", "#9C6B3E", rough=0.55)
+    fr = 0.07; z0 = 0.10                                       # わくの太さ・鏡の下のすき間（足）
+    for (cy_, cz_, sy_, sz_) in ((0, z0 + H_ + fr / 2, W_ + 2 * fr, fr), (0, z0 - fr / 2, W_ + 2 * fr, fr),
+                                 (-(W_ + fr) / 2, z0 + H_ / 2, fr, H_), ((W_ + fr) / 2, z0 + H_ / 2, fr, H_)):
+        cube(wood, (0, cy_, cz_), (0.08, sy_, sz_), parent=mir, bevel=0.01)
+    for sy_ in (-1, 1):
+        cube(wood, (0, sy_ * (W_ / 2 + 0.02), z0 / 2), (0.34, 0.08, z0), parent=mir, bevel=0.01)   # 足
+    glass = _m("g_mirror", "#F4F6F8", rough=0.0, metal=1.0)
+    cube(glass, (0, 0, z0 + H_ / 2), (0.03, W_, H_), parent=mir)
+    key(mir, "location", -100.0, (mx, my, -H_ - 0.3), "CONSTANT"); key(mir, "location", PL.T_MIR0, (mx, my, -H_ - 0.3))
+    key(mir, "location", PL.T_MIR1, (mx, my, 0.0))
+    vis(mir, PL.T_MIR0)
+    for c_ in mir.children: vis(c_, PL.T_MIR0)
+    track("mirror", empty((mx, my, z0 + H_ / 2)), 0.0); ev(PL.T_MIR0, "shimmer", 0.3, "mirror")
+    # ---- 小さな押す紙と、押してできる絵
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(PL.P6X0 + PL.P6_W * PL.TILE / 2, PL.P6Y1 - PL.P6_H * PL.TILE / 2, 0.004)); pp = bpy.context.object; pp.name = "p6"
+    pp.scale = (PL.P6_W * PL.TILE, PL.P6_H * PL.TILE, 1); pp.data.materials.append(tmat("g_p6", "tiles_p6.png")); vis(pp, t0)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(pp.location.x, pp.location.y, 0.002)); pb = bpy.context.object; pb.name = "p6_border"
+    pb.scale = (PL.P6_W * PL.TILE + 0.08, PL.P6_H * PL.TILE + 0.08, 1); pb.data.materials.append(_m("g_p5b", "#2C3E66", rough=0.7)); vis(pb, t0)
+    track("p6", empty((pp.location.x, pp.location.y, 0.0)), 0.0)
+    for nm_, fn_, cr_, tp_ in (("print_r", "tile6_hero_r.png", PL.PR6_R, PL.T_PR1), ("print_l", "tile6_hero_l.png", PL.PR6_L, PL.T_PR2)):
+        c_ = PL.p6_c(*cr_); bpy.ops.mesh.primitive_plane_add(size=PL.TILE, location=(c_[0], c_[1], 0.006)); pl = bpy.context.object; pl.name = nm_
+        pl.data.materials.append(tmat("g_" + nm_, fn_)); vis(pl, tp_); track(nm_, pl, 0.0)
+        ev(tp_, "stamp", 0.45, nm_)
+    # ---- 主人公のはんこ：右向き（あとで左右が返る）・左向き（18-07 で消える）
+    sr, top_r, bot_r = stamp("hs_r", 0, img="tile6_hero_r.png", pics=True)
+    sl, _, _ = stamp("hs_l", 0, img="tile6_hero_l.png", pics=True)
+    sr2, top_r2, bot_r2 = stamp("hs_r2", 0, img="tile6_hero_l.png", pics=True)   # 返ったあとの絵（左向き）。返る途中で入れかえる
+    tm = (PL.T_FLIP0 + PL.T_FLIP1) / 2
+    for ob_, tin_ in ((sr, PL.T_HS_IN[0]), (sl, PL.T_HS_IN[1])):
+        kscale(ob_, -100.0, 0.001, "CONSTANT"); kscale(ob_, tin_, 0.001); kscale(ob_, tin_ + 0.3, 1.0)
+        ev(tin_, "pop", 0.3, ob_.name)
+    k0 = math.ceil((PL.T_HS_IN[0] - CLOCK["T0"]) * FPS); k1 = math.floor((PL.T_PR2 + 1.5 - CLOCK["T0"]) * FPS)
+    for ob_ in (sr, sr2):
+        for k_ in range(k0, k1 + 1):
+            t_ = CLOCK["T0"] + k_ / FPS; key(ob_, "location", t_, PL.hero_r(t_), "LINEAR")
+    # 返る：横の幅 1 → 0（ここで絵を入れかえる）→ 1。鏡にうつるように
+    key(sr, "scale", PL.T_FLIP0, (1, 1, 1)); key(sr, "scale", tm, (0.02, 1, 1), "LINEAR")
+    kscale(sr2, -100.0, 0.001, "CONSTANT"); key(sr2, "scale", tm, (0.02, 1, 1), "LINEAR"); key(sr2, "scale", PL.T_FLIP1, (1, 1, 1))
+    vis(sr, None, tm); vis(sr2, tm)
+    for c_ in sr.children: vis(c_, None, tm)
+    for c_ in sr2.children: vis(c_, tm)
+    ev(PL.T_FLIP0, "paper", 0.3, "hs_r")
+    pl_ = PL.HS_HOME[1]
+    key(sl, "location", -100.0, pl_, "CONSTANT")
+    for k_ in range(k0, k1 + 1):
+        t_ = CLOCK["T0"] + k_ / FPS; key(sl, "location", t_, (pl_[0], pl_[1], pl_[2] + 0.02 * math.sin(2 * math.pi * 0.5 * t_ + 1.0)), "LINEAR")
+    kscale(sl, PL.T_LGONE, 1.0); kscale(sl, PL.T_LGONE + 0.3, 0.001); vis(sl, None, PL.T_LGONE + 0.32)
+    for c_ in sl.children: vis(c_, PL.T_HS_IN[1], PL.T_LGONE + 0.32)
+    ev(PL.T_LGONE, "suck", 0.25, "hs_l")
+    track("hs_r", sr, 0.1); track("hs_l", sl, 0.1)
+    track("hs_mid", empty(((PL.HS_HOME[0][0] + PL.HS_HOME[1][0]) / 2, PL.HS_HOME[0][1], PL.HS_HOME[0][2])), 0.0)
+    # ---- まるロボ：鏡の西へ歩き、鏡に向かって立つ。右・左を向き、首をかしげる
+    M.walk(s("18-01") - 1.0, s("18-02") + 1.2, PL.P_M18)   # 1 文の間では遅れた（1.4 秒）。うなずき（579.9 秒まで）のあとに歩きだし、18-02 の初めまで（+0.5 では 0.7 秒遅れた）
+    R_ = FACE(0.7, -1.0); L_ = FACE(-0.7, -1.0)            # 右向き＝画面の右（鏡の中は左を向いて、顔が見える）・左向き＝画面の左（カメラの方）
+    M.at(PL.T_MIR0 + 0.2, face=FACE(1.0, 0.0))            # せり上がる鏡の方を見る（東）
+    M.at(s("18-05") + 0.2, face=R_)                       # 鏡にうつすと：まるロボは右、鏡の中は左を向く
+    M.at(s("18-09"), face=L_)                             # （18-06〜18-09 は はんこを映す間。ここで左を向いておく）
+    M.at(s("18-10") + 0.3, face=R_)                      # 向きを変えるのに 1 秒あまりかかる（言葉の 0.4 秒前では 0.8〜0.9 秒遅れた）：文の頭で右へ、「右を」で左へ回りはじめる
+    M.at(wp("18-10", "右を") + 0.2, face=L_)
+    M.confused(e("18-10") - 0.6)
+    M.at(s("18-12") - 0.2, face=FACE(-0.6, -1.0))
+    track("mir_img", empty((PL.MIR_IMG[0], PL.MIR_IMG[1], 0.58)), 0.0)   # 鏡の中のまるロボの頭の上（札を付ける所）
+    M.nod(wp("18-12", "3つ目") + 0.1, n=1)
+
+
 # ======================================================================== カット割り：(名前, 舞台, 切り替わる時刻, カメラ, 親)
 #   カメラの近さ：0.40 倍のまるロボからは 0.9 m 以上（camdist.py で数える）。顔の見える側から。同じ絵を 8 秒以上続けない
 TVC = Vector(PL.TV)
@@ -1139,9 +1221,21 @@ CUTS = [
     ("G17l", b_game, s("17-13") + 1.8, C((14.65, -3.45, 3.0), (14.65, -3.15, 0.0), 40), "G"),     # 紙だけ（35 mm では右上のかどに、まるロボの顔が切れて入った）         # 17-13：上から（2D：形を重ねる）
     ("G17m", b_game, s("17-14"), C((14.8, -7.2, 2.4), (14.9, -3.5, 0.0), 30), "G"),                # 17-14〜17-15：引き
     ("G17n", b_game, s("17-16"), C((15.4, -6.0, 1.3), (15.3, -3.4, 0.15), 30), "G"),               # 17-16：くふう②
+    ("G18", b_game, s("18-01") - 0.3, C((15.6, -7.0, 2.2), (17.2, -3.3, 0.3), 30), "G"),          # 18-01：5章の紙から東へ歩く（引き）
+    ("G18a", b_game, s("18-02") - 0.05, C((16.6, -5.6, 1.3), (17.9, -3.2, 0.3), 32), "G"),        # 18-02：歩く先（2D：主人公が右・左へ歩く）
+    ("G18b", b_game, s("18-03"), C((19.67, -5.5, 1.6), (19.67, -4.65, 0.4), 35), "G"),            # 18-03：右向き・左向きのはんこ（上から）
+    ("G18c", b_game, s("18-04") - 0.1, C((16.4, -5.0, 0.9), (18.3, -3.0, 0.45), 30), "G"),        # 18-04：鏡がせり上がる（斜めから）
+    ("G18d", b_game, s("18-05"), C((16.8, -4.6, 0.8), (18.4, -3.1, 0.4), 35), "G"),               # 18-05：まるロボと鏡の中のまるロボ
+    ("G18e", b_game, s("18-06"), C((19.15, -5.7, 1.2), (19.7, -4.6, 0.35), 35), "G"),             # 18-06：はんこの寄り
+    ("G18f", b_game, s("18-07"), C((19.6, -6.7, 1.5), (19.6, -5.0, 0.15), 35), "G"),            # 18-07：左向きが消え、右向きを押す
+    ("G18g", b_game, s("18-08"), C((19.25, -6.5, 1.3), (19.65, -5.05, 0.15), 35), "G"),             # 18-08：ぱたんと返って左向きを押す
+    ("G18h", b_game, s("18-09"), C((19.6, -5.7, 1.4), (19.6, -5.2, 0.0), 40), "G"),             # 18-09：紙の寄り（2D：2 枚 → 1 枚）
+    ("G18i", b_game, s("18-10"), C((16.4, -5.0, 0.9), (18.3, -3.0, 0.45), 30), "G"),              # 18-10：鏡の前で右・左
+    ("G18j", b_game, s("18-11"), C((17.0, -6.2, 1.6), (18.0, -3.3, 0.4), 30), "G"),               # 18-11：2D が主（鳥の半分 → 全体）
+    ("G18k", b_game, s("18-12"), C((15.8, -7.5, 2.6), (17.8, -3.4, 0.3), 28), "G"),               # 18-12：引き・くふう③
 ]
 CUTS = [c for c in CUTS if c[3] is not None]
-END_T = e("17-16") + 2.0                     # この版（冒頭〜5章）の終わり
+END_T = e("18-12") + 2.0                     # この版（冒頭〜6章）の終わり
 CUTS.sort(key=lambda c: c[2])
 CLIPS = {}
 _MAIN = [c for c in CUTS]

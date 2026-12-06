@@ -116,6 +116,18 @@ def ev_list():
     add(PL.T_SAME, s("17-14"), "tag", dict(text="形は同じ", pos=(640, 96), size=60, bg=YEL))
     add(wp("17-15", "インク台の数") - 0.2, s("17-16"), "ink3", dict(pos=(520, 330)))   # まるロボの頭（右上）にかからない所（640, 270 ではかかった）
     add(wp("17-16", "2つ目") - 0.1, e("17-16") + 0.6, "tag", dict(text="くふう ②：形と色を別々に", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    # ---- 6章（絵コンテ表 6章）。カットが変わってから出し、次のカットの頭で消す
+    add(s("18-01") + 0.1, s("18-02") - 0.05, "tag", dict(text="くふう ③：キャラクターの向き", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    add(s("18-02") - 0.05, s("18-03"), "herowalk", dict(pos=(330, 250)))
+    add(wp("18-03", "2枚") - 0.1, s("18-04") - 0.1, "tag", dict(text="右向き・左向き ＝ 2 枚", pos=(640, 96), size=56, bg=YEL))
+    add(wp("18-05", "右と左") - 0.1, s("18-06"), "tag", dict(text="右向き", obj="maru_top", dy=-70, size=44, bg=WHITE))
+    add(wp("18-05", "右と左") - 0.1, s("18-06"), "tag", dict(text="左向き", obj="mir_img", dy=-60, size=44, bg=WHITE))
+    add(wp("18-06", "左右") - 0.1, s("18-07"), "tag", dict(text="絵を左右ひっくり返す", pos=(640, 96), size=56, bg=YEL))
+    add(wp("18-08", "ひっくり返す") - 0.1, s("18-09"), "tag", dict(text="1 枚をひっくり返す", pos=(640, 96), size=56, bg=YEL))
+    add(s("18-09"), s("18-10"), "twoone", dict(pos=(640, 330)))
+    add(wp("18-09", "半分") - 0.1, s("18-10"), "tag", dict(text="しまう絵は半分", pos=(640, 96), size=56, bg=YEL))
+    add(s("18-11"), s("18-12"), "bird", dict(pos=(330, 280)))
+    add(wp("18-12", "3つ目") - 0.1, e("18-12") + 0.6, "tag", dict(text="くふう ③：左右ひっくり返す", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     return E
 
 
@@ -148,6 +160,11 @@ def sfx_list():
     L.append((s("17-01") - 0.5, "pop", 0.2)); L.append((s("17-05"), "shimmer", 0.2)); L.append((wp("17-06", "インク台") - 0.1, "pop", 0.2))
     for t_ in PL.T_INKFL: L.append((t_, "stamp", 0.18))
     L.append((PL.T_SAME, "shimmer", 0.2)); L.append((wp("17-15", "インク台の数") - 0.2, "pop", 0.2)); L.append((wp("17-16", "2つ目") - 0.1, "pop", 0.22))
+    # 6章
+    L.append((s("18-01") + 0.1, "pop", 0.22)); L.append((wp("18-03", "2枚") - 0.1, "pop", 0.2)); L.append((wp("18-05", "右と左") - 0.1, "pop", 0.18))
+    L.append((wp("18-06", "左右") - 0.1, "pop", 0.2)); L.append((wp("18-08", "ひっくり返す") - 0.1, "pop", 0.2))
+    L.append((PL.T_HALF, "pi", 0.22)); L.append((wp("18-09", "半分") - 0.1, "pop", 0.2))
+    L.append((PL.T_BIRD[1], "paper", 0.25)); L.append((wp("18-12", "3つ目") - 0.1, "pop", 0.22))
     return L
 
 
@@ -402,6 +419,61 @@ def ink3_sprite(t):
     return _card_1x(580, 230, dr)
 
 
+def _hero_px(d, x0, y0, c, flip=False, rows=None):
+    """主人公（plan21.HERO8）を 1 マス c 点で描く。flip：左右を返す（左向き）"""
+    cols = {"W": (248, 248, 248), "T": (38, 186, 176), "A": (200, 204, 210), "D": (40, 44, 56), "O": (230, 150, 60), "P": (140, 86, 176)}
+    for y, row in enumerate(rows or PL.HERO8):
+        n = len(row)
+        for x in range(n):
+            ch = row[n - 1 - x] if flip else row[x]
+            if ch in cols: d.rectangle((x0 + x * c, y0 + y * c, x0 + (x + 1) * c - 1, y0 + (y + 1) * c - 1), fill=cols[ch])
+
+
+def herowalk_sprite(t):
+    """18-02：冒頭のゲームの画面のように、主人公が右へ歩き、くるっと左を向いて歩く。字なし"""
+    def dr(d, W_, H_):
+        d.rectangle((20, 20, W_ - 20, H_ - 20), fill=(126, 200, 240))
+        d.rectangle((20, H_ - 70, W_ - 20, H_ - 20), fill=(79, 168, 74)); d.rectangle((20, H_ - 70, W_ - 20, H_ - 62), fill=(120, 200, 100))
+        t0, tm, t1 = s("18-02") - 0.05, wp("18-02", "左にも") - 0.1, s("18-03")
+        xl, xr = 40, W_ - 40 - 8 * 9
+        if t < tm: x = xl + (xr - xl) * min(1.0, (t - t0) / max(0.1, tm - t0 - 0.2)); flip = False
+        else: x = xr - (xr - xl) * min(1.0, (t - tm - 0.25) / max(0.1, t1 - tm - 0.5)) if t > tm + 0.25 else xr; flip = True
+        bob = 3 if int(t * 8) % 2 else 0
+        _hero_px(d, int(x), H_ - 70 - 8 * 9 - bob, 9, flip)
+    return _card_1x(420, 250, dr)
+
+
+def twoone_sprite(t):
+    """18-09：はんこの絵 2 枚（右向き・左向き）→ 左向きに × がついて、1 枚で済む"""
+    def dr(d, W_, H_):
+        c = 14
+        for i in range(2):
+            x0 = 40 + i * 170
+            d.rectangle((x0, 30, x0 + 8 * c, 30 + 8 * c), fill=(126, 200, 240)); _hero_px(d, x0, 30, c, flip=(i == 1))
+        if t >= PL.T_HALF:
+            x0 = 210; d.line((x0 - 6, 24, x0 + 8 * c + 6, 36 + 8 * c), fill=(204, 54, 46), width=10); d.line((x0 + 8 * c + 6, 24, x0 - 6, 36 + 8 * c), fill=(204, 54, 46), width=10)
+            D.ctext(d, (W_ // 2, 190), "2 枚 → 1 枚", D.font(48), NAVY)
+        else:
+            D.ctext(d, (W_ // 2, 190), "2 枚", D.font(48), NAVY)
+    return _card_1x(380, 240, dr)
+
+
+def bird_sprite(t):
+    """18-11：羽を広げた鳥の左半分 → 左右を返した右半分が、ぱたんと足されて全体になる"""
+    def dr(d, W_, H_):
+        c = 26; x0 = W_ // 2 - 4 * c; y0 = 40
+        d.rectangle((x0 - 10, y0 - 10, x0 + 8 * c + 10, y0 + 8 * c + 10), fill=(126, 200, 240))
+        _hero_px(d, x0, y0, c, rows=PL.BIRD_L)
+        u = max(0.0, min(1.0, (t - PL.T_BIRD[1]) / 0.35))
+        if t >= PL.T_BIRD[0]:
+            d.line((x0 + 4 * c, y0 - 14, x0 + 4 * c, y0 + 8 * c + 14), fill=(22, 38, 74), width=4)   # まん中の線（ここで返す）
+        if u > 0:
+            lay = Image.new("RGBA", (4 * c, 8 * c), (0, 0, 0, 0)); _hero_px(ImageDraw.Draw(lay), 0, 0, c, flip=True, rows=PL.BIRD_L)
+            w = max(1, int(4 * c * u)); lay = lay.resize((w, 8 * c), Image.NEAREST)
+            d._image.paste(lay, (x0 + 4 * c, y0), lay)
+    return _card_1x(420, 300, dr)
+
+
 def worlds8_sprite():
     """13-06：8 つの世界の丸（例のゲームの右上と同じ）。1 つも作れない（中が空）"""
     key = ("w8",)
@@ -538,6 +610,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, ink3_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "flowers":
             _paste(base, flowers_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "herowalk":
+            _paste(base, herowalk_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "twoone":
+            _paste(base, twoone_sprite(t), p["pos"][0], p["pos"][1], k, a)
+        elif kind == "bird":
+            _paste(base, bird_sprite(t), p["pos"][0], p["pos"][1], k, a)
         elif kind == "worlds8":
             _paste(base, worlds8_sprite(), p["pos"][0], p["pos"][1], k, a)
         elif kind == "icon":
