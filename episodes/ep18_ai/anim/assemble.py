@@ -30,7 +30,7 @@ CL = json.load(open(os.path.join(HERE, "clips.json")))
 import plan18 as _PL
 PIP_ONLY = set(_PL.PIP_ONLY)   # 小窓だけに使うクリップ（v4 のコメントで右下のまるロボの小窓 P11m を消した。5章：想像の場面の間のまるロボ P14m）
 ORDER = sorted([k for k in CL if k not in PIP_ONLY], key=lambda k: CL[k][2])
-CHAPTER = {"E01d", "E01g", "B04", "E02b", "E02c", "B11g"}   # 3章：箱の中から外へ出る所（B11g）も溶かす。箱へ入る所（C11）は「まっ暗」なので、すぱっと切る
+CHAPTER = {"E01d", "E01g", "B04", "E02b", "E02c"}   # 3章：箱の中から外（B11g）は、確認役「中のまるロボが箱の横に透ける」→ 溶かさずに切る。箱へ入る所（C11）は「まっ暗」なので、すぱっと切る
 _CH_DUMMY = None   # v2：02-02 で工場へ入り（E02b）、スマホへ戻る（E02c）所も溶かす。 18本目：舞台が変わる所（画面の中の工場へ入る・工場から出る・スマホ → 原っぱ）だけ溶かす。同じ舞台の中はすぱっと切りかえる
 TWO_D = set()   # この回は 2D だけの場面なし
 SEPIA = set()

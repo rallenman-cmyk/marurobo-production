@@ -31,7 +31,7 @@ B_END = s("11-01") - 0.1    # 原っぱの札（速さ・年・高さはイメ�
 X_FIRST = (3, 6, 7)         # 「札は……」のため：建ったら「×」だけ、数字は言う瞬間に
 T_GLOW50 = wp("10-08", "ここ") - 0.05
 # 3章（下書き v4 の自分の点検）：遠くの塔の札が、空や広場・黒い箱の前に浮いて、どの塔の札か分からなかった → 3章のカットは、出す札を決める
-CH3_SPD = {"B10": set(), "B10b": {1, 5, 6}, "B10c": {6}, "B10c2": set(), "B10d": {6, 7}, "B10e": {7}, "B10e2": set(), "B10f": {7}, "B10g": set(),
+CH3_SPD = {"B10": set(), "B10b": {5, 6}, "B10e3": set(), "B10c": {6}, "B10c2": set(), "B10d": {6, 7}, "B10e": {7}, "B10e2": set(), "B10f": {7}, "B10g": set(),
            "B10h": set(), "B10i": set(), "B10j": set(), "B10k": set(), "B10l": set(), "B11": set()}
 
 
@@ -93,15 +93,16 @@ def ev_list():
     add(wp("10-04", "10倍") - 0.1, e("10-04") + 1.0, "eq", dict(a="×10", b="× 2.5", c="×25", ts=[wp("10-04", "10倍") - 0.1, wp("10-04", "2倍半") - 0.1, wp("10-04", "2倍半") + 0.5], pos=(640, 160)))
     add(wp("10-04", "1年かかる") - 0.1, e("10-04") + 1.0, "cal", dict(n0=12, n1=0, frac=0.5, lab0="1年", lab1="2週間ほど", unit="か月", t_sh=wp("10-04", "2週間"), pos=(640, 345)))
     add(wp("10-07", "8月") - 0.1, e("10-07") + 1.0, "eq", dict(a="×25", b="× 2", c="×50", ts=[wp("10-07", "8月") - 0.1, wp("10-07", "2倍") - 0.1, wp("10-07", "2倍") + 0.5], pos=(640, 160)))
-    add(e("10-07") + 1.0, e("10-08") + 0.5, "card2", dict(pos=(470, 330)))     # 冒頭（01-07）と同じ形・同じ色の比べの札。自分の点検：0.62 倍では字が 31 点（決まりは 44 以上）・前の式と重なった → 元の大きさで、式が消えてから
+    add(e("10-07") + 1.0, e("10-08") + 0.5, "card2", dict(pos=(470, 330)))
+    add(T_GLOW50 - 0.05, e("10-08") + 0.5, "arrow", dict(p0=(915, 325), p1=(972, 356)))   # 確認役：札と「×50」をつなぐ物がなく「ここ」がどこか分かりにくい → 矢印     # 冒頭（01-07）と同じ形・同じ色の比べの札。自分の点検：0.62 倍では字が 31 点（決まりは 44 以上）・前の式と重なった → 元の大きさで、式が消えてから
     add(wp("10-09", "1年は") - 0.1, e("10-09") + 1.0, "weeks", dict(t52=wp("10-09", "52週") - 0.1, t1w=wp("10-09", "1週間") - 0.05))
     add(wp("10-11", "30万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="30万体", pos=(840, 160), size=72, bg=ORANGE, fg=WHITE))
     add(wp("10-12", "20万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="20万体", pos=(400, 160), size=56, bg=LGREY, fg=NAVY))
     add(wp("10-12", "10万体") - 0.1, e("10-12") + 1.0, "tag", dict(text="＋10万体", pos=(620, 265), size=52, bg=YEL))
     add(wp("10-12a", "2026年") - 0.1, e("10-12b") + 1.0, "span", dict(ts=[wp("10-12a", "2026年") - 0.1, wp("10-12a", "2027年") - 0.1, wp("10-12b", "1年半") - 0.1, wp("10-12b", "30倍以上") - 0.1]))
-    add(s("10-12c") + 0.1, e("10-12c") + 0.3, "pipmov", dict(clip="E02b_pip", src0=PL.T_FAST0 + 0.3, pos=(1080, 230), w=300))
+    add(e("10-12b") + 1.05, e("10-12c") + 0.3, "pipmov", dict(clip="E02b_pip", src0=PL.T_FAST0 + 0.3, pos=(1010, 270), w=440))   # 確認役：小さくて冒頭の工場と分からず、前の板と重なった → 大きく、板が消えてから
     add(wp("10-12c", "速さそのもの") - 0.1, e("10-12c") + 0.4, "tag", dict(text="速さそのものが上がる", pos=(420, 200), size=52, bg=YEL))
-    add(wp("10-13", "点のように") - 0.1, e("10-13") + 0.2, "ring", dict(obj="maru_c"))
+    add(wp("10-13", "点のように") - 0.1, s("11-01") - 0.15, "ring", dict(obj="maru_c"))   # 確認役：走り出すのが分からなかった → カットの終わりまで点を輪で追う
     # ---- 3章 S11
     add(wp("11-06", "知らない") - 0.1, e("11-06") + 0.3, "bubble", dict(obj="maru_top", icon="?"))
     add(s("11-06a") + 0.05, s("11-08") - 0.05, "think", dict(t_rows=wp("11-06a", "考えた道すじ") - 0.05, t_person=s("11-06b") + 0.05, t_read=wp("11-06b", "読んで") - 0.05,
@@ -442,11 +443,12 @@ def weeks_sprite(t, p):
     W_, H_ = 960, 360; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 240), outline=NAVY + (255,), width=5)
     f = D.font(46)   # 試し：「1年」の札がマスの 1 段目にかかった → マスを下へ
-    _lab(d, 90, 55, "1年", 44, LGREY, NAVY)
+    u0 = 0.0 if t < p["t1w"] else min(1.0, (t - p["t1w"]) / 1.1)
+    _lab(d, 215, 55, "1年分（52週）" if u0 < 1.0 else "1年分 → 1週間", 44, LGREY, NAVY)   # 確認役：初めは空の板に「1年」だけ・吸いこんだあと見出しが残った
     bx, by = 770, 150                                    # 1 週間の箱（右）
     u = 0.0 if t < p["t1w"] else min(1.0, (t - p["t1w"]) / 1.1)
-    if t >= p["t52"]:
-        n = min(52, 1 + int((t - p["t52"]) / 0.02))
+    if True:   # 確認役：初めの約 2 秒が空の板だった → 出た時からマスを見せる
+        n = 52
         for j in range(n):
             gx, gy = 40 + (j % 13) * 44, 110 + (j // 13) * 44
             uj = min(1.0, max(0.0, u * 1.6 - (j / 52) * 0.6)); ee = uj * uj
@@ -457,7 +459,7 @@ def weeks_sprite(t, p):
         d.line((640, 180, 700, 180), fill=NAVY, width=8); d.polygon([(714, 180), (698, 166), (698, 194)], fill=NAVY)
         d.rounded_rectangle((bx - 40, by - 50, bx + 120, by + 110), radius=14, fill=(255, 255, 255, 255), outline=ORANGE + (255,), width=8)
         for j in range(7): d.rounded_rectangle((bx - 25 + (j % 4) * 36, by - 30 + (j // 4) * 44, bx + 3 + (j % 4) * 36, by + 4 + (j // 4) * 44), radius=5, fill=(33, 168, 160, 255))
-        D.ctext(d, (480, 315), "52週 → 1週間", f, NAVY)
+        D.ctext(d, (bx + 40, by + 135), "1週間", f, D.ORANGE)   # 確認役：右の箱に「1週間」の字がなかった（「1週間」と言う時から）
     return im
 
 
@@ -496,7 +498,7 @@ def think_sprite(t, p):
     """11-06a〜11-07：左に AI（青い丸）。吹き出しに考えた道すじの行が 1 本ずつ出る（字は線）。右に人の形が出て、読んで、うなずく。
     11-07「だんだん」で、行が上から順に、にじんだ光の模様に変わる。「読めなく」で人の横に「？」"""
     W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 238), outline=NAVY + (255,), width=5)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
     _robot_small(d, 110, 140, 58)
     _lab(d, 110, 245, "AI", 56, TEAL, WHITE)   # 0.85 倍で貼るので 52（→ 44）
     d.rounded_rectangle((210, 40, 700, 290), radius=24, fill=(240, 246, 252, 255), outline=NAVY + (255,), width=4)
@@ -520,7 +522,7 @@ def signal_sprite(t, p):
     """11-08〜11-09：AI が 2 体。「考えの言葉」で、にじんだ模様の小さな吹き出しが 2 体の間を行き来する。「合図」で、行き来する物が点と線（・ー）に替わる。
     「外の人」で右はしに人の形が出て、「何のこと」で「？」"""
     W_, H_ = 1040, 330; im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 238), outline=NAVY + (255,), width=5)
+    d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=NAVY + (255,), width=5)
     xa, xb = 120, 640
     _robot_small(d, xa, 140, 58); _lab(d, xa, 245, "AI", 56, TEAL, WHITE)
     if t >= p["t_b"]: _robot_small(d, xb, 140, 58); _lab(d, xb, 245, "AI", 56, TEAL, WHITE)
@@ -773,6 +775,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             _paste(base, think_sprite(t, p), 640, 152, k * 0.8, a)   # 自分の点検：まるロボの足が字幕にかかった → 絵を 0.8 倍で上へ、カメラを下向きに（まるロボを上へ）
         elif kind == "signal":
             _paste(base, signal_sprite(t, p), 640, 152, k * 0.8, a)
+        elif kind == "arrow":
+            dd = ImageDraw.Draw(base); (x0_, y0_), (x1_, y1_) = p["p0"], p["p1"]; u_ = min(1.0, (t - t0) / 0.3)
+            xe, ye = x0_ + (x1_ - x0_) * u_, y0_ + (y1_ - y0_) * u_; L_ = math.hypot(x1_ - x0_, y1_ - y0_); ux, uy = (x1_ - x0_) / L_, (y1_ - y0_) / L_
+            col = ORANGE + (int(255 * a),)
+            dd.line((x0_, y0_, xe - ux * 20, ye - uy * 20), fill=col, width=12)
+            dd.polygon([(xe, ye), (xe - ux * 34 - uy * 20, ye - uy * 34 + ux * 20), (xe - ux * 34 + uy * 20, ye - uy * 34 - ux * 20)], fill=col)
         elif kind == "ring":
             cut, c0, c1 = _cut_at(t); q = _wh(where, p["obj"], t, cut)
             if q is None: continue
