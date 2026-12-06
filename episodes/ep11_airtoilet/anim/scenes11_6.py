@@ -133,7 +133,9 @@ def hankie_after(M4):
     for dx, dy in ((-0.04, -0.04), (0.04, 0.0), (-0.01, 0.045), (0.035, -0.045)):
         o = cyl(dm, (dx, dy, 0.0045), 0.012, 0.002, verts=12); o.parent = hk
     hk.rotation_mode = "XYZ"
-    _bo = next(o for o in [M4.h.parent] + list(M4.h.parent.children_recursive) if o.type == "MESH" and o.name.startswith("Maru body"))
+    # PC の本番（12/7）：体の名前「Maru body」が見つからず止まった（StopIteration）→ 名前に body を含む部品、無ければいちばん大きな部品
+    _ms = [o for o in [M4.h.parent] + list(M4.h.parent.children_recursive) if o.type == "MESH"]
+    _bo = next((o for o in _ms if "body" in o.name.lower()), None) or max(_ms, key=lambda o: max(o.dimensions) * (o.matrix_world.to_scale()[0]))
     def sph(t):   # 体の球の中心と半径（点検：体の印 M4.body は球の形ではなく、その箱の上ではハンカチが体の中に入った）
         bpy.context.scene.frame_set(int(round(f(t)))); bpy.context.view_layer.update()
         ps_ = [_bo.matrix_world @ Vector(c_) for c_ in _bo.bound_box]; c_ = sum(ps_, Vector()) / 8

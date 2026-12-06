@@ -1,0 +1,17 @@
+{
+ "id": "20261206-204217-ep11_v3",
+ "name": "ep11_v3",
+ "kit_branch": "pc-kit/20261206-204217-ep11_v3",
+ "zip": "marurobo_ep11.zip",
+ "ps1": "run_pc_render_ep11.ps1",
+ "only": "F29b,F29c,F29f,F29g",
+ "kind": "fix",
+ "order": 11,
+ "frames": 626,
+ "fresh": true,
+ "out": "render_ep11_v3",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1611\u98db\u884c\u6a5f\u30c8\u30a4\u30ec",
+ "created": "2026-12-06T20:42:17Z"
+}
