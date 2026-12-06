@@ -1,0 +1,1618 @@
+{
+ "fetched_at": "2026-12-06T11:28:35.554795+00:00",
+ "sort": null,
+ "queries": {
+  "3Dアニメ 1コマ できるまで 光 計算 仕組み": [
+   {
+    "id": "z2h3DU3cefs",
+    "title": "【葬送のフリーレン】3DCGでファンアニメができるまで／メイキング・裏話　Creating a fan-made anime for 'Frieren Beyond Journey's End'",
+    "channel": "GACCHI",
+    "channel_id": "UCN3HwXAAZNJJLkDI6Qj_vMw",
+    "views": 63441,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:48"
+   },
+   {
+    "id": "hRlib09G9yE",
+    "title": "3Dアニメ制作が崩壊した。Claude＋無料Blenderで「1行」から映画レベルの3Dを作る方法",
+    "channel": "AIで動画制作ラボ",
+    "channel_id": "UCxvB2Pssy66BnQ-zE9xL3sQ",
+    "views": 49013,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "17:35"
+   }
+  ],
+  "CGアニメ 裏側 キャラクター 自身 解説 レンダリング とは": [
+   {
+    "id": "tjgH7UvHF2g",
+    "title": "【Blender】キャラアニメーション基礎  ボーン設定、リギング、アーマチュアを徹底解説！!",
+    "channel": "カサハラ CG",
+    "channel_id": "UCLYwMiF874DFoF6fkumzhxg",
+    "views": 199912,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "17:44"
+   },
+   {
+    "id": "25LVxLKxd18",
+    "title": "【アニメ制作の裏側】CGに動きを与え、絵に変える。「CGアニメーター」と「コンポジター」の仕事に密着取材【6HP】",
+    "channel": "カイカイキキの日常、他 2 チャンネル",
+    "channel_id": null,
+    "views": 213394,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "20:27"
+   },
+   {
+    "id": "DdpcjbLBc-Q",
+    "title": "【株式会社ENGI】TVアニメ『メダリスト』のキャラクターリギング解説【あにつく2025】",
+    "channel": "あにつく",
+    "channel_id": "UC4DtbLeGuGv_OFFimkcTyig",
+    "views": 15388,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "50:21"
+   },
+   {
+    "id": "Zkkh_PYQBao",
+    "title": "【アニメ制作の裏側】キャラクターに命を吹き込む「リガー」とは？知られざる職人の仕事に密着取材【6HP】",
+    "channel": "カイカイキキの日常、他 2 チャンネル",
+    "channel_id": null,
+    "views": 19145,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "14:58"
+   },
+   {
+    "id": "O1NXYCEHdjs",
+    "title": "『メイキング・オブ・ミルキー☆サブウェイ ─ 少人数で走りきる、アニメシリーズの舞台裏』監督 亀山陽平氏 登壇！【Intel Boot Up】SESSION#02",
+    "channel": "CGWORLD",
+    "channel_id": "UCm2iIpDcoLA4YYURkB84jEQ",
+    "views": 185899,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:10:08"
+   },
+   {
+    "id": "g7ieOHTDxGQ",
+    "title": "【サンジゲン】宝鐘マリンMV制作の裏側：CG制作のステップを学ぼう！【あにつく2024】",
+    "channel": "あにつく",
+    "channel_id": "UC4DtbLeGuGv_OFFimkcTyig",
+    "views": 79012,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "44:40"
+   },
+   {
+    "id": "TW8dWjyW6fI",
+    "title": "【MAYA】3DCGのアニメーションの作り方についてプロが「ガチ」解説",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 169112,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "25:28"
+   },
+   {
+    "id": "3VaWwtJRW60",
+    "title": "【3DCG初心者向け】BlenderとUnreal Engineでオリジナルキャラクターを動かして映像を撮る！（アニメーション・レンダリング編）",
+    "channel": "【映像制作 名古屋】株式会社BADGE",
+    "channel_id": "UCTRntGwSyHf5t0Su5KFoIYw",
+    "views": 2439,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:42"
+   },
+   {
+    "id": "XNX5aIF6c44",
+    "title": "【Unreal Engine 5 入門】導入 & 使い方〜動画の書き出しまで解説【UE5】【チュートリアル】",
+    "channel": "カサハラ CG",
+    "channel_id": "UCLYwMiF874DFoF6fkumzhxg",
+    "views": 166712,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "17:05"
+   },
+   {
+    "id": "WSdoT3nMqqY",
+    "title": "アニメ『ガチアクタ』にガチ密着！制作裏側ドキュメンタリー | プライムビデオ",
+    "channel": "Prime Video JP - プライムビデオ",
+    "channel_id": "UCOMLsUCr8F0zf6LSwxBnuRA",
+    "views": 5533815,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "27:24"
+   }
+  ],
+  "パストレーシング 仕組み わかりやすく 光線": [
+   {
+    "id": "OWIeJYbw4G0",
+    "title": "【初心者向け】レイトレーシングで何が変わる？世界が変わる「光の魔法」について徹底解説！【VOICEROID解説】",
+    "channel": "ゆーとぴあちゃんねる 【初心者向けPC解説&自作PC】",
+    "channel_id": "UCgLwIiNUWmLdz6M2csptVfQ",
+    "views": 3506,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "11:11"
+   },
+   {
+    "id": "aAnPCe0uuDQ",
+    "title": "レイトレーシングとは？  歴史や原理、将来性など、-解説を試みる-",
+    "channel": "KTI【かいかいのテクノロジー&情報】",
+    "channel_id": "UCam5jGGRYhavl83EpKURb0A",
+    "views": 19357,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "7:40"
+   },
+   {
+    "id": "QqYsxnTkn9M",
+    "title": "パストレーシング vs レイトレーシング ― 3分でわかる解説！",
+    "channel": "Nenad BENCH",
+    "channel_id": "UCu2GPIaMw-SP4f4OXyDuRtA",
+    "views": 299,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "2:50"
+   },
+   {
+    "id": "cmXDKZ0tArs",
+    "title": "レイトレーシングからDLSSまで：GPUの仕組みをサクッと完全解説",
+    "channel": "ITバラシ図鑑",
+    "channel_id": "UCcN4A2h3PYCdtTHT5b0CtYQ",
+    "views": 4,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "7:19"
+   },
+   {
+    "id": "Y7EqBbfOzPQ",
+    "title": "あらゆるレイトレーシング手法を9分で解説",
+    "channel": "Pfyre Explainer",
+    "channel_id": "UCzkli2FRTROYfcTVKgwq9PQ",
+    "views": 253,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:20"
+   },
+   {
+    "id": "YeuI45vUU6g",
+    "title": "Unityのパストレーシングを実際に仕事で使ってみた話をしようじゃないか…",
+    "channel": "Unity Japan",
+    "channel_id": "UCCdskievdAtH6AtPeEfTqEg",
+    "views": 4746,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "7:59"
+   },
+   {
+    "id": "aov9yIpZhCw",
+    "title": "ゲーム世界をリアルに表現？最新のレンダリング技術を解説【ゆっくり解説】",
+    "channel": "かつおの電波と光ゆっくり解説",
+    "channel_id": "UCdFvLx8cAy7Xa4VueVeP59A",
+    "views": 2429,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "13:28"
+   },
+   {
+    "id": "nKVeMIcXyC0",
+    "title": "次世代ゲームのパストレーシング徹底比較！NTEとサイパン、インディジョーンズ等で検証",
+    "channel": "GKCH げーきち",
+    "channel_id": "UCw5Q-2KxgUe1abTd0_qv-wQ",
+    "views": 3846,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "12:03"
+   },
+   {
+    "id": "nBEY4xwY2G0",
+    "title": "NTE 4Kパストレーシング 60fps (フレーム生成+垂直同期オン)",
+    "channel": "ななふし☆",
+    "channel_id": "UCNTp_kTMrRgQhuTT3YJDQFw",
+    "views": 393,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "0:24"
+   },
+   {
+    "id": "UYQ7Sd6ppLQ",
+    "title": "【プラグマタ】ディアナの可愛さで分かるパストレーシングの効果（vs レイトレーシング）",
+    "channel": "ゆきのさん",
+    "channel_id": "UCc1mMAWuA0gO5jav2uQHMeQ",
+    "views": 2006,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "3:17"
+   },
+   {
+    "id": "0oWf-QZI8DM",
+    "title": "パストレーシングの進化 ： NVIDIA RTX Mega Geometry を用いた新しい植生システム（日本語字幕付き）",
+    "channel": "NVIDIA GeForce Japan",
+    "channel_id": "UCJe61dXSPQ6N_kX0yO1lohg",
+    "views": 464,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "3:01"
+   },
+   {
+    "id": "zGb3cucVRwM",
+    "title": "NVIDIA RTXパストレーシングの概要",
+    "channel": "NVIDIA Game Developer",
+    "channel_id": "UCASOkSclENSWAyIovnY8Wdw",
+    "views": 5008,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "19:57"
+   },
+   {
+    "id": "pjTmBlBV6Bc",
+    "title": "【誤字訂正版】【歌うテックニュース】レイトレーシングとパストレーシングの唄【♪光の先で僕は君と出会う】3D空間に投げられたレイはポリゴンとの出会いを夢見て進みます。レイトレやパストレはラブソングでした",
+    "channel": "西川善司のYouTubeチャンネル",
+    "channel_id": "UCD-wofXkCyZ-uRkcZMmwEEA",
+    "views": 495,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "4:20"
+   },
+   {
+    "id": "bWY3A0u-ppk",
+    "title": "強化されたPS5 Proのサイバーパンク2077グラフィックをPC版と比較｜レイトレーシングとパストレーシングの違いは？",
+    "channel": "けいじチャンネル",
+    "channel_id": "UCh_fW8LxPsfr9UooM37tRSA",
+    "views": 51339,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "23:23"
+   },
+   {
+    "id": "rYBPXsyXh1A",
+    "title": "波でも粒子でもない光の本当の正体とは？【日本科学情報】【宇宙】",
+    "channel": "日本科学情報",
+    "channel_id": "UCU0KURiKTupBYVCK8rgG7Rw",
+    "views": 1512358,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "17:26"
+   },
+   {
+    "id": "BZ5mK7T1cdc",
+    "title": "PSOFT ShotBooth │ パストレーシングのデノイズ",
+    "channel": "P SOFTHOUSE",
+    "channel_id": "UCpbeO-0qf7dIAUZ3C22Drbg",
+    "views": 93,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:17"
+   },
+   {
+    "id": "VZsEI_l57HA",
+    "title": "8分でわかるレイトレーシング",
+    "channel": "ヘロンの数学ちゃんねる",
+    "channel_id": "UCQO4HzPkRpczr3rECUOL3RQ",
+    "views": 75154,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:14"
+   },
+   {
+    "id": "FCz4TdMuGMo",
+    "title": "【物理法則をハック】なぜ最新ゲームは「実写」に見えるのか？『レイトレーシング』とAIの超解像テクニック【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 15317,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "22:47"
+   },
+   {
+    "id": "yuxmDbvOqhE",
+    "title": "【衝撃】もうRTX 5090いらない？NVIDIAがパストレ爆速化アルゴリズムを発表【ずんだもん】",
+    "channel": "ずんだITガジェ速報【ずんだもん解説】",
+    "channel_id": "UCBLNa3DKn2GHWZtd3NsPwug",
+    "views": 7402,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "8:56"
+   },
+   {
+    "id": "COaVMZlEZ4U",
+    "title": "『バイオハザード レクイエム』| 4K パストレーシング & NVIDIA DLSS 4 トレイラー",
+    "channel": "NVIDIA GeForce Japan",
+    "channel_id": "UCJe61dXSPQ6N_kX0yO1lohg",
+    "views": 4538,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "0:52"
+   }
+  ],
+  "ワイヤーフレーム から 完成 まで 3DCG 工程 仕組み": [
+   {
+    "id": "z2h3DU3cefs",
+    "title": "【葬送のフリーレン】3DCGでファンアニメができるまで／メイキング・裏話　Creating a fan-made anime for 'Frieren Beyond Journey's End'",
+    "channel": "GACCHI",
+    "channel_id": "UCN3HwXAAZNJJLkDI6Qj_vMw",
+    "views": 63441,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "4:48"
+   },
+   {
+    "id": "ZlqwujbncxY",
+    "title": "3DCG【BO-4】ワイヤーフレーム／wire frame",
+    "channel": "Artmic8solo",
+    "channel_id": "UCYlAK88zrkKB5vF0PsFuBcQ",
+    "views": 1484,
+    "published": "16 年前",
+    "age_days": 5840,
+    "length": "0:09"
+   },
+   {
+    "id": "8VxDqc3sqnk",
+    "title": "天山3D　ワイヤーフレーム〜レイトレーシング",
+    "channel": "ytdes515",
+    "channel_id": "UCyxw_sr76kzH8JixXCCM8FQ",
+    "views": 82,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:15"
+   },
+   {
+    "id": "1oW2E0LMwLQ",
+    "title": "飛行船3D　ワイヤーフレーム〜レイトレーシング",
+    "channel": "ytdes515",
+    "channel_id": "UCyxw_sr76kzH8JixXCCM8FQ",
+    "views": 116,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:39"
+   },
+   {
+    "id": "jgKjIf-kNfg",
+    "title": "「自動化促進ラボの完成予想CGの作成」3Dスマートものづくりラボの事例",
+    "channel": "和歌山県工業技術センター",
+    "channel_id": "UC5crqv1AH36LnEi59WBTp7Q",
+    "views": 120,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:34"
+   },
+   {
+    "id": "Ovz-Qe7Tqdo",
+    "title": "【Blender：ジオメトリー講座】第15回：Wireframe (ワイヤーフレーム)",
+    "channel": "BlenderDog",
+    "channel_id": "UCj2E_oy7N7L8FW-1vfvcVlg",
+    "views": 577,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:45"
+   },
+   {
+    "id": "bfzMFyqm99c",
+    "title": "撮影できない製造工程を動画で見せるには？工程表から3DCGで作る方法",
+    "channel": "3DCG動画作成AI",
+    "channel_id": "UCyoW0xWrd73wm9OZE-O_x0A",
+    "views": 2,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "1:30"
+   },
+   {
+    "id": "e0SYNw8xYOU",
+    "title": "3DCG【BO-4】ワイヤーフレーム／wireframe",
+    "channel": "Artmic8solo",
+    "channel_id": "UCYlAK88zrkKB5vF0PsFuBcQ",
+    "views": 615,
+    "published": "16 年前",
+    "age_days": 5840,
+    "length": "0:05"
+   },
+   {
+    "id": "g_SAVcBpevE",
+    "title": "【初心者向け】3DCGとは？たった5分で分かる3DCGの基礎知識｜Vラーニング",
+    "channel": "【公式】Vラーニング",
+    "channel_id": "UCq5Bt1KHlT-hsHjEQskl-EA",
+    "views": 193,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "3:59"
+   },
+   {
+    "id": "Fm4m1NWafYY",
+    "title": "【Hi3D Agent】AIで3Dモデルを作るコツ｜初心者が自作キャラを3D化して動かすまで検証｜世界初のオールインワンAI 3Dエージェント×GPT-6",
+    "channel": "AIスケッチ│AIアート解説",
+    "channel_id": "UCBeQJeCX8CYuFRFt-8L7vPQ",
+    "views": 96555,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "19:23"
+   },
+   {
+    "id": "doxk3EI9BXU",
+    "title": "【3DCG】ラフモデルが完成したら作り込み！どの段階で詰めて良いか判断するのが大切！【CGI/CGデザイナー/modeling/blender】",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 961,
+    "published": "8 か月前 に配信済み",
+    "age_days": 240,
+    "length": "5:29:26"
+   },
+   {
+    "id": "rIJKuhdwyq8",
+    "title": "神戸電子専門学校　3DCGアニメーション学科（2年制／3DCGにおけるモデリング～アニメーション～映像編集まで学ぶ学科）３つの特徴",
+    "channel": "神戸電子専門学校広報ちゃんねる",
+    "channel_id": "UCD3KEw-PJ3JFJJy05c-88YQ",
+    "views": 34350,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:43"
+   },
+   {
+    "id": "_XTPB40rDYI",
+    "title": "【徹底解説】3DCG動画制作の流れ｜企業向けプロモーションに強いNinja Designの制作プロセス",
+    "channel": "合同会社ニンジャデザイン",
+    "channel_id": "UCYskOoQ2YfueNF2zBfZFBdQ",
+    "views": 263,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:53"
+   },
+   {
+    "id": "zwU-6vQlFCQ",
+    "title": "【3DCG】良い例、悪い例を見比べながらアニメーション徹底解説！【CGデザイナー/基礎/アニメーター/アイアンマン】",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 52547,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "13:26"
+   },
+   {
+    "id": "r5_0gNmozCs",
+    "title": "手描きと3DCGの融合 - アニメになるまで | 機動戦士ガンダム 閃光のハサウェイ | Netflix Japan",
+    "channel": "Netflix Japan",
+    "channel_id": "UCv2ejD5B1xOYtGB2cf80B8g",
+    "views": 466850,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "4:10"
+   },
+   {
+    "id": "7mFSy0oWMc4",
+    "title": "【3DCG】内定を取る為に！アニメーションはどこまで作ればいいの？【CGI/CGデザイナー/Animation/Motion】",
+    "channel": "EnterCraft【エンタク】",
+    "channel_id": "UCsFAa_V0XHsaKlrCqSVvzPw",
+    "views": 4414,
+    "published": "2 か月前 に配信済み",
+    "age_days": 60,
+    "length": "3:22:11"
+   },
+   {
+    "id": "a91oNZtfGds",
+    "title": "コンピュータはどうやって“立体”を描けるようになったのか？【3DCGの歴史】",
+    "channel": "Topology Technology",
+    "channel_id": "UCpyl_n5mMuKPP0CfZkDLwuQ",
+    "views": 935,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "11:48"
+   },
+   {
+    "id": "nim8APdDtdQ",
+    "title": "【一撃で】CGデザイン初級者から中級者以上のレベルへステップアップする方法を全て公開します",
+    "channel": "3DCG WORLD CONCEPT DESIGN LAB｜3DCG世界観コンセプトデザイン研究所",
+    "channel_id": "UCcKkBfbFVY8X_hhJx-_AfwA",
+    "views": 713,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "11:39"
+   }
+  ],
+  "人間 ディスプレイ 画素 再現 人文字 仕組み": [
+   {
+    "id": "HBKmYxCFni4",
+    "title": "【CP+2015】高画素写真を忠実に再現する23.8型4K液晶モニター「EIZO  ColorEdge CG248-4K」",
+    "channel": "CAPA CAMERA WEB",
+    "channel_id": "UCRJ-G4VITnIGMKDdW4KAyDQ",
+    "views": 2618,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "1:46"
+   },
+   {
+    "id": "dwjUwaaa4f0",
+    "title": "【講義動画｜ハードウェア⑰】（令和8年版）テクノロジ系　テレビの4Kと8Kは何が違う？光の三原色RGBと画素数の倍率がわかる教科書",
+    "channel": "クフウヤ | ITパスポート 聞き流しラボ",
+    "channel_id": "UCmDkN2_-QkjcQ0zJq0-tb1Q",
+    "views": 18,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "10:48"
+   },
+   {
+    "id": "yo5yoWPRJOA",
+    "title": "【すごい！】空間再現ディスプレイをソニーに見に行ってきましたよ。もうこれは、3Dを超えてます",
+    "channel": "戸田覚ガジェット辛口採点",
+    "channel_id": "UC-IdN5EFZvzzZGqgul8eXKQ",
+    "views": 132084,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "19:00"
+   },
+   {
+    "id": "AXjneMA5lAM",
+    "title": "なぜ有機ELモニターは文字の縁に色が出るのか｜点の並びとClearType",
+    "channel": "テックのなぜ",
+    "channel_id": "UCf_3FgeYm1JJLlwyiUcK8og",
+    "views": 69,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "10:50"
+   }
+  ],
+  "画面 ピクセル 人 で 再現 1人1画素": [
+   {
+    "id": "nPkwy8GMhIc",
+    "title": "Basic 3-1-1 [1] 画像(画素数と解像度) / Pixel (number of pixels and resolution)",
+    "channel": "CG 学習チャンネル「シゲキックスとグミ組み」",
+    "channel_id": "UC1TPu9-dn77aHLl0a8WiFdQ",
+    "views": 271,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "16:21"
+   },
+   {
+    "id": "vgqaRgTzv1U",
+    "title": "【情報Ⅰ#66】画素（ピクセル）とは？画像のデジタル表現について｜情報１の授業動画【高校・共通テスト対策】プログラミング",
+    "channel": "【情報Ⅰ】アニメの教科書で共通テスト対策授業【ルークススクール】勉強法や高校、大学受験対策",
+    "channel_id": "UCFeWoU1y_hbndpfQ_gHKoLw",
+    "views": 7839,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "9:20"
+   },
+   {
+    "id": "xU96AfU-VgU",
+    "title": "画面の画素（ピクセル）とGPU 〜色の三原色と、真面目な天才CPU vs 1万人の小学生GPU〜",
+    "channel": "勉強用メモ",
+    "channel_id": "UC2ELX_Ff9E6h19NsjExvvfQ",
+    "views": 0,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "3:18"
+   },
+   {
+    "id": "gXi4PlEiKDU",
+    "title": "「ピクセル(画素)」 映像の基礎知識#43",
+    "channel": "映像制作解説 ビデオ塾",
+    "channel_id": "UCsASsPmRA51yiVVIfMSR0eQ",
+    "views": 2623,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:51"
+   },
+   {
+    "id": "pSpc5CDQmFM",
+    "title": "画素(ピクセル) / 画像サイズ / 動画サイズ (動画の解像度) / アスペクト比 / 画面解像度 とは？",
+    "channel": "【How to Use】無料で初めるAI動画・AI画像・動画編集・DTM",
+    "channel_id": "UC77zbAyCK0yBKEINwX1eDNg",
+    "views": 2213,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "14:27"
+   },
+   {
+    "id": "7sM5hlkl9m8",
+    "title": "【情報Ⅰ#59】画素（ピクセル）とは何か？画像のデジタル表現について｜高校授業_情報１・共通テスト対策【情報関係基礎の解説・授業動画】プログラミング",
+    "channel": "【令和の新教育】情報Ⅰ用語解説・情報科目対策チャンネル",
+    "channel_id": "UCXWsl3jOBjl9PuXgsfUuMjg",
+    "views": 560,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "12:08"
+   }
+  ],
+  "スマホ 画面 何個 点 サブピクセル 仕組み 拡大": [
+   {
+    "id": "QW842Xt-zL4",
+    "title": "Pixelスマホを見やすく使いやすくするマスターガイド！文字やアイコンの拡大からシンプル設定まで",
+    "channel": "Pixelスマホの使い方 - Pixel lab",
+    "channel_id": "UCBU-oF42hFn4UUkdLAi-LTw",
+    "views": 9340,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "16:05"
+   },
+   {
+    "id": "kLl1ra1StP0",
+    "title": "【保存版】Google Pixel 11を買ったら最初にやるべきカスタマイズ＆便利機能紹介！",
+    "channel": "すぎもん企画【ガジェットコンシェルジュ】",
+    "channel_id": "UCLMYz43JyCg8hmLSGpyDqMg",
+    "views": 11897,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "16:12"
+   },
+   {
+    "id": "jF7jVYsSfV0",
+    "title": "【2026年版】スマホ画面拡大鏡 おすすめTop 5 | 目が疲れない大画面視聴の決定版",
+    "channel": "TheJPCorner",
+    "channel_id": "UCSqC3LaE2eEj8lq9TL-YZlw",
+    "views": 4787,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "6:58"
+   },
+   {
+    "id": "WntX0lX_MZ4",
+    "title": "【Pixelがすごすぎる！】使っている人に絶対知ってほしい神機能5選！知らなきゃもったいない！",
+    "channel": "吉祥寺スマホスクール",
+    "channel_id": "UC4V6nX77AYklcVdMIHotOyQ",
+    "views": 56819,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:56"
+   },
+   {
+    "id": "LQBT6a0JR8w",
+    "title": "Pixelスマホの新機能「バブル」の使い方と活用法！アプリを切り替えずに重ねて使える【Android17～】",
+    "channel": "Pixelスマホの使い方 - Pixel lab",
+    "channel_id": "UCBU-oF42hFn4UUkdLAi-LTw",
+    "views": 17393,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "6:42"
+   }
+  ],
+  "人間 で コンピューター 足し算 回路 再現": [
+   {
+    "id": "bfpcs5CNtLI",
+    "title": "【0と1の視覚化】どうやって水流だけでコンピュータとして駆動させているのか？【ゆっくり解説】",
+    "channel": "化け学のふしぎ【ゆっくり解説】",
+    "channel_id": "UCW_SXldsg7l5NLnsIK1g2Bw",
+    "views": 37152,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:05"
+   },
+   {
+    "id": "op37hDWWECE",
+    "title": "[30秒解説] 論理回路の基本！半加算器・全加算器とは？ [高校情報Ⅰ] [基本情報技術者]",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 34525,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "0:37"
+   },
+   {
+    "id": "jqj6i462D1Q",
+    "title": "コンピュータの足し算の仕組みを3Dモデルで解説！",
+    "channel": "好奇心のまま",
+    "channel_id": "UCA_mH18N2l4L7T7OLpdFUzA",
+    "views": 673,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "7:01"
+   },
+   {
+    "id": "09j8sv168io",
+    "title": "CPUはこの回路で出来ています。みんなもCPU自作しよう！【論理ゲート】",
+    "channel": "イチケン / ICHIKEN",
+    "channel_id": "UCGhudK3AIG152KrfURCSb2Q",
+    "views": 366168,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "27:28"
+   },
+   {
+    "id": "hr3xKwDMmbY",
+    "title": "【9/16】ゼロからわかる！コンピュータの仕組み(半加算器の作り方)",
+    "channel": "鳥羽眞嘉 / プログラミングチャンネル",
+    "channel_id": "UC7wdW5bvuOX4ohXiiE6sfow",
+    "views": 4114,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "7:13"
+   },
+   {
+    "id": "63-3Wj_MwEI",
+    "title": "コンピューターはどうやって足し算する？｜ラクにゃんのIT基礎講座",
+    "channel": "ラクタノ",
+    "channel_id": "UCuLYHTm_QSo_m7118P1U94A",
+    "views": 77,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "6:41"
+   },
+   {
+    "id": "bQhWwKv3p58",
+    "title": "#5 足し算は、どうやって回路になるの？ 半加算器・全加算器【コンピュータ編】",
+    "channel": "DoIT_たまご",
+    "channel_id": "UCywsWIkqjUa8gVD1JnGhwCg",
+    "views": 39,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:04"
+   },
+   {
+    "id": "8ugmd6PBrPw",
+    "title": "コンピュータが計算する仕組み",
+    "channel": "仕組みチャンネル",
+    "channel_id": "UCFIFAinqRitrg-WJIoerl8A",
+    "views": 213479,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:53"
+   },
+   {
+    "id": "trBwckd_FP8",
+    "title": "Logic Gates Visualized | NANDだけで足し算・引き算・記憶ができるまで",
+    "channel": "How It Really Works?",
+    "channel_id": "UCBoVmW5P_RMKQz-f2oAenvg",
+    "views": 21,
+    "published": "10 時間前",
+    "age_days": 0,
+    "length": "8:21"
+   },
+   {
+    "id": "mkbbwPCRNNk",
+    "title": "CPUの作り方 #2 -2進数と足し算の回路-",
+    "channel": "テックのしくみ",
+    "channel_id": "UCOXF6P1assaP2K23UTGXpTw",
+    "views": 179,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "13:33"
+   },
+   {
+    "id": "O7LoDWwKua4",
+    "title": "マイクラでコンピューターを作ろう!【ALU(加算器)編】",
+    "channel": "ふなずし",
+    "channel_id": "UCiVcqzIjTJIYsahJ0XkKG4A",
+    "views": 857,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:19"
+   },
+   {
+    "id": "__ZKgmk2LU4",
+    "title": "コンピュータの計算の仕組みを絶対に理解する。",
+    "channel": "独学ヒトリ",
+    "channel_id": "UCAcGrCJE4wCx3LujhhbTWcg",
+    "views": 22484,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "17:38"
+   },
+   {
+    "id": "C30KphMzdxE",
+    "title": "【Minecraft】RS回路でロマンを追求した100桁加算器作った（2進数）",
+    "channel": "とりさん",
+    "channel_id": "UCxxW7fdAY_iyEIjYOmTsPKg",
+    "views": 812,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "1:40"
+   },
+   {
+    "id": "CG_6JuaDt9c",
+    "title": "スイッチだけで、なぜ足し算ができる？｜コンピューターのしくみ編 #2【SEVENDAO TV】",
+    "channel": "SEVENDAO",
+    "channel_id": "UCWemGhDIOG-ATJ9HiS-DcbQ",
+    "views": 54,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "2:29"
+   },
+   {
+    "id": "sRlig50M5fg",
+    "title": "論理回路の仕組み｜AND・OR・NOTの組合せで足し算ができるまで",
+    "channel": "ハコとヤジルシ | 動く図解でITのしくみ",
+    "channel_id": "UCWVsNVPNt-EmWHtXW0zfmQg",
+    "views": 13,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:30"
+   }
+  ],
+  "人力 論理回路 加算器 作ってみた": [
+   {
+    "id": "WpNnSfHn9Do",
+    "title": "【電卓は計算を間違える】1÷3×3は、なぜ\"1\"にならないのか",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 28054,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "43:48"
+   },
+   {
+    "id": "BBmnmwSaLzQ",
+    "title": "リレー電卓作ってみた【半導体なし】",
+    "channel": "ルッコラ",
+    "channel_id": "UCI_aj-643iaTppn83ipamyw",
+    "views": 143673,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "2:09"
+   },
+   {
+    "id": "BXjI7MUyPIM",
+    "title": "【論理回路入門 #11】多ビットの加算器と減算器｜全加算器をつないで計算する",
+    "channel": "オートマトン入門ラボ",
+    "channel_id": "UCp9oLs7yGAE-pgRTBXjuvbQ",
+    "views": 7,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "8:21"
+   },
+   {
+    "id": "09j8sv168io",
+    "title": "CPUはこの回路で出来ています。みんなもCPU自作しよう！【論理ゲート】",
+    "channel": "イチケン / ICHIKEN",
+    "channel_id": "UCGhudK3AIG152KrfURCSb2Q",
+    "views": 366168,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "27:28"
+   },
+   {
+    "id": "KXdrtkriK3o",
+    "title": "【論理回路】全加算器を NAND ゲートだけで作る方法【完全系】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 14175,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:27"
+   },
+   {
+    "id": "6k_OPbtbhjE",
+    "title": "【論理回路】ひき算を論理回路で表す！　～減算器～　【基本情報技術者】【ITパスポート】【高校情報Ⅰ】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 6918,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "3:41"
+   },
+   {
+    "id": "FCLUfoJzgso",
+    "title": "【論理回路】たし算もひき算もできる！？加減算器の仕組みについて紹介！【ITパスポート】【基本情報技術者】【高校情報Ⅰ】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 12680,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:51"
+   },
+   {
+    "id": "oIe8WiPQR5I",
+    "title": "電卓で足し算が計算できる仕組み(第3回) 加算器の構造",
+    "channel": "りんかのIT教室",
+    "channel_id": "UC0IBPFN_H4vCurUr2F7sxBQ",
+    "views": 8014,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "14:59"
+   },
+   {
+    "id": "3aJuLQ40jj4",
+    "title": "【論理回路】 普通の加算器より速い！高速加算回路について解説！　～桁上げ先見・桁上げ選択・桁上げ保存回路～【加算器】【2進数】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 4654,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "8:04"
+   },
+   {
+    "id": "trBwckd_FP8",
+    "title": "Logic Gates Visualized | NANDだけで足し算・引き算・記憶ができるまで",
+    "channel": "How It Really Works?",
+    "channel_id": "UCBoVmW5P_RMKQz-f2oAenvg",
+    "views": 21,
+    "published": "10 時間前",
+    "age_days": 0,
+    "length": "8:21"
+   },
+   {
+    "id": "Tt9iWhSuzsU",
+    "title": "NANDのみで全加算器を作ってみた",
+    "channel": "Spino",
+    "channel_id": "UC5slv4DFrhYAvIEQuayKmbg",
+    "views": 350,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:00"
+   },
+   {
+    "id": "EN0aBP40Szs",
+    "title": "【マイクラ】10^36-1まで計算ができる加算器を作ってみた！",
+    "channel": "潮吹あくめ",
+    "channel_id": "UCoG-2ClMf3Z0fGlgvZ0xI4w",
+    "views": 2497,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "5:32"
+   },
+   {
+    "id": "__ZKgmk2LU4",
+    "title": "コンピュータの計算の仕組みを絶対に理解する。",
+    "channel": "独学ヒトリ",
+    "channel_id": "UCAcGrCJE4wCx3LujhhbTWcg",
+    "views": 22484,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "17:38"
+   },
+   {
+    "id": "WWsf4YHTRRM",
+    "title": "【Minecraft JavaEdition】二進数全加算器の作り方【結月ゆかり / 解説】",
+    "channel": "えとわす",
+    "channel_id": "UC4u7WLVbGkG8GnxNIGCaUng",
+    "views": 6365,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "6:59"
+   },
+   {
+    "id": "jqj6i462D1Q",
+    "title": "コンピュータの足し算の仕組みを3Dモデルで解説！",
+    "channel": "好奇心のまま",
+    "channel_id": "UCA_mH18N2l4L7T7OLpdFUzA",
+    "views": 673,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "7:01"
+   },
+   {
+    "id": "SP8V8wTiLWw",
+    "title": "完全バニラ、無限拡張連続計算可能小型加算器",
+    "channel": "Shinji Tech",
+    "channel_id": "UCT3AiFCClsXoP2A36JI5iXw",
+    "views": 4804,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "13:26"
+   },
+   {
+    "id": "KJY4Y350Gac",
+    "title": "【マイクラ】2進数→10進数へ変換する回路！複数ケタへの変換方法も解説【2進数】【論理回路】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 14954,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "11:48"
+   },
+   {
+    "id": "7fNHPTYMU74",
+    "title": "[マインクラフト]疑似量子ビット計算機[理論上世界最速？]",
+    "channel": "田辺魅癒喜",
+    "channel_id": "UC5aEf6Vhsmm8L7A5AVpJIZg",
+    "views": 6412029,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "11:28"
+   },
+   {
+    "id": "mkbbwPCRNNk",
+    "title": "CPUの作り方 #2 -2進数と足し算の回路-",
+    "channel": "テックのしくみ",
+    "channel_id": "UCOXF6P1assaP2K23UTGXpTw",
+    "views": 179,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "13:33"
+   },
+   {
+    "id": "8ugmd6PBrPw",
+    "title": "コンピュータが計算する仕組み",
+    "channel": "仕組みチャンネル",
+    "channel_id": "UCFIFAinqRitrg-WJIoerl8A",
+    "views": 213479,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:53"
+   }
+  ],
+  "ビー玉 計算機 足し算 仕組み": [
+   {
+    "id": "FaLu0ABf9Rs",
+    "title": "minecraft 電卓作り方講座　足し算編",
+    "channel": "myokoi100",
+    "channel_id": "UCFsNcOIVbeRtp54L2xT0mHA",
+    "views": 39999,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "4:28"
+   },
+   {
+    "id": "LJML9udF1qE",
+    "title": "ビー玉計算器で11*13を計算する【Marble Binary Calculator】",
+    "channel": "pn675",
+    "channel_id": "UC_sM8UMDkgC9kw1sZVfNPYA",
+    "views": 115,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:19"
+   },
+   {
+    "id": "5OEjW71oWeI",
+    "title": "【3Dプリンタ】歯車だけで足し算と引き算ができる「機械式計算機」を自作してみた / Mechanical Calculator DIY",
+    "channel": "メルカリミッキー",
+    "channel_id": "UCTEPDDl32B8S5YCSFRxhKxg",
+    "views": 381,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "9:56"
+   },
+   {
+    "id": "8ugmd6PBrPw",
+    "title": "コンピュータが計算する仕組み",
+    "channel": "仕組みチャンネル",
+    "channel_id": "UCFIFAinqRitrg-WJIoerl8A",
+    "views": 213479,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:53"
+   },
+   {
+    "id": "w5qqgqhCiEU",
+    "title": "ビー玉式２進数加算機　青山幸也氏設計 (Marbles formula binary adder)(designed by Mr. Yukiya Aoyama)",
+    "channel": "占部正弘",
+    "channel_id": "UCFkbfTbLHSRWzOKjDBMTT4g",
+    "views": 1208,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "3:30"
+   },
+   {
+    "id": "jqj6i462D1Q",
+    "title": "コンピュータの足し算の仕組みを3Dモデルで解説！",
+    "channel": "好奇心のまま",
+    "channel_id": "UCA_mH18N2l4L7T7OLpdFUzA",
+    "views": 673,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "7:01"
+   },
+   {
+    "id": "A6jFj8l1dZs",
+    "title": "ブルンスビガ電動機械式計算機（brunsviga 11）の使い方。足し算編",
+    "channel": "Satoshi Endo",
+    "channel_id": "UC9IHJCzNocw0xkTCYEccv8Q",
+    "views": 9693,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "1:20"
+   },
+   {
+    "id": "of_TjU5MMko",
+    "title": "０から論理ゲート作って足し算できる電卓作った +メモリ【ゆっくり解説・ゆっくり実況】【レッドストーン】【マインクラフト】",
+    "channel": "ナマズワラビー",
+    "channel_id": "UCvJ9cvWvtmpvKoNE8-8P6Wg",
+    "views": 268,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "6:05"
+   },
+   {
+    "id": "3plIS9VzcF4",
+    "title": "ただの点なのに、なぜ計算できるのか？【ライフゲーム】",
+    "channel": "【科学、雑学を解説】しくみ、見えた。",
+    "channel_id": "UCsXS7sV6cZnZq4TdCJIi-yQ",
+    "views": 976,
+    "published": "9 日前",
+    "age_days": 9,
+    "length": "13:35"
+   },
+   {
+    "id": "oIe8WiPQR5I",
+    "title": "電卓で足し算が計算できる仕組み(第3回) 加算器の構造",
+    "channel": "りんかのIT教室",
+    "channel_id": "UC0IBPFN_H4vCurUr2F7sxBQ",
+    "views": 8014,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "14:59"
+   },
+   {
+    "id": "Ne6QxAT7zhk",
+    "title": "レッドストーンのみで10桁の足し算電卓！！しかも小型！！水地製小型電卓制作(紹介動画)",
+    "channel": "水地",
+    "channel_id": "UCGSC1wR7lfWBJpem1EedLrQ",
+    "views": 782,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "4:33"
+   },
+   {
+    "id": "GYFgsbKBb-Y",
+    "title": "回路で足し算が出来る計算機作ってみた！【へぼてっく】",
+    "channel": "へぼてっくちゃんねる",
+    "channel_id": "UCEzPCE4ULESqrp2m013wrlA",
+    "views": 1182,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:40"
+   },
+   {
+    "id": "BXjI7MUyPIM",
+    "title": "【論理回路入門 #11】多ビットの加算器と減算器｜全加算器をつないで計算する",
+    "channel": "オートマトン入門ラボ",
+    "channel_id": "UCp9oLs7yGAE-pgRTBXjuvbQ",
+    "views": 7,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "8:21"
+   },
+   {
+    "id": "LJZE3uHAWH0",
+    "title": "タイガー計算機による足し算引き算",
+    "channel": "tenjishitsu",
+    "channel_id": "UCn_Bns75Plklhqt2IP4Ozag",
+    "views": 390,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "4:24"
+   },
+   {
+    "id": "C3E7QUXn7Q0",
+    "title": "電卓で足し算が計算できる仕組み(第2回) 論理演算を理解しよう",
+    "channel": "りんかのIT教室",
+    "channel_id": "UC0IBPFN_H4vCurUr2F7sxBQ",
+    "views": 4209,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "9:46"
+   }
+  ],
+  "トランジスタ 何個 スマホ 並べたら 大きさ": [
+   {
+    "id": "nw_NlomAoUc",
+    "title": "数十億個のトランジスタは、どうやって小さなチップに収まるのか？",
+    "channel": "宇宙の残響",
+    "channel_id": "UCx-BwIZuwpk_YzoCOBhQ0pw",
+    "views": 322,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "1:12:44"
+   },
+   {
+    "id": "t2vlVT4S8m0",
+    "title": "もしトランジスタが生まれなかったら、スマホはどうなっていたのか【もしも技術史】",
+    "channel": "もしも技術史",
+    "channel_id": "UC4fDpCx0VLT2Rrs9x7X63tg",
+    "views": 2,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "8:56"
+   },
+   {
+    "id": "sGYrawZl010",
+    "title": "トランジスタ規格表：分厚い本が繋ぐ記憶",
+    "channel": "AIリサーチ",
+    "channel_id": "UCWSSv39X7Rm_33kVwuxqDJQ",
+    "views": 1380,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:51"
+   },
+   {
+    "id": "AAg6NqDvDcE",
+    "title": "指先サイズに160億個!? トランジスタはどうやって作るのか？",
+    "channel": "しくみの断面図",
+    "channel_id": "UCu14g9BmdDA_A8xui-vCOLw",
+    "views": 56,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "12:01"
+   },
+   {
+    "id": "CbWV9OY_W28",
+    "title": "小さなスイッチは、何が難しいのか｜トランジスタ",
+    "channel": "半導体の地図",
+    "channel_id": "UCsI0X1Hhi-2u8SbIQWSJVsA",
+    "views": 14,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "9:47"
+   },
+   {
+    "id": "VASUUjiXGew",
+    "title": "増幅とスイッチ：トランジスタの二つの顔",
+    "channel": "個太郎塾五反野教室",
+    "channel_id": "UC2U_RLKlKdmSUTRwkwpso0g",
+    "views": 377,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "6:06"
+   },
+   {
+    "id": "-SlTBGl4QFc",
+    "title": "髪の毛の太さに、細菌は何個並ぶ？ ― 人の背からウイルスまで、同じ縮尺でくらべる｜くらべるスケール #07",
+    "channel": "タメラボch",
+    "channel_id": "UCttdMLDtUcYSWOcJe9MrkRg",
+    "views": 0,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "5:43"
+   }
+  ],
+  "CPU 時間 人間 スケール 1秒 だとしたら": [
+   {
+    "id": "D9pQZVsmCt0",
+    "title": "もしも時間の速さが止まらなかったら？【1秒＝1日→1年→10¹⁰⁰年】",
+    "channel": "もしもの世界【棒人間アニメ】",
+    "channel_id": "UCb09mU2uEuWhqEoKmYITzMw",
+    "views": 2233,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:03"
+   },
+   {
+    "id": "EY13d5ehbQk",
+    "title": "なぜCPUは10GHzにならない？クロック周波数が20年前からあまり変わらない理由【ずんだもん】",
+    "channel": "ディープIT・PCトレンドラボ",
+    "channel_id": "UCyU-hoikUPtr9DN9D4gbJ1A",
+    "views": 69808,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "18:44"
+   },
+   {
+    "id": "kujJLzxE0WA",
+    "title": "CPUの実行時間の計算｜クロック周波数が2倍でも半分になるとは限らない理由｜基本情報技術者試験",
+    "channel": "IT図解Lab",
+    "channel_id": "UCoM2CtrgFjKyBSo-xHfnddw",
+    "views": 0,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "16:05"
+   },
+   {
+    "id": "iocOg-zU8qk",
+    "title": "頭脳CPUが、なぜ待ちぼうけ？ 1秒に32億回の裏側【コンピューティングの芯 #2】",
+    "channel": "勉強用メモ",
+    "channel_id": "UC2ELX_Ff9E6h19NsjExvvfQ",
+    "views": 21,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "2:38"
+   },
+   {
+    "id": "zgV3WJHS8KA",
+    "title": "グラボなしでもローカルAIは動く？ CPUだけで6つ比べたら、一番速いのは一番大きい30Bだった【ずんだもん解説】",
+    "channel": "AIの歩き方",
+    "channel_id": "UCPHgy7B1FmJuHIpTsBL6NJQ",
+    "views": 11968,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:08"
+   },
+   {
+    "id": "5DWG02R8Jq8",
+    "title": "プランク時間の正体とは…そして、なぜ1秒を144回切った先で物理学は言葉を失うのか｜時間の最小単位｜量子重力｜ブラックホール｜物理学",
+    "channel": "眠れる銀河",
+    "channel_id": "UCSFP7oBYj5jAp_DUdZUVARA",
+    "views": 6335,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "1:00:42"
+   }
+  ],
+  "コンピューター にとって 1秒 長さ 人間 換算": [
+   {
+    "id": "zdxzzeYrfqI",
+    "title": "100億年で誤差1秒「光格子時計」発売 1台5億円",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 259119,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:56"
+   },
+   {
+    "id": "4K5SWePuJ94",
+    "title": "【1秒】60年ぶりに長さ変わる…ってどゆこと？人類の進歩？量子物理学者・野村泰紀×ひろゆき｜アベプラ",
+    "channel": "ABEMA Prime #アベプラ【公式】",
+    "channel_id": "UCB1dgsqLiEp57oDAyNV_vww",
+    "views": 697886,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "34:59"
+   },
+   {
+    "id": "6vLw9ceeBMY",
+    "title": "【次の1秒の定義はどれに？】国際議論に参加する産総研 時間標準研究グループ の安田正美／91億9263万1770Hzから数百兆Hzへ／日本開発の「光格子時計」は選ばれるか【CROSSDIG1on1】",
+    "channel": "TBS CROSS DIG with Bloomberg",
+    "channel_id": "UCeCmAYh1ylwIsgGrmqaklzg",
+    "views": 29056,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "48:48"
+   },
+   {
+    "id": "mxgotjzFGkc",
+    "title": "人間の脳はたった20W。ではAIは、1回の質問で電気をどれだけ使う？",
+    "channel": "実は数字で見ると",
+    "channel_id": "UC7v22lQfUdOUv8-VQMozAyQ",
+    "views": 2,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "8:47"
+   }
+  ],
+  "ナノ秒 体感 比較 コンピューター 速さ": [
+   {
+    "id": "za5HVQ7mAy4",
+    "title": "【2026年】Intel Core Ultra/Ryzen AIはココが強い！【最新CPU解説】",
+    "channel": "コイトちゃんねる",
+    "channel_id": "UCVaL1E3sxJ5okY8yMCR0DTw",
+    "views": 1280,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "9:59"
+   },
+   {
+    "id": "G5L_2WhkxBw",
+    "title": "Pコアで体感速度が大きく向上　新世代Core3 304を搭載したGMKtecのM3Sを実機レビュー",
+    "channel": "miniPCfunnel",
+    "channel_id": "UCvQOT2DfQEfUSgc6nZuX68A",
+    "views": 4725,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "14:55"
+   },
+   {
+    "id": "WguTL9nPZmA",
+    "title": "2026年ノートPC用CPUがついに発表、選び方解説まとめ(Core Ultra シリーズ3/Ryzen AI 400 Snapdraon X2 Plus)",
+    "channel": "ウチヤマチカラ\\うっしーならいふ",
+    "channel_id": "UCoN7-u9LtyyE_BGQzD9YL6Q",
+    "views": 9569,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "26:12"
+   },
+   {
+    "id": "WncpV-BtHGE",
+    "title": "【ゲーマー必見】応答速度とは？残像感が軽減されて目の疲れも軽くなる？見え方の違いを実機で比較！",
+    "channel": "モニ研 / Monitor lab.",
+    "channel_id": "UCa-zzjBBzmTanh4CDIkKuLw",
+    "views": 116226,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "11:10"
+   },
+   {
+    "id": "0cQoeDCf4tM",
+    "title": "量子コンピュータは何が速いのか?重ね合わせと干渉で仕組みを解説",
+    "channel": "Under the Hood Science",
+    "channel_id": "UC2KpGnE9bL0gXd-4jyLJRLQ",
+    "views": 220,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "15:00"
+   },
+   {
+    "id": "8Qz3TM5k5G0",
+    "title": "ループ型無料ローカルAIの実力！Inkling＆SenseNovaを12GBグラボで試す！仕組み・速度・日本語・Python性能をGemma 4・Qwen比較＆文字化け対策【徹底解説】",
+    "channel": "AIの歩き方",
+    "channel_id": "UCPHgy7B1FmJuHIpTsBL6NJQ",
+    "views": 3806,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "10:07"
+   },
+   {
+    "id": "rmFH_xmAN98",
+    "title": "【9100PRO】読み込み性能は約2倍！ 990 PROよりゲームのロードは何秒縮む？",
+    "channel": "ずんめたPCナビ【自作PC・買い時解説】",
+    "channel_id": "UCbXpH6sse3N98sfTu8ZEvVg",
+    "views": 653,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "11:20"
+   },
+   {
+    "id": "n_NHeJ28Dfk",
+    "title": "【自作PC】GTX 1660 SUPERは今でも使える？Ryzen 7 3700Xとゲーム性能を検証！【中古パーツ】【VOICEVOX解説】【ゆっくり解説】",
+    "channel": "どーみんチャンネル【Dooumin ch】 ",
+    "channel_id": "UCYYb8nIn97v7C0JwFOnke6g",
+    "views": 16614,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "13:17"
+   },
+   {
+    "id": "qVPbbVeAC9w",
+    "title": "【PC選び最終結論】Intel vs Ryzen、結局どっち？ネットの噂を徹底検証し、買うべきCPUを断言します【2025年最新版】",
+    "channel": "プロが簡単解説　あなたを守る　情報セキュリティ",
+    "channel_id": "UC7q0T--7aki86kABeZMiHjg",
+    "views": 49913,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:02"
+   },
+   {
+    "id": "j2jxGaHFI4s",
+    "title": "RTX 5090とは何が違う？ローカルAIの速度と互換性を解説【MSI EdgeMesa N AI+ X】",
+    "channel": "Tech Noveil",
+    "channel_id": "UCkqiU7CWbW1uLPMc-UkQ4-w",
+    "views": 162,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "15:52"
+   },
+   {
+    "id": "-bWYt_rxA1Q",
+    "title": "水冷グラボはゲーム性能が上がるのか同じGPUで比較してみた｜オーバークロック版GeForce RTX 5070搭載 NEXTGEAR JG-A7G7Lをレビュー",
+    "channel": "すけこむの動画",
+    "channel_id": "UC-XB-i3kEn7ykApGZ-GTtCg",
+    "views": 21236,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "11:52"
+   },
+   {
+    "id": "p3kkx-dDSTk",
+    "title": "難解すぎる最近のIntel CPUの型番を徹底解説！損しないノートPC・ミニPCの選び方【ゆっくり解説】【Intel】【Core Ultra】",
+    "channel": "みどうのPCチャンネル",
+    "channel_id": "UC5iCydERAlRw-kdz8d7zziw",
+    "views": 31378,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "28:11"
+   },
+   {
+    "id": "msi2iCa2Vrw",
+    "title": "【2026年】HP・ASUS・MSI・マウスコンピューター人気5モデル比較！Aero 13 / Cyborg 15 / Vivobook 15 / HP 15-fd / mouse A5",
+    "channel": "セレクトの極み",
+    "channel_id": "UCSMiUAzoDR5ZAhS4FOVuanQ",
+    "views": 2050,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "11:17"
+   },
+   {
+    "id": "0wUqdEXeO_s",
+    "title": "RTX6000シリーズ、特大朗報！！",
+    "channel": "PCニャー速報",
+    "channel_id": "UC0TzHhkV6l_p7a_oheaFVQg",
+    "views": 55966,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "4:46"
+   },
+   {
+    "id": "_KOxwck-HjM",
+    "title": "【CPU vs GPU】なぜGPUはCPUより「1000倍」速いのか？【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 132620,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "30:33"
+   }
+  ],
+  "もしも 光 が 遅かったら インターネット": [
+   {
+    "id": "nKPsicn09Ew",
+    "title": "もしも光の速さがどんどん遅くなったら？ 見える世界が、半径20センチになる",
+    "channel": "どうなっちゃうの",
+    "channel_id": "UCf5aJWU_9zoxdzXXISUT9JA",
+    "views": 6508,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "12:21"
+   },
+   {
+    "id": "MsI_c5zOknA",
+    "title": "もしも明日突然インターネットが光の速さになったら？",
+    "channel": "ブライトサイド | Bright Side Japan",
+    "channel_id": "UC1bmnUH1ffc63zohkPvtXcQ",
+    "views": 9718,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "10:34"
+   },
+   {
+    "id": "NdBWzgC7wfA",
+    "title": "【雑学】光速を徒歩並みに遅くしてみると世界はどうなるのか【ゆっくり解説】",
+    "channel": "【ゆっくり解説】9割が知らない雑学",
+    "channel_id": "UCLK63mzEn9yPcwrjSEWBK3Q",
+    "views": 626670,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:53"
+   }
+  ],
+  "CPU の中 小人 仕事 たとえ 仕組み": [
+   {
+    "id": "nlZXfN0i-3w",
+    "title": "やさしくわかる PCのしくみ　アニメ解説　CPUのコアとは？処理の秘密を初心者向けに解説",
+    "channel": "U1のPC部屋",
+    "channel_id": "UCXy8mFb02EQLz7cllABu4kg",
+    "views": 420,
+    "published": "22 時間前",
+    "age_days": 0,
+    "length": "1:02"
+   },
+   {
+    "id": "aL4TQo6MT3E",
+    "title": "CPUの作り方【完全版】全12話 -NANDゲートからCPUまで-",
+    "channel": "テックのしくみ",
+    "channel_id": "UCOXF6P1assaP2K23UTGXpTw",
+    "views": 528,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "2:41:25"
+   },
+   {
+    "id": "FfncaSvXfnM",
+    "title": "CPU、メモリなどパソコンの用語をわかりやすく解説",
+    "channel": "ノジマ【公式】チャンネル",
+    "channel_id": "UCrFGUKtdBJbPLYNlhYDLPgw",
+    "views": 8466,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "8:05"
+   },
+   {
+    "id": "W0uanCSwcyE",
+    "title": "【経営情報システム】CPUはこう動く！命令実行の仕組みを解説",
+    "channel": "YuKaの学びTube",
+    "channel_id": "UCiYjf9rUMqUKfIEKLoSDweQ",
+    "views": 52,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "7:00"
+   },
+   {
+    "id": "0EjqqrSp2hU",
+    "title": "3.1 コンピュータの仕組みとCPUの構造【基礎から並列処理まで】",
+    "channel": "資格ナビ",
+    "channel_id": "UCt7ocOkreLX8EGX5li3wzZA",
+    "views": 266,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "8:58"
+   },
+   {
+    "id": "iaEeLvkyyu4",
+    "title": "【コンピュータアーキテクチャ入門 総集編】CPUが命令を実行するしくみ｜パイプライン・キャッシュ・仮想記憶まで一気に理解する",
+    "channel": "オートマトン入門ラボ",
+    "channel_id": "UCp9oLs7yGAE-pgRTBXjuvbQ",
+    "views": 8,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "2:35:17"
+   },
+   {
+    "id": "0try_o0sBUU",
+    "title": "【パソコンって何？】パソコンの基本の基本を解説します！【ざっくり解説】",
+    "channel": "パソコン修理屋の豆知識",
+    "channel_id": "UCKPZsaXTuIgEfzeKVFMpn7Q",
+    "views": 64640,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "17:43"
+   },
+   {
+    "id": "meVQC3m1pas",
+    "title": "パソコンはこうやって動く！！PCの仕組みを徹底解説！！",
+    "channel": "ウニ技術開発機構",
+    "channel_id": "UCzNMZorMGocfciPTaaaVp9A",
+    "views": 23060,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "12:01"
+   }
+  ]
+ }
+}
