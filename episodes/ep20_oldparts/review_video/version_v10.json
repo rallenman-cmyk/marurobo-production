@@ -1,0 +1,3105 @@
+{
+ "project_id": "MARU-OLDPARTS",
+ "number": 10,
+ "label": "v10（本番。v9 のコメント 3 件の直し）",
+ "status": "ready",
+ "duration": 990.542,
+ "segment_count": 166,
+ "segments": [
+  {
+   "i": 0,
+   "file": "seg000.mp4",
+   "url": "/_blob/f787393b8d454ad2bb757e9e65f60d28",
+   "id": "f787393b8d454ad2bb757e9e65f60d28",
+   "start": 0.0,
+   "dur": 6.0,
+   "size": 683231,
+   "sha256": "8d658e1f77b6cddf407fdb6a824a9cd69afbcb15b37d68aee01e9e8821e0c05d"
+  },
+  {
+   "i": 1,
+   "file": "seg001.mp4",
+   "url": "/_blob/c96f495da843e97753d057b762d36cb6",
+   "id": "c96f495da843e97753d057b762d36cb6",
+   "start": 6.0,
+   "dur": 6.0,
+   "size": 966249,
+   "sha256": "b205fd59684d898a50b43d2291b1a3ee50c86378c451baead450308562c920be"
+  },
+  {
+   "i": 2,
+   "file": "seg002.mp4",
+   "url": "/_blob/be13d0ed0f8c23968b620dce038f1a98",
+   "id": "be13d0ed0f8c23968b620dce038f1a98",
+   "start": 12.0,
+   "dur": 6.0,
+   "size": 1213507,
+   "sha256": "5e3da5944b6f58cd8ccdcbf5144909533488e6b55c1c4d088fd8a333eae1aa4c"
+  },
+  {
+   "i": 3,
+   "file": "seg003.mp4",
+   "url": "/_blob/efdda114652c10d991a031ff40ab7de2",
+   "id": "efdda114652c10d991a031ff40ab7de2",
+   "start": 18.0,
+   "dur": 6.0,
+   "size": 3229142,
+   "sha256": "7367a7e9cfbd67c541a24d9b417c49b746c9ef4b94376618d7b64c4ccbb61246"
+  },
+  {
+   "i": 4,
+   "file": "seg004.mp4",
+   "url": "/_blob/5c780cdcc6d59b1562826ab58150cf62",
+   "id": "5c780cdcc6d59b1562826ab58150cf62",
+   "start": 24.0,
+   "dur": 6.0,
+   "size": 6444256,
+   "sha256": "c659db0b7e19bd446baf3d0bd19f4d674347b074d066139ebd75e546d515278d"
+  },
+  {
+   "i": 5,
+   "file": "seg005.mp4",
+   "url": "/_blob/1791cddd8c511dafa6f8ed059ab1b8b8",
+   "id": "1791cddd8c511dafa6f8ed059ab1b8b8",
+   "start": 30.0,
+   "dur": 6.0,
+   "size": 15656045,
+   "sha256": "dc2d34a10813b9a2d0f12bb00ec3f6bd25908abb0087345f6b02641a38a861eb"
+  },
+  {
+   "i": 6,
+   "file": "seg006.mp4",
+   "url": "/_blob/0311748c5d4ab822d8e76ce5f0b0bcf6",
+   "id": "0311748c5d4ab822d8e76ce5f0b0bcf6",
+   "start": 36.0,
+   "dur": 6.0,
+   "size": 5095376,
+   "sha256": "0405011402900cb30bc4a90e04ebe86ad2a4a38ac3692eeec1530b4be262007f"
+  },
+  {
+   "i": 7,
+   "file": "seg007.mp4",
+   "url": "/_blob/64c89616479dd12bcc310197120aa3d1",
+   "id": "64c89616479dd12bcc310197120aa3d1",
+   "start": 42.0,
+   "dur": 6.0,
+   "size": 4508088,
+   "sha256": "986af6ee0a49b1651231b7c091fc34c26b114a8984e70cedc6a20a1d5f9c3924"
+  },
+  {
+   "i": 8,
+   "file": "seg008.mp4",
+   "url": "/_blob/9436215b4fc0400dd5d694494b5a388c",
+   "id": "9436215b4fc0400dd5d694494b5a388c",
+   "start": 48.0,
+   "dur": 6.0,
+   "size": 5256964,
+   "sha256": "c5fc21b842fc4a2b1e7e1ad1f163096792b47b7f7b32e931bbb8722e205fd4e2"
+  },
+  {
+   "i": 9,
+   "file": "seg009.mp4",
+   "url": "/_blob/e5af0067c9048d7645ee19aff5900a14",
+   "id": "e5af0067c9048d7645ee19aff5900a14",
+   "start": 54.0,
+   "dur": 6.0,
+   "size": 7515022,
+   "sha256": "8d4985f5147e38522de1de40221a8fdaf7605d252b21659ed6bfa2553b0cbbcd"
+  },
+  {
+   "i": 10,
+   "file": "seg010.mp4",
+   "url": "/_blob/670db9a662b33c4af27d23b8bc493796",
+   "id": "670db9a662b33c4af27d23b8bc493796",
+   "start": 60.0,
+   "dur": 6.0,
+   "size": 3352465,
+   "sha256": "ff4113ff4db17130877c27dbccc2bfe8a28835b259cd296bc4739e13012651b7"
+  },
+  {
+   "i": 11,
+   "file": "seg011.mp4",
+   "url": "/_blob/49fa1f613c90d07771c9b47d567cad0d",
+   "id": "49fa1f613c90d07771c9b47d567cad0d",
+   "start": 66.0,
+   "dur": 6.0,
+   "size": 771781,
+   "sha256": "47cb8ec11039076c42737ff7784167d30afc2887580f5bad4d74cb1f39aedf72"
+  },
+  {
+   "i": 12,
+   "file": "seg012.mp4",
+   "url": "/_blob/516699ef72bfc6291fbf607a1798b92d",
+   "id": "516699ef72bfc6291fbf607a1798b92d",
+   "start": 72.0,
+   "dur": 6.0,
+   "size": 940323,
+   "sha256": "a1f0f0b724cada294430256514810128ae2af7b70bc04cfb55f5cb4c158d2119"
+  },
+  {
+   "i": 13,
+   "file": "seg013.mp4",
+   "url": "/_blob/916847901af2d478cf1dfc14e3ee3384",
+   "id": "916847901af2d478cf1dfc14e3ee3384",
+   "start": 78.0,
+   "dur": 6.0,
+   "size": 5674380,
+   "sha256": "b8fa116e950c577aaf6b5c0c517a3398dd1667d8448ad25c30d83b8db7c33aae"
+  },
+  {
+   "i": 14,
+   "file": "seg014.mp4",
+   "url": "/_blob/9f1f46b1f3f43e42f1a3afdafa378428",
+   "id": "9f1f46b1f3f43e42f1a3afdafa378428",
+   "start": 84.0,
+   "dur": 6.0,
+   "size": 3659743,
+   "sha256": "ca2900df8e62c226421a6f2876687c7652eecbf7cd98226d988b7f811d8bb807"
+  },
+  {
+   "i": 15,
+   "file": "seg015.mp4",
+   "url": "/_blob/68c8daf9ed7fe020a66a6edffbcee13f",
+   "id": "68c8daf9ed7fe020a66a6edffbcee13f",
+   "start": 90.0,
+   "dur": 6.0,
+   "size": 1336464,
+   "sha256": "42d1aad413a6619b3f257c128f6dfbf380875637058117cd0580d782c7501030"
+  },
+  {
+   "i": 16,
+   "file": "seg016.mp4",
+   "url": "/_blob/589e7e3c4a98dbc3a94db8e67dcd5ee0",
+   "id": "589e7e3c4a98dbc3a94db8e67dcd5ee0",
+   "start": 96.0,
+   "dur": 6.0,
+   "size": 1327518,
+   "sha256": "25a4af50b1e14eb9a534111e99d9fc0577e80f6de456f5084e0c1f5999a029e9"
+  },
+  {
+   "i": 17,
+   "file": "seg017.mp4",
+   "url": "/_blob/6df5711d5c95327c83a7ca1b0fff6457",
+   "id": "6df5711d5c95327c83a7ca1b0fff6457",
+   "start": 102.0,
+   "dur": 6.0,
+   "size": 1091233,
+   "sha256": "44b0bff5538b8e8d875568ab1c71a51677da7a28f1fc98a24c9058728298f59a"
+  },
+  {
+   "i": 18,
+   "file": "seg018.mp4",
+   "url": "/_blob/cd2a2ce9470838269ee05d7208e2518d",
+   "id": "cd2a2ce9470838269ee05d7208e2518d",
+   "start": 108.0,
+   "dur": 6.0,
+   "size": 1261147,
+   "sha256": "2c254e3b7669cbc4ba283c7889dddbd56772724f7e01fe3d295fcf56f2f8c90e"
+  },
+  {
+   "i": 19,
+   "file": "seg019.mp4",
+   "url": "/_blob/5d5806949a665955b9641fd980f3a0da",
+   "id": "5d5806949a665955b9641fd980f3a0da",
+   "start": 114.0,
+   "dur": 6.0,
+   "size": 1348958,
+   "sha256": "f2f140a4ce54b3bc8689a3310b85d933647dc658297fdcd06a07579ef9007615"
+  },
+  {
+   "i": 20,
+   "file": "seg020.mp4",
+   "url": "/_blob/01cbc5ce53352ecfb0d5beb0fe8f2b4f",
+   "id": "01cbc5ce53352ecfb0d5beb0fe8f2b4f",
+   "start": 120.0,
+   "dur": 6.0,
+   "size": 1309453,
+   "sha256": "7410d62dcb35e412d9d98e4f812cea3f6f90220748621cb2b518ed107fedc568"
+  },
+  {
+   "i": 21,
+   "file": "seg021.mp4",
+   "url": "/_blob/2bee7096d2b91e9a0fad9058f4d3c713",
+   "id": "2bee7096d2b91e9a0fad9058f4d3c713",
+   "start": 126.0,
+   "dur": 6.0,
+   "size": 1323357,
+   "sha256": "ae24d3e5dfb121a9461f679975169f3496ae7ad5f407e51851f79f4c39981d83"
+  },
+  {
+   "i": 22,
+   "file": "seg022.mp4",
+   "url": "/_blob/f6f3500a6a584b4c46529fd384e11dcb",
+   "id": "f6f3500a6a584b4c46529fd384e11dcb",
+   "start": 132.0,
+   "dur": 6.0,
+   "size": 1349505,
+   "sha256": "e146fa943e5f4c31b9e6ce92287176f354ef106838fb66ba5aa638445cc4194f"
+  },
+  {
+   "i": 23,
+   "file": "seg023.mp4",
+   "url": "/_blob/599ec89540c2ff69037031781e53327b",
+   "id": "599ec89540c2ff69037031781e53327b",
+   "start": 138.0,
+   "dur": 6.0,
+   "size": 1257769,
+   "sha256": "1a3f988325315719a47b8045ad5e338586190e5ff86470d6639da697a566c13b"
+  },
+  {
+   "i": 24,
+   "file": "seg024.mp4",
+   "url": "/_blob/723bad6e2b23d89604a8ab53f98b9309",
+   "id": "723bad6e2b23d89604a8ab53f98b9309",
+   "start": 144.0,
+   "dur": 6.0,
+   "size": 1431887,
+   "sha256": "cb09c0171d5e7cacf615428ad2029c65c15831eefdc66d8f030d45797f4632bb"
+  },
+  {
+   "i": 25,
+   "file": "seg025.mp4",
+   "url": "/_blob/fcd52577b28a1457878b3d4b69d87276",
+   "id": "fcd52577b28a1457878b3d4b69d87276",
+   "start": 150.0,
+   "dur": 6.0,
+   "size": 1408411,
+   "sha256": "a9d5adad666d200546bbfbc03dc048261e8be4d38d6a15dc3022e3b700c797d9"
+  },
+  {
+   "i": 26,
+   "file": "seg026.mp4",
+   "url": "/_blob/a0e9b08afc156a89410774ffa8e0f325",
+   "id": "a0e9b08afc156a89410774ffa8e0f325",
+   "start": 156.0,
+   "dur": 6.0,
+   "size": 1785651,
+   "sha256": "dba61dccde77f50379287b21ad291b20c22a8b349b06e230d75e26cc036e3448"
+  },
+  {
+   "i": 27,
+   "file": "seg027.mp4",
+   "url": "/_blob/821321d28c3337d743e02897c86ae072",
+   "id": "821321d28c3337d743e02897c86ae072",
+   "start": 162.0,
+   "dur": 6.0,
+   "size": 1198605,
+   "sha256": "2676622674073a98da45607ee4d75a307cece92d2eb1ccac44aaa3708afadb27"
+  },
+  {
+   "i": 28,
+   "file": "seg028.mp4",
+   "url": "/_blob/7607a9488483050a07d12324b734ac28",
+   "id": "7607a9488483050a07d12324b734ac28",
+   "start": 168.0,
+   "dur": 6.0,
+   "size": 1025539,
+   "sha256": "9bed516b53ab61be478dddef9c6f5adb6d7f4c97025bfd173a4cff4decf7ca33"
+  },
+  {
+   "i": 29,
+   "file": "seg029.mp4",
+   "url": "/_blob/119ffb11c8caabc37202bb7cc15cf382",
+   "id": "119ffb11c8caabc37202bb7cc15cf382",
+   "start": 174.0,
+   "dur": 6.0,
+   "size": 997226,
+   "sha256": "45303eaf48380ba0d5bbf2418f4e36b2d54c438395656a773f5ca87b59b0f5eb"
+  },
+  {
+   "i": 30,
+   "file": "seg030.mp4",
+   "url": "/_blob/e37607ad8fff72359f679aec048d56c8",
+   "id": "e37607ad8fff72359f679aec048d56c8",
+   "start": 180.0,
+   "dur": 6.0,
+   "size": 790023,
+   "sha256": "df331ec20051903c3370c8884f6c653d52714a355490c80e5fb6ab568039e9a3"
+  },
+  {
+   "i": 31,
+   "file": "seg031.mp4",
+   "url": "/_blob/a0b246c4f9adece50ce4dfacd41ca419",
+   "id": "a0b246c4f9adece50ce4dfacd41ca419",
+   "start": 186.0,
+   "dur": 6.0,
+   "size": 953498,
+   "sha256": "217a0366d54cb22cae004f3d20c1e71b914d36c6fe7b01043757a48744af501d"
+  },
+  {
+   "i": 32,
+   "file": "seg032.mp4",
+   "url": "/_blob/e96ebb7bf7208696aecf9f590e6085b2",
+   "id": "e96ebb7bf7208696aecf9f590e6085b2",
+   "start": 192.0,
+   "dur": 6.0,
+   "size": 716744,
+   "sha256": "664f0121a3406322c97db15589b9de4eabaa8668c3c4a250c2ea349dac4466d6"
+  },
+  {
+   "i": 33,
+   "file": "seg033.mp4",
+   "url": "/_blob/05863932ea43b0a6adacdb3616998db5",
+   "id": "05863932ea43b0a6adacdb3616998db5",
+   "start": 198.0,
+   "dur": 6.0,
+   "size": 549885,
+   "sha256": "f58b58be85e8d5da43e9410ad0c34f4e1464349da13450388b6089cbe062bb57"
+  },
+  {
+   "i": 34,
+   "file": "seg034.mp4",
+   "url": "/_blob/6de73693528ad175e14166532c6bef71",
+   "id": "6de73693528ad175e14166532c6bef71",
+   "start": 204.0,
+   "dur": 6.0,
+   "size": 581990,
+   "sha256": "94f36a9603b577d0430a1a72e66c7b11084177cf11170a1b31a5ee5e11f22327"
+  },
+  {
+   "i": 35,
+   "file": "seg035.mp4",
+   "url": "/_blob/ab3d66e11d982c9e76e2e3d2a315d91a",
+   "id": "ab3d66e11d982c9e76e2e3d2a315d91a",
+   "start": 210.0,
+   "dur": 6.0,
+   "size": 662436,
+   "sha256": "298a177ece03750553290133ae1ed8854f9d89fc1205bb9323e26d50ae16ab65"
+  },
+  {
+   "i": 36,
+   "file": "seg036.mp4",
+   "url": "/_blob/108a1708e9003683467faf6490afb37d",
+   "id": "108a1708e9003683467faf6490afb37d",
+   "start": 216.0,
+   "dur": 6.0,
+   "size": 837569,
+   "sha256": "228fd62d3093930d204c0baa5f945d270cfdce64948b8c29157d681e24328553"
+  },
+  {
+   "i": 37,
+   "file": "seg037.mp4",
+   "url": "/_blob/9def505e5a7253345f35bb29bc5af044",
+   "id": "9def505e5a7253345f35bb29bc5af044",
+   "start": 222.0,
+   "dur": 6.0,
+   "size": 1229563,
+   "sha256": "3de8689d5a492a0851e6c826de1c0fbae5d687fdc4242c984ee58cfcee2804c9"
+  },
+  {
+   "i": 38,
+   "file": "seg038.mp4",
+   "url": "/_blob/e87eae40670d388f08c1fa4fb3c6c591",
+   "id": "e87eae40670d388f08c1fa4fb3c6c591",
+   "start": 228.0,
+   "dur": 6.0,
+   "size": 1284706,
+   "sha256": "9194e734a74b3172cd86293a376a8b4c91dd12a92e35d0d64a6f9b68fe44918c"
+  },
+  {
+   "i": 39,
+   "file": "seg039.mp4",
+   "url": "/_blob/adc659930773eae1ece9a6d3ab3088e8",
+   "id": "adc659930773eae1ece9a6d3ab3088e8",
+   "start": 234.0,
+   "dur": 6.0,
+   "size": 1004243,
+   "sha256": "621ea8b07df165039b0e239b01f79f4622a22d3d3dc78a81cc383ce67f671edb"
+  },
+  {
+   "i": 40,
+   "file": "seg040.mp4",
+   "url": "/_blob/791ec5752a50dc547f0aed44f4988672",
+   "id": "791ec5752a50dc547f0aed44f4988672",
+   "start": 240.0,
+   "dur": 6.0,
+   "size": 1062557,
+   "sha256": "e75c4316818609c07b695d7502a02bfecf45a8352c6bc098c587dd1d58214f64"
+  },
+  {
+   "i": 41,
+   "file": "seg041.mp4",
+   "url": "/_blob/ab265f39ecc4dcad0007f1624d8cc45b",
+   "id": "ab265f39ecc4dcad0007f1624d8cc45b",
+   "start": 246.0,
+   "dur": 6.0,
+   "size": 1274098,
+   "sha256": "d33561a891ff04c069542113fc760a54a8477e0286c9d358b535aba971f47729"
+  },
+  {
+   "i": 42,
+   "file": "seg042.mp4",
+   "url": "/_blob/0a10e5791e384ac183f7fdcda8f05411",
+   "id": "0a10e5791e384ac183f7fdcda8f05411",
+   "start": 252.0,
+   "dur": 6.0,
+   "size": 994839,
+   "sha256": "e27dc11b501e48c01df9fd2373ff7bc46dafb15ab2c609291689d24e846d96b3"
+  },
+  {
+   "i": 43,
+   "file": "seg043.mp4",
+   "url": "/_blob/a98729df147a6ac2df73a2f00f8eebe3",
+   "id": "a98729df147a6ac2df73a2f00f8eebe3",
+   "start": 258.0,
+   "dur": 6.0,
+   "size": 1565594,
+   "sha256": "d8d9f9872ec614ee0546c81170aac531f2e1a9659897926f44355a6a3745b081"
+  },
+  {
+   "i": 44,
+   "file": "seg044.mp4",
+   "url": "/_blob/6cce8e8abd2e211bd42e83178f84734c",
+   "id": "6cce8e8abd2e211bd42e83178f84734c",
+   "start": 264.0,
+   "dur": 6.0,
+   "size": 1080192,
+   "sha256": "21a4183b180ad2032f8c85655d7153c4e5779273a84b5e867b2c5929f2562438"
+  },
+  {
+   "i": 45,
+   "file": "seg045.mp4",
+   "url": "/_blob/0b06fa0f9fde83c400fa2f1278896c85",
+   "id": "0b06fa0f9fde83c400fa2f1278896c85",
+   "start": 270.0,
+   "dur": 6.0,
+   "size": 1061633,
+   "sha256": "318d0b631a8c93b17ccdc912d11d0fb58a41ab4d26b373b9744be2bbb303a57b"
+  },
+  {
+   "i": 46,
+   "file": "seg046.mp4",
+   "url": "/_blob/646930786443d02de084cdccdbe8b35d",
+   "id": "646930786443d02de084cdccdbe8b35d",
+   "start": 276.0,
+   "dur": 6.0,
+   "size": 1438532,
+   "sha256": "e565d5c003ef2ea5b2b10f87552d1d80d9e6fa09515ddfc325be9f7651997161"
+  },
+  {
+   "i": 47,
+   "file": "seg047.mp4",
+   "url": "/_blob/f5812273d1f30d33de3af533bff9b4d5",
+   "id": "f5812273d1f30d33de3af533bff9b4d5",
+   "start": 282.0,
+   "dur": 6.0,
+   "size": 1498219,
+   "sha256": "d5f5ee76a69c03553f2d59e89fc7a4ebd25eac1b86d5e12fa400412ec68f965c"
+  },
+  {
+   "i": 48,
+   "file": "seg048.mp4",
+   "url": "/_blob/faf8916efb998d3b612c3faa2b71c3a0",
+   "id": "faf8916efb998d3b612c3faa2b71c3a0",
+   "start": 288.0,
+   "dur": 6.0,
+   "size": 1144697,
+   "sha256": "d9656b31aed70756d13644405224e7c83155a4deff4859a5f6f18e88c94473df"
+  },
+  {
+   "i": 49,
+   "file": "seg049.mp4",
+   "url": "/_blob/4cbe24aa4fa43cbcf15f8ed303343e59",
+   "id": "4cbe24aa4fa43cbcf15f8ed303343e59",
+   "start": 294.0,
+   "dur": 6.0,
+   "size": 1268864,
+   "sha256": "6f560fdf7d01a165a88146733b8251f261c38a61deb830637eeae545a8176cdf"
+  },
+  {
+   "i": 50,
+   "file": "seg050.mp4",
+   "url": "/_blob/a9cc95c0964ce216e4e9f46f677e9c6d",
+   "id": "a9cc95c0964ce216e4e9f46f677e9c6d",
+   "start": 300.0,
+   "dur": 6.0,
+   "size": 1100025,
+   "sha256": "0b5aa5dfb604b2ce389557e00fede44d518fdb9eb4876d2d37e4afb5f15583ac"
+  },
+  {
+   "i": 51,
+   "file": "seg051.mp4",
+   "url": "/_blob/d893d4348e101c3d0041c1010bca7508",
+   "id": "d893d4348e101c3d0041c1010bca7508",
+   "start": 306.0,
+   "dur": 6.0,
+   "size": 852926,
+   "sha256": "a9b6586764bbaa59bdb449238b182c07ca66f10712b2440d77cdca43ac1d804d"
+  },
+  {
+   "i": 52,
+   "file": "seg052.mp4",
+   "url": "/_blob/b6883b2caa64ed957107470d149ce2d0",
+   "id": "b6883b2caa64ed957107470d149ce2d0",
+   "start": 312.0,
+   "dur": 6.0,
+   "size": 1206154,
+   "sha256": "05e62b3860dcb023e1edcb3507ad954f30acfae696f26240ac76f0499c7d7b0f"
+  },
+  {
+   "i": 53,
+   "file": "seg053.mp4",
+   "url": "/_blob/42a3efcecdd6808b4cd4ff6b5548e88e",
+   "id": "42a3efcecdd6808b4cd4ff6b5548e88e",
+   "start": 318.0,
+   "dur": 6.0,
+   "size": 1087322,
+   "sha256": "7c120d2173c3e284c7eb02365da63396333dd73e81aa57f0b6ad4d81dd6392ca"
+  },
+  {
+   "i": 54,
+   "file": "seg054.mp4",
+   "url": "/_blob/36eac07f3a4821ecfff75be2d7b20be9",
+   "id": "36eac07f3a4821ecfff75be2d7b20be9",
+   "start": 324.0,
+   "dur": 6.0,
+   "size": 2510810,
+   "sha256": "a4529be27422706354ec85db2a890c2bb33fc216c0d6e37356fd79acd7d04d4d"
+  },
+  {
+   "i": 55,
+   "file": "seg055.mp4",
+   "url": "/_blob/0daa03683c344c6ee1b712a2300a1768",
+   "id": "0daa03683c344c6ee1b712a2300a1768",
+   "start": 330.0,
+   "dur": 6.0,
+   "size": 1713808,
+   "sha256": "1be5ecd0e68f3430d40cd0b23d9975495aa06284943bcedad798b9ba6754174f"
+  },
+  {
+   "i": 56,
+   "file": "seg056.mp4",
+   "url": "/_blob/c24665db1b55735291f6769781a9b57b",
+   "id": "c24665db1b55735291f6769781a9b57b",
+   "start": 336.0,
+   "dur": 6.0,
+   "size": 1298953,
+   "sha256": "f13d0155d14a1019d0a0688ab9913f97093d320489e539a57967d1f968ca27c1"
+  },
+  {
+   "i": 57,
+   "file": "seg057.mp4",
+   "url": "/_blob/1ec5c02b3d9c4426f4b3b23a9a579025",
+   "id": "1ec5c02b3d9c4426f4b3b23a9a579025",
+   "start": 342.0,
+   "dur": 6.0,
+   "size": 2232768,
+   "sha256": "afa188112bbdcf13164d30126baffd9630a9d2068dc42b82aea8f00a1e95fb3c"
+  },
+  {
+   "i": 58,
+   "file": "seg058.mp4",
+   "url": "/_blob/652f08cca9a63d2559e597bad227a273",
+   "id": "652f08cca9a63d2559e597bad227a273",
+   "start": 348.0,
+   "dur": 6.0,
+   "size": 4029859,
+   "sha256": "cbf4c6279f174f2701a0c1067782ab012491f609d2abce377cd688b53ed832be"
+  },
+  {
+   "i": 59,
+   "file": "seg059.mp4",
+   "url": "/_blob/6d27cdcfd584e6c8decf48a5a7e6a752",
+   "id": "6d27cdcfd584e6c8decf48a5a7e6a752",
+   "start": 354.0,
+   "dur": 6.0,
+   "size": 8527498,
+   "sha256": "245c62b63d8ca2bfb3c098e0331afbb5ec4437309eb98263bf0d9f7baca73588"
+  },
+  {
+   "i": 60,
+   "file": "seg060.mp4",
+   "url": "/_blob/ba17962e006d59d6112e30d0aaf0a976",
+   "id": "ba17962e006d59d6112e30d0aaf0a976",
+   "start": 360.0,
+   "dur": 6.0,
+   "size": 5440308,
+   "sha256": "38030f222ec040161f009b8d776cdc0e663b8d8c02939d56644c516299269b7c"
+  },
+  {
+   "i": 61,
+   "file": "seg061.mp4",
+   "url": "/_blob/e44b7224e7f6a0d386eed97bd30b0fe8",
+   "id": "e44b7224e7f6a0d386eed97bd30b0fe8",
+   "start": 366.0,
+   "dur": 6.0,
+   "size": 4165250,
+   "sha256": "6a58ad6693a65aadfe5385fc981b8a1317a877eec216122422fa91718a2a1392"
+  },
+  {
+   "i": 62,
+   "file": "seg062.mp4",
+   "url": "/_blob/526ad585ba132574eb47d8955226a551",
+   "id": "526ad585ba132574eb47d8955226a551",
+   "start": 372.0,
+   "dur": 6.0,
+   "size": 2208712,
+   "sha256": "a7bf68d365b2f37e40e01bb2c681962167c48e10a04ec5006a78e0559dc8a45d"
+  },
+  {
+   "i": 63,
+   "file": "seg063.mp4",
+   "url": "/_blob/a5ecb3271a2c1f94f7a2aff49ee58662",
+   "id": "a5ecb3271a2c1f94f7a2aff49ee58662",
+   "start": 378.0,
+   "dur": 6.0,
+   "size": 1585002,
+   "sha256": "636e75db10fdccd8f7d310096bd85675a93bb4529b2e434faa6216af07ee3ded"
+  },
+  {
+   "i": 64,
+   "file": "seg064.mp4",
+   "url": "/_blob/d5c00b1eadbc7079a0631863e5e62051",
+   "id": "d5c00b1eadbc7079a0631863e5e62051",
+   "start": 384.0,
+   "dur": 6.0,
+   "size": 2499786,
+   "sha256": "d33a1c44ef42df1a3d2de1d93de3acc6537a0a505383300122cc52e2d05e5bb9"
+  },
+  {
+   "i": 65,
+   "file": "seg065.mp4",
+   "url": "/_blob/bd4800984522eb6a0ff4febb95872e3c",
+   "id": "bd4800984522eb6a0ff4febb95872e3c",
+   "start": 390.0,
+   "dur": 6.0,
+   "size": 2627753,
+   "sha256": "2ea7642e77478136dc58dac03db3dbb0db5a3e1d6d181e0d6fe0906b75ec2b63"
+  },
+  {
+   "i": 66,
+   "file": "seg066.mp4",
+   "url": "/_blob/a269d59e13e7b8b5594652954f357df4",
+   "id": "a269d59e13e7b8b5594652954f357df4",
+   "start": 396.0,
+   "dur": 6.0,
+   "size": 4192869,
+   "sha256": "3b32cd8b4a08bb17f14ada6a46839890f3c6fb8ddfbc58d00d57a6a56e02470c"
+  },
+  {
+   "i": 67,
+   "file": "seg067.mp4",
+   "url": "/_blob/9e806a8ce5e8390d99994f3db9114fd4",
+   "id": "9e806a8ce5e8390d99994f3db9114fd4",
+   "start": 402.0,
+   "dur": 6.0,
+   "size": 4102902,
+   "sha256": "3ea4bec478f879ffca877bd54accf533e637d1315040397f5f9a0f0d4fb163bb"
+  },
+  {
+   "i": 68,
+   "file": "seg068.mp4",
+   "url": "/_blob/cc301d186f42d9e5c36fabe51aeb1982",
+   "id": "cc301d186f42d9e5c36fabe51aeb1982",
+   "start": 408.0,
+   "dur": 6.0,
+   "size": 2457923,
+   "sha256": "14f5e348c442d124e03f6acb68c356e68a97cdbdbe68e8bd22d8cbb49141bc16"
+  },
+  {
+   "i": 69,
+   "file": "seg069.mp4",
+   "url": "/_blob/238ad82e5f93d91c4073002379a2f0b6",
+   "id": "238ad82e5f93d91c4073002379a2f0b6",
+   "start": 414.0,
+   "dur": 6.0,
+   "size": 2031628,
+   "sha256": "890dcf7edced66711288a9114c94985b6d374c1f5eed28b29f13733314d6ce0e"
+  },
+  {
+   "i": 70,
+   "file": "seg070.mp4",
+   "url": "/_blob/81a186741508b6380074664877acf634",
+   "id": "81a186741508b6380074664877acf634",
+   "start": 420.0,
+   "dur": 6.0,
+   "size": 2854395,
+   "sha256": "13fcbbcb08c834708d481fb33e841bc331363847ca53b254893524998004be82"
+  },
+  {
+   "i": 71,
+   "file": "seg071.mp4",
+   "url": "/_blob/011bbe6cea25a346ff684ec1b9165678",
+   "id": "011bbe6cea25a346ff684ec1b9165678",
+   "start": 426.0,
+   "dur": 6.0,
+   "size": 3728646,
+   "sha256": "aa538305688dfdff921dfebd9c1407f09b9fdc8eab84d52f04d5ffeca703322e"
+  },
+  {
+   "i": 72,
+   "file": "seg072.mp4",
+   "url": "/_blob/18657bf18e27880b344f356e6a5de448",
+   "id": "18657bf18e27880b344f356e6a5de448",
+   "start": 432.0,
+   "dur": 6.0,
+   "size": 3387833,
+   "sha256": "7c53ae5c075fe376e77aad2801666d2442274525646b305d621ab2f21b02dd8f"
+  },
+  {
+   "i": 73,
+   "file": "seg073.mp4",
+   "url": "/_blob/b29a89ed2b97974be474726fb7d96a00",
+   "id": "b29a89ed2b97974be474726fb7d96a00",
+   "start": 438.0,
+   "dur": 6.0,
+   "size": 2577431,
+   "sha256": "7cbcfd6397e21ac3a09874e255caa25649ed04b5bbadafd95080066815f943e9"
+  },
+  {
+   "i": 74,
+   "file": "seg074.mp4",
+   "url": "/_blob/82ec47f38dd60da623aeed3826cd7b9f",
+   "id": "82ec47f38dd60da623aeed3826cd7b9f",
+   "start": 444.0,
+   "dur": 6.0,
+   "size": 2728670,
+   "sha256": "d651ccfabbaec446b1588308e1ac4d9ee7ca468ab6b3469ea153567b3897935c"
+  },
+  {
+   "i": 75,
+   "file": "seg075.mp4",
+   "url": "/_blob/8528f92edc09d12d88a184be6a27ad60",
+   "id": "8528f92edc09d12d88a184be6a27ad60",
+   "start": 450.0,
+   "dur": 6.0,
+   "size": 2785919,
+   "sha256": "3e90d4be9a68d6f3cfd4b9482ea53fe3dbc630bd3c0e7c07c8c262b539e9eab2"
+  },
+  {
+   "i": 76,
+   "file": "seg076.mp4",
+   "url": "/_blob/205442a82d99ecd4857eae0764aa118d",
+   "id": "205442a82d99ecd4857eae0764aa118d",
+   "start": 456.0,
+   "dur": 6.0,
+   "size": 1927025,
+   "sha256": "dfa53f6cc2ee094d10736a7192167508211570ebcdfaa225a57ef347c96985c7"
+  },
+  {
+   "i": 77,
+   "file": "seg077.mp4",
+   "url": "/_blob/f47fe797c6d88e12717c5be7ecd55c75",
+   "id": "f47fe797c6d88e12717c5be7ecd55c75",
+   "start": 462.0,
+   "dur": 6.0,
+   "size": 1969473,
+   "sha256": "b3beab6fd684467fdb6be3a032cd6ba56f82ae3c391e0a313c3c7fd6b044f63f"
+  },
+  {
+   "i": 78,
+   "file": "seg078.mp4",
+   "url": "/_blob/1ac834f39d1366db02ff6618945375e1",
+   "id": "1ac834f39d1366db02ff6618945375e1",
+   "start": 468.0,
+   "dur": 6.0,
+   "size": 1834538,
+   "sha256": "a2013f31b08ecc86d7526a3f49126b65c9800ca39cb39be56fb3d8560ebb8deb"
+  },
+  {
+   "i": 79,
+   "file": "seg079.mp4",
+   "url": "/_blob/e3aaf386d815e0b24c551732fa1cd5af",
+   "id": "e3aaf386d815e0b24c551732fa1cd5af",
+   "start": 474.0,
+   "dur": 6.0,
+   "size": 1087291,
+   "sha256": "5fb479f62a701cb09844d425c1ce6fe9d92deee177af189f49e65522717238fa"
+  },
+  {
+   "i": 80,
+   "file": "seg080.mp4",
+   "url": "/_blob/21e3f7235e32b05b710d9b94c9a3ae09",
+   "id": "21e3f7235e32b05b710d9b94c9a3ae09",
+   "start": 480.0,
+   "dur": 6.0,
+   "size": 2860194,
+   "sha256": "16b59aa5121287cec4586d238a8b9ce940591b60e6ed79b4dfe70065edd5e2d3"
+  },
+  {
+   "i": 81,
+   "file": "seg081.mp4",
+   "url": "/_blob/75d49eded209c421c5f99657d31e10b5",
+   "id": "75d49eded209c421c5f99657d31e10b5",
+   "start": 486.0,
+   "dur": 6.0,
+   "size": 3287484,
+   "sha256": "1d143a765a21065da290f0fc27058eab6b68b0db68b1e4b1e5a8842cb2f3c51c"
+  },
+  {
+   "i": 82,
+   "file": "seg082.mp4",
+   "url": "/_blob/d513885e830526d9bb5be200fa750773",
+   "id": "d513885e830526d9bb5be200fa750773",
+   "start": 492.0,
+   "dur": 6.0,
+   "size": 3561761,
+   "sha256": "fe440d3c1a5f98df70dd97c40109d3be36470f304d8539c223a575b15c69dce1"
+  },
+  {
+   "i": 83,
+   "file": "seg083.mp4",
+   "url": "/_blob/baec6d55918f7705f1deba67bd7dd965",
+   "id": "baec6d55918f7705f1deba67bd7dd965",
+   "start": 498.0,
+   "dur": 6.0,
+   "size": 6766741,
+   "sha256": "bdc43ddde2c642287810949183be06d1fede13441a8df8129bd2aca05a03d98f"
+  },
+  {
+   "i": 84,
+   "file": "seg084.mp4",
+   "url": "/_blob/6fa633974f79cab0f252d0e2739a6ae4",
+   "id": "6fa633974f79cab0f252d0e2739a6ae4",
+   "start": 504.0,
+   "dur": 6.0,
+   "size": 2917125,
+   "sha256": "3ac9e073af0e6a9c5a36810283e55d9f37c708aa25f0ec75fa3e61fbe9766058"
+  },
+  {
+   "i": 85,
+   "file": "seg085.mp4",
+   "url": "/_blob/b5c5fd9c6a411380bb0cbf742f7a31d8",
+   "id": "b5c5fd9c6a411380bb0cbf742f7a31d8",
+   "start": 510.0,
+   "dur": 6.0,
+   "size": 13989044,
+   "sha256": "ec56b29ebc070feefafa2fb49cf8ffbd48dd40536f764af821876913d5e7177c"
+  },
+  {
+   "i": 86,
+   "file": "seg086.mp4",
+   "url": "/_blob/b66fd4cab8703fa167fc5d5bd8b480a4",
+   "id": "b66fd4cab8703fa167fc5d5bd8b480a4",
+   "start": 516.0,
+   "dur": 6.0,
+   "size": 4916023,
+   "sha256": "d6d4cb7eb154abc92c52bd85e72f097e1b6119595a3b0879a12a2c4f78c3d90b"
+  },
+  {
+   "i": 87,
+   "file": "seg087.mp4",
+   "url": "/_blob/83f1651e4f3d9d7c3bb8dc04adb9a8f8",
+   "id": "83f1651e4f3d9d7c3bb8dc04adb9a8f8",
+   "start": 522.0,
+   "dur": 6.0,
+   "size": 1575335,
+   "sha256": "ec170dcfc8be53e1d212099bd156f1f2872ce61fb611db16002a45581dec1d1a"
+  },
+  {
+   "i": 88,
+   "file": "seg088.mp4",
+   "url": "/_blob/1111eb6436ca944036b455e8a85191da",
+   "id": "1111eb6436ca944036b455e8a85191da",
+   "start": 528.0,
+   "dur": 6.0,
+   "size": 994072,
+   "sha256": "350ae7fa11d27f99c277207896133448e9a23e46e780255f610fcde5fae8b925"
+  },
+  {
+   "i": 89,
+   "file": "seg089.mp4",
+   "url": "/_blob/85c3a896273d3b803a74c4d7b32e114b",
+   "id": "85c3a896273d3b803a74c4d7b32e114b",
+   "start": 534.0,
+   "dur": 6.0,
+   "size": 2331793,
+   "sha256": "12dab145ad8fede41cfe2cafab869896c016780be38f49d74ea1d679d87f2628"
+  },
+  {
+   "i": 90,
+   "file": "seg090.mp4",
+   "url": "/_blob/bc5a27060dd4eb1a699acb0a58781340",
+   "id": "bc5a27060dd4eb1a699acb0a58781340",
+   "start": 540.0,
+   "dur": 6.0,
+   "size": 2795037,
+   "sha256": "ede50ac5c2e79240213a38991611b58eda924a42fa7eafe2771f2e0a89dd4555"
+  },
+  {
+   "i": 91,
+   "file": "seg091.mp4",
+   "url": "/_blob/4c9cb548127954ece5d04696e861c0bd",
+   "id": "4c9cb548127954ece5d04696e861c0bd",
+   "start": 546.0,
+   "dur": 6.0,
+   "size": 2083801,
+   "sha256": "0c81d8341e5267965f9768e2a5fa3d6bcaf5c0106a57c7f3d7e4a92d921bc200"
+  },
+  {
+   "i": 92,
+   "file": "seg092.mp4",
+   "url": "/_blob/5a148ca8dc894c8113b24800ea9290f4",
+   "id": "5a148ca8dc894c8113b24800ea9290f4",
+   "start": 552.0,
+   "dur": 6.0,
+   "size": 2149584,
+   "sha256": "fc5006e53524fdec31103fda2ee46fa3093bdee62b3573cf33249c311fc53c14"
+  },
+  {
+   "i": 93,
+   "file": "seg093.mp4",
+   "url": "/_blob/e75621b263045452b6bd4d174b52c2c5",
+   "id": "e75621b263045452b6bd4d174b52c2c5",
+   "start": 558.0,
+   "dur": 6.0,
+   "size": 2018668,
+   "sha256": "4bd86aaba39583d8bd96a047698bd549fc800b23144392af8614ae368ab22325"
+  },
+  {
+   "i": 94,
+   "file": "seg094.mp4",
+   "url": "/_blob/4fa024717200bb2d0e9900077b2b214a",
+   "id": "4fa024717200bb2d0e9900077b2b214a",
+   "start": 564.0,
+   "dur": 6.0,
+   "size": 2351672,
+   "sha256": "480f50e0ee28e1a3e5e5dabaee72f7284abc417a13a63c76cbb471ea92f279d0"
+  },
+  {
+   "i": 95,
+   "file": "seg095.mp4",
+   "url": "/_blob/86803f9a12efa5fd1d38c56bf3d263c6",
+   "id": "86803f9a12efa5fd1d38c56bf3d263c6",
+   "start": 570.0,
+   "dur": 6.0,
+   "size": 2337563,
+   "sha256": "1b83452c36fca79788ac773f664e3b951339a919a3b5948dbb2c8a52440c48cf"
+  },
+  {
+   "i": 96,
+   "file": "seg096.mp4",
+   "url": "/_blob/1c7b539e4bef5f9168663aab48765bf3",
+   "id": "1c7b539e4bef5f9168663aab48765bf3",
+   "start": 576.0,
+   "dur": 6.0,
+   "size": 8162564,
+   "sha256": "929693fe4f91d7bd8ce283d4a7bb3460f027c5b6b7fdaf4d7b4fac5eb758187b"
+  },
+  {
+   "i": 97,
+   "file": "seg097.mp4",
+   "url": "/_blob/d3ed7d2129f7e06c48fc9117f52a3c85",
+   "id": "d3ed7d2129f7e06c48fc9117f52a3c85",
+   "start": 582.0,
+   "dur": 6.0,
+   "size": 2673638,
+   "sha256": "7490b536962266fdcd16317980aa014866b01bac03e9fdd303f8e984d503fc81"
+  },
+  {
+   "i": 98,
+   "file": "seg098.mp4",
+   "url": "/_blob/88f2ac33ccb8a19246668605dd0b3de0",
+   "id": "88f2ac33ccb8a19246668605dd0b3de0",
+   "start": 588.0,
+   "dur": 6.0,
+   "size": 2121194,
+   "sha256": "e0289b348300ed4344ff9803ce2e48003b9b3246dcc102ad4969e0e86dfea4ee"
+  },
+  {
+   "i": 99,
+   "file": "seg099.mp4",
+   "url": "/_blob/567d7cdd3f6593ee7ef54d082c4b44b9",
+   "id": "567d7cdd3f6593ee7ef54d082c4b44b9",
+   "start": 594.0,
+   "dur": 6.0,
+   "size": 2077038,
+   "sha256": "d61b763fa316499aa2036c314e60bbb9119d6b095fc996374308abe25f1b5204"
+  },
+  {
+   "i": 100,
+   "file": "seg100.mp4",
+   "url": "/_blob/eb651dad92cf63b62978200e6e24782e",
+   "id": "eb651dad92cf63b62978200e6e24782e",
+   "start": 600.0,
+   "dur": 6.0,
+   "size": 2031826,
+   "sha256": "3c99d4f3d5b318c3890bed4bc8faa60fb425272a4395f6e9b462b4044d793e86"
+  },
+  {
+   "i": 101,
+   "file": "seg101.mp4",
+   "url": "/_blob/ba9873085a499f840fbc14fdb74df065",
+   "id": "ba9873085a499f840fbc14fdb74df065",
+   "start": 606.0,
+   "dur": 6.0,
+   "size": 3113010,
+   "sha256": "432715022b9117755012b0547c2ea697d6b45193333b9a78978d2621cfeccbfa"
+  },
+  {
+   "i": 102,
+   "file": "seg102.mp4",
+   "url": "/_blob/786d690449f385bf531e1a55c94ee21a",
+   "id": "786d690449f385bf531e1a55c94ee21a",
+   "start": 612.0,
+   "dur": 6.0,
+   "size": 4127940,
+   "sha256": "bd798dcf99804bd0f8efd05fa2f9306bb6b992f6efc3df56b31ae978aae0a1da"
+  },
+  {
+   "i": 103,
+   "file": "seg103.mp4",
+   "url": "/_blob/b8003a0166eedda460b8aa60348ec810",
+   "id": "b8003a0166eedda460b8aa60348ec810",
+   "start": 618.0,
+   "dur": 6.0,
+   "size": 1160216,
+   "sha256": "a4f23eee7fc4a2613fb6c052cbbc2f427acba31a6a805bbf6f1fb4158c8616f9"
+  },
+  {
+   "i": 104,
+   "file": "seg104.mp4",
+   "url": "/_blob/8d675a20c223f337dcc052a2c545279c",
+   "id": "8d675a20c223f337dcc052a2c545279c",
+   "start": 624.0,
+   "dur": 6.0,
+   "size": 1195236,
+   "sha256": "f4ea4cbcd204e6413169b77e95d3759e803bd21daa80f6d735232a4613fa08dd"
+  },
+  {
+   "i": 105,
+   "file": "seg105.mp4",
+   "url": "/_blob/b805437ffc0374e8f345332c68d00b8e",
+   "id": "b805437ffc0374e8f345332c68d00b8e",
+   "start": 630.0,
+   "dur": 6.0,
+   "size": 905812,
+   "sha256": "55f9b109d4ba94bed3e82988ffaf378b5fec03e9c34343b2c937d0eb55dab666"
+  },
+  {
+   "i": 106,
+   "file": "seg106.mp4",
+   "url": "/_blob/9df703610cb647d4a7f7926392e4f38f",
+   "id": "9df703610cb647d4a7f7926392e4f38f",
+   "start": 636.0,
+   "dur": 6.0,
+   "size": 820988,
+   "sha256": "ab7c25feb427c5ff0e15762f124c4b7f1820f3a2cc49c90447180057f3228430"
+  },
+  {
+   "i": 107,
+   "file": "seg107.mp4",
+   "url": "/_blob/d3f189f333ba8502e5cca531209c5b9f",
+   "id": "d3f189f333ba8502e5cca531209c5b9f",
+   "start": 642.0,
+   "dur": 6.0,
+   "size": 928548,
+   "sha256": "a8239fdf613b294d93dcd77419f53f5f7947dcb3ec6f2486ef33401fafba86e8"
+  },
+  {
+   "i": 108,
+   "file": "seg108.mp4",
+   "url": "/_blob/3f078e3c0abbcc11ec871cf1c3768c98",
+   "id": "3f078e3c0abbcc11ec871cf1c3768c98",
+   "start": 648.0,
+   "dur": 6.0,
+   "size": 1086301,
+   "sha256": "26666710cff7ed952b2740a6d848f12ed082ab7937291a35edcfdb31b953e062"
+  },
+  {
+   "i": 109,
+   "file": "seg109.mp4",
+   "url": "/_blob/4598f4a3774438395b004bf8ac6dec85",
+   "id": "4598f4a3774438395b004bf8ac6dec85",
+   "start": 654.0,
+   "dur": 6.0,
+   "size": 986029,
+   "sha256": "d231faf914259a337bc9533509b6f4dda84f678886fe997249861e7fec7a2514"
+  },
+  {
+   "i": 110,
+   "file": "seg110.mp4",
+   "url": "/_blob/ffb69e3d9497a323d63e894b6f2153eb",
+   "id": "ffb69e3d9497a323d63e894b6f2153eb",
+   "start": 660.0,
+   "dur": 6.0,
+   "size": 1135832,
+   "sha256": "b985cbaaa45f339e1cdf2ebd2ece4f70235d9fd1a1ee216cc0d05ee74d136137"
+  },
+  {
+   "i": 111,
+   "file": "seg111.mp4",
+   "url": "/_blob/a39557666a6de54a3f37e1d550613e1c",
+   "id": "a39557666a6de54a3f37e1d550613e1c",
+   "start": 666.0,
+   "dur": 6.0,
+   "size": 1437707,
+   "sha256": "b6ca33879979e2e02d67c79aea8b7128229c8a0fc3edfd789fa9882928d12310"
+  },
+  {
+   "i": 112,
+   "file": "seg112.mp4",
+   "url": "/_blob/511b89211678d19d9d90928394abc0ab",
+   "id": "511b89211678d19d9d90928394abc0ab",
+   "start": 672.0,
+   "dur": 6.0,
+   "size": 3761854,
+   "sha256": "f753acfa2b4117469ebfe6b52a253337f47f1abe2814391aa8a86c9bf7255fdc"
+  },
+  {
+   "i": 113,
+   "file": "seg113.mp4",
+   "url": "/_blob/8911a839576442bd5f40f8ffeec7a8d1",
+   "id": "8911a839576442bd5f40f8ffeec7a8d1",
+   "start": 678.0,
+   "dur": 6.0,
+   "size": 2953703,
+   "sha256": "a773d2ef2a602543ad32317764533bc85810da307f810f2edf1551464e7b7ddb"
+  },
+  {
+   "i": 114,
+   "file": "seg114.mp4",
+   "url": "/_blob/9924f396ce71ad063ca157e37fa8c7f5",
+   "id": "9924f396ce71ad063ca157e37fa8c7f5",
+   "start": 684.0,
+   "dur": 6.0,
+   "size": 2989708,
+   "sha256": "5dd3132c96604bfd59d6eb61466367ca2001f6a321e7913f2ab61264ef396419"
+  },
+  {
+   "i": 115,
+   "file": "seg115.mp4",
+   "url": "/_blob/646e2ec9362f0adf54e6012495e4affa",
+   "id": "646e2ec9362f0adf54e6012495e4affa",
+   "start": 690.0,
+   "dur": 6.0,
+   "size": 2551369,
+   "sha256": "17b85d95d7d7d3e5375dbe78568bbc6332fc298c8655b95369c637a8c0b5212a"
+  },
+  {
+   "i": 116,
+   "file": "seg116.mp4",
+   "url": "/_blob/3fd3140b1ed8ea48034a184b9766f14d",
+   "id": "3fd3140b1ed8ea48034a184b9766f14d",
+   "start": 696.0,
+   "dur": 6.0,
+   "size": 2921170,
+   "sha256": "49ac1be3b1127494bc7d76c9523d076e227a0f3a60434b363fdb591c6e59f90b"
+  },
+  {
+   "i": 117,
+   "file": "seg117.mp4",
+   "url": "/_blob/a320e99590118816cf21c79a442f0e82",
+   "id": "a320e99590118816cf21c79a442f0e82",
+   "start": 702.0,
+   "dur": 6.0,
+   "size": 3626816,
+   "sha256": "5c24b97ae93b5fb7be37390fed9b7cb1e02762c72c4e8d2ec5d8c5c08de45035"
+  },
+  {
+   "i": 118,
+   "file": "seg118.mp4",
+   "url": "/_blob/948a05c82c3447f01379f48dfcb67e73",
+   "id": "948a05c82c3447f01379f48dfcb67e73",
+   "start": 708.0,
+   "dur": 6.0,
+   "size": 3161199,
+   "sha256": "42ba6eda44c037b62dc805ac5b915e0c2cb22baea72b3e01f8fa9e5d1980bbb9"
+  },
+  {
+   "i": 119,
+   "file": "seg119.mp4",
+   "url": "/_blob/7f5b161bcf54bdb7d2d1b6507aa196a8",
+   "id": "7f5b161bcf54bdb7d2d1b6507aa196a8",
+   "start": 714.0,
+   "dur": 6.0,
+   "size": 9985208,
+   "sha256": "849fb65ad1ef8ebe54f2d4f9eefc6170622872921a23163d4e24ed78a806e57a"
+  },
+  {
+   "i": 120,
+   "file": "seg120.mp4",
+   "url": "/_blob/f54d18b2a2a787ac8c0bc7352782cea7",
+   "id": "f54d18b2a2a787ac8c0bc7352782cea7",
+   "start": 720.0,
+   "dur": 6.0,
+   "size": 3333569,
+   "sha256": "6bf593bd3d8edece6304a03a7f3dbbba8f86625542f79402f910c3c0681a6ef6"
+  },
+  {
+   "i": 121,
+   "file": "seg121.mp4",
+   "url": "/_blob/9568b2375a959a7690791fa88d8945b1",
+   "id": "9568b2375a959a7690791fa88d8945b1",
+   "start": 726.0,
+   "dur": 6.0,
+   "size": 3032400,
+   "sha256": "2ee2216c63aac2849efc079d754bb7a10521424bdfa88045c7386948eeabb8b9"
+  },
+  {
+   "i": 122,
+   "file": "seg122.mp4",
+   "url": "/_blob/d3984b05ccd11f8ac08ecb401025e2e6",
+   "id": "d3984b05ccd11f8ac08ecb401025e2e6",
+   "start": 732.0,
+   "dur": 6.0,
+   "size": 4359580,
+   "sha256": "a6c68cb2c2a9fc92e2a99a47f561c2367f24c2e7d1af99da3528bbaf2804aedc"
+  },
+  {
+   "i": 123,
+   "file": "seg123.mp4",
+   "url": "/_blob/a1e19423bf58bc42f9c4838c90c1993d",
+   "id": "a1e19423bf58bc42f9c4838c90c1993d",
+   "start": 738.0,
+   "dur": 6.0,
+   "size": 3424822,
+   "sha256": "81702a97c5281db4b2508cfe8b39d415b58585c4de913f35adcb8e97d9a4a875"
+  },
+  {
+   "i": 124,
+   "file": "seg124.mp4",
+   "url": "/_blob/765202a8ec134681d2c6a786a9d3d1b3",
+   "id": "765202a8ec134681d2c6a786a9d3d1b3",
+   "start": 744.0,
+   "dur": 6.0,
+   "size": 2840107,
+   "sha256": "f68eb07b9102fae584291c3035fd60dd55347bb2c3cd41f79ed4797618c26f94"
+  },
+  {
+   "i": 125,
+   "file": "seg125.mp4",
+   "url": "/_blob/749524924c4ff5e40e14156ea98ad930",
+   "id": "749524924c4ff5e40e14156ea98ad930",
+   "start": 750.0,
+   "dur": 6.0,
+   "size": 1683152,
+   "sha256": "f727fa2173bf4f103718a3b26fa625424f14b08ebe31dec75ee923e9bc09c889"
+  },
+  {
+   "i": 126,
+   "file": "seg126.mp4",
+   "url": "/_blob/e62bb5c12ab312a22cdefa7521591263",
+   "id": "e62bb5c12ab312a22cdefa7521591263",
+   "start": 756.0,
+   "dur": 6.0,
+   "size": 926469,
+   "sha256": "0f0b68129dc6bbb19247e51b27b00bcbf4d13d0570d6b5c2c13b389d6cbdfc0b"
+  },
+  {
+   "i": 127,
+   "file": "seg127.mp4",
+   "url": "/_blob/fa9549636ee3ce489b98302c5a4a76b0",
+   "id": "fa9549636ee3ce489b98302c5a4a76b0",
+   "start": 762.0,
+   "dur": 6.0,
+   "size": 877000,
+   "sha256": "4b925ede7e058ece46cfb2af40430837d77d35ee39afd6d95ca4a10721e69df4"
+  },
+  {
+   "i": 128,
+   "file": "seg128.mp4",
+   "url": "/_blob/b282b845ac4d4f8c77ab4a7b60d9b6a3",
+   "id": "b282b845ac4d4f8c77ab4a7b60d9b6a3",
+   "start": 768.0,
+   "dur": 6.0,
+   "size": 3158940,
+   "sha256": "2bdf7aff459e6f9ad299e8d731253d65362ceff64fb791157a308df5754c7243"
+  },
+  {
+   "i": 129,
+   "file": "seg129.mp4",
+   "url": "/_blob/4fe357e16dd7c8ed3ea7304c1094abbb",
+   "id": "4fe357e16dd7c8ed3ea7304c1094abbb",
+   "start": 774.0,
+   "dur": 6.0,
+   "size": 2225347,
+   "sha256": "aa2c002eab339f0dbff4b88141491cb0a81cbd5b65bb0ca72e1aaa25373124e4"
+  },
+  {
+   "i": 130,
+   "file": "seg130.mp4",
+   "url": "/_blob/c7f328d933bd27cb77504eb0ad21cc69",
+   "id": "c7f328d933bd27cb77504eb0ad21cc69",
+   "start": 780.0,
+   "dur": 6.0,
+   "size": 2256702,
+   "sha256": "acc692afa7304e5245a955a90818ed76d0348e9bf9750a06c8b55e91bfbde125"
+  },
+  {
+   "i": 131,
+   "file": "seg131.mp4",
+   "url": "/_blob/f29b78712c7f62769b1715babe582624",
+   "id": "f29b78712c7f62769b1715babe582624",
+   "start": 786.0,
+   "dur": 6.0,
+   "size": 2069592,
+   "sha256": "79ea23591120b03742f51ffab906f9c07da141c254f3b0998d1a69dc1ddac672"
+  },
+  {
+   "i": 132,
+   "file": "seg132.mp4",
+   "url": "/_blob/0a1b8382a9a748b477e01f2db61b7738",
+   "id": "0a1b8382a9a748b477e01f2db61b7738",
+   "start": 792.0,
+   "dur": 6.0,
+   "size": 2039276,
+   "sha256": "b4e69b613c28c239c33f63312b0fa13ace1e50c354998d102c34815069a6a101"
+  },
+  {
+   "i": 133,
+   "file": "seg133.mp4",
+   "url": "/_blob/d0dec1e00ae54c003464c2b20fc4b769",
+   "id": "d0dec1e00ae54c003464c2b20fc4b769",
+   "start": 798.0,
+   "dur": 6.0,
+   "size": 1126340,
+   "sha256": "c404eec4a9b81612484871fa9e5d32525375126cbd33fd53a0dec02ed394216f"
+  },
+  {
+   "i": 134,
+   "file": "seg134.mp4",
+   "url": "/_blob/5bd4f68c85af43c5a360673aa9bc9892",
+   "id": "5bd4f68c85af43c5a360673aa9bc9892",
+   "start": 804.0,
+   "dur": 6.0,
+   "size": 3057662,
+   "sha256": "429b7fce96ae92902d5ae2a0cdea3a7758cf774a799b3c517d23d706c056f8cd"
+  },
+  {
+   "i": 135,
+   "file": "seg135.mp4",
+   "url": "/_blob/65c12d60916169cc9815091f81f04673",
+   "id": "65c12d60916169cc9815091f81f04673",
+   "start": 810.0,
+   "dur": 6.0,
+   "size": 3350998,
+   "sha256": "9d836595622492533955ffac68f1022bf105a576e76503ca95b3334aa1bdf4dd"
+  },
+  {
+   "i": 136,
+   "file": "seg136.mp4",
+   "url": "/_blob/f138c83e12ac3bfee7e878411a1c7648",
+   "id": "f138c83e12ac3bfee7e878411a1c7648",
+   "start": 816.0,
+   "dur": 6.0,
+   "size": 2869800,
+   "sha256": "106ee1baa240696694ebe4b2c1d5213d2e2a15beb60c5700f1067496ebb50e01"
+  },
+  {
+   "i": 137,
+   "file": "seg137.mp4",
+   "url": "/_blob/2181c1a0f60478e512b1c12f6e2b4978",
+   "id": "2181c1a0f60478e512b1c12f6e2b4978",
+   "start": 822.0,
+   "dur": 6.0,
+   "size": 3060426,
+   "sha256": "765757bc75695f0830e9f83fda88378147d44fa51255ea3bbbae4efb92097ca2"
+  },
+  {
+   "i": 138,
+   "file": "seg138.mp4",
+   "url": "/_blob/727b8acf056fc86b35db2531160dee0a",
+   "id": "727b8acf056fc86b35db2531160dee0a",
+   "start": 828.0,
+   "dur": 6.0,
+   "size": 2882150,
+   "sha256": "ea3b2be4b89a3547473d27846b1f496e166cbaeb6a4455328d9620596e77dd6a"
+  },
+  {
+   "i": 139,
+   "file": "seg139.mp4",
+   "url": "/_blob/a36480982c466c7a9a60b76050f63763",
+   "id": "a36480982c466c7a9a60b76050f63763",
+   "start": 834.0,
+   "dur": 6.0,
+   "size": 2826471,
+   "sha256": "af825667a3d5441388c41968eaf74c59865c1a41150ad26cef8793f9e0a8c8a5"
+  },
+  {
+   "i": 140,
+   "file": "seg140.mp4",
+   "url": "/_blob/9974a889c773f30ab175604934be0f8c",
+   "id": "9974a889c773f30ab175604934be0f8c",
+   "start": 840.0,
+   "dur": 6.0,
+   "size": 2673436,
+   "sha256": "b1df4ab5a0cd356da24ade7b0097efe916682a47dbd0aaf48a7b66178d073438"
+  },
+  {
+   "i": 141,
+   "file": "seg141.mp4",
+   "url": "/_blob/3dd0690f82726ef61df5e20880e28306",
+   "id": "3dd0690f82726ef61df5e20880e28306",
+   "start": 846.0,
+   "dur": 6.0,
+   "size": 2778653,
+   "sha256": "4615c6ea36149a47e7b359a37720131418e5df7dfe6dcc01db6cfc107be95747"
+  },
+  {
+   "i": 142,
+   "file": "seg142.mp4",
+   "url": "/_blob/980f10e05805828f8bf09740e2055a05",
+   "id": "980f10e05805828f8bf09740e2055a05",
+   "start": 852.0,
+   "dur": 6.0,
+   "size": 1568497,
+   "sha256": "d23b22bc335bb148fbbc51e6005ae51bf772507e10a8196ee37a182f9c47c7a3"
+  },
+  {
+   "i": 143,
+   "file": "seg143.mp4",
+   "url": "/_blob/36bb24d0e4544a9be1b7f21bac2b3449",
+   "id": "36bb24d0e4544a9be1b7f21bac2b3449",
+   "start": 858.0,
+   "dur": 6.0,
+   "size": 1431535,
+   "sha256": "7e3c8083e2ec27a96d637ea56568ac21c4016ae1e676b79596ce41a19862e99e"
+  },
+  {
+   "i": 144,
+   "file": "seg144.mp4",
+   "url": "/_blob/c5e51c95e9aee7b8ac67afcc6e372f07",
+   "id": "c5e51c95e9aee7b8ac67afcc6e372f07",
+   "start": 864.0,
+   "dur": 6.0,
+   "size": 1315725,
+   "sha256": "03584a4df1809a02f5fd4b5a0de15d9db62933ef092bff3953d54936c63243c4"
+  },
+  {
+   "i": 145,
+   "file": "seg145.mp4",
+   "url": "/_blob/3561b8f2b9fed7d07a17613f2350b20a",
+   "id": "3561b8f2b9fed7d07a17613f2350b20a",
+   "start": 870.0,
+   "dur": 6.0,
+   "size": 1914679,
+   "sha256": "ee28276065ec67be7bef0e6585343ae998239b6d02c0a4257270dc303e452db7"
+  },
+  {
+   "i": 146,
+   "file": "seg146.mp4",
+   "url": "/_blob/2c22e8fc0ec4e2187006430bcffdc452",
+   "id": "2c22e8fc0ec4e2187006430bcffdc452",
+   "start": 876.0,
+   "dur": 6.0,
+   "size": 3311246,
+   "sha256": "ce2582d78c80e834e3c0320748d055e3ccd57d63653b5042f2eed3f114c658fd"
+  },
+  {
+   "i": 147,
+   "file": "seg147.mp4",
+   "url": "/_blob/2298ead7e96fa9d0768cbc4a3153422d",
+   "id": "2298ead7e96fa9d0768cbc4a3153422d",
+   "start": 882.0,
+   "dur": 6.0,
+   "size": 1811372,
+   "sha256": "f85a2499a6d45fe7197d301a7e6dcf2ddd7624fc622becc37b26da649f32cd3e"
+  },
+  {
+   "i": 148,
+   "file": "seg148.mp4",
+   "url": "/_blob/3a3e28e5d9fad02a8648f3045b9b9503",
+   "id": "3a3e28e5d9fad02a8648f3045b9b9503",
+   "start": 888.0,
+   "dur": 6.0,
+   "size": 1493573,
+   "sha256": "b057e8502e550c77e2b12ff0041c2770516b4f24bafd2dd22036f3c97fc80093"
+  },
+  {
+   "i": 149,
+   "file": "seg149.mp4",
+   "url": "/_blob/1990a86428b1948f540a3da69149af3f",
+   "id": "1990a86428b1948f540a3da69149af3f",
+   "start": 894.0,
+   "dur": 6.0,
+   "size": 1653008,
+   "sha256": "facd081d573bf4af2bc01bb56237aaa2ba6c7386b35c90b613dbacc1d19fb753"
+  },
+  {
+   "i": 150,
+   "file": "seg150.mp4",
+   "url": "/_blob/ae72482097221d4a2839cb3063dc7068",
+   "id": "ae72482097221d4a2839cb3063dc7068",
+   "start": 900.0,
+   "dur": 6.0,
+   "size": 1432620,
+   "sha256": "1f4d7af7a3f3fbe0fd53f01fdc4e7324a577a56f5f9c0ef0e8d4188c515240ae"
+  },
+  {
+   "i": 151,
+   "file": "seg151.mp4",
+   "url": "/_blob/b08569ce7e1badbd2b4aad6713529433",
+   "id": "b08569ce7e1badbd2b4aad6713529433",
+   "start": 906.0,
+   "dur": 6.0,
+   "size": 2824069,
+   "sha256": "158957c36af4d9918b86a44ef95776af5469b8a68e8bb4c5506989eef5dc6b92"
+  },
+  {
+   "i": 152,
+   "file": "seg152.mp4",
+   "url": "/_blob/6c9aed46a159abe97bce3cf4c2ecfeab",
+   "id": "6c9aed46a159abe97bce3cf4c2ecfeab",
+   "start": 912.0,
+   "dur": 6.0,
+   "size": 1410268,
+   "sha256": "339c1cba5cb43b695ba33e5cdced4a60485d77cb6be0e4f216babd2a9f90af01"
+  },
+  {
+   "i": 153,
+   "file": "seg153.mp4",
+   "url": "/_blob/4bfe18f3e000ff994a3500711c6f2d6c",
+   "id": "4bfe18f3e000ff994a3500711c6f2d6c",
+   "start": 918.0,
+   "dur": 6.0,
+   "size": 1282829,
+   "sha256": "64ee59c3b8965d225ab046c6221b20561ca13960a976fbacb5fa84c23475651d"
+  },
+  {
+   "i": 154,
+   "file": "seg154.mp4",
+   "url": "/_blob/246c930c364bd9a33380997f86f0a1c3",
+   "id": "246c930c364bd9a33380997f86f0a1c3",
+   "start": 924.0,
+   "dur": 6.0,
+   "size": 1228105,
+   "sha256": "0b315b49c28369d0c766f1aaed557a137a24d16232da60fa2c44976a42cbd05d"
+  },
+  {
+   "i": 155,
+   "file": "seg155.mp4",
+   "url": "/_blob/f504997348d42a8a4adea80673a64e10",
+   "id": "f504997348d42a8a4adea80673a64e10",
+   "start": 930.0,
+   "dur": 6.0,
+   "size": 3290405,
+   "sha256": "64dbe15d403ac91d7f7dce04f6cb6c525e8b2752b4e3cd14f03c7f839f9a02cc"
+  },
+  {
+   "i": 156,
+   "file": "seg156.mp4",
+   "url": "/_blob/6473ed7284e0adce25f60ff80336b246",
+   "id": "6473ed7284e0adce25f60ff80336b246",
+   "start": 936.0,
+   "dur": 6.0,
+   "size": 3971010,
+   "sha256": "3328da89c7bb348a3b32a4bfa3887a9981a461e5dd0fd6f4948787d36d270296"
+  },
+  {
+   "i": 157,
+   "file": "seg157.mp4",
+   "url": "/_blob/e1b97ad90350dd96211acecc35c08233",
+   "id": "e1b97ad90350dd96211acecc35c08233",
+   "start": 942.0,
+   "dur": 6.0,
+   "size": 3177736,
+   "sha256": "bbb0ed9a30f96e7845cfcf1ee94c7b88203c3eb7dcd272412aed7471edb1c58b"
+  },
+  {
+   "i": 158,
+   "file": "seg158.mp4",
+   "url": "/_blob/14a62fdebe7c9ff799047d6a649bf5a3",
+   "id": "14a62fdebe7c9ff799047d6a649bf5a3",
+   "start": 948.0,
+   "dur": 6.0,
+   "size": 2198877,
+   "sha256": "f782f372652c5bede1d349c1384fb384debd2f392dcf11b5ae27641701dbb065"
+  },
+  {
+   "i": 159,
+   "file": "seg159.mp4",
+   "url": "/_blob/15ced1510a3211f225eb78f85a835250",
+   "id": "15ced1510a3211f225eb78f85a835250",
+   "start": 954.0,
+   "dur": 6.0,
+   "size": 1685261,
+   "sha256": "f4258d04a705d9ffbbd922c8671866fe363ed0c2ed3ed5e371620d1901a1e988"
+  },
+  {
+   "i": 160,
+   "file": "seg160.mp4",
+   "url": "/_blob/0142e8914e2a5ba6e129850fdb268514",
+   "id": "0142e8914e2a5ba6e129850fdb268514",
+   "start": 960.0,
+   "dur": 6.0,
+   "size": 1788886,
+   "sha256": "1d8d0c1742e9bea236eaba50cd62f188a86bb1db646906e44e232775ad6f5362"
+  },
+  {
+   "i": 161,
+   "file": "seg161.mp4",
+   "url": "/_blob/657e193471ad44f3e67b8f4c7bf77ee2",
+   "id": "657e193471ad44f3e67b8f4c7bf77ee2",
+   "start": 966.0,
+   "dur": 6.0,
+   "size": 1282758,
+   "sha256": "bc2639932faa8655bbe4c958e27d1da64e6765604cdd1b5f88f7f5212576cdca"
+  },
+  {
+   "i": 162,
+   "file": "seg162.mp4",
+   "url": "/_blob/bc15cc7ba00df977664412597cc88aca",
+   "id": "bc15cc7ba00df977664412597cc88aca",
+   "start": 972.0,
+   "dur": 6.0,
+   "size": 1341777,
+   "sha256": "1df2f33c7fb4dcb12d9480b5bf4f7c56e16150bf7827ecad1e4747f35657f076"
+  },
+  {
+   "i": 163,
+   "file": "seg163.mp4",
+   "url": "/_blob/4db1c583a58b34853d12a41756fa5d31",
+   "id": "4db1c583a58b34853d12a41756fa5d31",
+   "start": 978.0,
+   "dur": 6.0,
+   "size": 1359406,
+   "sha256": "db90f9681861c1da44b20153614cf7e06fa05cc5d86d533892871ff3289761b7"
+  },
+  {
+   "i": 164,
+   "file": "seg164.mp4",
+   "url": "/_blob/4c40fcbf6a9c6a59eda9c750c2ad47e9",
+   "id": "4c40fcbf6a9c6a59eda9c750c2ad47e9",
+   "start": 984.0,
+   "dur": 6.0,
+   "size": 1467162,
+   "sha256": "480fe3db0d14bbb9b44d20cc8c2633d24fb168f0bed426d11c053e9ca695862c"
+  },
+  {
+   "i": 165,
+   "file": "seg165.mp4",
+   "url": "/_blob/1fae7c58fabafa0d0f7a37e092edcef9",
+   "id": "1fae7c58fabafa0d0f7a37e092edcef9",
+   "start": 990.0,
+   "dur": 0.541667,
+   "size": 121637,
+   "sha256": "c2f7248322a0bc5a34de62931ec74a8c019821cd7955c4135c629ad73351f130"
+  }
+ ],
+ "init": {
+  "url": "/_blob/23aaa99decc5ff163597a7511849b74c",
+  "id": "23aaa99decc5ff163597a7511849b74c",
+  "sha256": "0956383e6aebdc522d004dac4fc07452863d83e99c1ec218436eb324efe9a272"
+ },
+ "source": {
+  "filename": "final_r.mp4",
+  "sha256": "609dc52b66f2552c33258ab2d14d4de9fb5b26f7b13c4b3e09697f493c0ad645",
+  "size": 410397995,
+  "duration": 990.542
+ },
+ "subs": [
+  {
+   "id": "01-01",
+   "t0": 0.5,
+   "t1": 2.56,
+   "text": "手のひらにのる、スマホ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-02",
+   "t0": 3.36,
+   "t1": 9.27,
+   "text": "写真をとったり、メッセージを送ったり、毎日のように使っていますよね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-03",
+   "t0": 9.87,
+   "t1": 15.35,
+   "text": "でも、この小さな板の中では、いったい何が起きているのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-04",
+   "t0": 15.95,
+   "t1": 20.33,
+   "text": "では、まるロボと一緒に、中に入って見てみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-05",
+   "t0": 21.93,
+   "t1": 24.81,
+   "text": "板の上に、黒くて四角い部品。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-06",
+   "t0": 25.41,
+   "t1": 27.71,
+   "text": "これが、スマホの頭脳です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-07",
+   "t0": 28.51,
+   "t1": 30.16,
+   "text": "もっと近づいてみると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-08",
+   "t0": 30.76,
+   "t1": 33.55,
+   "text": "細かすぎて、もう目では見えません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-09",
+   "t0": 34.45,
+   "t1": 39.86,
+   "text": "じつはこの中に、とても小さなスイッチが、ぎっしり並んでいるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-10",
+   "t0": 40.46,
+   "t1": 46.09,
+   "text": "そして、そのスイッチが、オンとオフをものすごい速さで切りかえています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-11",
+   "t0": 46.69,
+   "t1": 52.45,
+   "text": "写真を見るときも、メッセージを送るときも、働いているのはこのスイッチ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-12",
+   "t0": 53.05,
+   "t1": 54.85,
+   "text": "その数は、なんと……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-13",
+   "t0": 55.45,
+   "t1": 58.08,
+   "text": "約190億個と言われています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "01-14",
+   "t0": 58.68,
+   "t1": 61.74,
+   "text": "世界の人の数の、2倍以上です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-01",
+   "t0": 63.14,
+   "t1": 64.53,
+   "text": "では、もしも。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-02",
+   "t0": 65.43,
+   "t1": 70.19,
+   "text": "このスイッチを1つずつ、80年前の大きさにもどしたら……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-03",
+   "t0": 70.79,
+   "t1": 75.6,
+   "text": "スマホは、いったい、どれくらいの大きさになるでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-04",
+   "t0": 78.2,
+   "t1": 81.81,
+   "text": "しかも、不思議なことが、もう1つあります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-05",
+   "t0": 82.41,
+   "t1": 87.78,
+   "text": "スイッチは、なぜ、目に見えないほど小さく作られるようになったのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-06",
+   "t0": 88.38,
+   "t1": 92.23,
+   "text": "ポケットに入れて、持ち運ぶため……だけ？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-07",
+   "t0": 92.83,
+   "t1": 96.82,
+   "text": "じつは、そこには、もっと大事なわけがありました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "02-08",
+   "t0": 97.62,
+   "t1": 101.85,
+   "text": "1つずつ並べながら、一緒に答えを見つけていきましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-01",
+   "t0": 103.45,
+   "t1": 106.66,
+   "text": "やってきたのは、どこまでも続く白い床。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-02",
+   "t0": 107.26,
+   "t1": 111.62,
+   "text": "まずは、スイッチが何をしているのかを、見てみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-03",
+   "t0": 112.22,
+   "t1": 117.68,
+   "text": "ここでは分かりやすく、スイッチを、大きな丸いボタンで表しています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-04",
+   "t0": 118.48,
+   "t1": 122.12,
+   "text": "まるロボが乗ると……カチッ。明かりがついた！",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-05",
+   "t0": 123.02,
+   "t1": 125.42,
+   "text": "これが「オン」です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-06",
+   "t0": 126.02,
+   "t1": 130.44,
+   "text": "もう一度乗ると、明かりは消えて「オフ」に。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-07",
+   "t0": 131.34,
+   "t1": 134.75,
+   "text": "スイッチにできるのは、たった、これだけ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-08",
+   "t0": 135.35,
+   "t1": 138.43,
+   "text": "では、ボタンを3つに増やしてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-09",
+   "t0": 139.73,
+   "t1": 143.4,
+   "text": "オンとオフの並べ方は……全部で8通り。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-10",
+   "t0": 145.4,
+   "t1": 149.9,
+   "text": "ボタンが増えるほど、並べ方も、どんどん増えていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-11",
+   "t0": 150.9,
+   "t1": 157.05,
+   "text": "コンピューターは、この並べ方をものすごい速さで切りかえて、計算しているのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-12",
+   "t0": 157.65,
+   "t1": 162.78,
+   "text": "だから、スイッチが多いほど、たくさんの計算を一度にできます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "03-13",
+   "t0": 163.38,
+   "t1": 168.25,
+   "text": "80年前のコンピューターも、今のスマホも、ここは同じ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-01",
+   "t0": 169.25,
+   "t1": 174.2,
+   "text": "では、80年前のスイッチは、どんな形だったのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-02",
+   "t0": 174.8,
+   "t1": 177.13,
+   "text": "床から、何かが出てきた……？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-03",
+   "t0": 178.13,
+   "t1": 181.46,
+   "text": "ガラスの筒の中に、細い金属の線。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-04",
+   "t0": 182.06,
+   "t1": 184.88,
+   "text": "まるで、電球のような部品です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-05",
+   "t0": 185.48,
+   "t1": 187.94,
+   "text": "大きさは、人の手のひらくらい。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-06",
+   "t0": 188.54,
+   "t1": 193.29,
+   "text": "今のスイッチとちがって、目で見て、手で持てる大きさです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-07",
+   "t0": 193.89,
+   "t1": 198.79,
+   "text": "では、今のスイッチとくらべると、どれくらいちがうのでしょう？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-08",
+   "t0": 199.4,
+   "t1": 205.57,
+   "text": "今のスイッチは、昔のスイッチの、100万分の1よりも小さいと言われています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-09",
+   "t0": 206.18,
+   "t1": 210.05,
+   "text": "もし今のスイッチを、ゴマ1つぶの大きさにしたら……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-10",
+   "t0": 210.65,
+   "t1": 217.03,
+   "text": "昔のスイッチは、高さが何キロメートルも。富士山よりも高くなってしまうのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-11",
+   "t0": 217.63,
+   "t1": 222.93,
+   "text": "この筒の中で、電気の流れを、オンにしたりオフにしたりしていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-12",
+   "t0": 223.53,
+   "t1": 228.92,
+   "text": "これからは、この部品を「昔のスイッチ」と呼ぶことにします。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-13",
+   "t0": 229.52,
+   "t1": 232.75,
+   "text": "まるロボが、そっと、さわってみると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-14",
+   "t0": 233.55,
+   "t1": 233.97,
+   "text": "あちっ！",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-15",
+   "t0": 235.72,
+   "t1": 238.03,
+   "text": "なぜ、こんなに熱いの？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-16",
+   "t0": 238.63,
+   "t1": 244.4,
+   "text": "じつは昔のスイッチは、中を熱くしないと、働かない部品なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-17",
+   "t0": 245.0,
+   "t1": 250.31,
+   "text": "そして電球のように、使っているうちに、ときどき切れてしまいます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "04-18",
+   "t0": 251.11,
+   "t1": 257.2,
+   "text": "熱い。そして、切れる。この2つが、あとで大事になってくる……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-01",
+   "t0": 258.2,
+   "t1": 262.49,
+   "text": "ここで、数え方の決まりを1つ、お話しします。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-02",
+   "t0": 263.09,
+   "t1": 265.8,
+   "text": "スマホの中にある、今のスイッチ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-03",
+   "t0": 266.4,
+   "t1": 272.25,
+   "text": "その1個1個を、昔のスイッチ1本に置きかえて、並べていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-04",
+   "t0": 273.25,
+   "t1": 279.5,
+   "text": "今のスイッチが10個なら、昔のスイッチを10本。100個なら、100本。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-05",
+   "t0": 280.5,
+   "t1": 286.72,
+   "text": "作りはちがいますが、どちらもオンとオフを切りかえる、同じ役目の部品だからです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-06",
+   "t0": 287.32,
+   "t1": 293.58,
+   "text": "ただし、昔のスイッチを並べても、スマホと同じことができるわけではありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-07",
+   "t0": 294.18,
+   "t1": 297.21,
+   "text": "ここでそろえるのは、スイッチの数だけ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "05-08",
+   "t0": 297.81,
+   "t1": 303.24,
+   "text": "では、スマホと同じ数だけ昔のスイッチを並べたら、どうなるのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-01",
+   "t0": 304.44,
+   "t1": 309.31,
+   "text": "まるロボが、昔のスイッチを、1本ずつ並べていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-02",
+   "t0": 309.9,
+   "t1": 313.23,
+   "text": "ぴょん、コトッ。ぴょん、コトッ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-03",
+   "t0": 314.02,
+   "t1": 317.88,
+   "text": "右上の数字は、いま並べたスイッチの数です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-04",
+   "t0": 318.68,
+   "t1": 322.98,
+   "text": "10本。まだまだ、机の上にのるくらいですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-05",
+   "t0": 324.18,
+   "t1": 325.06,
+   "text": "50本……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-06",
+   "t0": 326.46,
+   "t1": 330.88,
+   "text": "100本。机1つ分が、いっぱいになりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-07",
+   "t0": 332.08,
+   "t1": 334.71,
+   "text": "まるロボ、もう、へとへと……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-08",
+   "t0": 335.71,
+   "t1": 340.7,
+   "text": "でも、スマホの頭脳のスイッチは、約190億個でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "06-09",
+   "t0": 341.3,
+   "t1": 345.02,
+   "text": "100本なんて、まだ、ほんの入り口なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-01",
+   "t0": 346.02,
+   "t1": 349.09,
+   "text": "ここからは、早送りで並べてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-02",
+   "t0": 350.49,
+   "t1": 353.96,
+   "text": "1,000本。床が、どんどんうまっていく……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-03",
+   "t0": 355.36,
+   "t1": 356.3,
+   "text": "1万本。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-04",
+   "t0": 357.5,
+   "t1": 360.18,
+   "text": "そして、約1万7千本。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-05",
+   "t0": 361.38,
+   "t1": 364.55,
+   "text": "大きな部屋いっぱいの機械の、できあがり！",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-06",
+   "t0": 365.55,
+   "t1": 373.97,
+   "text": "じつは、80年前の有名なコンピューター1台には、昔のスイッチが約1万7千本使われていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-07",
+   "t0": 374.57,
+   "t1": 380.4,
+   "text": "人が手で20時間ほどかかる計算を、たった30秒ほどで終わらせた機械。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "07-08",
+   "t0": 381.2,
+   "t1": 384.97,
+   "text": "まるロボ、大喜び。ぴょんぴょん跳ねています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-01",
+   "t0": 386.17,
+   "t1": 389.9,
+   "text": "では、この機械の中を、歩いてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-02",
+   "t0": 390.5,
+   "t1": 393.91,
+   "text": "右も左も、昔のスイッチの棚がずらり。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-03",
+   "t0": 394.51,
+   "t1": 397.68,
+   "text": "線のたばが、天井まで続いています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-04",
+   "t0": 398.28,
+   "t1": 399.86,
+   "text": "まずは、広さ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-05",
+   "t0": 400.46,
+   "t1": 406.43,
+   "text": "この機械1台で、学校の教室、2つ半ほどの広さがありました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-06",
+   "t0": 407.03,
+   "t1": 408.67,
+   "text": "次に、重さ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-07",
+   "t0": 409.27,
+   "t1": 413.82,
+   "text": "約30トン。この重さは、ゾウ5頭分くらいです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-08",
+   "t0": 414.42,
+   "t1": 417.14,
+   "text": "そして……なんだか、暑い。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-09",
+   "t0": 417.74,
+   "t1": 424.03,
+   "text": "最初に見たように、昔のスイッチは、中を熱くしないと働かない部品でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-10",
+   "t0": 424.63,
+   "t1": 428.9,
+   "text": "それが1万7千本、ずっと熱を出しているのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-11",
+   "t0": 429.5,
+   "t1": 432.91,
+   "text": "一度に使う電気は、150キロワット。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-12",
+   "t0": 433.51,
+   "t1": 439.67,
+   "text": "ふつうの家なら、およそ50軒分の電気を、この機械1台で使っていました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "08-13",
+   "t0": 440.26,
+   "t1": 445.88,
+   "text": "大きくて、重くて、電気もたくさん。これでやっと1台です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-01",
+   "t0": 446.78,
+   "t1": 452.87,
+   "text": "では、スマホの頭脳と同じ数にするには、この機械が何台いるのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-02",
+   "t0": 453.47,
+   "t1": 459.3,
+   "text": "冒頭で出てきた数。スマホの頭脳のスイッチは、約190億個。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-03",
+   "t0": 459.9,
+   "t1": 463.36,
+   "text": "この機械1台は、約1万7千本。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-04",
+   "t0": 463.96,
+   "t1": 467.43,
+   "text": "190億を、1万7千で割ると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-05",
+   "t0": 468.13,
+   "t1": 470.05,
+   "text": "なんと、この機械が……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-06",
+   "t0": 470.65,
+   "t1": 473.25,
+   "text": "約109万台も必要なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-07",
+   "t0": 473.85,
+   "t1": 474.51,
+   "text": "……ばたん。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-08",
+   "t0": 475.11,
+   "t1": 477.5,
+   "text": "まるロボ、たおれてしまいました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-09",
+   "t0": 478.1,
+   "t1": 482.62,
+   "text": "1台でへとへとだったのに、あと109万台もあるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "09-10",
+   "t0": 483.22,
+   "t1": 486.88,
+   "text": "いったい、どれくらいの広さになってしまうのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-01",
+   "t0": 487.78,
+   "t1": 490.5,
+   "text": "それでも、まるロボは起き上がって……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-02",
+   "t0": 491.1,
+   "t1": 493.34,
+   "text": "さあ、並べてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-03",
+   "t0": 493.94,
+   "t1": 495.52,
+   "text": "まずは、10台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-04",
+   "t0": 496.12,
+   "t1": 500.24,
+   "text": "小学校の体育館、2つ分くらいの広さです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-05",
+   "t0": 500.84,
+   "t1": 502.4,
+   "text": "次は、100台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-06",
+   "t0": 503.0,
+   "t1": 508.56,
+   "text": "まるロボの目の高さから見ると、機械の列が、どこまでも続いています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-07",
+   "t0": 509.16,
+   "t1": 510.78,
+   "text": "そして、1,000台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-08",
+   "t0": 511.38,
+   "t1": 515.04,
+   "text": "東京ドーム、3つ半ほどの広さになりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "10-09",
+   "t0": 515.64,
+   "t1": 520.08,
+   "text": "でも、これでもまだ、109万台の約1,000分の1。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-01",
+   "t0": 520.98,
+   "t1": 523.46,
+   "text": "ここからは、空から見てみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-02",
+   "t0": 524.06,
+   "t1": 524.98,
+   "text": "1万台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-03",
+   "t0": 525.58,
+   "t1": 530.66,
+   "text": "10万台。それでも、まだ全体の10分の1にもなりません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-04",
+   "t0": 531.26,
+   "t1": 535.3,
+   "text": "まるロボは、もう、小さな点になってしまいました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "11-06",
+   "t0": 535.9,
+   "t1": 537.98,
+   "text": "そして……109万台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-01",
+   "t0": 538.88,
+   "t1": 539.9,
+   "text": "見てください。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-02",
+   "t0": 540.5,
+   "t1": 544.81,
+   "text": "東京の真ん中が、すっぽり、うまってしまいました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-03",
+   "t0": 545.41,
+   "t1": 549.66,
+   "text": "たて・よこ、約13.5キロメートルの四角。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-04",
+   "t0": 550.26,
+   "t1": 554.58,
+   "text": "はしからはしまで歩くと、3時間近くかかる長さです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-05",
+   "t0": 555.18,
+   "t1": 558.66,
+   "text": "広さは、約180平方キロメートル。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-06",
+   "t0": 559.26,
+   "t1": 565.95,
+   "text": "東京の真ん中をぐるっと回る、山手線。その内側の、約3倍もあります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-07",
+   "t0": 566.55,
+   "t1": 569.41,
+   "text": "重さは、約2,900万トン。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "12-08",
+   "t0": 570.01,
+   "t1": 575.6,
+   "text": "この重さは、スカイツリーを作るのに使われた鉄の、約800倍です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-01",
+   "t0": 576.5,
+   "t1": 578.96,
+   "text": "もう一度、地上へもどります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-02",
+   "t0": 579.56,
+   "t1": 584.85,
+   "text": "まるロボが、頭の上のスマホと機械の列を、見くらべています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-03",
+   "t0": 585.45,
+   "t1": 588.98,
+   "text": "目の前にどこまでも続く、この機械の列。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-04",
+   "t0": 589.58,
+   "t1": 596.55,
+   "text": "これ全部で、まるロボの頭の上にある小さなスマホ1台と、同じ数のスイッチなのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-05",
+   "t0": 597.15,
+   "t1": 600.46,
+   "text": "でも、作っただけでは、動きません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "13-06",
+   "t0": 601.06,
+   "t1": 602.76,
+   "text": "電気を入れてみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-01",
+   "t0": 603.66,
+   "t1": 606.92,
+   "text": "まるロボが、大きなスイッチに……えいっ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-02",
+   "t0": 607.52,
+   "t1": 611.52,
+   "text": "機械の列に、明かりが、ずらっと走りました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-03",
+   "t0": 612.12,
+   "t1": 612.84,
+   "text": "ところが……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-04",
+   "t0": 613.44,
+   "t1": 617.36,
+   "text": "日本中の町の明かりが、次々に消えていきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-05",
+   "t0": 617.96,
+   "t1": 620.99,
+   "text": "いったい、何が起きたのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-06",
+   "t0": 621.59,
+   "t1": 626.2,
+   "text": "1台で、家50軒分の電気を使う機械でしたよね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-07",
+   "t0": 626.8,
+   "t1": 628.86,
+   "text": "それが、109万台。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-08",
+   "t0": 629.46,
+   "t1": 634.95,
+   "text": "合わせると、一度に使う電気は、約1億6千万キロワット。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-09",
+   "t0": 635.55,
+   "t1": 638.75,
+   "text": "では、これは、どれくらいの量なのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-10",
+   "t0": 639.35,
+   "t1": 645.35,
+   "text": "2025年の夏、とても暑かった8月5日の、午後2時から3時。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-11",
+   "t0": 645.95,
+   "t1": 652.17,
+   "text": "日本中の家や会社や工場が、この夏いちばんたくさん電気を使っていた時間です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-12",
+   "t0": 652.77,
+   "t1": 658.4,
+   "text": "その時に、日本中で一度に使っていた電気と、ほぼ同じ量なのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-13",
+   "t0": 659.0,
+   "t1": 664.79,
+   "text": "しかもこの機械は、その量を、1日中毎日ずっと使い続けます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-14",
+   "t0": 665.39,
+   "t1": 671.3,
+   "text": "スマホ1台を動かすだけで、日本中の電気が、ずっと足りなくなってしまう……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-15",
+   "t0": 671.9,
+   "t1": 674.71,
+   "text": "まるロボ、あわててスイッチから降りて……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "14-16",
+   "t0": 675.3,
+   "t1": 678.28,
+   "text": "……ふう。明かりが、もどりましたね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-01",
+   "t0": 679.18,
+   "t1": 682.41,
+   "text": "では、もしも、電気が足りたとしたら。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-02",
+   "t0": 683.01,
+   "t1": 686.54,
+   "text": "この大きなスマホは、ちゃんと動くのでしょうか？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-03",
+   "t0": 687.14,
+   "t1": 689.07,
+   "text": "じつは……動きません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "15-04",
+   "t0": 689.67,
+   "t1": 691.62,
+   "text": "わけは、3つあります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-01",
+   "t0": 692.51,
+   "t1": 696.78,
+   "text": "1つ目のわけは……部品が、すぐに切れてしまうこと。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-02",
+   "t0": 697.38,
+   "t1": 702.87,
+   "text": "最初に見たように、昔のスイッチは、ときどき切れてしまう部品でした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-03",
+   "t0": 703.47,
+   "t1": 710.81,
+   "text": "80年前のコンピューターでは、1〜2日に1本ほど、どこかが切れていたと言われています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-04",
+   "t0": 711.41,
+   "t1": 716.47,
+   "text": "1台なら、切れた1本を見つけて取りかえれば、なんとかなります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-05",
+   "t0": 717.07,
+   "t1": 719.54,
+   "text": "でも、109万台あると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-06",
+   "t0": 720.14,
+   "t1": 723.23,
+   "text": "1秒に、6本から13本。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-07",
+   "t0": 723.83,
+   "t1": 729.36,
+   "text": "時計の針が1つ進む間に、どこかで、何本も切れてしまうのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-08",
+   "t0": 729.96,
+   "t1": 732.64,
+   "text": "まるロボが、取りかえに走ります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-09",
+   "t0": 733.24,
+   "t1": 738.96,
+   "text": "ところが、1本取りかえる間に、別の所でまた何本も切れていく。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "16-10",
+   "t0": 739.55,
+   "t1": 744.88,
+   "text": "これでは、いつまでたっても、全部がそろって動くことはありませんね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-01",
+   "t0": 745.78,
+   "t1": 751.46,
+   "text": "2つ目のわけは……機械が大きすぎて、はしからはしまでが遠すぎること。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-02",
+   "t0": 752.06,
+   "t1": 755.38,
+   "text": "スイッチは、1つだけでは計算できません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-03",
+   "t0": 755.98,
+   "t1": 762.21,
+   "text": "となりのスイッチから電気の合図を受け取って、はじめて、オンやオフに切りかわります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-04",
+   "t0": 762.81,
+   "t1": 767.66,
+   "text": "つまり、合図が届くまで、次のスイッチは待っているしかない。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-05",
+   "t0": 768.26,
+   "t1": 773.58,
+   "text": "では、この大きなスマホのはしからはしまで、合図を送ってみましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-06",
+   "t0": 774.18,
+   "t1": 776.95,
+   "text": "ななめに、約19キロメートル。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-07",
+   "t0": 777.54,
+   "t1": 781.29,
+   "text": "合図が、光と同じ速さで進んだとしても……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-08",
+   "t0": 781.89,
+   "t1": 784.77,
+   "text": "約0.00006秒かかります。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-09",
+   "t0": 785.37,
+   "t1": 789.04,
+   "text": "たった、それだけ？　と思うかもしれません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-10",
+   "t0": 789.64,
+   "t1": 796.89,
+   "text": "でも、今のスマホのスイッチは、その間に何十万回も切りかわることができるのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "17-11",
+   "t0": 797.49,
+   "t1": 802.83,
+   "text": "大きなスマホは、合図を待っている間、ほとんど止まっているようなもの。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-01",
+   "t0": 803.73,
+   "t1": 807.77,
+   "text": "そして、3つ目のわけは……熱くなりすぎること。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-02",
+   "t0": 808.38,
+   "t1": 814.56,
+   "text": "思い出してください。昔のスイッチは、中を熱くしないと働きませんでした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-03",
+   "t0": 815.16,
+   "t1": 819.25,
+   "text": "109万台の機械が、ずっと熱を出し続けると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-04",
+   "t0": 819.86,
+   "t1": 826.93,
+   "text": "使った電気はほとんどが熱になり、東京の真ん中が、大きなストーブのようになってしまいます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "18-05",
+   "t0": 827.53,
+   "t1": 834.58,
+   "text": "切れる。遠い。熱い。大きなスマホは、作れても、使えないのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-01",
+   "t0": 835.48,
+   "t1": 838.48,
+   "text": "ここで、最初の不思議にもどりましょう。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-02",
+   "t0": 839.08,
+   "t1": 843.55,
+   "text": "スイッチは、なぜ、目に見えないほど小さくなったのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-03",
+   "t0": 844.15,
+   "t1": 847.27,
+   "text": "それは、持ち運ぶためだけではありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-04",
+   "t0": 847.88,
+   "t1": 851.29,
+   "text": "さっきの3つのわけを、逆に考えてみます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-05",
+   "t0": 851.89,
+   "t1": 858.35,
+   "text": "スイッチが小さく、すぐとなりに並んでいれば……合図は、あっという間に届く。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-06",
+   "t0": 858.95,
+   "t1": 863.94,
+   "text": "小さなスイッチなら、使う電気も少なくて、熱もあまり出ない。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-07",
+   "t0": 864.54,
+   "t1": 871.48,
+   "text": "それに今のスイッチは、ガラスの筒ではないので、電球のように切れることもほとんどないのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-08",
+   "t0": 872.08,
+   "t1": 876.64,
+   "text": "だから、速く、たくさんの計算ができるようになりました。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "19-09",
+   "t0": 877.24,
+   "t1": 881.61,
+   "text": "スイッチを小さくするのは、速くするためでもあったのですね。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-01",
+   "t0": 882.51,
+   "t1": 886.28,
+   "text": "では、80年を、早送りで見てみると……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-02",
+   "t0": 886.88,
+   "t1": 891.29,
+   "text": "昔のスイッチは、やがて、豆つぶほどの大きさに。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-03",
+   "t0": 891.89,
+   "t1": 896.79,
+   "text": "さらに、小さな板の上に、たくさんまとめて作れるようになり……。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-04",
+   "t0": 897.39,
+   "t1": 901.82,
+   "text": "砂つぶより小さく、そして、目に見えない大きさへ。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-05",
+   "t0": 902.42,
+   "t1": 906.64,
+   "text": "今のスイッチは、かぜのウイルスより小さいと言われています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-06",
+   "t0": 907.24,
+   "t1": 911.17,
+   "text": "東京をうめていた機械が、どんどん縮んでいきます。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-07",
+   "t0": 911.77,
+   "t1": 915.99,
+   "text": "そして……まるロボの頭の上の、スマホにもどった！",
+   "who": "ナレーション"
+  },
+  {
+   "id": "20-08",
+   "t0": 916.59,
+   "t1": 920.78,
+   "text": "まるロボは、スマホを、そっと体で抱えています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-01",
+   "t0": 921.68,
+   "t1": 923.49,
+   "text": "では、この先は？",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-02",
+   "t0": 924.09,
+   "t1": 929.27,
+   "text": "じつは、スイッチを小さくするのは、もう限界に近づいています。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-03",
+   "t0": 929.87,
+   "t1": 935.78,
+   "text": "なぜなら、どんな物も、原子というとても小さな粒が集まってできているから。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-04",
+   "t0": 936.38,
+   "t1": 943.72,
+   "text": "今のスイッチのいちばん細い所は、この粒が、数十個ほど並んだくらいの細さしかありません。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-05",
+   "t0": 944.32,
+   "t1": 950.41,
+   "text": "これ以上細くすると、オフにしたつもりでも、電気がすりぬけてもれてしまうのです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-06",
+   "t0": 951.01,
+   "t1": 954.81,
+   "text": "それに、粒より小さなスイッチは、作れない。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "21-07",
+   "t0": 955.41,
+   "t1": 961.92,
+   "text": "そこでこれからは、スイッチを上に積み上げたり、並べ方をくふうしたりする時代です。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-01",
+   "t0": 962.82,
+   "t1": 967.61,
+   "text": "80年前の部品で、スマホを作ったら、どうなるのか。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-02",
+   "t0": 968.21,
+   "t1": 974.92,
+   "text": "それは、東京の真ん中をうめるほど大きくなって、しかもまともに動かないということでした。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-03",
+   "t0": 975.52,
+   "t1": 982.31,
+   "text": "スイッチがここまで小さくなったのは、持ち運ぶためだけではなく、速くするためだったからです。",
+   "who": "ナレーション"
+  },
+  {
+   "id": "22-04",
+   "t0": 982.91,
+   "t1": 988.07,
+   "text": "手のひらの中には、町1つ分の機械が、入っているのですね。",
+   "who": "ナレーション"
+  }
+ ],
+ "notes": "v9 のコメント 3 件と、同じ種類の所を直した本番の通しです。直したこと：①0:03 写真に替わる時のまざった絵（1 コマで替える・カットの頭から写真）②3:37 比べの図が早く消えてまるロボが見えた（次の場面の頭まで出す）③15:29 赤い棒が次の場面の頭に映った（次の場面では最初から隠す）。同じ種類を道具で全カット数え、ほかに 2 か所（9:26 山手線の緑の輪・14:32 小さな点）も直しました。v9 と比べて、音はまったく同じで、絵がちがうのは直した 6 か所だけです。点検表：episodes/ep20_oldparts/点検_v10.md"
+}
