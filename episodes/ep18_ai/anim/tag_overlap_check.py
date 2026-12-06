@@ -60,7 +60,7 @@ while t < t_end:
     if len(on) >= 1:
         masks = []
         for ev in on:
-            OV.EVENTS = [ev]; OV.MODE[0] = "events"            # 18本目：研究の速さの札は出来事の一覧の外で描くので、札 1 つずつの絵に毎回入っていた → 分けて描く
+            OV.ALL_EV[0] = ALL_EV; OV.EVENTS = [ev]; OV.MODE[0] = "events"            # 18本目：研究の速さの札は出来事の一覧の外で描くので、札 1 つずつの絵に毎回入っていた → 分けて描く
             im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
             OV.draw(t, im, where)
             masks.append(np.asarray(im.getchannel("A")) > 100)

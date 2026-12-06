@@ -17,6 +17,7 @@ SUB_TOP = 560
 TEX18 = os.environ.get("TEX18") or os.path.join(os.environ.get("MARU_WORK", ""), "stage", "tex18")
 _cache = {}
 EVENTS = None
+ALL_EV = [None]   # 点検の道具が札を 1 つずつ描くときの、全部の一覧（6章の「板が出ている間は年・旗の札を隠す」を同じに決めるため）
 MODE = ["all"]   # 点検の道具が使う：all＝全部／events＝出来事の札だけ／speed＝研究の速さの札だけ
 
 
@@ -149,18 +150,18 @@ def ev_list():
     END6 = e("19-13") + 0.4
     add(s("18-01") + 0.6, e("18-01") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     for (yr_, tx_), t_ in zip(((2025, "今"), (2030, "2030"), (2040, "2040"), (2050, "2050"), (2060, "2060")), PL.T_YLAB):
-        add(t_, END6, "tag", dict(text=tx_, obj="ylab_%d" % yr_, dy=26, size=34, bg=WHITE, fg=NAVY))
-    add(PL.T_PIN27 + 0.05, END6, "tag", dict(text="筋書き　2027年", obj="pin27_top", dy=-34, size=40, bg=ORANGE, fg=WHITE))
+        add(t_, END6, "tag", dict(text=tx_, obj="ylab_%d" % yr_, dy=28, size=44, bg=WHITE, fg=NAVY))
+    add(PL.T_PIN27 + 0.05, END6, "tag", dict(text="筋書き　2027年", obj="pin27_top", dy=-34, size=44, bg=ORANGE, fg=WHITE))
     add(wp("18-04", "冒頭") - 0.1, s("18-05") + 0.3, "paper18", {})
     add(s("18-05") + 0.1, e("18-07") + 0.4, "sticky18", dict(pos=(420, 178), t1=wp("18-06", "2027年") - 0.1, t2=wp("18-06", "真ん中") - 0.1, t_ne=wp("18-07", "少しちがい") - 0.1))
     add(s("18-08") + 0.05, e("18-10") + 0.4, "bus18", dict(pos=(640, 182), t0=wp("18-08", "いちばん多い") - 0.1, t_most=wp("18-08", "いちばん多い") - 0.1,
                                                          t_late=wp("18-09", "おくれる日") - 0.1, t_early=wp("18-09", "早く来る日") - 0.1, t_mid=wp("18-10", "真ん中") - 0.1))
     add(s("19-02") + 0.05, e("19-02") + 0.4, "survey19", dict(pos=(640, 172), t_a=s("19-02") + 0.05, t_b=wp("19-02", "AI の研究者") - 0.1))
     add(s("19-03") + 0.05, e("19-04") + 0.4, "q19", dict(pos=(640, 180), t_c=wp("19-04", "人の助け") - 0.1, t_a=wp("19-04", "どんな作業も") - 0.1, t_b=wp("19-04", "人より") - 0.1))
-    add(PL.T_PIN47 + 0.05, END6, "tag", dict(text="調査の真ん中　2047年", obj="pin47_top", dy=-34, size=40, bg=BLUE, fg=WHITE))
+    add(PL.T_PIN47 + 0.05, END6, "tag", dict(text="調査の真ん中　2047年", obj="pin47_top", dy=-34, size=44, bg=BLUE, fg=WHITE))
     add(PL.T_ARROW20 + 0.3, s("19-07") - 0.1, "tag", dict(text="20年", obj="arrow20", dy=44, size=52, bg=YEL, fg=NAVY))
-    add(PL.T_PIN60 + 0.05, PL.T_SLIDE60 + PL.SLIDE60_D, "tag", dict(text="前の調査　2060年", obj="pin60_top", dy=-92, size=40, bg=GREY6, fg=WHITE))
-    add(PL.T_SLIDE60 + PL.SLIDE60_D, PL.T_PIN60_OFF, "tag", dict(text="13年早まった", obj="pin60_top", dy=-92, size=44, bg=RED6, fg=WHITE))
+    add(PL.T_PIN60 + 0.05, PL.T_SLIDE60 + PL.SLIDE60_D, "tag", dict(text="前の調査　2060年", obj="pin60_top", dy=-118, size=44, bg=GREY6, fg=WHITE))
+    add(PL.T_SLIDE60 + PL.SLIDE60_D, PL.T_PIN60_OFF, "tag", dict(text="13年早まった", obj="pin60_top", dy=-118, size=44, bg=RED6, fg=WHITE))
     add(s("19-09") + 0.05, e("19-10") + 0.4, "two19", dict(pos=(640, 172), t_l=s("19-09") + 0.05, t_la=wp("19-09", "17年後") - 0.05, t_r=s("19-10") + 0.05, t_ra=wp("19-10", "34年後") - 0.05))
     add(s("19-10a") + 0.05, e("19-10a") + 0.4, "hw19", dict(pos=(640, 172), t_a=wp("19-10a", "宿題") - 0.1, t_b=wp("19-10a", "明日までに") - 0.1))
     add(s("19-11") + 0.05, e("19-11") + 0.4, "bars19", dict(pos=(640, 160), t0=s("19-11") + 0.1, t2=wp("19-11", "2倍") - 0.05))
@@ -1877,18 +1878,18 @@ def bus18_sprite(t, p):
     d.rounded_rectangle((110, 230, 230, 290), radius=12, fill=(60, 150, 210)); d.rectangle((122, 240, 218, 262), fill=(220, 240, 255))
     for x in (135, 205): d.ellipse((x - 11, 282, x + 11, 304), fill=NAVY)
     # 時刻の線（横）と、来た日の点
-    X0, DX, Y0, R_ = 420, 62, 276, 13   # 試しの絵：300 では「時刻」の字が板のふちで切れた
+    X0, DX, Y0, R_ = 420, 62, 276, 11   # 試しの絵：300 では「時刻」の字が板のふちで切れた。390 点の点検：点 13 では列の先が「いちばん多い」の札にかかった → 11
     d.line((300, Y0 + 20, W_ - 40, Y0 + 20), fill=NAVY, width=5)
     f = D.font(36); fs = D.font(30)
     D.ctext(d, (X0, Y0 + 42), "時刻", f, NAVY); D.ctext(d, (330, 40), "早い", fs, GREY6); D.ctext(d, (W_ - 90, 40), "おそい", fs, GREY6)
     d.line((X0, 70, X0, Y0 + 14), fill=(120, 130, 150), width=3)
-    cols = {-1: 1, 0: 9, 1: 6, 2: 4, 3: 3, 4: 2, 5: 1, 6: 1}
+    cols = {-1: 1, 0: 8, 1: 6, 2: 4, 3: 3, 4: 2, 5: 1, 6: 1}   # 26 日。真ん中（13・14 番目）は時刻の 1 つ右。390 点の点検：9 個では「いちばん多い」の札が列の先にかかった
     for c, n in cols.items():
         tt = p["t0"] if c == 0 else (p["t_late"] + 0.12 * (c - 1) if c > 0 else p["t_early"])
         for j in range(n):
             tj = tt + 0.05 * j
             if t < tj: continue
-            u = _ease((t - tj) / 0.2); x = X0 + c * DX; y = Y0 - j * (2 * R_ + 4)
+            u = _ease((t - tj) / 0.2); x = X0 + c * DX; y = Y0 - j * (2 * R_ + 3)
             col = (232, 120, 52) if c == 0 else (52, 130, 200)
             d.ellipse((x - R_ * u, y - R_ * u, x + R_ * u, y + R_ * u), fill=col)
     if t >= p["t_most"]:
@@ -1899,7 +1900,7 @@ def bus18_sprite(t, p):
         for k_ in range(0, int((Y0 - 40 - 60) * u), 22): d.line((x0, 60 + k_, x0, 60 + k_ + 12), fill=RED6, width=4); d.line((x1, 60 + k_, x1, 60 + k_ + 12), fill=RED6, width=4)
     if t >= p["t_mid"]:
         u = _ease((t - p["t_mid"]) / 0.4); xm = X0 + DX * 1
-        d.line((xm, 60, xm, 60 + (Y0 + 14 - 60) * u), fill=RED6, width=7)
+        d.line((xm, 74, xm, 74 + (Y0 + 14 - 74) * u), fill=RED6, width=7)   # 390 点の点検：60 からでは「いちばん多い」の札の右はしにかかった
         if u >= 1.0:
             tag, _ = tag_sprite("真ん中", 34, RED6, WHITE); im.alpha_composite(tag, (int(xm + 14), 70))
             d.line((X0 + 6, Y0 + 58, xm - 14, Y0 + 58), fill=RED6, width=5); d.polygon([(xm - 4, Y0 + 58), (xm - 18, Y0 + 50), (xm - 18, Y0 + 66)], fill=RED6)
@@ -1914,12 +1915,12 @@ def survey19_sprite(t, p):
     if t >= p["t_a"]: D.ctext(d, (W_ / 2, 58), "2023年の秋", f, BLUE)
     if t >= p["t_b"]:
         D.ctext(d, (W_ / 2, 122), "AIの研究者　約2,800人", f, NAVY)
-        n = 14 * 3
+        n = 16 * 2   # 組んだ動画：小さな人の形を 3 列に詰めると、縦の線に見えた → 大きく 2 列
         for k_ in range(n):
             tk = p["t_b"] + 0.02 * k_
             if t < tk: continue
-            cx = 92 + (k_ % 14) * 55; cy = 196 + (k_ // 14) * 32
-            _person(d, cx, cy, 34, col=(90, 130, 200))
+            cx = 75 + (k_ % 16) * 50; cy = 186 + (k_ // 16) * 54
+            _person(d, cx, cy, 46, col=(90, 130, 200) if k_ % 3 else (120, 160, 215))
     return im
 
 
@@ -1929,7 +1930,7 @@ def q19_sprite(t, p):
     d.rounded_rectangle((4, 4, W_ - 4, H_ - 4), radius=26, fill=(255, 255, 255, 255), outline=BLUE + (255,), width=5)
     f = D.font(46); f2 = D.font(44)
     D.ctext(d, (W_ / 2, 50), "この機械ができる年は？", f, BLUE)
-    _robot_small(d, 140, 205, 62)
+    _robo2(d, 140, 215, 70)   # 組んだ動画：丸に横線の絵は、機械に見えなかった
     if t >= p["t_c"]: D.ctext(d, (540, 132), "人の助けなしで", f2, NAVY)   # 試しの絵：3 行が詰まって板のふちにかかった → 板を高くし、行の間を 64 に
     if t >= p["t_a"]: D.ctext(d, (540, 196), "どんな作業も", f2, NAVY)
     if t >= p["t_b"]: D.ctext(d, (540, 260), "人より上手く・安く", f2, NAVY)
@@ -2042,7 +2043,12 @@ def draw(t, base, where, frame_of=None, fontdir=None):
     if MODE[0] == "speed": return
     # 6章：2D の板が出ている間は、物さしの年の札・旗の札を出さない（試しの絵：板の上に透けて重なった）
     PANEL6 = ("paper18", "sticky18", "bus18", "survey19", "q19", "two19", "hw19", "bars19")
-    busy6 = t > 824.0 and any(t0_ <= t < t1_ and (k_ in PANEL6 or (k_ == "quote" and t0_ > 824.0)) for t0_, t1_, k_, p_ in EVENTS)
+    # 一瞬の絵の点検：板が消えてから次のカットまでの 0.1〜0.4 秒に、札が一瞬だけ出た → 板が出るカットの間（カットの頭から終わりまで）ずっと隠す
+    if t > 824.0:
+        _c6, _c0, _c1 = _cut_at(t)
+        busy6 = any(t0_ < _c1 and t1_ > _c0 and (k_ in PANEL6 or (k_ == "quote" and t0_ > 824.0)) for t0_, t1_, k_, p_ in (ALL_EV[0] or EVENTS))   # 点検の道具は札を 1 つずつ描くので、全部の一覧（ALL_EV）で決める
+    else: busy6 = False
+    ylab_r = []
     for t0, t1, kind, p in EVENTS:
         if not (t0 <= t < t1): continue
         k, a = _pop(t, t0, t1)
@@ -2056,6 +2062,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
                 cx, cy = q[0] + p.get("dx", 0), min(max(p.get("miny", 70), q[1] + p.get("dy", -120)), SUB_TOP - 60)
             spr, off = tag_sprite(p["text"], p.get("size", 48), p.get("bg", WHITE), p.get("fg"))
             cx = min(max(cx, spr.width / 2 + 20), 1260 - spr.width / 2)
+            if str(p.get("obj", "")).startswith("ylab_"):   # 6章 19-13 の組んだ動画：引きでは年の札どうしが重なった → 前に出した札（左＝今から）に重なる札は出さない
+                r_ = (cx - spr.width / 2, cy - spr.height / 2, cx + spr.width / 2, cy + spr.height / 2)
+                if any(not (r_[2] < q_[0] - 6 or q_[2] < r_[0] - 6 or r_[3] < q_[1] or q_[3] < r_[1]) for q_ in ylab_r): continue
+                ylab_r.append(r_)
             _paste(base, spr, cx + (off[0] + spr.width / 2), cy + (off[1] + spr.height / 2), k, a)
         elif kind == "bubble":
             # v2（v1 のコメントで同じ種類を全体で探した）：頭の上に入らないときに横へ移す・右上の札をよける、を時刻ごとに決めると、吹き出しが跳ぶ

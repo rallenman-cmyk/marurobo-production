@@ -1,26 +1,20 @@
-# 18本目「もしも、AI が人間より賢くなったら？」：引き継ぎ（2026-12-06、5章 v9 承認 → 6章へ）
+# 18本目「もしも、AI が人間より賢くなったら？」：引き継ぎ（2026-12-06、6章の下書き v10 を上げた）
 
 ## いまの状態
-- 台本 v1.0 承認。動く下書きは冒頭〜5章（〜17-11、本編 824.4 秒まで）を全部承認（5章は MARU-AIIF-v9。ユーザー「承認した、編集進めて」）。
-- 次は 6章（S18〜S19、18-01「では、その日は、いつ来るのか。」824.57 秒〜。19-xx の終わりまで）を MARU-AIIF-v10 として作る。そのあと 7章（S20〜S22）・8章（S23）・まとめ（S24、〜24-06 1119.35 秒）。
-- 工程の札は「工程:セッション側編集」に付け直してから始める。
+- 台本 v1.0 承認。冒頭〜5章（〜17-11）は承認ずみ（5章は MARU-AIIF-v9）。
+- **6章（S18〜S19、18-01〜19-13、25 文）の動く下書きを MARU-AIIF-v10 として上げた。** 動画の 0:00 が本編の 824.45 秒（`assemble.py … --from 824.45 --to 961.1`）。点検表 `点検_v10.md`（関所合格）、版のデータ `review_video/version_v10.json`、`meta/request` を set ずみ。工程の札は「工程:動画レビュー」。ユーザーの確認待ち。
+- 次：v10 のコメントを直す（動画レビューの `comments`、version_id＝MARU-AIIF-v10。直したら修正対応表 fixreports も書く）。承認されたら 7章（S20〜S22、20-01「さて、筋書きにもどると……。」961.25 秒〜）。
 
-## ファイルの場所
-- 表 `絵コンテ_v2.md`（S15〜S17 までと、最後の「v8・v9 で変えた所」）。台本 `台本_v1_0.md` の S18 から先の映像メモ。
-- 3D・組み立て `anim/`。舞台 D（朝の原っぱ・ドミノ）は scenes18.py の d_field。6章も舞台 D（台本の S18・S19）。
-- 道具と作業場所の作り直しは `handoff_5章まで.md`（Blender・字・VOICEVOX・BGM・Whisper・ドミノの絵 `anim/dom_icons.py`）と `handoff_4章まで.md`（BGM の asset の id）。
-- 動画レビュー https://claude.ai/artifact/S3dTcoRuFr2n7Eg99RiJWi（作品 MARU-AIIF）。
+## 6章で作った物（くわしくは 絵コンテ_v2.md の 6章の表と最後の節）
+- 舞台 D（朝の原っぱ）の手前に年の物さし（plan18 の RY・RX0・R_YR＝1 年 0.5 m・ryx()）。scenes18.py の g_ruler（帯がのびて出る・目もり・旗 3 本 _pin・「20年」の矢印・橙と青の光の広がり）。帯の物は全部 829.3 秒から出す（5章の絵は変えていない）。
+- まるロボ：列の頭 → 帯の左はし（今）→ 2027 の旗の右 0.9 m（M_27）→ 19-05 で 2047 の旗の左（M_47）へ 10 m 歩く。
+- 2D（overlays18.py の P4KIND）：sticky18・bus18・survey19・q19・two19・hw19・bars19・paper18、引用 quote。年の札・旗の札は「板を出すカットの間は隠す」「年の札どうしが重なれば右を出さない」。
+- カメラは `anim/cam6.py` で数で決めた（板を出すカットは、まるロボの頭が y 345 より下）。試しの絵に札を重ねる道具 `anim/still_ov.py`。
+- 字幕：18-11 は 2 行の 1 枚（subs_one.py の PIECES）。読みの表 yomi18.py に「何%」（半角）を足した。
 
-## 決まったこと（5章まで）
-- 15-01 から BGM は夕方の曲 F（19 秒目から）。6章以降の曲は、台本の映像メモを見て、替えるなら先に質問の画面で聞く。
-- 17-05「ぴたっ」は Whisper が「きたっ」と書くが、そのまま（ユーザーの選択）。
-- 黄色の輪で物を指さない（v8 のコメント）。札は物にくっついて動くだけ。2D の板は透けない白。
+## 作業場所の作り直し（新しいセッション）
+- `handoff_5章まで.md` と同じ（Blender 4.3.2・字は github の NotoSansCJKjp-Bold/Black を 700Bold/・900Black/ に、NotoSansJP_700Bold.ttf の名前でも・VOICEVOX（101 番は 3.351 秒）・BGM は動画レビューの asset（`handoff_4章まで.md`）・faster-whisper・pykakasi）。ドミノの絵は `python3 anim/dom_icons.py $MARU_WORK/stage/tex18`。
+- 6章の 22 カット＋つなぎの D17l を `render_all.sh` で描くと約 45 分。組むと anim/subs_events*.json が書き換わるので git checkout でもどす。
 
-## 次にすること（順に）
-1. `git fetch` して最新を取り込む（SKILL §0）。句の時刻（`voice/phrase_times.py 163 <6章の最後の番号>`）を測る。
-2. S18〜S19 の表を書く → 舞台 D の続き（ドミノの列は 5章の終わりの形：2 枚寝て、3 枚目は横）と 2D（調査の札は青。年の数字は「だれの予想か」と一緒に）。
-3. 試しの絵 → 全部描く → 組む（`--from 824.4`）→ 点検（handoff_5章までの道具一式）→ 点検表 v10・関所 → 上げる。
-
-## 気をつける所
-- まるロボは遅い（歩く 1 m ≈ 3 秒・向き直り 180° 2.4 秒）。`MARU_PLANONLY=1` で遅れを先に見る。
-- 動く物を相手に hitcheck（`hitcheck.py <カット> maru dom0,…,dom29`）。札がまるロボ・字幕の帯にかからないか（cover_check と 3 枚の表）。
+## 点検の道具（6章で使った）
+cam6.py・still_ov.py・hitcheck.py <カット> maru,pin60・camcheck.py・camdist.py・MARU_PLANONLY=1・line_sheet.py（FROM=824.45 FIRST_NO=163 LAST_NO=187）・tag_overlap_check.py・cover_check.py（1.0 倍では頭の点が 0.8 m 上。絵で見る）・flash_check.py・sub_hear.py（HEAR_FROM/HEAR_TO）・subs_sync_check.py（置き場所の表と聞き取りを 824.45 秒ずらした写しで）・listen_mix_whisper.py・pre_upload_gate.py。
