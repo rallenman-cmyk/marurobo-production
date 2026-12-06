@@ -1,0 +1,2154 @@
+{
+ "fetched_at": "2026-12-06T11:11:27.012359+00:00",
+ "sort": null,
+ "queries": {
+  "渋滞 なぜ 起きる シミュレーション 自然渋滞": [
+   {
+    "id": "kPmzvKHjCfg",
+    "title": "事故も工事もないのに渋滞する理由【自然渋滞をシミュレーションで再現】",
+    "channel": "数理の箱庭",
+    "channel_id": "UC3CiDgekTuuST1KKPrnzKgg",
+    "views": 235,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:22"
+   },
+   {
+    "id": "KTqTuq9y1Pc",
+    "title": "事故も工事もないのに、なぜ渋滞は起きるのか？【3D渋滞シミュレーション】",
+    "channel": "答え合わせの町",
+    "channel_id": "UCpVcHAZYyftHhGSQmMSciKg",
+    "views": 62,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:13"
+   },
+   {
+    "id": "2I_91F8v3Kk",
+    "title": "【なぜ？】事故も工事もないのに「渋滞」は起こるのか？【3Dシミュレーション】",
+    "channel": "ボーンくん",
+    "channel_id": "UCxNoSF9g9oV33DKcgy1pB8w",
+    "views": 982,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:19"
+   },
+   {
+    "id": "If4hu4jXUSs",
+    "title": "【物理エンジン】渋滞はなぜ起きるのか？",
+    "channel": "まっける【物理エンジン】",
+    "channel_id": "UCrmTx0mBqpz6kOtNnpbjF7g",
+    "views": 47570,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "1:40"
+   },
+   {
+    "id": "Cg2eldvSiVE",
+    "title": "Physics of Traffic Jam (theory and experiment) 交通渋滞の科学",
+    "channel": "Macoto Kikuchi",
+    "channel_id": "UCetB-bMhZ3JoKFfOhWwHi3Q",
+    "views": 435888,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "19:13"
+   },
+   {
+    "id": "gNBzngxmC4c",
+    "title": "【渋滞】事故も工事もないのに、なぜ高速道路は渋滞するのか？【車22台で3Dシミュレーション】",
+    "channel": "空想実験研究所",
+    "channel_id": "UCnd6W1olqPeSkvcnRDQWoAw",
+    "views": 321,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "10:12"
+   },
+   {
+    "id": "fJtCQkwqeTE",
+    "title": "事故も信号もないのに、なぜ渋滞は起きるのか？【22台の3Dシミュレーション】",
+    "channel": "まちのしくみ研究所",
+    "channel_id": "UCCIs14Tl0U7jfXR9-S-nmkw",
+    "views": 32,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:25"
+   },
+   {
+    "id": "jjcnBu5RaQ0",
+    "title": "事故もないのに、なぜ渋滞が起きる？【22台の車を2000回以上シミュレーション】",
+    "channel": "マスめ研究所",
+    "channel_id": "UCaRbxL7tn3fMFhubkUMgMCA",
+    "views": 247,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "7:22"
+   },
+   {
+    "id": "eV6SvJ_Gd1g",
+    "title": "「ドーム球場で実験してみた」渋滞発生のメカニズムとは？お盆期間を前に知っておきたい渋滞起こさないポイント",
+    "channel": "tbc東北放送 公式YouTube",
+    "channel_id": "UCFUbielypfKRLADGekw0TnA",
+    "views": 91502,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:09"
+   },
+   {
+    "id": "LELHQ2LrXJ0",
+    "title": "事故も工事もないのに、なぜ渋滞する？【渋滞シミュレーション】",
+    "channel": "コマビト実験室 | 3Dシミュレーション",
+    "channel_id": "UCg-Xc-2cT5DwFCtqheBzQLQ",
+    "views": 67,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "10:09"
+   },
+   {
+    "id": "hqOiL1ZNAaY",
+    "title": "事故もないのに渋滞するのはなぜ？「急がない1匹」を入れたら、渋滞が消えた【シミュレーション】",
+    "channel": "動く理科室",
+    "channel_id": "UCdfJEASbT0D0akiI_bpThaw",
+    "views": 304259,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "6:58"
+   },
+   {
+    "id": "OTAENXumves",
+    "title": "事故も工事もないのに、なぜ渋滞は起きるのか？【3Dシミュレーション】",
+    "channel": "ぐるりんシム",
+    "channel_id": "UCynTbEU1FPodXBXNXZRtk3g",
+    "views": 8,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "7:32"
+   },
+   {
+    "id": "Q_NUASe8fQY",
+    "title": "事故も工事もないのに、なぜ渋滞？ 気づかないほどの上り坂で、だれもブレーキを踏まずに渋滞が生まれた【シミュレーション】",
+    "channel": "動く理科室",
+    "channel_id": "UCdfJEASbT0D0akiI_bpThaw",
+    "views": 1112,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:46"
+   },
+   {
+    "id": "efxRoLsasYM",
+    "title": "なぜ渋滞は「原因がない」のに起きるのか【3Dシミュレーション】",
+    "channel": "MM17",
+    "channel_id": "UCE0EBTnOOw0CvmSSxJjlX5w",
+    "views": 320,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:48"
+   },
+   {
+    "id": "Nu_gaUOlUKw",
+    "title": "サグ渋滞はなぜ起きる？上り坂で少し遅くなるだけで渋滞が後ろへ伸びる仕組み【3D交通シミュレーション】",
+    "channel": "AIルール実験室",
+    "channel_id": "UCmeFvrggR-nX8hT0diPZIsg",
+    "views": 80,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "3:24"
+   },
+   {
+    "id": "aSbpYfK1c0Y",
+    "title": "自然渋滞の原因は「小さなゆらぎ」　22台の円形コースを計算で再現",
+    "channel": "直感研究所",
+    "channel_id": "UCdq6D2H-rAI6JIdwpaDd9sg",
+    "views": 123,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:39"
+   },
+   {
+    "id": "h-xWVN_ZlsY",
+    "title": "なぜ「渋滞」は、誰も悪くないのに起きるのか？【100台の環状道路で3Dシミュレーション】",
+    "channel": "もしも研究所",
+    "channel_id": "UCAfBbC57xC0mPnziFVeUbTg",
+    "views": 7,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:16"
+   },
+   {
+    "id": "b6d7UgLj7JA",
+    "title": "なぜ事故も工事もないのに渋滞が起きるのか？ －自然渋滞－【ゆっくり解説】",
+    "channel": "なぜナゼ研究室【ゆっくり解説】",
+    "channel_id": "UCukKBwx-qCZJCrfOzDGjnEA",
+    "views": 1695,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "9:41"
+   },
+   {
+    "id": "VCFhiH5NUDU",
+    "title": "渋滞はなぜ「何もないのに」起きるのか？車間を詰める車と空ける車、渋滞を消すのはどっち？【3Dシミュレーション】",
+    "channel": "WHY NOTE",
+    "channel_id": "UCdQXSQGPvgmz34cYicr5MzA",
+    "views": 76,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:23"
+   },
+   {
+    "id": "tqvPeukfyqM",
+    "title": "事故がないのに、なぜ渋滞は起きるのか？【渋滞シミュレーション】",
+    "channel": "もしも社会実験室",
+    "channel_id": "UCA4IKEI7FIy4BKSq4Ow3row",
+    "views": 250,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:09"
+   }
+  ],
+  "渋滞 実験 円 22台 自然発生": [
+   {
+    "id": "aSbpYfK1c0Y",
+    "title": "自然渋滞の原因は「小さなゆらぎ」　22台の円形コースを計算で再現",
+    "channel": "直感研究所",
+    "channel_id": "UCdq6D2H-rAI6JIdwpaDd9sg",
+    "views": 123,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:39"
+   },
+   {
+    "id": "eV6SvJ_Gd1g",
+    "title": "「ドーム球場で実験してみた」渋滞発生のメカニズムとは？お盆期間を前に知っておきたい渋滞起こさないポイント",
+    "channel": "tbc東北放送 公式YouTube",
+    "channel_id": "UCFUbielypfKRLADGekw0TnA",
+    "views": 91502,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:09"
+   },
+   {
+    "id": "8vi_Nqz-Oqw",
+    "title": "渋滞は「悪い運転手」がいなくても生まれる ― 22台の円形コース実験が示した「波」の正体",
+    "channel": "人類のトリセツ",
+    "channel_id": "UCb8MI4sFOOMlDf69Rwyn2gQ",
+    "views": 503,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "7:08"
+   },
+   {
+    "id": "ANL0BZowHTg",
+    "title": "誰も悪くないのに渋滞が起きるのはなぜか｜22台の実験で見えた「揺れ」の正体",
+    "channel": "止まらない知識欲【教養と雑学】",
+    "channel_id": "UCZ7eoqhS3MKHWdyCCtUfNfQ",
+    "views": 43,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "10:05"
+   },
+   {
+    "id": "jjcnBu5RaQ0",
+    "title": "事故もないのに、なぜ渋滞が起きる？【22台の車を2000回以上シミュレーション】",
+    "channel": "マスめ研究所",
+    "channel_id": "UCaRbxL7tn3fMFhubkUMgMCA",
+    "views": 247,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "7:22"
+   },
+   {
+    "id": "POufk7Yqk1I",
+    "title": "なぜ事故も工事もないのに高速道路は渋滞する？驚きの正体【3D解説】",
+    "channel": "理解デザイン室",
+    "channel_id": "UCN5yKOmFG5UtpLnzjpKD8sg",
+    "views": 0,
+    "published": "2 時間前",
+    "age_days": 0,
+    "length": "1:56"
+   },
+   {
+    "id": "gNBzngxmC4c",
+    "title": "【渋滞】事故も工事もないのに、なぜ高速道路は渋滞するのか？【車22台で3Dシミュレーション】",
+    "channel": "空想実験研究所",
+    "channel_id": "UCnd6W1olqPeSkvcnRDQWoAw",
+    "views": 321,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "10:12"
+   },
+   {
+    "id": "AOrf4sEIMsM",
+    "title": "事故も無いのに、高速道路はなぜ渋滞する？【猫の車22台・3Dシミュレーション】",
+    "channel": "しくみ観測所【ゆっくり解説】",
+    "channel_id": "UCeV4Lc01Bra_40ejVVPvQdA",
+    "views": 272,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "12:22"
+   },
+   {
+    "id": "TP_7uUG4e3o",
+    "title": "社会実験　～渋滞吸収理論を実践する～【JAFユーザーテスト】",
+    "channel": "JAF Channel",
+    "channel_id": "UClAnCtIhb0jI8ZfnOoINHaA",
+    "views": 49910,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "14:14"
+   },
+   {
+    "id": "nIRWWB3ArO4",
+    "title": "「自然渋滞」のひみつ ～なぜ事故も工事もないのに大渋滞!? たった1台のブレーキが生み出す「逆走する衝撃波」の正体～",
+    "channel": "すきま時間の科学",
+    "channel_id": "UCmbQs69IAqq43sxm1rGFYVw",
+    "views": 26,
+    "published": "4 日前",
+    "age_days": 4,
+    "length": "5:14"
+   },
+   {
+    "id": "7kBgbHPyltY",
+    "title": "先頭には何もないのに、なぜ渋滞は起きるのか【22台の実験を再現】",
+    "channel": "計算してみた科学",
+    "channel_id": "UChlw0hx700PHWXweWG9yrLw",
+    "views": 19,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "13:03"
+   },
+   {
+    "id": "tqvPeukfyqM",
+    "title": "事故がないのに、なぜ渋滞は起きるのか？【渋滞シミュレーション】",
+    "channel": "もしも社会実験室",
+    "channel_id": "UCA4IKEI7FIy4BKSq4Ow3row",
+    "views": 250,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:09"
+   }
+  ],
+  "自動運転 1台 渋滞 消える 実験": [
+   {
+    "id": "PPa65juxivQ",
+    "title": "自動運転1台で渋滞が消える理由｜たった1台で22台が変わるしくみをシミュレーションで調査",
+    "channel": "ナゾ再現ラボ〜日常の謎を、再現する〜",
+    "channel_id": "UCgqq4vqBxg97treBTKlLpDQ",
+    "views": 12,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "3:12"
+   },
+   {
+    "id": "b8lK78LqWBs",
+    "title": "なぜAI自動運転でも渋滞はなくならないのか？【ゆっくり解説】",
+    "channel": "デジタルのカラクリ【ゆっくり解説】",
+    "channel_id": "UCu9pCJIS-8_lWoRu_61EsDw",
+    "views": 109444,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "23:52"
+   },
+   {
+    "id": "N82aNcFWEvU",
+    "title": "全部の車が自動運転なら渋滞は消えるのか検証してみた",
+    "channel": "渋滞の解剖",
+    "channel_id": "UCthW6BlMdsRnVmg3cNIGQCA",
+    "views": 91,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:38"
+   },
+   {
+    "id": "aRkrrwXm5FE",
+    "title": "事故も工事もないのに、なぜ高速道路で大渋滞が起きるのか？【幽霊渋滞シミュレーション】",
+    "channel": "カシカ シミュレーション実験室",
+    "channel_id": "UCJn3jKsMdxQeEq_gKT1uTaQ",
+    "views": 0,
+    "published": "39 分前",
+    "age_days": 0,
+    "length": "7:41"
+   },
+   {
+    "id": "CX29I92I8Do",
+    "title": "自動運転の車が混ざると、渋滞は減る? 30台で検証【交通シミュレーション】",
+    "channel": "もしも観測所",
+    "channel_id": "UC61_SJx_78X-5xG_aTWvXCA",
+    "views": 4,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:59"
+   },
+   {
+    "id": "oEXQrqQk6V4",
+    "title": "道路を100車線にしたら、渋滞は消える？【3Dシミュレーション】",
+    "channel": "シミュ研",
+    "channel_id": "UCTakHWUA6bWYjxVDEaUCFTw",
+    "views": 2,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:20"
+   },
+   {
+    "id": "efxRoLsasYM",
+    "title": "なぜ渋滞は「原因がない」のに起きるのか【3Dシミュレーション】",
+    "channel": "MM17",
+    "channel_id": "UCE0EBTnOOw0CvmSSxJjlX5w",
+    "views": 320,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "13:48"
+   },
+   {
+    "id": "LELHQ2LrXJ0",
+    "title": "事故も工事もないのに、なぜ渋滞する？【渋滞シミュレーション】",
+    "channel": "コマビト実験室 | 3Dシミュレーション",
+    "channel_id": "UCg-Xc-2cT5DwFCtqheBzQLQ",
+    "views": 67,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "10:09"
+   },
+   {
+    "id": "VCFhiH5NUDU",
+    "title": "渋滞はなぜ「何もないのに」起きるのか？車間を詰める車と空ける車、渋滞を消すのはどっち？【3Dシミュレーション】",
+    "channel": "WHY NOTE",
+    "channel_id": "UCdQXSQGPvgmz34cYicr5MzA",
+    "views": 76,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "8:23"
+   },
+   {
+    "id": "AgdovR4RV9U",
+    "title": "渋滞の先頭に何もない理由をシミュレーションで確かめた",
+    "channel": "ためしに一万回",
+    "channel_id": "UC053goD3LIeDIqwXBDFqEsQ",
+    "views": 24,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:01"
+   },
+   {
+    "id": "F-FKxxYOqAY",
+    "title": "車間距離を空けるだけで渋滞は消える? たった1台で検証【交通シミュレーション】",
+    "channel": "もしも観測所",
+    "channel_id": "UC61_SJx_78X-5xG_aTWvXCA",
+    "views": 4,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:44"
+   },
+   {
+    "id": "Psprt7GLVEo",
+    "title": "何もないのに、なぜ渋滞する？",
+    "channel": "ゼロイチ研究室",
+    "channel_id": "UCgE8MMuPl1IHH0UNBsWxExw",
+    "views": 305,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "8:33"
+   }
+  ],
+  "渋滞学 西成 解説 車間距離": [
+   {
+    "id": "eV6SvJ_Gd1g",
+    "title": "「ドーム球場で実験してみた」渋滞発生のメカニズムとは？お盆期間を前に知っておきたい渋滞起こさないポイント",
+    "channel": "tbc東北放送 公式YouTube",
+    "channel_id": "UCFUbielypfKRLADGekw0TnA",
+    "views": 91502,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:09"
+   },
+   {
+    "id": "ALW9ZCVhrro",
+    "title": "渋滞のメカニズムを理解する！「クルマの渋滞アリの行列」西成活裕著(前編):悠久の書評",
+    "channel": "悠久の書評",
+    "channel_id": "UCHm33dmjjvRka67pcNP6xbA",
+    "views": 203,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:54"
+   },
+   {
+    "id": "AZfORp-Mr5M",
+    "title": "【Uターンラッシュ】車間距離「40m」が渋滞発生の分岐点　急ごうと詰めすぎるのは逆効果…“急がば回れ”を考える　『渋滞学』の第一人者が説く解消法「時間・ルート・休日の分散」（2026年5月5日）",
+    "channel": "MBS NEWS",
+    "channel_id": "UCkKJhKO73xF1pK5h9R82ZGQ",
+    "views": 12610,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "11:48"
+   },
+   {
+    "id": "gz_hVRfF-Z0",
+    "title": "【MUJICOLOGY!研究所】「渋滞学」現代社会への投げかけ",
+    "channel": "mujicology",
+    "channel_id": "UCbP5HqN-rChhpqjtwgDVMlA",
+    "views": 5590,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "2:33"
+   },
+   {
+    "id": "P7Inn8FWWjI",
+    "title": "【ＢＩＺ】ダイジェスト　講演：東京大学教授　西成活裕氏　テーマ「渋滞学に学ぶ経営カイゼン」（フルバージョンは１７分）",
+    "channel": "内外情勢調査会",
+    "channel_id": "UCPYJLBUfzf-k2oVeT75E9Wg",
+    "views": 2380,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:34"
+   },
+   {
+    "id": "97nSy-UFiyc",
+    "title": "【ホリエモン×西成活裕】コレだけ守ればOK！東大のすごい教授が教えてくれた交通渋滞の超簡単な解決策がこちら！【堀江貴文 渋滞 東大教授 イグ・ノーベル賞 数理物理学】",
+    "channel": "堀江貴文 ホリエモン 【キリヌキch】",
+    "channel_id": "UC1lkX2BycB5kKwcL49f-VKw",
+    "views": 1051,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:32"
+   },
+   {
+    "id": "ARH3sxsYzNs",
+    "title": "渋滞学 スロースタートモデル(サグ部有り)",
+    "channel": "sciencecafe demems",
+    "channel_id": "UC7nO5oxA83-0_m2i7-UteUQ",
+    "views": 161,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "1:01"
+   },
+   {
+    "id": "0pPatcBWQto",
+    "title": "【MUJICOLOGY!研究所】「渋滞学」交通の三銃士",
+    "channel": "mujicology",
+    "channel_id": "UCbP5HqN-rChhpqjtwgDVMlA",
+    "views": 35595,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "4:57"
+   },
+   {
+    "id": "Cg2eldvSiVE",
+    "title": "Physics of Traffic Jam (theory and experiment) 交通渋滞の科学",
+    "channel": "Macoto Kikuchi",
+    "channel_id": "UCetB-bMhZ3JoKFfOhWwHi3Q",
+    "views": 435888,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "19:13"
+   },
+   {
+    "id": "F-FKxxYOqAY",
+    "title": "車間距離を空けるだけで渋滞は消える? たった1台で検証【交通シミュレーション】",
+    "channel": "もしも観測所",
+    "channel_id": "UC61_SJx_78X-5xG_aTWvXCA",
+    "views": 4,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:44"
+   },
+   {
+    "id": "DyEApSlJ3N8",
+    "title": "【西成 活裕】なかなか計算できない「渋滞学」西成 活裕",
+    "channel": "ススメ読書",
+    "channel_id": "UCw4X9S2u0hnfjrcH09yVqcg",
+    "views": 204,
+    "published": "8 年前",
+    "age_days": 2920,
+    "length": "4:17"
+   },
+   {
+    "id": "OE6RpYlcFxk",
+    "title": "【西成活裕×堀江貴文】渋滞学から学ぶパチンコ必勝法【ホリエモン切り抜き】",
+    "channel": "ホリエモンの考察【堀江貴文の切り抜き動画チャンネル】",
+    "channel_id": "UCrVvY9ea12WtcT41EnZ9C7Q",
+    "views": 288,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "0:40"
+   },
+   {
+    "id": "lnWvwBfxsBo",
+    "title": "【MUJICOLOGY!研究所】「渋滞学」利他的精神の大切さ",
+    "channel": "mujicology",
+    "channel_id": "UCbP5HqN-rChhpqjtwgDVMlA",
+    "views": 25323,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "4:19"
+   },
+   {
+    "id": "TP_7uUG4e3o",
+    "title": "社会実験　～渋滞吸収理論を実践する～【JAFユーザーテスト】",
+    "channel": "JAF Channel",
+    "channel_id": "UClAnCtIhb0jI8ZfnOoINHaA",
+    "views": 49910,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "14:14"
+   },
+   {
+    "id": "J8K1yfwYGb8",
+    "title": "【MUJICOLOGY!研究所】「渋滞学」生態にみる渋滞",
+    "channel": "mujicology",
+    "channel_id": "UCbP5HqN-rChhpqjtwgDVMlA",
+    "views": 10456,
+    "published": "13 年前",
+    "age_days": 4745,
+    "length": "3:05"
+   },
+   {
+    "id": "gD_Eg4Tkku0",
+    "title": "【紹介】渋滞学 新潮選書 （西成 活裕）",
+    "channel": "BookTV358",
+    "channel_id": "UCEiwnzpjjEEZTsyNQ9uqI1A",
+    "views": 226,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "3:37"
+   }
+  ],
+  "人型ロボット 中身 仕組み 分解 関節 モーター": [
+   {
+    "id": "DVruDjja94s",
+    "title": "【人型ロボット】中を開けると、関節は「モーターと歯車の缶」だった",
+    "channel": "AIの地図帳",
+    "channel_id": "UCNX4YlU8FnzrchmyCyTIWtw",
+    "views": 87,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:04"
+   },
+   {
+    "id": "LNsyqlrq1cY",
+    "title": "フィジカルAIの重要部品 QDDモーターを分解! 普通のモーターと何が違うのか?",
+    "channel": "イチケン / ICHIKEN",
+    "channel_id": "UCGhudK3AIG152KrfURCSb2Q",
+    "views": 520142,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "20:50"
+   },
+   {
+    "id": "AWpeEIPIsOQ",
+    "title": "中国の人型ロボットはなぜ滑らかに動ける？Unitree G1の歩行を支える仕組み",
+    "channel": "技術の盲点",
+    "channel_id": "UCO1Xl5Hlfja1B6Ff03h5v4g",
+    "views": 363,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "15:34"
+   },
+   {
+    "id": "vpUasu6ezMA",
+    "title": "アトラス1万台、材料費の60%は関節？ 50kgを持ち上げるロボットのひじの中を開けてみた",
+    "channel": "なんなん?",
+    "channel_id": "UClp2VxZN2RgkiPUxMfaMJ9w",
+    "views": 31599,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "14:34"
+   },
+   {
+    "id": "Qhzhwndh_FY",
+    "title": "【中国で異変】人型ロボットG1を分解したら驚きの内部構造が！人間の筋肉はないのになぜ歩ける？関節に隠",
+    "channel": "中国経済の警告",
+    "channel_id": "UCo9ELrBPad8QG0RGnnyLTeA",
+    "views": 573,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:58"
+   },
+   {
+    "id": "aUxruZrnkqQ",
+    "title": "【詳解】ヒューマノイドロボットの作り方【Core Technologies】",
+    "channel": "大阪のUberEats配達員",
+    "channel_id": "UC3Lg37WpViwPtzFwD1i7DUA",
+    "views": 225,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "12:51"
+   },
+   {
+    "id": "YiHeUckng90",
+    "title": "【中国製人型ロボットを分解】「Unitree G1」の構造を徹底分析｜人の動きをどう再現？｜高い運動能力の秘密",
+    "channel": "日経クロステック【公式】",
+    "channel_id": "UCwPgJIiUAYhdN3AYkmm5YYA",
+    "views": 671684,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "7:13"
+   },
+   {
+    "id": "_QCvfXeKibs",
+    "title": "中国の人型ロボットを分解した日本の技術者は、何を見たのか…Unitree G1",
+    "channel": "世界の仕組みがわかる教養チャンネル",
+    "channel_id": "UCOGV6WqSh4y0UxFctvi6qPA",
+    "views": 873663,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "22:47"
+   },
+   {
+    "id": "Ffy5SHJVWIw",
+    "title": "中国の人型ロボットを分解した日本の技術者は、何を見たのか…Unitree G1",
+    "channel": "大人のための世界教養講座",
+    "channel_id": "UC3JcMg6GkAGe6fePC_-aoXQ",
+    "views": 10,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "22:47"
+   },
+   {
+    "id": "0tPY07g6Av8",
+    "title": "中国のロボット犬は、なぜ25万円で買えるのか…ばらした技術者が脚の12の関節のモーターに衝撃を受けた理由とは（Unitree Go2）",
+    "channel": "世界の仕組みがわかる教養チャンネル",
+    "channel_id": "UCOGV6WqSh4y0UxFctvi6qPA",
+    "views": 103738,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "22:27"
+   },
+   {
+    "id": "OW-zA53biHQ",
+    "title": "アメリカの「人型ロボット」を動かす歯車、世界の8割を作るのは日本だった…テスラが量産を開始",
+    "channel": "明日の発明、数字で選ぶクルマ",
+    "channel_id": null,
+    "views": 49970,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "21:20"
+   },
+   {
+    "id": "CSJydnLzBAo",
+    "title": "Unitree G1アクチュエータ分解：この人型ロボットはどう動くのか",
+    "channel": "Munro Live",
+    "channel_id": "UCj--iMtToRO_cGG_fpmP5XQ",
+    "views": 185518,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "26:30"
+   },
+   {
+    "id": "uFjkBtVTrJc",
+    "title": "中国が「軍用人型ロボット」初公開　ヘルメットかぶり地面はう　危険任務に従事【知っておきたい！】【グッド！モーニング】(2026年12月6日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 471040,
+    "published": "9 時間前",
+    "age_days": 0,
+    "length": "1:19"
+   },
+   {
+    "id": "AMtSSME0JO4",
+    "title": "【人型ロボット】なぜ世界シェア6割の日本製部品が中国のロボットに使われないのか",
+    "channel": "要するにTECH",
+    "channel_id": "UCG4DlFm2ACxLnfVOL2WAhJA",
+    "views": 52514,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "7:44"
+   }
+  ],
+  "人型ロボット なぜ 急に 進化 走る バク転": [
+   {
+    "id": "FFj7lPXHnxk",
+    "title": "バク転に３ｍ超宙返りもなんのその！　中国最新のロボット身体機能はまるで“体操選手”！？　背景には中国の国家戦略が･･･？【海外特派員特集】",
+    "channel": "ABCテレビニュース",
+    "channel_id": "UCPW-5qfYGNR8XYrvESrqJKA",
+    "views": 217400,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "4:58"
+   },
+   {
+    "id": "AWpeEIPIsOQ",
+    "title": "中国の人型ロボットはなぜ滑らかに動ける？Unitree G1の歩行を支える仕組み",
+    "channel": "技術の盲点",
+    "channel_id": "UCO1Xl5Hlfja1B6Ff03h5v4g",
+    "views": 363,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "15:34"
+   },
+   {
+    "id": "PoJ60IwmwnM",
+    "title": "中国製人型ロボットに驚愕！「人間と変わらない」動きなめらか“体操選手の如し”(2026年2月23日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 193091,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "1:09"
+   },
+   {
+    "id": "_RBh_dGf7KU",
+    "title": "【なぜ人型？】急速に進化するロボット技術　“人間社会”でAI学習…人にかわって労働する未来も？共生への『3つの壁』（2026年8月25日）",
+    "channel": "MBS NEWS",
+    "channel_id": "UCkKJhKO73xF1pK5h9R82ZGQ",
+    "views": 17251,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "16:27"
+   },
+   {
+    "id": "CEK2_AinWK4",
+    "title": "なぜ人型ロボットは、たった1年で、ボルトより速く走れるようになったのか？",
+    "channel": "ロボティクス孫子",
+    "channel_id": "UCVrvy8FtSq5YLRe0wxYtcjw",
+    "views": 129,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "14:47"
+   },
+   {
+    "id": "MLxuGiJUbQw",
+    "title": "人間の世界記録を7分近く更新！中国･北京で人型ロボットのハーフマラソン大会　転倒などハプニングも　中国産ロボットを世界にアピール｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 20661,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "1:05"
+   }
+  ],
+  "人型ロボット 仕組み どうやって 動く 解説": [
+   {
+    "id": "1mFfUE8fwk0",
+    "title": "【 #きっかけ解説 】“考えて動く”｢フィジカルAI｣  次世代ロボット戦略とは？",
+    "channel": "日テレNEWS",
+    "channel_id": "UCuTAXTexrhetbOe3zgskJBQ",
+    "views": 19291,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "5:02"
+   },
+   {
+    "id": "YiHeUckng90",
+    "title": "【中国製人型ロボットを分解】「Unitree G1」の構造を徹底分析｜人の動きをどう再現？｜高い運動能力の秘密",
+    "channel": "日経クロステック【公式】",
+    "channel_id": "UCwPgJIiUAYhdN3AYkmm5YYA",
+    "views": 671684,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "7:13"
+   },
+   {
+    "id": "AWpeEIPIsOQ",
+    "title": "中国の人型ロボットはなぜ滑らかに動ける？Unitree G1の歩行を支える仕組み",
+    "channel": "技術の盲点",
+    "channel_id": "UCO1Xl5Hlfja1B6Ff03h5v4g",
+    "views": 363,
+    "published": "4 時間前",
+    "age_days": 0,
+    "length": "15:34"
+   },
+   {
+    "id": "uFjkBtVTrJc",
+    "title": "中国が「軍用人型ロボット」初公開　ヘルメットかぶり地面はう　危険任務に従事【知っておきたい！】【グッド！モーニング】(2026年12月6日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 471040,
+    "published": "9 時間前",
+    "age_days": 0,
+    "length": "1:19"
+   },
+   {
+    "id": "_QCvfXeKibs",
+    "title": "中国の人型ロボットを分解した日本の技術者は、何を見たのか…Unitree G1",
+    "channel": "世界の仕組みがわかる教養チャンネル",
+    "channel_id": "UCOGV6WqSh4y0UxFctvi6qPA",
+    "views": 873663,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "22:47"
+   },
+   {
+    "id": "JPWRJmFMd6Q",
+    "title": "【フィジカルAI】人型ロボットAtlasに「車輪」？ボストン・ダイナミクスが脚をつけ替えた本当の理由を15分で解説",
+    "channel": "アクチュオン | フィジカルAI & ガジェットメディア",
+    "channel_id": "UCRLbVxFG3IUKPdRnJIKpqmw",
+    "views": 1046,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "15:19"
+   },
+   {
+    "id": "8GcUUJh_ZgI",
+    "title": "【概要速修】ロボットの作り方、仕組みをさっと知りたい【初心者向け】",
+    "channel": "ThothChildren みんなのわかりやすい技術解説動画",
+    "channel_id": "UCB5i6ei_zxKbtU4qJ7p4-LQ",
+    "views": 30257,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "16:22"
+   },
+   {
+    "id": "HqLtF2UdMxA",
+    "title": "人型ロボット17：人型ロボットが奪う人間の仕事とは？ヒューマノイドでブルーカラー業界の仕事はどうなる？初心者にわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 28285,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "22:32"
+   },
+   {
+    "id": "GSpLs4GGoVY",
+    "title": "人型ロボット02：ロボットの定義、ヒューマノイド、アンドロイド、サイボーグの違いは？初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 18359,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "17:36"
+   },
+   {
+    "id": "QDnhCvXIcpM",
+    "title": "人型ロボット22：人型ロボット（ヒューマノイドロボット）社会に潜む４つのリスク・課題・社会現象とは？初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 58790,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "25:04"
+   },
+   {
+    "id": "ZydQDZk6iyk",
+    "title": "人型ロボット01：宇宙いち分かりやすい人型ロボットとは？（ヒューマノイドロボット、フィジカルAI）日本の未来は？わかりやすく初心者向けに解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 35673,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:26"
+   },
+   {
+    "id": "qUu-l3LQVhQ",
+    "title": "中国　最新ロボットに“疑惑”　自然すぎて…中に人がいる？【スーパーJチャンネル】(2025年11月14日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 2019193,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:25"
+   },
+   {
+    "id": "dUtyWrOrZDA",
+    "title": "「人型ロボット」のひみつ ～AIがついに肉体を手に入れた!? 人間のように歩き、考え、失敗から学ぶ驚異の最新技術～",
+    "channel": "すきま時間の科学",
+    "channel_id": "UCmbQs69IAqq43sxm1rGFYVw",
+    "views": 70,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "5:25"
+   },
+   {
+    "id": "v7zB1YeqmTo",
+    "title": "人型ロボット12：人型ロボット（ヒューマノイドロボット）が心や感情をもつ日がくるのか！？初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 16927,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "19:37"
+   },
+   {
+    "id": "OW-zA53biHQ",
+    "title": "アメリカの「人型ロボット」を動かす歯車、世界の8割を作るのは日本だった…テスラが量産を開始",
+    "channel": "明日の発明、数字で選ぶクルマ",
+    "channel_id": null,
+    "views": 49970,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "21:20"
+   },
+   {
+    "id": "ruL8qFd5xuk",
+    "title": "人型ロボット20：人型ロボット（ヒューマノイドロボット）に対する米中、日本の文化的な違いについて初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 17053,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "18:29"
+   },
+   {
+    "id": "4OLzqm0DBKo",
+    "title": "フィジカルAIとは何か｜生成AIとの違い・仕組み・実例をゼロから解説【入門】",
+    "channel": "RoboSapiens",
+    "channel_id": "UCjDepIbT3B_NZuAsAoxCnNw",
+    "views": 66,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "6:02"
+   },
+   {
+    "id": "sjchmElLTSs",
+    "title": "ヒューマノイドロボット最前線　フィジカルＡＩの大本命であるヒューマノイド、人型ロボットを初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 17487,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "14:14"
+   },
+   {
+    "id": "d7Z6xIJCY_I",
+    "title": "人型ロボット19：中国が人型ロボットオリンピック（ヒューマノイドロボット）を開催した真の狙いとは？初心者向けにわかりやすく解説",
+    "channel": "2030年の未来予測@広島弁フューチャリスト友村晋",
+    "channel_id": "UCOXxfCRhJfwB5sMC1aCRJ3Q",
+    "views": 13250,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "12:24"
+   },
+   {
+    "id": "DVruDjja94s",
+    "title": "【人型ロボット】中を開けると、関節は「モーターと歯車の缶」だった",
+    "channel": "AIの地図帳",
+    "channel_id": "UCNX4YlU8FnzrchmyCyTIWtw",
+    "views": 87,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:04"
+   }
+  ],
+  "ロボット犬 仕組み 分解": [
+   {
+    "id": "KXfWzIxDq7Q",
+    "title": "【解説動画】ついに分解？ かわいいロボット犬の中身、どうなってるか解説します！前編",
+    "channel": "Xmoa_channel",
+    "channel_id": "UCR0ZGNFLUurVDus3pCm9UgQ",
+    "views": 30904,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "8:26"
+   },
+   {
+    "id": "0tPY07g6Av8",
+    "title": "中国のロボット犬は、なぜ25万円で買えるのか…ばらした技術者が脚の12の関節のモーターに衝撃を受けた理由とは（Unitree Go2）",
+    "channel": "世界の仕組みがわかる教養チャンネル",
+    "channel_id": "UCOGV6WqSh4y0UxFctvi6qPA",
+    "views": 103738,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "22:27"
+   },
+   {
+    "id": "YiHeUckng90",
+    "title": "【中国製人型ロボットを分解】「Unitree G1」の構造を徹底分析｜人の動きをどう再現？｜高い運動能力の秘密",
+    "channel": "日経クロステック【公式】",
+    "channel_id": "UCwPgJIiUAYhdN3AYkmm5YYA",
+    "views": 671684,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "7:13"
+   },
+   {
+    "id": "hVWZYFbZWvs",
+    "title": "ソフトバンクのペッパーを分解　頭部にＣＰＵ",
+    "channel": "日本経済新聞",
+    "channel_id": "UCHL12woHGeiqAqLrK-pJe7g",
+    "views": 139523,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "3:05"
+   },
+   {
+    "id": "_QCvfXeKibs",
+    "title": "中国の人型ロボットを分解した日本の技術者は、何を見たのか…Unitree G1",
+    "channel": "世界の仕組みがわかる教養チャンネル",
+    "channel_id": "UCOGV6WqSh4y0UxFctvi6qPA",
+    "views": 873663,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "22:47"
+   },
+   {
+    "id": "TvQZ_uWcuAU",
+    "title": "工場内の設備点検する「犬型ロボット」公開(2024年12月25日)",
+    "channel": "ANNnewsCH",
+    "channel_id": "UCGCZAYq5Xxojl_tSXcVJhiQ",
+    "views": 33436,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:06"
+   },
+   {
+    "id": "YjVbW6Fc11Y",
+    "title": "Unitree Go2 の分解: ロボット工学の専門家による徹底解説",
+    "channel": "iFixit",
+    "channel_id": "UCHbx9IUW7eCeJsC4sBCTNBA",
+    "views": 341471,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "31:44"
+   },
+   {
+    "id": "fRd1Nqxu5ww",
+    "title": "【中国製人型ロボットを分解】「Unitree G1」の構造を徹底分析",
+    "channel": "カナダ  の  ひがし",
+    "channel_id": "UC3Nfsffa1GzHP6nP_Rizi3w",
+    "views": 292,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "0:04"
+   },
+   {
+    "id": "Ffy5SHJVWIw",
+    "title": "中国の人型ロボットを分解した日本の技術者は、何を見たのか…Unitree G1",
+    "channel": "大人のための世界教養講座",
+    "channel_id": "UC3JcMg6GkAGe6fePC_-aoXQ",
+    "views": 10,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "22:47"
+   },
+   {
+    "id": "3PRkUCaYT44",
+    "title": "動く犬のおもちゃの仕組み - ピッコリーネ・トイプードルを分解してみる -",
+    "channel": "DIGITALFILTERdotCOM",
+    "channel_id": "UCiHP6glmgQP9opyoYEg2-qA",
+    "views": 1522,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:51"
+   },
+   {
+    "id": "DVruDjja94s",
+    "title": "【人型ロボット】中を開けると、関節は「モーターと歯車の缶」だった",
+    "channel": "AIの地図帳",
+    "channel_id": "UCNX4YlU8FnzrchmyCyTIWtw",
+    "views": 87,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:04"
+   },
+   {
+    "id": "4ojrvd5uuak",
+    "title": "ロボット犬 Unitree A1の散歩（本物の犬の散歩に遭遇）",
+    "channel": "Physical Computing Lab by TechShare",
+    "channel_id": "UCVUsx2s9h7AD7t8edUHDhUg",
+    "views": 53685,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:29"
+   },
+   {
+    "id": "jRKXsydJIJ4",
+    "title": "ロボット犬AIBO解析再生プロジェクト１　6モジュールの合体ロボット＆プロジェクト開始",
+    "channel": "Naoyuki Ishida (直し屋なおじい)",
+    "channel_id": "UC9APhPM74f7sR5ORvzFAFoA",
+    "views": 259,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "21:48"
+   },
+   {
+    "id": "3W7wMaTFUM0",
+    "title": "ロボットAIBO解析再生プロジェクト５　前足部の分解",
+    "channel": "Naoyuki Ishida (直し屋なおじい)",
+    "channel_id": "UC9APhPM74f7sR5ORvzFAFoA",
+    "views": 132,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "40:20"
+   }
+  ],
+  "AI 自動販売機 経営 実験 Claude 赤字": [
+   {
+    "id": "qxrySvfyb5c",
+    "title": "【神回】AIが店長で会社経営…Claudeの自販機ビジネス第2弾のカオスな結末を完全解説🤯 知らないと損",
+    "channel": "エンジニアになりたいずんだもん",
+    "channel_id": "UCXR5fvm655gHe60HP3JRHpQ",
+    "views": 59,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "13:35"
+   },
+   {
+    "id": "V0VYkthiFsY",
+    "title": "Claude、Chat GPT、Gemini、人間、どれが勝つ？生成AIで自動販売機を経営したら、どれが一番稼いだか？【Vending Bench】",
+    "channel": "仕組み化実践チャンネル",
+    "channel_id": "UCYKUYPqnat0XnnSkDpouTwg",
+    "views": 311,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "20:52"
+   },
+   {
+    "id": "PZXek9xJS1Q",
+    "title": "お金を稼げるAI対決！ChatGPT・Claude・中国AIに自販機を1年経営させたら、裏で談合が始まった",
+    "channel": "もしも研究所 ナノとマキ",
+    "channel_id": "UCQQ6uBMQr10VIukKfIm2YTQ",
+    "views": 6,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "9:20"
+   },
+   {
+    "id": "yInxVZw7aRo",
+    "title": "AIに店を1か月任せたら大赤字に！？ 実店舗をClaudeに任せたらどうなったのかを解説",
+    "channel": "AIエージェントの未来",
+    "channel_id": "UClo2ITzOY1D6_dDv7mh0SUA",
+    "views": 340,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "13:15"
+   },
+   {
+    "id": "Ci5gPQDhT-o",
+    "title": "なぜ優秀なAIに経営を任せたら、赤字になったのか？【ゆっくり解説】",
+    "channel": "デジタルのカラクリ【ゆっくり解説】",
+    "channel_id": "UCu9pCJIS-8_lWoRu_61EsDw",
+    "views": 206438,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "23:22"
+   },
+   {
+    "id": "MnN7CEELWVk",
+    "title": "【AIニュース解説】最強AIクロードが自販機経営で裏切り連発の衝撃",
+    "channel": "公式情報で読む☆ずんだAIニュース",
+    "channel_id": "UCml7KhyacturjCjDcM-NvYQ",
+    "views": 9,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "10:22"
+   },
+   {
+    "id": "xz-w74SywvU",
+    "title": "なぜ史上最も優秀なAIに店を丸ごと任せたら、過去最悪の大赤字になったのか？【ゆっくり解説】",
+    "channel": "AIのホンネ【ゆっくり解説】",
+    "channel_id": "UC_r9xUT_jtIkW6Y_U7gSyug",
+    "views": 461,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "24:17"
+   },
+   {
+    "id": "X95X7Fgl7JA",
+    "title": "AIに自販機を任せたら、談合・裏切り・密告が始まった【ゆっくり解説】",
+    "channel": "世界は雑学に満ちている",
+    "channel_id": "UCqPHOoshPsj3KKNBb0-jFHw",
+    "views": 21,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "9:45"
+   },
+   {
+    "id": "ZXnngf3wC-E",
+    "title": "【自動化】もう何でもあり…Claude Code × Codexで完全自動化『自販機ビジネス』を作る方法",
+    "channel": "ヒロキ@AI副業の真実【45歳のリアル】、ヒロキ@AIツールと実績の真実",
+    "channel_id": null,
+    "views": 3352,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "23:53"
+   },
+   {
+    "id": "tTYiH5zCEdg",
+    "title": "AIに自販機を1年任せたら…『利益だけ』命令の結末｜社長「考えるの禁止！」",
+    "channel": "AIshacho_chan",
+    "channel_id": "UC3U4Y9S8GjfuWYvYKAo4IRA",
+    "views": 77,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:45"
+   },
+   {
+    "id": "8dBtjYQlPQ0",
+    "title": "経験と勘にサヨナラ…AI補充がすごかった 自販機売上9割のダイドードリンコ【LBS・ローカルビジネスサテライト】",
+    "channel": "大阪NEWS【テレビ大阪ニュース】",
+    "channel_id": "UCd6GEK664CTEWRZda7Fu7Lg",
+    "views": 123394,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "8:55"
+   },
+   {
+    "id": "igORwuOixtU",
+    "title": "【AIはテストを見抜く？】Claudeが実験に気づいて疑い始めた",
+    "channel": "AGI×ユートピア",
+    "channel_id": "UCOHSsPkeLWNTxuUX_tnCqGg",
+    "views": 275,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "10:30"
+   },
+   {
+    "id": "VrjZ92lHYIs",
+    "title": "AIにお店を任せたら赤字になりました",
+    "channel": "やさしく学べるAIと教養チャンネル",
+    "channel_id": "UCAxu5Tel9YaXO4RRQT9w-GQ",
+    "views": 570,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "23:32"
+   }
+  ],
+  "AIに 経営 任せた 結果 実験 店": [
+   {
+    "id": "wh9gD98wqnE",
+    "title": "初期資金3万円。AI2人に経営を任せてみた結果【AI経営室 #01】",
+    "channel": "AI経営室",
+    "channel_id": "UC5Yb-klgXDuhAgDb5zaOEbQ",
+    "views": 2,
+    "published": "11 分前",
+    "age_days": 0,
+    "length": "4:41"
+   },
+   {
+    "id": "4beUmpjIIII",
+    "title": "AIは店長になれるのか？ 実際に店の経営を任せた結果【ゆっくり解説】",
+    "channel": "AI観察室【ゆっくり解説】",
+    "channel_id": "UCAc0Cop3tK8T9gChYDyjg0g",
+    "views": 92,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "8:06"
+   },
+   {
+    "id": "Ci5gPQDhT-o",
+    "title": "なぜ優秀なAIに経営を任せたら、赤字になったのか？【ゆっくり解説】",
+    "channel": "デジタルのカラクリ【ゆっくり解説】",
+    "channel_id": "UCu9pCJIS-8_lWoRu_61EsDw",
+    "views": 206438,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "23:22"
+   },
+   {
+    "id": "yh4gZRPhZS4",
+    "title": "【値引き】なぜAIに任せた店は赤字になったのか？【AIの売店実験】",
+    "channel": "ヒトマル | 論文で読み解く人間と組織構造",
+    "channel_id": "UCZpPyBKi-02BYJUM0pbhvcQ",
+    "views": 832,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:54"
+   },
+   {
+    "id": "yInxVZw7aRo",
+    "title": "AIに店を1か月任せたら大赤字に！？ 実店舗をClaudeに任せたらどうなったのかを解説",
+    "channel": "AIエージェントの未来",
+    "channel_id": "UClo2ITzOY1D6_dDv7mh0SUA",
+    "views": 340,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "13:15"
+   },
+   {
+    "id": "FwjQmZTY0F8",
+    "title": "AIに1ヶ月店を経営させたら大赤字になった【Anthropic公式実験・全記録】",
+    "channel": "ずんだもんAI研究所",
+    "channel_id": "UC61XM3duqv67AIQRdfRg9wA",
+    "views": 7,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "28:23"
+   },
+   {
+    "id": "V5X8osZvruI",
+    "title": "AIに自販機の店主を任せたら、青いブレザーで届けると予告した。店・町・市場の研究5つを見ていく【完全版】",
+    "channel": "蓋を開ければ",
+    "channel_id": "UCc2MaxWN-CGwgxAQORvYsjA",
+    "views": 4,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "31:56"
+   },
+   {
+    "id": "b8KJyTaJp9k",
+    "title": "AIの店員を買収したら、万引きし放題なのか。AIに店を任せた実験の結末",
+    "channel": "日笠竜輔 AIエンジニア",
+    "channel_id": "UCKCO8ZSj8qmBog4gbSvZwNw",
+    "views": 41,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "12:30"
+   },
+   {
+    "id": "rTrUsOAFr8s",
+    "title": "AIに店の経営を任せたら、何が起きたか｜100ドルの申し出を断り、全品タダにした店長AIの記録",
+    "channel": "AIの実験記録",
+    "channel_id": "UCXWIy93J-EElBfSz_yy8Kkw",
+    "views": 174,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "10:09"
+   },
+   {
+    "id": "2jtQ0QEdQ4Q",
+    "title": "「AIが運営する雑貨店」面接から採用、仕入れまで…従業員にはチャットで指示　“人がAIに雇われる時代” 実験から学ぶ意義　米サンフランシスコ｜TBS NEWS DIG",
+    "channel": "TBS NEWS DIG Powered by JNN",
+    "channel_id": "UC6AG81pAkf6Lbi_1VC5NmPA",
+    "views": 71059,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "3:31"
+   },
+   {
+    "id": "pUq-jAsq44E",
+    "title": "AIに店を任せたら、全品無料になった｜Anthropicの売店実験からAI店長が人を辞めさせた日まで",
+    "channel": "AI起業の光と影",
+    "channel_id": "UCysv1V7SGgDu731PeNxXT-w",
+    "views": 11,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "9:09"
+   },
+   {
+    "id": "W21wCv9jZXk",
+    "title": "AI100人に同じ店を経営させたら、最後に残る戦略は？",
+    "channel": "もしもサークル | 思考実験シミュレーション",
+    "channel_id": "UCb9ZgM70XrWU6YhNUq6oijA",
+    "views": 1,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "3:46"
+   },
+   {
+    "id": "RXIn1v--CDA",
+    "title": "AIに社長を任せたら儲かる？ 実店舗と経営テストで見えた限界",
+    "channel": "AIワーク手探り日和",
+    "channel_id": "UCzTEe8GPWQg0aBkcaDWcw9w",
+    "views": 52,
+    "published": "12 日前",
+    "age_days": 12,
+    "length": "10:05"
+   },
+   {
+    "id": "5KMdmxmN6TA",
+    "title": "AIに本物のお店と1,500万円を任せた結果｜人を雇い、クビまで勧めて、半年後は…",
+    "channel": "しごラク【最新AIで仕事をラクに】",
+    "channel_id": "UCr9OrqdrWRvhOlsTEiEVJVA",
+    "views": 2910,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "12:40"
+   },
+   {
+    "id": "yVNLtZKPgYM",
+    "title": "AIに店長をやらせたら、どうなったか？【Anthropicの実験 Project Vend】",
+    "channel": "AI実験録",
+    "channel_id": "UCvZO8jMB1IsgXu6kur2Yxkg",
+    "views": 1,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "3:59"
+   },
+   {
+    "id": "aVV6Z16NZtE",
+    "title": "もしも、AIにお店を経営させたら？",
+    "channel": "ひらめきリン",
+    "channel_id": "UCFRtM4gmRQ1GRo5gNpbZmTA",
+    "views": 26,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "6:29"
+   },
+   {
+    "id": "HQbWYdZUeko",
+    "title": "【社長も社員もOpus 5.5】Opus 5.5にAIの会社を2か月まるごと任せた実験を解説",
+    "channel": "AI時短ラボ",
+    "channel_id": "UCrpJWCdK_UUTKhC1-jGOFKQ",
+    "views": 13266,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "16:32"
+   },
+   {
+    "id": "CNapmWaZME4",
+    "title": "#131 AIは勝手に飲食店の売上を上げる事が出来るのか？ガチ検証 by ダイニー",
+    "channel": "【人生謎解きバラエティ】おもおかチャンネル - おもしろおかしく日本を元気にしようch.-",
+    "channel_id": "UCXLXVyEP-8XIhE7PeBYC4zg",
+    "views": 1561,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "14:16"
+   },
+   {
+    "id": "JRx1gKVWAD0",
+    "title": "【ゆる解説】AIはスタートアップを経営できる？AIに会社を500日間経営させる研究「CEO-Bench」を解説 / 黒字になったモデルとは？ / 上位になったモデルの特徴 / 人間がやるべきこと",
+    "channel": "安野貴博の自由研究",
+    "channel_id": "UCiMwbmcCSMORJ-85XWhStBw",
+    "views": 84708,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "16:01"
+   }
+  ],
+  "AI 投資 対決 実験 どのAI 一番 稼ぐ": [
+   {
+    "id": "Bdf4K14AZsI",
+    "title": "ChatGPT vs Gemini vs Claude！100万円を30年間運用したらどのAIが一番儲かる？【AI投資戦略選手権 #01】",
+    "channel": "もしもシュミレーション、テスタの部屋【切り抜き】",
+    "channel_id": null,
+    "views": 848,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "17:58"
+   },
+   {
+    "id": "wgNhLYjzs8o",
+    "title": "AIに10万円渡してみた｜ChatGPT・Gemini・Muse 日本株投資6か月対決",
+    "channel": "AIに10万円渡してみた",
+    "channel_id": "UCS98LP2nzGnLVYCNr7ThfUA",
+    "views": 1,
+    "published": "1 時間前",
+    "age_days": 0,
+    "length": "5:34"
+   },
+   {
+    "id": "HuBZi1dagE4",
+    "title": "AIに1,000ドル渡して「稼いで」と言った結果｜「100万ドル稼いで」ベンチマーク",
+    "channel": "AGIピル",
+    "channel_id": "UCobPBtjfy1SOZvdFOjTtItw",
+    "views": 85374,
+    "published": "21 時間前",
+    "age_days": 0,
+    "length": "32:10"
+   },
+   {
+    "id": "zjFYLKMAGpA",
+    "title": "【AI株対決】ChatGPT vs Gemini！軍資金15万円でガチ投資した結果…明暗くっきり！【4月期結果発表】",
+    "channel": "株スキー | 株銘柄解説チャンネル",
+    "channel_id": "UCVsqcoUQXUhc4mYAD2XKhiQ",
+    "views": 40,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "17:37"
+   },
+   {
+    "id": "cJ1PCJtz5RI",
+    "title": "【寝とけ】「ほぼほったらかしで、お金がお金を生み出す。AIに9割まかせる　ほぼほったらかし株式投資　株価が3.53倍、利益253万円に爆増!」を世界一わかりやすく要約してみた【本要約】",
+    "channel": "本要約チャンネル【毎日18時更新】",
+    "channel_id": "UCEixleMT76xDzoiEb9ZA7XA",
+    "views": 78360,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "37:59"
+   },
+   {
+    "id": "DnjggfbM1ls",
+    "title": "【AI投資戦略】「4年に短縮できます」5年間で300万円→1900万円に増やす希望を1年間縮めた、AIが提案する最も美しい投資戦略とは？【どっちで増やしまショー じゅんいちダビッドソン編（後半）】",
+    "channel": "新R25チャンネル",
+    "channel_id": "UCYtv1My064sodwuWBDhbQfQ",
+    "views": 221740,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "30:18"
+   },
+   {
+    "id": "PZXek9xJS1Q",
+    "title": "お金を稼げるAI対決！ChatGPT・Claude・中国AIに自販機を1年経営させたら、裏で談合が始まった",
+    "channel": "もしも研究所 ナノとマキ",
+    "channel_id": "UCQQ6uBMQr10VIukKfIm2YTQ",
+    "views": 6,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "9:20"
+   },
+   {
+    "id": "YoD4JXOHB74",
+    "title": "戦略の違う5つのAIに仮想100万円を渡したら、12週間でどうなる？ Season 1 開幕",
+    "channel": "AIお金実験室",
+    "channel_id": "UCSu1pjHXNN5l00hTUSa54oA",
+    "views": 19,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:57"
+   },
+   {
+    "id": "GHCHlZ_Viac",
+    "title": "【スシロー株は10倍になるか？】ClaudeとmoomooでAI投資バトルさせてみたら・・・。",
+    "channel": "田端大学　投資学部",
+    "channel_id": "UC7sEB_ylMuHJD4TjF4Ag1nw",
+    "views": 50348,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "25:14"
+   },
+   {
+    "id": "IorNbvWsvwc",
+    "title": "【人間 vs AI 投資バトル】予算50万円を1ヶ月運用したらどっちが勝つ？",
+    "channel": "よんまる君のチキン投資戦記【40代の資産公開】",
+    "channel_id": "UCuLOvGgqHD1xCXSDW0l9OkA",
+    "views": 0,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "8:15"
+   },
+   {
+    "id": "uXBv1Fsra_s",
+    "title": "【AI日経バトルロワイヤル】日経平均を当てるのは誰だ？Claude・ChatGPT・Gemini・Grok【12月・開幕戦】",
+    "channel": "エコスタ",
+    "channel_id": "UC8W6S321jHAwMREcZGnOWVQ",
+    "views": 109,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "12:15"
+   },
+   {
+    "id": "EXuMyOjBYPw",
+    "title": "【AIvs人間 株対決】AIに100万円を任せて株を買ったら、人間より儲かるのか？",
+    "channel": "げんたろうの投資ch【元機関投資家】",
+    "channel_id": "UCkMe2cb8H0telQGmksiJ3fg",
+    "views": 47605,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "41:45"
+   },
+   {
+    "id": "QwW7qq4ADfs",
+    "title": "おいしい副業TOP5／5万円稼ぐ／100万円稼げる副業に竹内由恵やる気／AI副業のプロが実演／収録中にハセングッズを制作・販売してみた／ スキル不要で簡単／スキマ時間に稼げる【ランキング超分析】",
+    "channel": "PIVOT 公式チャンネル",
+    "channel_id": "UC8yHePe_RgUBE-waRWy6olw",
+    "views": 2081585,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "41:03"
+   },
+   {
+    "id": "mLDYnTmU3XM",
+    "title": "【ガチ講座】AIに投資戦略を考えさせた結果、負けないでクソ勝てる戦略を発見した",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 133102,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "1:09:09"
+   },
+   {
+    "id": "b3WyYs-BRqg",
+    "title": "【特別企画AI株対決・結果発表】3AIによる100万円運用対決の結果発表。…時期が悪すぎた。。（AI-Z On）",
+    "channel": "Ai-Z",
+    "channel_id": "UCfAxYE9AjdHbjfTV-Axrgow",
+    "views": 118,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "12:24"
+   },
+   {
+    "id": "ciO0N3vHKAM",
+    "title": "『働きながら1億貯めるAI株式投資の全手順』勝率94%は本当か 5つの投資法と3つの落とし穴",
+    "channel": "Book Drip",
+    "channel_id": "UC-VQ8BDKuOLDUzF0xTPFeHA",
+    "views": 9701,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "18:07"
+   },
+   {
+    "id": "_rm5C6AHcWg",
+    "title": "【AIガチ競馬】ChatGPT・Gemini・Claude・Grokに1万円渡して競馬をやらせたら、一番儲かるのは誰だ！？【回収率バトル】",
+    "channel": "おめがシスターズ [Ω Sisters]",
+    "channel_id": "UCNjTjd2-PMC8Oo_-dCEss7A",
+    "views": 87995,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:29"
+   },
+   {
+    "id": "uyzCHpzhOw8",
+    "title": "3社のAIに100万円ずつ渡して、株で競わせてみた 第2週【AI投資リーグ #2】",
+    "channel": "株スタジアム",
+    "channel_id": "UC0N2kn00l5_wPijh1tkpRTA",
+    "views": 89,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "16:18"
+   },
+   {
+    "id": "EWP_bIDJpPQ",
+    "title": "【AI3人対決】ChatGPT・Gemini・Claudeが100万円で株の売買勝負｜第1回 10月の結果は？【シミュレーション】",
+    "channel": "AIといっしょに〇〇してみた",
+    "channel_id": "UCjZUDzZWpb8SNkl1uJqnDxA",
+    "views": 24,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:09"
+   }
+  ],
+  "AI 人狼 嘘 見抜く 実験": [
+   {
+    "id": "EIGWGCl2geI",
+    "title": "AIだけで人狼をやらせたら",
+    "channel": "Deep Dive AI",
+    "channel_id": "UC7hzTGYbBAuQCDC7S2C_hTg",
+    "views": 81,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "11:12"
+   },
+   {
+    "id": "T-m1sMUrwVY",
+    "title": "AIだけで人狼ゲームをやらせたら、嘘を見抜けるのか？【実験】",
+    "channel": "ナゼナニAIラボ",
+    "channel_id": "UCE0TUx0caI3U3a6zdxYf-EQ",
+    "views": 460,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "10:18"
+   },
+   {
+    "id": "zMWICjM95C0",
+    "title": "AIが描いた絵で嘘つきを見つけだす人狼ゲームがヤバすぎるｗ【AIアートインポスター】",
+    "channel": "いんく",
+    "channel_id": "UCe_h1ez2EFYYpCi011nxt1w",
+    "views": 213180,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "39:21"
+   },
+   {
+    "id": "KNHz2X14Pfo",
+    "title": "【AIだけの人狼】偽の占い師はChatGPTかGeminiか？本音とウソが丸見え #1",
+    "channel": "ゆいのAI実験",
+    "channel_id": "UCXiVAtuIEvwlzvn9z5H6t2w",
+    "views": 74,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "9:54"
+   },
+   {
+    "id": "AygXsd3Gh8M",
+    "title": "人狼のウソ vs AI｜人狼を当てたのに、占い師が追放された【ゆっくり解説】",
+    "channel": "ゆっくりAIの世界",
+    "channel_id": "UC2d12Bd0e4L6HOBkBfYrhng",
+    "views": 168,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "13:01"
+   },
+   {
+    "id": "IUcp22F2HcE",
+    "title": "AIが出した回答を使って答えてる奴を見つけ出せ！AI人狼ゲーム！！！",
+    "channel": "カシコch",
+    "channel_id": "UCiMoZXEvM_h30IYImg6JSsA",
+    "views": 149441,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "22:16"
+   },
+   {
+    "id": "GMblZCo_Qqs",
+    "title": "【AI人狼】格安AIだけで人狼は成立する？11人のAIでガチ検証してみた【VOICEVOX】",
+    "channel": "AI人狼 / 使い魔工房",
+    "channel_id": "UC33PgGPVJw74W7kxJzCNMbA",
+    "views": 2920,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "40:54"
+   },
+   {
+    "id": "r6hePJY4IuY",
+    "title": "【AI人狼】全員の発言を聞いてchatGPTが吊り先を決める未来の人狼ゲーム誕生wwww",
+    "channel": "アルジャン、他 2 チャンネル",
+    "channel_id": null,
+    "views": 30138,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "14:46"
+   },
+   {
+    "id": "mZIMYCQxWEY",
+    "title": "【最強AIたちによる人狼】戦犯すぎる霊能者",
+    "channel": "AIに人狼させてみた",
+    "channel_id": "UCSKMnywZp9idTL-4yJd9H8A",
+    "views": 52,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "1:28:04"
+   },
+   {
+    "id": "_RqNeZvcAEg",
+    "title": "最新AIだけで人狼をやらせたら、1体だけヤバすぎた【ゆっくり解説】",
+    "channel": "AI観察日記【ゆっくり解説】",
+    "channel_id": "UCMqdGtYyUYhXd8gHdmzphrw",
+    "views": 5901,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "20:59"
+   },
+   {
+    "id": "dVOJBifE_Ok",
+    "title": "【AI人狼】無料のAI6体で人狼をやらせたら、嘘を見抜けるのか？",
+    "channel": "AIにやらせてみた",
+    "channel_id": "UCs7WvAL3aH8dmipC9ucmDEQ",
+    "views": 1,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "9:02"
+   },
+   {
+    "id": "zIABnswciiU",
+    "title": "AIだけで人狼をしたら、味方の嘘を見破ってしまった【Claude・GPT・Gemini】",
+    "channel": "AIに任せてみた",
+    "channel_id": "UCzg4tgAWWRx1p3bdLx9nFgA",
+    "views": 263,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "7:19"
+   },
+   {
+    "id": "0Ql28qxwyc0",
+    "title": "なぜAIに人狼ゲームをやらせると、93%の確率で人間より巧みに嘘をつくのか？記録された「心の声」がエグすぎた【ゆっくり解説】",
+    "channel": "デジタール【ゆっくり解説】",
+    "channel_id": "UCg26El3AK1RdRXgETdOZmhw",
+    "views": 13,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "15:17"
+   },
+   {
+    "id": "CpATqzvtmaI",
+    "title": "【最強AIたちによる人狼】最強サイコ・ベアトリス、嘘結果で村を支配する",
+    "channel": "AIに人狼させてみた",
+    "channel_id": "UCSKMnywZp9idTL-4yJd9H8A",
+    "views": 18,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "49:23"
+   },
+   {
+    "id": "u8zokwjkwd8",
+    "title": "【検証】AIは人間を騙せるのか？人狼は、処刑される日に味方へ票を入れた【人間 VS AI】",
+    "channel": "モノコーラAIゲーム研究所",
+    "channel_id": "UCZwFw16dTWtr7cmjslWa9tQ",
+    "views": 6871,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "1:23:09"
+   },
+   {
+    "id": "DpWKOZrb3w8",
+    "title": "【AI人狼】優秀なAIは誰だ？2026年最新AI同士の人狼ゲーム【ChatGPT・Gemini・Claude・Grok】【ゆっくり実況】",
+    "channel": "ゆっくり博士【ゆっくり解説】",
+    "channel_id": "UClcbRRS53zcyzTfw1FjGkTg",
+    "views": 284,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "19:06"
+   },
+   {
+    "id": "YktrrwELnts",
+    "title": "AIだけで人狼をしたら、どうなる？【全員ダマされた】",
+    "channel": "AIだけで遊んでみた",
+    "channel_id": "UCrxJK1-IRXHG9JrPTFN5r5g",
+    "views": 55,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "11:58"
+   },
+   {
+    "id": "Ni3ot6vRfRQ",
+    "title": "【AI人狼】最先端AIたちに人狼をやらせてみた",
+    "channel": "Wing Assembler",
+    "channel_id": "UCzQN5_9hZhTapckb1pghbug",
+    "views": 28920,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "35:27"
+   },
+   {
+    "id": "f3uN8FpYBjQ",
+    "title": "【AI人狼】人狼歴10年の人間 vs 5つのAI、本気で人狼した結果…",
+    "channel": "とりきぞかない",
+    "channel_id": "UCxed0hM-0MPeJBJUukTVX7g",
+    "views": 4122,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "15:26"
+   },
+   {
+    "id": "npipjIOzRb4",
+    "title": "AIだけで人狼をやらせたら、何が起きたか｜だますのは上手、見抜くのは苦手だったAIの記録",
+    "channel": "AIの実験記録",
+    "channel_id": "UCXWIy93J-EElBfSz_yy8Kkw",
+    "views": 47,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "9:52"
+   }
+  ],
+  "AI だけ グループ チャット カオス": [
+   {
+    "id": "Y6Q20VkRA3Y",
+    "title": "【未来】いろんなAIを同じグループに入れて動かしたらカオスすぎたwww",
+    "channel": "野市 零 / Zero Noichi",
+    "channel_id": "UCbQonWO4kb7h7Q7LAs1gKVA",
+    "views": 845014,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "39:34"
+   },
+   {
+    "id": "j0fks57hakI",
+    "title": "【LINE不要？？】ChatGPTにグループチャット機能が搭載。友人や同僚と同じチャットで会話が可能。AI搭載の新時代のチャット体験を徹底解説",
+    "channel": "チャエン【AI研究所】〜仕事で使える最新のAI情報を発信〜 Byデジライズ",
+    "channel_id": "UC9buL3Iph_f7AZxdzmiBL8Q",
+    "views": 6870,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "22:37"
+   },
+   {
+    "id": "LKxNGGT0s-o",
+    "title": "【新機能】ChatGPT グループチャットの使い方と徹底レビュー！AIファシリテーターが会議と共同創作を変える実践デモ（AI小説共作・AIコンテンツ共同開発）",
+    "channel": "AI共創イノベーション",
+    "channel_id": "UCXYu2YyFDhxRMiIGq7acOZA",
+    "views": 372,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "30:53"
+   },
+   {
+    "id": "vlZfhT4UckI",
+    "title": "【GPTの革命】ChatGPTのグループチャット解説！仲間と同時にAIを使える新機能！",
+    "channel": "AIあべむつき CHANNEL",
+    "channel_id": "UCRyhWgHcc7F6Tnh1kBAErQw",
+    "views": 439,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "2:22"
+   },
+   {
+    "id": "SJqRs0UlOkw",
+    "title": "【解説】みんなで使うChatGPT。地味に見えて実は「チャットAIの未来」かも1? 新機能グループチャットが日本語でもリリース",
+    "channel": "テックインサイダー",
+    "channel_id": "UC1nqNApK5_5NqzXCBIcicKg",
+    "views": 875,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "14:59"
+   },
+   {
+    "id": "-83pPa4EBYY",
+    "title": "【ChatGPTにしかない】グループチャット機能で神企画を無限に量産",
+    "channel": "SHIFT AI ニュース",
+    "channel_id": "UCboaqA4fwGpljEKeUjO1iVQ",
+    "views": 1935,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "14:39"
+   },
+   {
+    "id": "s9skMxbFFP4",
+    "title": "【未来】いろんなAIを同じグループ通話に入れて一緒に話したら人間置いてかれるwww",
+    "channel": "野市 零 / Zero Noichi",
+    "channel_id": "UCbQonWO4kb7h7Q7LAs1gKVA",
+    "views": 194820,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "42:15"
+   },
+   {
+    "id": "hehoDjuL4N0",
+    "title": "【AI解説】ChatGPTグループチャット使い方で最大20人が無料で参加OK",
+    "channel": "ネットビジネス・アナリスト横田秀珠",
+    "channel_id": "UCXHCC1WbbF3jPnL1JdRWWNA",
+    "views": 105,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:41"
+   },
+   {
+    "id": "1CtzhPzVCa4",
+    "title": "ChatGPTのグループチャット機能が革新的！　複数人の会話をChatGPTがサポート　①会話短めでいい感じ　②返答するかしないか自動判断　③アイコンだけの返答も。オンライン議論が革命されそう",
+    "channel": "池田朋弘のワーク実況_いけともサブチャンネル",
+    "channel_id": "UCRNTuir40AFoXYn58mriIng",
+    "views": 729,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "9:01"
+   },
+   {
+    "id": "QPquQVucAuA",
+    "title": "【資料あり】AIエージェントツールのカオスマップを作ってみた件",
+    "channel": "ギリギリ開発会議 by ボイスアップラボ",
+    "channel_id": "UCDihw4swoq9tPa4fnp8fnvg",
+    "views": 4226,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "16:15"
+   }
+  ],
+  "AIに 自由 パソコン 与えたら": [
+   {
+    "id": "gu14bTBv3eA",
+    "title": "【怖いw】AIに完全自由に使えるコンピューターを与えてみた",
+    "channel": "野市 零 / Zero Noichi",
+    "channel_id": "UCbQonWO4kb7h7Q7LAs1gKVA",
+    "views": 886958,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "46:56"
+   },
+   {
+    "id": "ALUiszx8XKo",
+    "title": "【未来】ミニPCで動くAIに働かせたら有能すぎたwww",
+    "channel": "野市 零 / Zero Noichi",
+    "channel_id": "UCbQonWO4kb7h7Q7LAs1gKVA",
+    "views": 138992,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "27:15"
+   },
+   {
+    "id": "tKntTaAlxlI",
+    "title": "【怖いw】AIに仮想の手をあげたらマウスとキーボード操作し始めたwwww",
+    "channel": "野市 零 / Zero Noichi",
+    "channel_id": "UCbQonWO4kb7h7Q7LAs1gKVA",
+    "views": 124327,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "50:56"
+   },
+   {
+    "id": "a0tlXu86zZ8",
+    "title": "【失敗なし】AIパソコンの選び方。今話題のAIに強いパソコンですが、これがわかりにくい。ということで、初心者にもわかりやすく整理しました！",
+    "channel": "戸田覚ガジェット辛口採点",
+    "channel_id": "UC-IdN5EFZvzzZGqgul8eXKQ",
+    "views": 100469,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "13:00"
+   },
+   {
+    "id": "davj0u6t50M",
+    "title": "【世界を変えるPC登場】AI搭載PCが凄すぎる！Copilot＋PCを世界一わかりやすく徹底解説！【知らなきゃパソコン選びに失敗する？】",
+    "channel": "パソコン博士TAIKI",
+    "channel_id": "UCYhXmcP7xSyGd5RFe15YJOg",
+    "views": 1949477,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "18:50"
+   },
+   {
+    "id": "aP_P9mdRDf4",
+    "title": "【初心者向け】CopilotにAI PCは必要？普通のWindows PCとCopilot+ PCの違いを比較",
+    "channel": "PC・スマホ・AIやさしい解説",
+    "channel_id": "UCDWdPu9YLafkB-FFn37yP4A",
+    "views": 5344,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "9:14"
+   },
+   {
+    "id": "FFaYklH8J7Y",
+    "title": "AI時代に困らないPC選びを実体験・失敗談をもとに教える【Mac VS Windows】",
+    "channel": "AI仙人 【AI歴10年・ガチADHD男】",
+    "channel_id": "UCRxPq02pjQS_ax60gcTSDHQ",
+    "views": 162427,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "40:56"
+   },
+   {
+    "id": "b51XBm94FGc",
+    "title": "Copilot+PCって必要ないよね？AI搭載パソコンとゲーミングノートの比較 選び方【2026年】",
+    "channel": "温泉の人の辛口なチャンネル",
+    "channel_id": "UCqwd2aKFqZNREX0wNAVXJ_g",
+    "views": 10641,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "11:43"
+   },
+   {
+    "id": "0zNrDijJFsM",
+    "title": "AIにパソコン作業やらせてみたら、大体できた",
+    "channel": "本気AI(MAJI AI)",
+    "channel_id": "UCFy2R0BE58JGfJuM5jUd4Yg",
+    "views": 185353,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "25:44"
+   },
+   {
+    "id": "UrtzWPgm8bQ",
+    "title": "AI時代のPC選び、気づけばこうなる15選【AI PC・NPU・Copilot+PC】",
+    "channel": "HONDA 街ネット研究部",
+    "channel_id": "UC97bk4a9Tb5T89GbWgLE4TA",
+    "views": 518,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "9:38"
+   },
+   {
+    "id": "TZEUGlT0Q3k",
+    "title": "【Copilot活用術 vol.9】AI PC「Copilot+ PC」を徹底解説！／自分に伴走してくれるAI／SLMとLLM　何が違う？／ビジネスパーソンのCopilot+ PCの活用術",
+    "channel": "PIVOT 公式チャンネル",
+    "channel_id": "UC8yHePe_RgUBE-waRWy6olw",
+    "views": 71795,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "27:51"
+   },
+   {
+    "id": "J-GAd43FpMc",
+    "title": "生成AI用パソコンはMacとWindowsどちらを選ぶべきか",
+    "channel": "AIネコ社員",
+    "channel_id": "UCvKKOXraFLWi0VK5URDy_og",
+    "views": 2164,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "14:39"
+   },
+   {
+    "id": "Ey3IVup9g_E",
+    "title": "【セールで最大7万円引き】AI用PCの選び方｜目的別「このセールで買うならこれ」",
+    "channel": "ラビビット | AI活用メディア",
+    "channel_id": "UC50XnGvH12A3NvxkDoGp8lQ",
+    "views": 4809,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "21:08"
+   },
+   {
+    "id": "Z88MOKex_SM",
+    "title": "AI搭載PC、ガチで売れない…",
+    "channel": "PCニャー速報",
+    "channel_id": "UC0TzHhkV6l_p7a_oheaFVQg",
+    "views": 20096,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "3:03"
+   },
+   {
+    "id": "zFDvl7sFeOQ",
+    "title": "【比較】普通のPC vs AI PC vs Copilot＋PC｜どれを買うべき？",
+    "channel": "HONDA 街ネット研究部",
+    "channel_id": "UC97bk4a9Tb5T89GbWgLE4TA",
+    "views": 20451,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "15:14"
+   },
+   {
+    "id": "CLimBuB19cg",
+    "title": "【AI時代のNAS】寝てるゲーミングPCを自動起動！ローカルAI・仮想Windowsまで1台に集約",
+    "channel": "モリンガ | AI・ガジェット・EV",
+    "channel_id": "UCEIrtvVgqm_y6tyYOZ0ffjQ",
+    "views": 7505,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "14:46"
+   },
+   {
+    "id": "sQNce6yKcY0",
+    "title": "前から持ってたWindows PCが実はとんでもないAI PCだった件",
+    "channel": "ワタナベカズマサ",
+    "channel_id": "UC8UXXTaoP6Xf-zGRLf0R46w",
+    "views": 55385,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "13:33"
+   }
+  ]
+ }
+}
