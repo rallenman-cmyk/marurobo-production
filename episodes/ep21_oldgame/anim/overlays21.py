@@ -81,7 +81,7 @@ def ev_list():
     add(wp("10-08", "どうして") - 0.1, e("10-08") + 0.4, "bubble", dict(obj="maru_top", icon="?"))
     # ---- 3章（絵コンテ表 3章）
     add(PL.T_CONT + 0.2, e("11-02") + 0.4, "tag", dict(text="入れ物 ＝ 4 万つぶ（約 40 キロバイト）", pos=(640, 96), size=48, bg=TEAL, fg=WHITE))
-    add(wp("11-03", "カセット") - 0.1, e("11-03") + 0.4, "chip", dict(pos=(1010, 250)))
+    add(wp("11-03", "カセット") - 0.1, e("11-03") + 0.4, "chip", dict(pos=(1010, 250), obj="cont_c", tip=92))   # v3 のコメント（5:51「矢印の向きズレてる」）：入れ物の上 1 cm の点を指し、その手前で止めていたので、奥の白い箱を指して見えた → 入れ物のまん中へ向け、箱の右の面の外（まん中から 92 px）で止める
     add(wp("12-03", "方眼紙") + 0.2, e("12-03") + 0.4, "tag", dict(text="点 ＝ マス", pos=(640, 96), size=56, bg=WHITE))
     add(wp("12-04", "256") - 0.1, e("12-04") + 0.4, "tag", dict(text="横 256 マス", obj="sh_top", dy=-60, size=52, bg=YEL))
     add(wp("12-04", "240") - 0.1, e("12-04") + 0.4, "tag", dict(text="たて 240 マス", obj="sh_left", dy=0, dx=-40, size=52, bg=YEL))
@@ -376,10 +376,10 @@ def draw(t, base, where, frame_of=None, fontdir=None):
             spr = gauge_sprite(t); _paste(base, spr, 1270 - spr.width / 2, 10 + spr.height / 2, 1.0, a)
         elif kind == "chip":
             spr = chip_sprite(); _paste(base, spr, p["pos"][0], p["pos"][1], k, a)
-            q = where("cont", t)
+            q = where(p.get("obj", "cont_c"), t)
             if q is not None:
                 d = ImageDraw.Draw(base); x0, y0 = p["pos"][0] - spr.width / 2 + 10, p["pos"][1] + 20
-                ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - 40 * math.cos(ang), q[1] - 40 * math.sin(ang)
+                tip = p.get("tip", 40); ang = math.atan2(q[1] - y0, q[0] - x0); x1, y1 = q[0] - (tip + 30) * math.cos(ang), q[1] - (tip + 30) * math.sin(ang)   # tip：矢じりの先から物のまん中までの長さ
                 d.line((x0, y0, x1, y1), fill=(22, 38, 74, int(255 * a)), width=8)
                 d.polygon([(x1 + 30 * math.cos(ang), y1 + 30 * math.sin(ang)), (x1 + 16 * math.cos(ang + 1.9), y1 + 16 * math.sin(ang + 1.9)), (x1 + 16 * math.cos(ang - 1.9), y1 + 16 * math.sin(ang - 1.9))], fill=(22, 38, 74, int(255 * a)))
         elif kind == "worlds8":
