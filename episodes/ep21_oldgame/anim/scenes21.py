@@ -1164,12 +1164,19 @@ def build_ch7(M, gm):
     # ---- S19：入れ物・録音の山・バケツ・入れ物 250 個
     c7, fl7, inner7, wt7 = container7("cont7", PL.C7, gm, PL.T_C7_IN, fill=True)
     track("cont7", c7, PL.CONT_A + 0.01); track("cont7_c", c7, PL.CONT_A / 2); ev(PL.T_C7_IN, "pop", 0.3, "cont7_c")
-    # 19-08：いっぱい → 20 章の頭（カットの変わり目）で空 → 21-15：底にうすく → 22-06：減る → 22-07：0（40 つぶは別に置く）
-    fill_to(fl7, inner7, wt7, [(-100.0, 0.0), (PL.T_FILL0, 0.0), (PL.T_FILL1, 1.0), (PL.T_EMPTY - 0.04, 1.0), (PL.T_EMPTY, 0.0),
-                               (PL.T_LAYER0, 0.0), (PL.T_LAYER1, 0.16), (PL.T_ROLL0, 0.16), (PL.T_ROLL1, 0.05), (s("22-07") - 0.04, 0.05), (s("22-07"), 0.0)])   # 底に 5 mm（2.5 mm では、寄りの絵でも空に見えた）
+    # 19-08：いっぱい → 20 章の頭（カットの変わり目）で空。21-15 の 160 つぶ・22-07 の 40 つぶは、1 つずつのつぶで別に置く
+    fill_to(fl7, inner7, wt7, [(-100.0, 0.0), (PL.T_FILL0, 0.0), (PL.T_FILL1, 1.0), (PL.T_EMPTY - 0.04, 1.0), (PL.T_EMPTY, 0.0)])
     cx7, cy7, _ = PL.C7
     rain("rain7", (cx7 - inner7 / 2, cy7 - inner7 / 2, cx7 + inner7 / 2, cy7 + inner7 / 2), PL.CONT_A + 0.06, 0.25, 40, 0.0012, gm, PL.T_FILL0, PL.T_FILL1, z_floor=0.004, seed=71)
-    rain("rain7b", (cx7 - inner7 / 2, cy7 - inner7 / 2, cx7 + inner7 / 2, cy7 + inner7 / 2), PL.CONT_A + 0.06, 0.25, 10, 0.0012, gm, PL.T_LAYER0, PL.T_LAYER1 - 0.2, z_floor=0.004, seed=72)
+    # 21-15：楽譜の曲で入ったつぶ（ほんの少し）：濃い色のつぶ 160 個が底に落ちる（うすい層では、寄りの絵でも空に見えた）。22-07 の頭（カットの変わり目）で消し、40 つぶに替える
+    rnd2 = random.Random(160)
+    for k in range(160):
+        t_ = PL.T_LAYER0 + (PL.T_LAYER1 - PL.T_LAYER0) * k / 159
+        x_ = cx7 + rnd2.uniform(-1, 1) * inner7 * 0.42; y_ = cy7 + rnd2.uniform(-1, 1) * inner7 * 0.42
+        g_ = cube(_m("g_g40", "#3E4C66", rough=0.5), (x_, y_, PL.CONT_A + 0.02), (0.0022, 0.0022, 0.0022)); g_.name = "g160_%d" % k
+        g_.rotation_euler = (rnd2.uniform(0, 3), rnd2.uniform(0, 3), rnd2.uniform(0, 3))
+        key(g_, "location", -100.0, (x_, y_, PL.CONT_A + 0.02), "CONSTANT"); key(g_, "location", t_, (x_, y_, PL.CONT_A + 0.02), "LINEAR")
+        key(g_, "location", t_ + 0.18, (x_, y_, wt7 + 0.0011 + 0.0018 * (k % 3)), "LINEAR"); vis(g_, t_, s("22-07"))
     ev(PL.T_FILL0, "sand_soft", 0.2, "cont7_c"); ev(PL.T_LAYER0, "sand_soft", 0.12, "cont7_c")
     # 22-07：40 つぶ（1 つずつ見える大きさ）が、底に落ちる
     rnd = random.Random(40)

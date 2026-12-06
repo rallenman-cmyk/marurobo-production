@@ -143,7 +143,8 @@ def ev_list():
     add(s("21-02"), s("21-04"), "ensemble", dict(pos=(330, 250)))
     add(wp("21-05", "5人") - 0.1, s("21-06"), "tag", dict(text="5 人の小さなバンド", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     for i_, nm_ in enumerate(PL.INST_NAME):
-        add(max(PL.T_GLOW[i_], s("21-06")), s("21-11"), "tag", dict(text=nm_, obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
+        if i_ == 1: continue                                  # 笛 2 本は 1 つの札「メロディ × 2」（2 つ並べると重なった）
+        add(max(PL.T_GLOW[i_], s("21-06")), s("21-11"), "tag", dict(text=("メロディ × 2" if i_ == 0 else nm_), obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dx=(45 if i_ == 0 else 0), dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
     add(wp("21-11", "5人") - 0.1, s("21-12"), "tag", dict(text="同時に鳴るのは 5 つだけ", pos=(640, 96), size=56, bg=YEL))
     add(PL.T_F6_X, s("21-13"), "tag", dict(text="× 鳴らない", obj="fl6", dy=-70, size=48, bg=RED, fg=WHITE))
     add(s("22-02"), s("22-04"), "repeat", dict(pos=(640, 330)))
