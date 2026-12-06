@@ -118,7 +118,7 @@ def ev_list():
     add(wp("17-16", "2つ目") - 0.1, e("17-16") + 0.6, "tag", dict(text="くふう ②：形と色を別々に", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     # ---- 6章（絵コンテ表 6章）。カットが変わってから出し、次のカットの頭で消す
     add(s("18-01") + 0.1, s("18-02") - 0.05, "tag", dict(text="くふう ③：キャラクターの向き", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
-    add(s("18-02") - 0.05, s("18-03"), "herowalk", dict(pos=(330, 250)))
+    add(s("18-02") - 0.05, s("18-03"), "herowalk", dict(pos=(250, 230)))   # まるロボの頭にふれない所（330 ではふれた）
     add(wp("18-03", "2枚") - 0.1, s("18-04") - 0.1, "tag", dict(text="右向き・左向き ＝ 2 枚", pos=(640, 96), size=56, bg=YEL))
     add(wp("18-05", "右と左") - 0.1, s("18-06"), "tag", dict(text="右向き", obj="maru_top", dy=-70, size=44, bg=WHITE))
     add(wp("18-05", "右と左") - 0.1, s("18-06"), "tag", dict(text="左向き", obj="mir_img", dy=-60, size=44, bg=WHITE))
@@ -126,7 +126,7 @@ def ev_list():
     add(wp("18-08", "ひっくり返す") - 0.1, s("18-09"), "tag", dict(text="1 枚をひっくり返す", pos=(640, 96), size=56, bg=YEL))
     add(s("18-09"), s("18-10"), "twoone", dict(pos=(640, 330)))
     add(wp("18-09", "半分") - 0.1, s("18-10"), "tag", dict(text="しまう絵は半分", pos=(640, 96), size=56, bg=YEL))
-    add(s("18-11"), s("18-12"), "bird", dict(pos=(330, 280)))
+    add(s("18-11"), s("18-12"), "bird", dict(pos=(250, 280)))   # まるロボの頭にふれない所（330 ではふれた）
     add(wp("18-12", "3つ目") - 0.1, e("18-12") + 0.6, "tag", dict(text="くふう ③：左右ひっくり返す", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     return E
 
