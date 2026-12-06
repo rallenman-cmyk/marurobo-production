@@ -1,0 +1,1525 @@
+{
+ "fetched_at": "2026-12-06T11:45:38.929219+00:00",
+ "sort": null,
+ "queries": {
+  "ゲーム バグ なぜ 起きる 原理 解説 浮動小数点 オーバーフロー": [],
+  "バグ わざと 再現 3D キャラ 床 抜ける 仕組み 解説": [
+   {
+    "id": "s67wOZIPJaI",
+    "title": "【隠された真実】なぜ『ゲームのバグ』のような現象が現実で起きるのか？【総集編　ゆっくり解説】",
+    "channel": "現実疑いch",
+    "channel_id": "UCB3wht9ru3nvwfOKdmO-ocg",
+    "views": 11855,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "1:52:20"
+   }
+  ],
+  "遠くへ行く と キャラ 震える 理由 ゲーム 座標 精度": [],
+  "圧縮 すると どうなる キャラクター 自分 で 体験 JPEG 動画 圧縮 仕組み": [
+   {
+    "id": "VbGKhSsTcVg",
+    "title": "JPEGの仕組み",
+    "channel": "Ufolium",
+    "channel_id": "UCEmNPlkTWfM1zmLRjLW3CPQ",
+    "views": 188929,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "17:36"
+   },
+   {
+    "id": "YzXw2yF1F2o",
+    "title": "【圧縮】ファイルサイズが小さくなる仕組み | ZIP・MP3・JPEGの原理をやさしく解説！",
+    "channel": "情報の教室 (情報I・基本情報技術者試験・ITパスポート)",
+    "channel_id": "UCbxZSMpS1NYU75M6mav94Dg",
+    "views": 921,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:25"
+   },
+   {
+    "id": "KvsKjTXol38",
+    "title": "【高校情報1_授業】動画のディジタル化と圧縮の仕組み｜#07",
+    "channel": "LAST PIECE | 共通テスト情報・学び方",
+    "channel_id": "UCEK4j4JXbNHcSVSmp-oahHQ",
+    "views": 11236,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:16"
+   },
+   {
+    "id": "rXwiOOoDf8c",
+    "title": "【ゆっくり解説】Zipファイルはなぜ小さくなるのか？圧縮の仕組みを解説",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 80785,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "35:06"
+   },
+   {
+    "id": "oPpFKUJ3z5o",
+    "title": "【概要速修】JPEGファイルとは何か、画像の圧縮される仕組みをさっと知りたい. 画像のフーリエ変換のイメージやハフマン符号など【JPEG圧縮】",
+    "channel": "ThothChildren みんなのわかりやすい技術解説動画",
+    "channel_id": "UCB5i6ei_zxKbtU4qJ7p4-LQ",
+    "views": 11292,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "12:52"
+   },
+   {
+    "id": "1N307ahtlQc",
+    "title": "【パソコン初心者向け】zipファイル圧縮・解凍するやり方を紹介【Windows10】",
+    "channel": "らすパソコンハウツー",
+    "channel_id": "UCdL6nUlVz2-X4XpgNcXVhJg",
+    "views": 77294,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "5:21"
+   },
+   {
+    "id": "bA0WZ3B1Pwo",
+    "title": "写真を圧縮すると画質が変わるのはなぜ？ JPEGとPNGを実測【図解】",
+    "channel": "デジタルのなぜ実験室",
+    "channel_id": "UCKpaaekrIbMROPf1F-AhtzQ",
+    "views": 18,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "3:35"
+   },
+   {
+    "id": "q2Wmq5H_AGw",
+    "title": "デジタルデータ④【JPEG・GIF・PNG（画像の形式・圧縮）】",
+    "channel": "《高校情報科》やまだろう！",
+    "channel_id": "UCxeirangK4gyaSYMNGSbn-w",
+    "views": 924,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:26"
+   },
+   {
+    "id": "Rt5wv_ZxMZQ",
+    "title": "【JPEG100回保存 #1】デジタル画像の仕組みと圧縮について【解説】",
+    "channel": "知覚の実験室",
+    "channel_id": "UClcW3kMhiP43YHfknRm7d6A",
+    "views": 2414,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:05"
+   },
+   {
+    "id": "NDmA50-Nrt0",
+    "title": "【圧縮（JPEG・MP3・動画）】9割捨てても、気づかない理由",
+    "channel": "AIの地図帳",
+    "channel_id": "UCNX4YlU8FnzrchmyCyTIWtw",
+    "views": 106,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:06"
+   },
+   {
+    "id": "AzmOtZCnBa4",
+    "title": "なぜデータは圧縮して小さくできるのか？【ゆっくり解説】",
+    "channel": "コンピュータのお話【ゆっくり解説】",
+    "channel_id": "UChkk3v9oUm0hkh5mteTIx0A",
+    "views": 116041,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "14:21"
+   },
+   {
+    "id": "EpB9cjUELXI",
+    "title": "写真をZIPにしてもほぼ減らない。「圧縮」の意外な仕組み",
+    "channel": "ずんだずんだ大先生",
+    "channel_id": "UCITfj2TKjModO4mY2uzn7yg",
+    "views": 266,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "11:26"
+   },
+   {
+    "id": "jc9-XENM3z8",
+    "title": "【操作が簡単すぎ！】動画ファイルを圧縮してサイズを小さくしたり、解像度やファイル形式の変換、動画サイトの録画などが超簡単にできます！「Wondershar UniConverter」をレビュー。",
+    "channel": "戸田覚ガジェット辛口採点",
+    "channel_id": "UC-IdN5EFZvzzZGqgul8eXKQ",
+    "views": 57296,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:32"
+   },
+   {
+    "id": "xPlcmbNYeak",
+    "title": "【高校情報Ⅰ】JPEGやMP4って何なの？画像や動画のデジタル化・圧縮技術を学ぼう！",
+    "channel": "ITぷらす from ガクセイハッカソン",
+    "channel_id": "UCC_tsG3GsudfuEsPbVyDgFw",
+    "views": 895,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "14:25"
+   },
+   {
+    "id": "O1EoED3r3NE",
+    "title": "なぜ画像形式はこんなに増えたのか？JPEGからWebPまでの知られざる歴史【ゆっくり解説】",
+    "channel": "ゆっくりPC研究所",
+    "channel_id": "UCmv-hEKMxtTOzETpAFlaeVg",
+    "views": 4281,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "22:45"
+   },
+   {
+    "id": "IOl8bLPec9g",
+    "title": "「音・画像・映像データ」の圧縮方法まとめ【基本情報技術者】【ITパスポート】【高校情報Ⅰ】",
+    "channel": "ミューズの情報教室",
+    "channel_id": "UC71_UDvWYvzwG6y4rDdH4Kg",
+    "views": 3353,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "5:04"
+   },
+   {
+    "id": "Tvgg-6N2G0w",
+    "title": "写真をZIPにしても、小さくならないのはなぜ？",
+    "channel": "身近なデジタルの「なぜ」",
+    "channel_id": "UCEiCoVnsO9ym9OOZ9bZWTcg",
+    "views": 6,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "4:43"
+   }
+  ],
+  "動画 圧縮 仕組み 前のフレーム 差分 わかりやすく": [
+   {
+    "id": "b023kc4q_6E",
+    "title": "動画像圧縮の原理 (2/7)～ 鈴木 輝彦 ｜ソニー公式",
+    "channel": "Sony - Technology",
+    "channel_id": "UC2W4oLjIIxrLmMuCtMw4n-Q",
+    "views": 1580,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "15:44"
+   },
+   {
+    "id": "FDWWJ8jynAk",
+    "title": "なぜ動画をZIPにしても縮まらないのか。 圧縮の仕組みと容量の減らし方【ずんだもん解説】",
+    "channel": "ディープIT・PCトレンドラボ",
+    "channel_id": "UCyU-hoikUPtr9DN9D4gbJ1A",
+    "views": 1387,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "18:15"
+   },
+   {
+    "id": "PYtXxfWefag",
+    "title": "動画の仕組みを知ろう！フレームレート・データ量を図解でスッキリ理解【高校情報Ⅰ 2-1-6】",
+    "channel": "高校情報・IT基礎チャンネル",
+    "channel_id": "UC23CsLwHphDO0qWKWIRogAg",
+    "views": 293,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:44"
+   },
+   {
+    "id": "wz5ClE2opaM",
+    "title": "動くと画質が崩れるのはなぜ？動画圧縮を実験で図解",
+    "channel": "How It Really Works?",
+    "channel_id": "UCBoVmW5P_RMKQz-f2oAenvg",
+    "views": 505,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "7:22"
+   },
+   {
+    "id": "GcB7FwRnpkA",
+    "title": "「YouTubeの映像圧縮：H.264」とは？　字幕ON。　\"YouTube\" Video compression technology : H.264.　With English subtitles",
+    "channel": "株式会社ティーファイブプロジェクト",
+    "channel_id": "UCUVWoy_rGPdZeUp7jjRHOaQ",
+    "views": 15619,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "10:20"
+   },
+   {
+    "id": "rXwiOOoDf8c",
+    "title": "【ゆっくり解説】Zipファイルはなぜ小さくなるのか？圧縮の仕組みを解説",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 80785,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "35:06"
+   },
+   {
+    "id": "KvsKjTXol38",
+    "title": "【高校情報1_授業】動画のディジタル化と圧縮の仕組み｜#07",
+    "channel": "LAST PIECE | 共通テスト情報・学び方",
+    "channel_id": "UCEK4j4JXbNHcSVSmp-oahHQ",
+    "views": 11236,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "9:16"
+   },
+   {
+    "id": "YzXw2yF1F2o",
+    "title": "【圧縮】ファイルサイズが小さくなる仕組み | ZIP・MP3・JPEGの原理をやさしく解説！",
+    "channel": "情報の教室 (情報I・基本情報技術者試験・ITパスポート)",
+    "channel_id": "UCbxZSMpS1NYU75M6mav94Dg",
+    "views": 921,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "19:25"
+   },
+   {
+    "id": "KKrlpvwfm5o",
+    "title": "動画圧縮を3Dで解剖する ― 11GBが37MBになる理由",
+    "channel": "レイノの仕組みラボ",
+    "channel_id": "UCiO4VSLMFeDz1XZstBrbfYw",
+    "views": 14,
+    "published": "6 日前",
+    "age_days": 6,
+    "length": "3:24"
+   },
+   {
+    "id": "oKCGFuFMJPY",
+    "title": "動画のブロックノイズはなぜ出る？圧縮・暗部・工程の順に原因を見分けて除去する方法",
+    "channel": "UniFab Japan",
+    "channel_id": "UCP4Wf2Ax0esoel3go5wsYkA",
+    "views": 25,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "1:25"
+   },
+   {
+    "id": "jWnFglpzXyU",
+    "title": "圧縮と展開(解凍)、ランレングス圧縮を具体例で理解しよう【情報I基礎】2-1-14 データの圧縮",
+    "channel": "せかチャン - 世界一わかりやすい情報科チャンネル",
+    "channel_id": "UC57H40XcMcL4Lbp_Uq2MVaQ",
+    "views": 42037,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "11:42"
+   },
+   {
+    "id": "X6Jg7xsfr00",
+    "title": "【情報1】動画のデジタル化｜フレームレート（fps）とデータ量の計算をわかりやすく",
+    "channel": "Tradivance",
+    "channel_id": "UCYm_YI49ERUioh9eWGDbmmg",
+    "views": 5,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "4:34"
+   }
+  ],
+  "データモッシュ 仕組み なぜ": [
+   {
+    "id": "7-1Im2bmRog",
+    "title": "MoshUpでデータモッシュ",
+    "channel": "Y NAKAJIMA",
+    "channel_id": "UCiJz45sMI3D0sqtAvMs-umQ",
+    "views": 132952,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "1:34"
+   },
+   {
+    "id": "FXA9PkGvVAg",
+    "title": "編集者さん、データモッシュしてください。",
+    "channel": "SpartaYoshi",
+    "channel_id": "UCEynhNr0r9O1tJGldk8Tmjw",
+    "views": 577716,
+    "published": "7 年前",
+    "age_days": 2555,
+    "length": "0:24"
+   },
+   {
+    "id": "bHielbsY8-Y",
+    "title": "【映像崩壊】AIで作る「データモッシュ」エフェクト。溶けるピクセル表現 [Datamosh]",
+    "channel": "KAGURA AI",
+    "channel_id": "UCobgh5NVpMcsBYoj6R2uPfw",
+    "views": 92,
+    "published": "10 か月前",
+    "age_days": 300,
+    "length": "0:11"
+   },
+   {
+    "id": "0XXyjNOMWhY",
+    "title": "データモッシュ（Datamosh）の方法",
+    "channel": "zaqstoner",
+    "channel_id": "UCz-Pls5EE6UPRJiH83q5_Yg",
+    "views": 236406,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:41"
+   },
+   {
+    "id": "RQ0tZPDgqRM",
+    "title": "データモッシュスクリプト",
+    "channel": "自主制作.net",
+    "channel_id": "UCk3OPh5HkjBzQv09CIEDmKw",
+    "views": 2636,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "0:07"
+   },
+   {
+    "id": "NC1S5zzdDyk",
+    "title": "After Effects でデータモッシュする方法 - プラグインは不要!",
+    "channel": "P A N T E R",
+    "channel_id": "UCS1gMhu2KgHqW4OunIAaKrA",
+    "views": 27780,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:33"
+   },
+   {
+    "id": "PuyMNWistXY",
+    "title": "データモッシュ　テスト",
+    "channel": "どんすこい",
+    "channel_id": "UCYOtvS9leOgj5phL6KT1mxg",
+    "views": 628,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "0:29"
+   },
+   {
+    "id": "uX4N9DPiDOo",
+    "title": "Datamosh In After Effects Easily",
+    "channel": "archduchy",
+    "channel_id": "UCOi3VxjBza9UsASnSrbqt4g",
+    "views": 147890,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:54"
+   },
+   {
+    "id": "UKmhWnFnlh4",
+    "title": "HOW TO DATAMOSH | Asap Mob - Yamborghini High Music Video Effect  (Premiere Pro & Avidemux Tutorial)",
+    "channel": "Justin Odisho",
+    "channel_id": "UCy7DyWXJ0jghyMsUoOU6F7g",
+    "views": 389728,
+    "published": "9 年前",
+    "age_days": 3285,
+    "length": "12:39"
+   },
+   {
+    "id": "tK7PaA9P7wc",
+    "title": "NagiScene Datamosh：6つの作品が溶けてつながる（チョップ＆フリップ×データモッシュ）",
+    "channel": "ナギの動画保管場所",
+    "channel_id": "UCrkYb3zcefc12Cqo_hFPqsw",
+    "views": 9,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "2:33"
+   },
+   {
+    "id": "_MJ71LyBAjk",
+    "title": "TouchDesignerでデータモッシュ（datamosh）を作成する方法",
+    "channel": "paketa12",
+    "channel_id": "UCNSWFiANNycsIiMekHbpphQ",
+    "views": 36579,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "11:03"
+   },
+   {
+    "id": "BmhYGwNoN30",
+    "title": "Watermark (idlol Remix) | Datamosh Visual Experiment",
+    "channel": "NaSu_Bi",
+    "channel_id": "UC2TyZQu9Ni85Qf0LrIDsa7A",
+    "views": 39,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "0:30"
+   },
+   {
+    "id": "5Y7KHm3S3vs",
+    "title": "2分でできるTRIPPY DATAMOSHトランジション[After Effects]",
+    "channel": "m33ch",
+    "channel_id": "UCDhHv4Fl1eCovNwWZyd3txg",
+    "views": 140768,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "1:48"
+   },
+   {
+    "id": "HLxbV88jefE",
+    "title": "Basics of Datamoshing | How to Datamosh w/ no plugins(pixel glitch effect)",
+    "channel": "John Rollercoaster Jr.",
+    "channel_id": "UCY_3XrLK2OCfc_ij4ulSU2g",
+    "views": 142943,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:10"
+   },
+   {
+    "id": "cBPeFIBhkNI",
+    "title": "How To DataMosh in 30 seconds TUTORIAL",
+    "channel": "PlugFX",
+    "channel_id": "UCzB6ZnBldWdLUUkED1fDgYg",
+    "views": 1563,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "0:22"
+   }
+  ],
+  "OS 仕組み アプリ メモリ 管理 たとえ アパート": [
+   {
+    "id": "7gcRdJBM2ZQ",
+    "title": "【ITパスポート解説講座】（6-3）OS（メモリ管理）",
+    "channel": "ITパスポート 知識ゼロからしっかり理解【解説講座】",
+    "channel_id": "UCwQDWdKuYS9aDJWt6UVcVgg",
+    "views": 679,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:22"
+   },
+   {
+    "id": "oW7vYrXNvCI",
+    "title": "【仮想メモリ】なぜ8GBのPCで16GB分のアプリが動くのか──OSが吐き続ける\"嘘\"の正体",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 63428,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "44:23"
+   },
+   {
+    "id": "DMv13CXuTEU",
+    "title": "思考のOSはアップデートできない。OSの本懐は「資源管理者」。【OS1】#114",
+    "channel": "ゆるコンピュータ科学ラジオ",
+    "channel_id": "UCpLu0KjNy616-E95gPx7LZg",
+    "views": 222520,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "26:42"
+   },
+   {
+    "id": "Z9cUGT3JEqs",
+    "title": "アプリケーション(応用)ソフトウェア・基本ソフトウェア・オペレーティングシステム(OS)【情報I基礎】3-4 ソフトウェアの種類",
+    "channel": "せかチャン - 世界一わかりやすい情報科チャンネル",
+    "channel_id": "UC57H40XcMcL4Lbp_Uq2MVaQ",
+    "views": 42050,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "6:35"
+   },
+   {
+    "id": "_d6rD00euKY",
+    "title": "【ITパスポート入門】第17回：OSの役割｜プロセス・メモリ・仮想記憶を図で整理",
+    "channel": "AI資格ちゃれんじ",
+    "channel_id": "UCKoeS0v5GWw8TKicVtPJWkQ",
+    "views": 52,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "8:02"
+   },
+   {
+    "id": "lbvVe953q3s",
+    "title": "OSとはいったい何者？初心者向けにわかりやすく徹底解説！",
+    "channel": "SAMURAI ENGINEER [侍エンジニア]",
+    "channel_id": "UCCFOQO5aDK0xXam4cUQXT8g",
+    "views": 96075,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "7:25"
+   },
+   {
+    "id": "MpzG7CMpnos",
+    "title": "【OSの仕組み】プロセスとスレッドの違いとは？スタック・ヒープ・排他制御まで完全図解【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 54870,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "27:46"
+   },
+   {
+    "id": "_RbeoqJVvP0",
+    "title": "Linux vs Windows NT メモリ管理の比較解説：Anonymous PageとSection Objectの対応関係",
+    "channel": "Nyaro",
+    "channel_id": "UC-VjOKP1VdpGMAl_cAlItpA",
+    "views": 132,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "33:17"
+   },
+   {
+    "id": "JcjirwvA28c",
+    "title": "【基本情報・応用情報図解シリーズ】OSの仮想記憶管理〜ページング方式やスラッシング、FIFO/LIFO/LRU/LFUを徹底解説！〜",
+    "channel": "IT HERO",
+    "channel_id": "UCmAvQXE8IvMke1eVej6OEGw",
+    "views": 1646,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:43"
+   },
+   {
+    "id": "fZ2IFfXlMuY",
+    "title": "なぜアプリだけではパソコンは動かないのか？ 〜OSとカーネル、アプリたちの席取り合戦を裁く絶対的独裁者〜",
+    "channel": "勉強用メモ",
+    "channel_id": "UC2ELX_Ff9E6h19NsjExvvfQ",
+    "views": 30,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "3:23"
+   },
+   {
+    "id": "fLgjpexode8",
+    "title": "OSの基礎知識 PCやスマホを動かす仕組み - オペレーティングシステムとは？【ゆっくり解説】",
+    "channel": "よろずごと ゆっくり解説ch",
+    "channel_id": "UCEzMMSXw2PGOTeiRzREBFqg",
+    "views": 7849,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "18:43"
+   },
+   {
+    "id": "veE5nFFcTO8",
+    "title": "【基本情報・応用情報図解シリーズ】OSの実記憶管理〜固定区画・可変区画・スワッピングを徹底解説！〜",
+    "channel": "IT HERO",
+    "channel_id": "UCmAvQXE8IvMke1eVej6OEGw",
+    "views": 674,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:28"
+   },
+   {
+    "id": "r2A0n4I7z1I",
+    "title": "GCと手動メモリ管理の本質的な違い。GC vs 手動 vs Rust",
+    "channel": "IT技術屋のボヤキ",
+    "channel_id": "UCB4rAdAoxcTqDg-Ew4PDW_Q",
+    "views": 6957,
+    "published": "9 か月前",
+    "age_days": 270,
+    "length": "8:22"
+   },
+   {
+    "id": "NiyNK7HgMX4",
+    "title": "【OSとは？】Windows, iOS, Androidの正体は〇〇だった？仕組みをイラストで解説",
+    "channel": "IT HERO",
+    "channel_id": "UCmAvQXE8IvMke1eVej6OEGw",
+    "views": 2496,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "4:38"
+   },
+   {
+    "id": "6URc1Jv5CQk",
+    "title": "応用情報 午前｜OSとプロセス・メモリの仕組みを10分で理解｜スケジューリングとページング入門",
+    "channel": "基本・応用・安全 合格チャンネル",
+    "channel_id": "UCZuwvCMRLkFT9kjsTYjJzPg",
+    "views": 1,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "11:41"
+   },
+   {
+    "id": "0AIAlz_IaAk",
+    "title": "【ITパスポート解説講座】（6-4）OS（メモリ管理）～置き換えアルゴリズム～",
+    "channel": "ITパスポート 知識ゼロからしっかり理解【解説講座】",
+    "channel_id": "UCwQDWdKuYS9aDJWt6UVcVgg",
+    "views": 541,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:01"
+   }
+  ],
+  "スマホ アプリ 裏で 何してる バックグラウンド 仕組み なぜ 落ちる": [
+   {
+    "id": "CabvuWnBzKY",
+    "title": "バックグラウンド更新とは｜アプリが裏で何をしている？",
+    "channel": "仕事で役立つITの話",
+    "channel_id": "UCnUUzP_2UzbLNN6gDIwuFlA",
+    "views": 2035,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "3:08"
+   },
+   {
+    "id": "bu86MFWEcqA",
+    "title": "アンドロイドスマホが重くなった時はバックグラウンドアプリを停止して動作を軽くする",
+    "channel": "動画ファン",
+    "channel_id": "UCF4c7UkIusFsfgdxcK3L_Aw",
+    "views": 673775,
+    "published": "11 年前",
+    "age_days": 4015,
+    "length": "2:44"
+   },
+   {
+    "id": "q0-sBVtNqHg",
+    "title": "今スグ見直したいiPhoneの設定【11】アプリのバックグラウンド更新の設定を見直す",
+    "channel": "パソコンレッスンTV",
+    "channel_id": "UCrb6PIW2mH0QWuIP19e0kcQ",
+    "views": 8447,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "3:06"
+   },
+   {
+    "id": "KAzyQVUQ1wk",
+    "title": "【電池が減る？】アプリが裏で動く「バックグラウンド」の見直し方（iPhone・Android）",
+    "channel": "金子スマホ教室",
+    "channel_id": "UCXrhmXuTMLSmVve4BBjJIgQ",
+    "views": 233,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "10:16"
+   },
+   {
+    "id": "jOQVeUhXl3w",
+    "title": "バックグラウンド再生とは｜画面を消しても音が続く理由",
+    "channel": "仕事で役立つITの話",
+    "channel_id": "UCnUUzP_2UzbLNN6gDIwuFlA",
+    "views": 64,
+    "published": "3 日前",
+    "age_days": 3,
+    "length": "3:07"
+   },
+   {
+    "id": "imyUDBsorgY",
+    "title": "【Android】何もしてないのに電池が減る？原因のアプリを見つけて対策",
+    "channel": "やっぱり猫がデジ",
+    "channel_id": "UCsSTQcGqZs67E3m_2QA0Q1Q",
+    "views": 1062,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "1:55"
+   },
+   {
+    "id": "YnWxfpa4JOM",
+    "title": "【今すぐ確認】LINEのある設定で充電がすぐなくなる理由｜アプリを毎回消す人はLINEの通知が届かなくなる!? 30秒の確認と見直す設定",
+    "channel": "スマホ・パソコンの防犯教室",
+    "channel_id": "UCX8LDjkauMm3ZG4gKlOkRQg",
+    "views": 3,
+    "published": "1 時間前",
+    "age_days": 0,
+    "length": "9:39"
+   },
+   {
+    "id": "1it4FHjRo9w",
+    "title": "【データ通信量を節約】スマホアプリの自動アップデート・更新をオフにする方法！Androidの使い方",
+    "channel": "スマホとアプリの教科書チャンネル",
+    "channel_id": "UCnoQ6kc6iJhXVRNbnZv2J9g",
+    "views": 8686,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:25"
+   },
+   {
+    "id": "puHO7ejH9Cc",
+    "title": "【Android】アプリ消す時のスワイプ実は逆効果…電池は減ったまま家族からのLINE通知だけが止まる理由",
+    "channel": "スマホ博士",
+    "channel_id": "UC7nKJWglHMy-dO8dqEabRIQ",
+    "views": 16630,
+    "published": "3 か月前",
+    "age_days": 90,
+    "length": "12:55"
+   },
+   {
+    "id": "Fu_mYU8QKGc",
+    "title": "【YouTubeのウラ技】アプリを閉じても再生！無料でバックグラウンド再生をする裏技を習得しよう！",
+    "channel": "スマホのコンシェルジュ「株式会社コアコンシェル」",
+    "channel_id": "UCd0lXfZHpNsfLtOBPWHkV8g",
+    "views": 253158,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "11:34"
+   }
+  ],
+  "コンピューター 乱数 作れない 仕組み 擬似乱数 なぜ": [
+   {
+    "id": "Tbck_Z1-Q2w",
+    "title": "コンピュータはどうやって乱数を作るのか【ゆっくり解説】",
+    "channel": "アルゴのゆっくりコンピュータ解説",
+    "channel_id": "UCmCnBN-nrFolRuAdx6Cqrog",
+    "views": 87625,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "13:21"
+   },
+   {
+    "id": "GkR7EQnW8ek",
+    "title": "コンピュータ科学の超難問「乱数」",
+    "channel": "ゆるコンピュータ科学ラジオ",
+    "channel_id": "UCpLu0KjNy616-E95gPx7LZg",
+    "views": 479502,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "32:27"
+   },
+   {
+    "id": "neDu5ea3I8s",
+    "title": "計算された偶然「擬似乱数」【VOICEROID解説】",
+    "channel": "れがしろ",
+    "channel_id": "UCzrLkzmCH741O-s4U-XpXGw",
+    "views": 7505,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:20"
+   },
+   {
+    "id": "wI6YWuLn49E",
+    "title": "【ずんだもん解説】暗号論的擬似乱数生成器について",
+    "channel": "ITものしりずんだもん",
+    "channel_id": "UCXBDK3aMdhcmkuVbcTb8qzA",
+    "views": 234,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:44"
+   },
+   {
+    "id": "QrDH2Y7ODcU",
+    "title": "なぜコンピュータは本物の乱数を作れないのか【ゆっくり解説】",
+    "channel": "ゆっくりデジタルの裏側",
+    "channel_id": "UCOBwoUZV1RYl5ITFeJSU9SA",
+    "views": 79460,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "19:37"
+   },
+   {
+    "id": "vsdwsvZLv-w",
+    "title": "【ずんだもん解説】乱数と疑似乱数について",
+    "channel": "ITものしりずんだもん",
+    "channel_id": "UCXBDK3aMdhcmkuVbcTb8qzA",
+    "views": 517,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:20"
+   },
+   {
+    "id": "jH5v4Mk5YZs",
+    "title": "コンピュータは決定論しかできない？乱数の仕組みを実験で確かめる",
+    "channel": "BETA15-Lab",
+    "channel_id": "UCN44zqZn9kzdHpvStd6od2A",
+    "views": 149,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "19:01"
+   },
+   {
+    "id": "LYmKyvKDoYQ",
+    "title": "乱数の正体｜コンピュータは、でたらめな数を作れない",
+    "channel": "学びたい大人のための大学",
+    "channel_id": "UCQtzlTB_b-C_gHZ59r9yiKQ",
+    "views": 11076,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "32:37"
+   },
+   {
+    "id": "eo2EZly_xvE",
+    "title": "【ゆっくり解説】ゲームのランダムは本当にランダム？乱数と擬似乱数について【科学】",
+    "channel": "Easy Science - おうちで出来る簡単科学 -",
+    "channel_id": "UCTOWb8Ojn7_VOzRk39QH5nA",
+    "views": 27575,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "11:28"
+   },
+   {
+    "id": "lY9Lf2kAXnw",
+    "title": "【ランダムの正体】コンピューターは本当に乱数を作れるのか？",
+    "channel": "シクミエ【しくみが見える】",
+    "channel_id": "UCqf2q2y1VbudYTfq4wuiArw",
+    "views": 15,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "11:55"
+   },
+   {
+    "id": "lJrb-_uJIWE",
+    "title": "[Pythonプログラミング]疑似乱数について",
+    "channel": "乙py先生のプログラミング教室",
+    "channel_id": "UCaT7xpeq8n1G_HcJKKSOXMw",
+    "views": 119,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "11:43"
+   },
+   {
+    "id": "9tLivjGzaQ0",
+    "title": "乱数は操られている？！【都市伝説】",
+    "channel": "ゆるコンピュータ科学ラジオ",
+    "channel_id": "UCpLu0KjNy616-E95gPx7LZg",
+    "views": 321095,
+    "published": "7 日前",
+    "age_days": 7,
+    "length": "39:50"
+   },
+   {
+    "id": "hqUtK_65GE8",
+    "title": "[量子コンピュータ]疑似乱数と真の乱数の違い",
+    "channel": "雪菜",
+    "channel_id": "UCC6lf5TDckLJlikDxMSYbRw",
+    "views": 181,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "5:24"
+   },
+   {
+    "id": "8xWpmMbEKvk",
+    "title": "乱数 | 敵やアイテムはどうやってランダムに決まるの？【ゲームのしくみ 第5回】",
+    "channel": "エレキベアのデジタルラボ",
+    "channel_id": "UC2Nf-TGuR-3rkwNnFgPYhOg",
+    "views": 19,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "11:59"
+   },
+   {
+    "id": "kWb40aBPwPs",
+    "title": "なぜコンピュータは「真のランダム」を作り出せないのか",
+    "channel": "The Synthetic Mind",
+    "channel_id": "UCbQzDyfzx0SFcDSa2LTunnQ",
+    "views": 1327,
+    "published": "11 か月前",
+    "age_days": 330,
+    "length": "2:10"
+   },
+   {
+    "id": "acAwUXOP4yk",
+    "title": "正確な乱数はどうして必要なのか？",
+    "channel": "ビットのうらがわ",
+    "channel_id": "UCepDIDCHSCwaa98HrNQ_LNA",
+    "views": 53688,
+    "published": "7 か月前",
+    "age_days": 210,
+    "length": "16:21"
+   },
+   {
+    "id": "DjYu1AQC6uU",
+    "title": "ゲームで使われる「乱数」の仕組み【乱数・技術編】",
+    "channel": "ゲームプログラマの仕事",
+    "channel_id": "UC1pqY_g5wqvxZWj17gu1t-Q",
+    "views": 1228,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "9:54"
+   },
+   {
+    "id": "BRjhYNZeoo8",
+    "title": "【未解決】円周率と乱数のヤバすぎる関係【ゆっくり解説】",
+    "channel": "ド文系でも楽しい【ゆっくり数学の雑学】",
+    "channel_id": "UC3PWWshMfLtdgDOvM5hKT6A",
+    "views": 96195,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "16:02"
+   },
+   {
+    "id": "x9MWym2MV6o",
+    "title": "【乱数】64ビット高性能線形擬似乱数発生法の開発 【メルセンヌツイスター】【原理】",
+    "channel": "原瀬晋",
+    "channel_id": "UCO_aJ2gsxUuI1ei4SXmrd6Q",
+    "views": 1186,
+    "published": "5 年前",
+    "age_days": 1825,
+    "length": "31:24"
+   }
+  ],
+  "乱数 溶岩ランプ 暗号 なぜ": [],
+  "シャッフル 再生 なぜ 偏る 同じ曲 ランダム": [
+   {
+    "id": "Tj44-uIV2fA",
+    "title": "Spotifyで曲をシャッフル再生する方法 – 完全ガイド",
+    "channel": "Waylohr",
+    "channel_id": "UC8Q_tlVu1qotzGnH0gA5eMw",
+    "views": 10,
+    "published": "5 日前",
+    "age_days": 5,
+    "length": "0:37"
+   },
+   {
+    "id": "LGZ09Q0iwfM",
+    "title": "Spotifyのプレイリストで違う曲が流れるのを防ぐ方法",
+    "channel": "スマホペディア",
+    "channel_id": "UCBWw6mYsox641gUEe4gOoqA",
+    "views": 25405,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "2:14"
+   },
+   {
+    "id": "fHh-smvOp0A",
+    "title": "Spotifyでシャッフル再生をオフにする方法 - 完全ガイド",
+    "channel": "Waylohr",
+    "channel_id": "UC8Q_tlVu1qotzGnH0gA5eMw",
+    "views": 735,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "0:36"
+   },
+   {
+    "id": "o1vj-pP4kII",
+    "title": "Spotifyのスマートシャッフルで同じ曲ばかり流れる問題を解決する方法！",
+    "channel": "Fix Daily Web Problems",
+    "channel_id": "UCukDfaPy1mR3GIskqNDoO_w",
+    "views": 196,
+    "published": "4 か月前",
+    "age_days": 120,
+    "length": "0:44"
+   },
+   {
+    "id": "kHB2rn0Omk0",
+    "title": "Spotify100万回再生＝手取り0円？イントロが消えた計算式",
+    "channel": "音の経済学",
+    "channel_id": "UCw_HI3016TQTuV7ynEsP2tQ",
+    "views": 3,
+    "published": "5 時間前",
+    "age_days": 0,
+    "length": "9:18"
+   },
+   {
+    "id": "3I9Ths_0OOQ",
+    "title": "なぜ頭の中で同じ曲が何度も流れるのか？【雑学】",
+    "channel": "さくっと雑学チップス",
+    "channel_id": "UCqAaMrW7bb2vI1t2GK44tbw",
+    "views": 29,
+    "published": "11 時間前",
+    "age_days": 0,
+    "length": "4:44"
+   },
+   {
+    "id": "R6UzGTAqkiM",
+    "title": "シャッフル再生って、本当にでたらめ？ 20曲を並べたら、でたらめなのに同じ歌手が平均3回続いた【シミュレーション】",
+    "channel": "動く理科室",
+    "channel_id": "UCdfJEASbT0D0akiI_bpThaw",
+    "views": 579,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "8:50"
+   },
+   {
+    "id": "Ch-PX3oLoCc",
+    "title": "なぜ同じ曲を何度も聴いてしまうのか？「また聴きたい」が生まれる心理【心理学・研究から考察】",
+    "channel": "ほっこり心理学",
+    "channel_id": "UC4elhzesbjUo1FuGhs9UGLQ",
+    "views": 28,
+    "published": "4 週間前",
+    "age_days": 28,
+    "length": "18:24"
+   },
+   {
+    "id": "E2aLxC3yfo0",
+    "title": "Spotifyでシャッフル再生を解除する方法",
+    "channel": "スマホペディア",
+    "channel_id": "UCBWw6mYsox641gUEe4gOoqA",
+    "views": 12044,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "1:04"
+   }
+  ],
+  "宇宙線 ビット反転 コンピューター 誤作動": [
+   {
+    "id": "zwRjMYpkRyM",
+    "title": "コンピュータの1けたは、空から降る粒で勝手に変わる｜選挙の4096票と、壊れていないのに0が1になる仕組み",
+    "channel": "世界の取扱説明書",
+    "channel_id": "UCcfORpLkz0uUAuafBN2_FVQ",
+    "views": 210,
+    "published": "11 日前",
+    "age_days": 11,
+    "length": "18:57"
+   },
+   {
+    "id": "LIFDgEcAJlk",
+    "title": "宇宙線が通り抜けた瞬間だけ光るランプを作った【星屑灯】",
+    "channel": "MonoRadio",
+    "channel_id": "UC9aMfOXeb1nbFZBVX_Bb5qQ",
+    "views": 767625,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "0:57"
+   },
+   {
+    "id": "OXmHYpJoiP8",
+    "title": "高度1万1000mの旅客機が急降下した本当の理由｜原因は宇宙から飛来した「素粒子1個」だった",
+    "channel": "SIGNAL (シグナル)",
+    "channel_id": "UCtbywYaKfrEY7Q-Os8wtziA",
+    "views": 1983,
+    "published": "13 日前",
+    "age_days": 13,
+    "length": "13:02"
+   },
+   {
+    "id": "OIkhHNgZ9uE",
+    "title": "宇宙線でメモリが化ける空で、なぜ「普通のLinux」が124mの巨体を箸で掴めるのか？ 〜SpaceX Starshipの計算機アーキテクチャ〜",
+    "channel": "勉強用メモ",
+    "channel_id": "UC2ELX_Ff9E6h19NsjExvvfQ",
+    "views": 4,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "2:56"
+   },
+   {
+    "id": "OVMxwPOPaOM",
+    "title": "もし宇宙船のコンピューターを全部最新型にしたら？ 月着陸船は計算が遅くて落ちたのではなかった【ゆっくり解説】",
+    "channel": "宇宙夜話",
+    "channel_id": "UCbDnUQRdpFabcZ8YkBgFqwQ",
+    "views": 9878,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "1:02:30"
+   },
+   {
+    "id": "nPWsmpF9qiY",
+    "title": "世界で初めて半導体ソフトエラーを引き起こす中性子のエネルギー特性を測定　～宇宙・他惑星などあらゆる環境での中性子起因ソフトエラー故障数を算出可能に～　(ロングバージョン)",
+    "channel": "NTT official channel",
+    "channel_id": "UCXPR5vkTnK8G497WNdq4Zgg",
+    "views": 2067,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "6:05"
+   },
+   {
+    "id": "R7GgQo4beH0",
+    "title": "世界で初めて半導体ソフトエラーを引き起こす中性子のエネルギー特性を測定　～宇宙・他惑星などあらゆる環境での中性子起因ソフトエラー故障数を算出可能に～　(ショートバージョン)",
+    "channel": "NTT official channel",
+    "channel_id": "UCXPR5vkTnK8G497WNdq4Zgg",
+    "views": 565,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "2:50"
+   },
+   {
+    "id": "MBpJNa3NRfY",
+    "title": "宇宙から来る超高エネルギー粒子「宇宙線」とは何か？",
+    "channel": "宇宙ヤバイch",
+    "channel_id": "UC_ocMvvwv3JP9JQtoWbbTxA",
+    "views": 58360,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "12:22"
+   },
+   {
+    "id": "gu9swOJ5Yk8",
+    "title": "宇宙線が食べられるってマジ？？？",
+    "channel": "ゆる天文学ラジオ",
+    "channel_id": "UCTlKWBfsrHX8CXQfZb8VvAQ",
+    "views": 84153,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "24:34"
+   },
+   {
+    "id": "WO7Rlj9CXlk",
+    "title": "暗号技術に解読リスク 米情報機関が警告【モーサテ】",
+    "channel": "テレ東BIZ ダイジェスト",
+    "channel_id": "UCkKVQ_GNjd8FbAuT6xDcWgg",
+    "views": 66882,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "0:37"
+   }
+  ],
+  "宇宙線 ゲーム ワープ 1ビット 原因": [
+   {
+    "id": "EcdXUF4Des4",
+    "title": "【真相】世界中が信じたマリオ64の宇宙線説バグの答え合わせと今も解けない謎",
+    "channel": "いく【ゲーム・アニメの雑学小ネタ紹介チャンネル】",
+    "channel_id": "UCnQ5AV_pKSN1zGzB4iG2ryQ",
+    "views": 124683,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "19:01"
+   },
+   {
+    "id": "fr2qVog-xcY",
+    "title": "マリオ64、ゲーム機に宇宙線が降り注いだ結果、RTA記録を大幅更新できる可能性がwww",
+    "channel": "ハナ / ゲームのマル秘教室",
+    "channel_id": "UCFHhPo1q7bi9De3cTuC-ZaA",
+    "views": 542686,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:19"
+   },
+   {
+    "id": "_MZBLdUkgpY",
+    "title": "【マリオ64】生配信でマリオが1コマで上の階へ なぜ宇宙線が疑われた？",
+    "channel": "AGIガールズチャンネル",
+    "channel_id": "UCZL14E8kZrgyQfTkh_0DDqQ",
+    "views": 198,
+    "published": "10 日前",
+    "age_days": 10,
+    "length": "14:14"
+   },
+   {
+    "id": "eGp6RHD0TuM",
+    "title": "13年間誰も再現できなかったマリオ64の瞬間移動、「宇宙線のせい」と世界中が信じるもガチ勢が検証すると何も証明されていなかったwwww",
+    "channel": "ゲームは世界を救う",
+    "channel_id": "UC5v8ZXeDj4yYDvojBiCm6hg",
+    "views": 130,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "10:24"
+   },
+   {
+    "id": "36NwZR6C6sY",
+    "title": "【狂気】マリオ64で突然マリオが天井を突き抜けた「宇宙線バグ」、懸賞金1000ドルでも11年間誰も再現できない【RTA】",
+    "channel": "ゲームのマル秘教室",
+    "channel_id": "UCy4d8abnoHAL7Ig7JzdD57Q",
+    "views": 2278,
+    "published": "1 か月前",
+    "age_days": 30,
+    "length": "9:42"
+   },
+   {
+    "id": "X0tFJj5PTCI",
+    "title": "マリオ64、ドイツの天才が29年間解明されなかったバグを推理した結果、その通りになったと話題にwwww",
+    "channel": "ハナ / ゲームのマル秘教室",
+    "channel_id": "UCFHhPo1q7bi9De3cTuC-ZaA",
+    "views": 479655,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "8:43"
+   }
+  ],
+  "二分探索 仕組み 図書館 たとえ 何回": [
+   {
+    "id": "YihRNX_JnuQ",
+    "title": "二分探索とは何か",
+    "channel": "予備校のノリで学ぶ「大学の数学・物理」",
+    "channel_id": "UCqmWJJolqAgjIdLqK3zD1QQ",
+    "views": 84888,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "15:06"
+   },
+   {
+    "id": "j1yjmOcUoa4",
+    "title": "アルゴリズム中級②　４章２節「二分探索」",
+    "channel": "高校教師によるプログラミング講座",
+    "channel_id": "UC7kN3QaumX0dsI6aaTEeWxA",
+    "views": 35959,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "9:05"
+   },
+   {
+    "id": "X7snRcr6U6Y",
+    "title": "【アルゴリズム図解】二分探索の仕組みとPython実装｜10億件が30回で終わる理由からbisect応用まで",
+    "channel": "ひまりのしくみ教室",
+    "channel_id": "UC5KWDAgMbHFBGFeS5V6NbNw",
+    "views": 12,
+    "published": "2 日前",
+    "age_days": 2,
+    "length": "10:00"
+   },
+   {
+    "id": "Xqmdvlm9At8",
+    "title": "めくらなくてもわかる「二分探索」【VOICEROID解説】",
+    "channel": "れがしろ",
+    "channel_id": "UCzrLkzmCH741O-s4U-XpXGw",
+    "views": 2813,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "3:20"
+   },
+   {
+    "id": "eUzf-z1HwhY",
+    "title": "[見て分かる, アルゴリズム] 二分木・二分探索木",
+    "channel": "さこ",
+    "channel_id": "UCfIemfzMpKiNJHjYatg7MXg",
+    "views": 3617,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:38"
+   },
+   {
+    "id": "jSoauvdIXPM",
+    "title": "【基本情報 科目A】二分探索は何回で見つかる？｜スタック・キュー・ハッシュ法（データ構造と探索）",
+    "channel": "ITセンパイ - 資格勉強チャンネル",
+    "channel_id": "UCf7oborIQVhYUdBg7ojK9mw",
+    "views": 13,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "9:11"
+   },
+   {
+    "id": "oHC2aEqYad0",
+    "title": "【6-11】探索回数の比較とは？【情報Ⅰ】",
+    "channel": "かなめのICT超かんたんスキル",
+    "channel_id": "UCyhtThDWHuRh4CNgOB_uQsA",
+    "views": 388,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "6:20"
+   },
+   {
+    "id": "6FETCw6ikgw",
+    "title": "二分探索木とは",
+    "channel": "ITを分かりやすく解説【生成AI・情報処理試験・プログラミング講座】",
+    "channel_id": "UC--TPTOTN0O178CcwvMNV6w",
+    "views": 9018,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "3:53"
+   }
+  ],
+  "検索 なぜ 速い 索引 仕組み 1億 から": [
+   {
+    "id": "HaX5_vv75p8",
+    "title": "INDEXとは？検索が速くなる索引の仕組みと注意点｜Database基礎 第9回",
+    "channel": "creativaier",
+    "channel_id": "UC7q2KY0kZ2HoAOO9gvHSE1w",
+    "views": 175,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "5:12"
+   },
+   {
+    "id": "hCiPKLbmntM",
+    "title": "【時価総額、世界4位】 Googleはなぜ世界一の検索エンジンになれた？｜知られざる成功の秘密",
+    "channel": "会社男",
+    "channel_id": "UCMlWo8y_e_7Wvt3jfMQU2Vw",
+    "views": 96,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "19:58"
+   },
+   {
+    "id": "JNqPNQmph2Y",
+    "title": "【検索エンジンの仕組み】なぜGoogleは一瞬で答えを出せるのか【ゆっくり解説】",
+    "channel": "ゆっくり情報科学ちゃんねる",
+    "channel_id": "UCaLCN5nUe7T6LVZwu6NV2xA",
+    "views": 21128,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "31:30"
+   },
+   {
+    "id": "0ELb-mB8hJc",
+    "title": "【B-Tree】データベースのインデックスはなぜ一瞬で検索できるのか？二分探索木との違い【根本解説】",
+    "channel": "How It Really Works?",
+    "channel_id": "UCBoVmW5P_RMKQz-f2oAenvg",
+    "views": 570,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "11:09"
+   },
+   {
+    "id": "svE3uX0kGTg",
+    "title": "🔎 数億件を数十ミリ秒で探せる検索エンジンの正体",
+    "channel": "AI 未来",
+    "channel_id": "UC7itYVsKsNHA_9Z_CSMv2LA",
+    "views": 0,
+    "published": "2 週間前",
+    "age_days": 14,
+    "length": "3:24"
+   },
+   {
+    "id": "Kycoh8xxz0I",
+    "title": "クローラーとインデックスについて【検索エンジンの仕組みを知ろう】",
+    "channel": "NOMADIC WOOD",
+    "channel_id": "UC5bRCI3w82JEDgfv-nhjTJQ",
+    "views": 78,
+    "published": "10 年前",
+    "age_days": 3650,
+    "length": "10:50"
+   },
+   {
+    "id": "24LKkaUVOJ4",
+    "title": "Google検索はなぜ一瞬で終わるのか？検索が0.1秒で答えを出せる理由！裏側で起きているヤバい仕組みを解説",
+    "channel": "ディープIT・PCトレンドラボ",
+    "channel_id": "UCyU-hoikUPtr9DN9D4gbJ1A",
+    "views": 143,
+    "published": "8 か月前",
+    "age_days": 240,
+    "length": "6:52"
+   },
+   {
+    "id": "3xKT-3XEAF4",
+    "title": "検索したその瞬間、Googleは新しく調べているわけじゃない理由を小学生にもわかるように説明してみた【ずんだもんIT解説】",
+    "channel": "ずんだもんIT研究所",
+    "channel_id": "UCTNMnWhUlD3DgBWSQzKiXMw",
+    "views": 8,
+    "published": "2 か月前",
+    "age_days": 60,
+    "length": "8:56"
+   },
+   {
+    "id": "ceDhOCZI9tk",
+    "title": "インデックス｜動く図解でわかる",
+    "channel": "動いてわかるIT",
+    "channel_id": "UCpxcUnqWZMRfIs8iuDpOrHw",
+    "views": 30,
+    "published": "3 週間前",
+    "age_days": 21,
+    "length": "7:59"
+   },
+   {
+    "id": "t6uuboXTcEo",
+    "title": "SQLiteの複合インデックスは、なぜ列の順番を変えるだけで検索の仕事量が逆転するのか？",
+    "channel": "ATLA(NTI)S STUDIO",
+    "channel_id": "UCK_HRtMxzd0bPi8mjF3W5Ow",
+    "views": 9,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "12:43"
+   }
+  ],
+  "デバッグ 用 世界 ゲーム 裏側 テスト 部屋": [
+   {
+    "id": "6z3-ZlrcQ8k",
+    "title": "【幻】ゲームの製品版から発見された幻のデバッグメニュー10選",
+    "channel": "いく【ゲーム・アニメの雑学小ネタ紹介チャンネル】",
+    "channel_id": "UCnQ5AV_pKSN1zGzB4iG2ryQ",
+    "views": 110541,
+    "published": "5 か月前",
+    "age_days": 150,
+    "length": "17:05"
+   },
+   {
+    "id": "jnWmZ5Nb5AY",
+    "title": "【どうぶつの森+,e+】裏世界に行くバグ技について解説します│テストマップ│内部データ│生声注意@ほのげ",
+    "channel": "ほのげ",
+    "channel_id": "UC6xQQIJzKas5x79HGkLlUuQ",
+    "views": 356085,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "15:14"
+   },
+   {
+    "id": "hlIN4M-F63o",
+    "title": "ゲームオーバーの先の世界とは…？チートで入れる部屋をまとめて解説【Undertale/アンダーテール】",
+    "channel": "西田の小ネタ。",
+    "channel_id": "UC5-aGjCSmnIaZLvKRxysnKA",
+    "views": 1642457,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "22:53"
+   },
+   {
+    "id": "et8cxlhOL8Q",
+    "title": "【ゆっくり実況】納期間近のホラーゲームのバグを探して報告するゲームがカオス過ぎた - デバッグデッドライン | DEBUG DEADLINE",
+    "channel": "asdfgame",
+    "channel_id": "UCLezUXWjiJNxKqmAj6y-6FQ",
+    "views": 121049,
+    "published": "6 か月前",
+    "age_days": 180,
+    "length": "1:21:18"
+   },
+   {
+    "id": "miV7pk3IQMs",
+    "title": "【バグ検証】スライダー小屋の「裏側のドア」から入ってみると...ww【マリオ64】",
+    "channel": "ヌヌのゲーム検証ch",
+    "channel_id": "UCjo6vshDF9RwDfUaGW_-AlA",
+    "views": 5315,
+    "published": "1 日前",
+    "age_days": 1,
+    "length": "5:40"
+   },
+   {
+    "id": "J-aJdRE1Mww",
+    "title": "【ホラーゲーム】常識も道徳も全部バグっている絶対に笑うホラゲー【デバッグデッドライン | DEBUG DEADLINE】【ゆっくり実況】",
+    "channel": "ほらホラー",
+    "channel_id": "UCgNxPJtfNXNIJLOqGlX-Piw",
+    "views": 340988,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "1:03:13"
+   },
+   {
+    "id": "vF5bSMt6xsc",
+    "title": "スーパーマリオに隠されたテストマップを呼び出す",
+    "channel": "でいすいのゲームちゃんねる/DeisuiGames",
+    "channel_id": "UCHkgbFkEddyLE5uQMCem_aw",
+    "views": 209569,
+    "published": "3 年前",
+    "age_days": 1095,
+    "length": "6:40"
+   },
+   {
+    "id": "DrbejRT4AQc",
+    "title": "【禁忌】開発者が残した「テストルーム」に行くことができるバグが19年越しに発見されました【ゼルダの伝説　ムジュラの仮面】",
+    "channel": "Nekroz-ネクロス-",
+    "channel_id": "UCgfaLRJVP2alPPvhadv5hRA",
+    "views": 430484,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "16:17"
+   },
+   {
+    "id": "FWHGYvXW2cQ",
+    "title": "デバッグモード 【プログラム・テクニカル】",
+    "channel": "桜井政博のゲーム作るには",
+    "channel_id": "UC5CTV3JSdrlo5Pa42QkK8SA",
+    "views": 201879,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:43"
+   },
+   {
+    "id": "whm0tL041Vw",
+    "title": "【デバッグ】やり方あってますか？【ゲーム制作】",
+    "channel": "トズク【ゲーム制作実況チャンネル】",
+    "channel_id": "UClUMHCKZZgKHqA4ViOcjp9w",
+    "views": 3263,
+    "published": "8 日前",
+    "age_days": 8,
+    "length": "9:49"
+   },
+   {
+    "id": "Skqtib3DukI",
+    "title": "【全バグEND回収】”ホラーゲーム”を”デバッグ”するお仕事をするゲームを実況【デバッグデッドライン | DEBUG DEADLINE】",
+    "channel": "らっこ侍",
+    "channel_id": "UCW2yXCYu_LoaDoKWiVozTsQ",
+    "views": 13343,
+    "published": "2 週間前 に配信済み",
+    "age_days": 14,
+    "length": "3:47:23"
+   },
+   {
+    "id": "xOM5HssHZQw",
+    "title": "【スマブラDX】デバッグ用・未使用ステージの紹介【没データ】",
+    "channel": "伝説のスターブロブ2",
+    "channel_id": "UCi5O3Tn0hkl3drmxjS3cTMw",
+    "views": 25708,
+    "published": "1 年前",
+    "age_days": 365,
+    "length": "10:09"
+   },
+   {
+    "id": "1DDHgn2y9LI",
+    "title": "【楽して稼ぎたい祥吾4】ゲームするだけで報酬ゲット！？働きたくなさすぎる俺にぴったりな仕事",
+    "channel": "裏世界ラボ【Fliptoonで無料で読めます】",
+    "channel_id": "UC_rEwKM5zrQcweEHcbQdMJA",
+    "views": 108380,
+    "published": "4 年前",
+    "age_days": 1460,
+    "length": "9:15"
+   },
+   {
+    "id": "M3j1295AvQo",
+    "title": "【閲覧注意】19年越しにバグで発見されたテストルームに残された開発者の足跡がやばすぎる【ゼルダの伝説ムジュラの仮面】",
+    "channel": "いかぼうず",
+    "channel_id": "UCpiTZN46NnQ772HCR8Q0rDA",
+    "views": 73972,
+    "published": "6 年前",
+    "age_days": 2190,
+    "length": "17:52"
+   },
+   {
+    "id": "USXUAvPYpVg",
+    "title": "【業界初潜入】  ゲームデバッグエース社員に3ヶ月密着！〜#1〜",
+    "channel": "【CHOKUGEKI公式チャンネル】",
+    "channel_id": "UC6nwvp3EY72kgT5wkwMyfBQ",
+    "views": 12607,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "14:10"
+   },
+   {
+    "id": "udioxM0F8Ag",
+    "title": "ゲームのデバッグバイトの日常　#catmemes #猫マニ #猫ミーム",
+    "channel": "Reゆうs withガンじぃ",
+    "channel_id": "UCcJ78B8hrL-AMBpJz74z_yg",
+    "views": 31716,
+    "published": "2 年前",
+    "age_days": 730,
+    "length": "2:14"
+   }
+  ]
+ }
+}
