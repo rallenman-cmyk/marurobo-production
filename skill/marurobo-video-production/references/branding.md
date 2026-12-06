@@ -82,3 +82,7 @@
 ## EP04（私はロボットではありません）のサムネ（2026-11-19）
 - 下調べと設計書と案：`episodes/ep04_robot/thumbs/サムネのリサーチ.md`。道具：`episodes/ep04_robot/thumbs/thumbs04.py`（ep02 の thumbs_v3 の字の部品を使う）。
 - 絵の AI は、まるロボに腕や口を描きやすい。頼む文に「NO arms, NO hands」「NO mouth」と必ず書き、出てきた絵を 1 枚ずつ目で見る。
+
+
+## 12本目（地図アプリは、なぜ渋滞が分かる？）の下調べ（2026-12-06）
+同じ話の動画 22 本（日本語・英語・ほか）。伸びた形は「地図の画面の赤い線」か「車の列」が主役で、字は 1 行の問い「なぜ渋滞がわかる？」・「渋滞」を赤（ゆっくりIT解説 5.1万／登録 3.6千、Simple but Surprising 8万、Insider 18万、Veritasium 906万は字「How?」だけ）。答え（スマホの点）は出していない。くわしくは `episodes/ep12_traffic/thumbs/antigravity_指示.md`。

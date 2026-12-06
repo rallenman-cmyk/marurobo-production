@@ -132,7 +132,7 @@ def ev_list():
     RED = (204, 54, 46)
     add(s("19-01") + 0.1, s("19-02") - 0.05, "icon", dict(kind="music", pos=(1090, 220)))
     add(PL.T_C7_IN + 0.05, s("19-03") - 0.1, "tag", dict(text="入れ物", obj="cont7", dy=-60, size=48, bg=WHITE))   # 3.45 cm の箱は引きの絵では小さいので、名前を付ける
-    add(wp("19-04", "10メガ") - 0.1, s("19-05"), "tag", dict(text="録音した曲 1 分 ＝ 約 10 メガ", pos=(640, 96), size=56, bg=YEL))
+    add(wp("19-04", "10メガ") - 0.1, s("19-05"), "tag", dict(text="録音した曲 1 分 ＝ 約 10 メガ", pos=(800, 96), size=56, bg=YEL))   # まるロボの頭（左）にかからない所
     add(wp("19-05", "バケツ") - 0.1, s("19-06") - 0.1, "tag", dict(text="約 10 リットル", obj="bucket", dy=-80, size=48, bg=WHITE))
     add(wp("19-06", "250個") - 0.1, s("19-07") - 0.3, "tag", dict(text="入れ物 250 個分", pos=(640, 96), size=60, bg=YEL))
     add(wp("19-08", "4分の1秒") - 0.1, s("20-01") - 0.05, "tag", dict(text="入るのは 4 分の 1 秒分", pos=(640, 96), size=56, bg=YEL))
@@ -141,12 +141,12 @@ def ev_list():
     add(wp("20-04", "高さ") - 0.1, s("20-05"), "tag", dict(text="音の高さ・長さ", pos=(640, 96), size=56, bg=YEL))
     add(wp("21-01", "1人") - 0.1, s("21-02"), "tag", dict(text="鳴らす係は 1 人ではない", pos=(640, 96), size=56, bg=YEL))
     add(s("21-02"), s("21-04"), "ensemble", dict(pos=(330, 250)))
-    add(wp("21-05", "5人") - 0.1, s("21-06"), "tag", dict(text="5 人の小さなバンド", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
+    add(wp("21-05", "5人") - 0.1, s("21-06"), "tag", dict(text="5 人の小さなバンド", pos=(540, 96), size=56, bg=TEAL, fg=WHITE))   # まるロボの頭（右）にかからない所
     for i_, nm_ in enumerate(PL.INST_NAME):
         if i_ == 1: continue                                  # 笛 2 本は 1 つの札「メロディ × 2」（2 つ並べると重なった）
         add(max(PL.T_GLOW[i_], s("21-06")), s("21-11"), "tag", dict(text=("メロディ × 2" if i_ == 0 else nm_), obj=("fl1", "fl2", "fl3", "drum7", "tape7")[i_], dx=(45 if i_ == 0 else 0), dy=(-60 if i_ % 2 == 0 else -130), size=44, bg=WHITE))
-    add(wp("21-11", "5人") - 0.1, s("21-12"), "tag", dict(text="同時に鳴るのは 5 つだけ", pos=(640, 96), size=56, bg=YEL))
-    add(PL.T_F6_X, s("21-13"), "tag", dict(text="× 鳴らない", obj="fl6", dy=-70, size=48, bg=RED, fg=WHITE))
+    add(wp("21-11", "5人") - 0.1, s("21-12"), "tag", dict(text="同時に鳴るのは 5 つだけ", pos=(500, 96), size=56, bg=YEL))
+    add(PL.T_F6_X, s("21-13"), "tag", dict(text="× 鳴らない", obj="fl6", dx=-150, dy=-40, size=48, bg=RED, fg=WHITE))   # 笛の左へ（上では、まるロボの帽子にかかった）
     add(s("22-02"), s("22-04"), "repeat", dict(pos=(640, 330)))
     add(wp("22-03", "くり返しの印") - 0.1, s("22-04"), "tag", dict(text="くり返しの印", pos=(640, 96), size=56, bg=YEL))
     add(s("22-04"), s("22-05"), "gamerep", dict(pos=(640, 320)))
