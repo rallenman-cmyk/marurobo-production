@@ -1,0 +1,17 @@
+{
+ "id": "20261206-145937-ep21_v1",
+ "name": "ep21_v1",
+ "kit_branch": "pc-kit/20261206-145937-ep21_v1",
+ "zip": "marurobo_ep21.zip",
+ "ps1": "run_pc_render_ep21.ps1",
+ "only": "",
+ "kind": "full",
+ "order": 21,
+ "frames": 17847,
+ "fresh": false,
+ "out": "render_ep21_v1",
+ "workers": 1,
+ "samples": 12,
+ "session": "\ud83e\udd1621\u6614\u306e\u30b2\u30fc\u30e0",
+ "created": "2026-12-06T14:59:37Z"
+}
