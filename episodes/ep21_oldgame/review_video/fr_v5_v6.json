@@ -1,0 +1,22 @@
+{
+ "created_at": "2026-12-06T04:20:10Z",
+ "created_by": "ai",
+ "from_version": "MARU-OLDGAME-v5",
+ "to_version": "MARU-OLDGAME-v6",
+ "project_id": "MARU-OLDGAME",
+ "items": [
+  {
+   "action": "fixed",
+   "comment_id": "cmxb9xy9p8dwba9fw",
+   "comment_rev": 1,
+   "explain": "この文の声が、読みの表を直す前の古い読みのまま残っていました。今の読みで作り直し、この声で弱くなりやすい「ハ」と「よ」の音を少し長くして、「たて、はちマス、よこ、はちマス」とはっきり聞こえるようにしました。同じことがほかの文にないか、ここまでの 112 文を全部作り直して比べ、古い読みが残っていたのはこの文だけでした。声が 0.9 秒長くなったので、4章のこの先が少しあとになっています。",
+   "new_t": 446.8,
+   "new_t_end": null,
+   "new_version_id": "MARU-OLDGAME-v6",
+   "original_t": 446.8,
+   "original_t_end": null,
+   "original_text": "「わちます」って読んでる「はちます」って読んで",
+   "reason": ""
+  }
+ ]
+}
