@@ -793,14 +793,14 @@ def tile_mat(name, tag, W_, H_, reveal=False):
     kid = mth("ROUND", mth("DIVIDE", mth("MULTIPLY", sk.outputs[0], 255.0), 40.0))
     re = mth("MAXIMUM", mth("MAXIMUM", mth("LESS_THAN", fu, 0.16), mth("GREATER_THAN", fu, 0.84)), mth("MAXIMUM", mth("LESS_THAN", fv, 0.12), mth("GREATER_THAN", fv, 0.84)))
     glow = None
-    RINGC = {PL.K_SKY: (0.55, 0.92, 1.0), PL.K_CLOUD: (1.0, 0.82, 0.15), PL.K_BUSH: (0.6, 1.0, 0.5), PL.K_BLOCK: (1.0, 0.85, 0.55), PL.K_GROUND: (1.0, 0.62, 0.3)}
+    RINGC = {PL.K_SKY: (0.55, 0.92, 1.0), PL.K_CLOUD: (1.0, 0.72, 0.0), PL.K_BUSH: (0.6, 1.0, 0.5), PL.K_BLOCK: (1.0, 0.72, 0.0), PL.K_GROUND: (1.0, 0.62, 0.3)}
     for k_, rgb in RINGC.items():
         vals["ring%d" % k_] = val("ring%d" % k_)
         mk = mth("MULTIPLY", mth("MULTIPLY", mth("LESS_THAN", mth("ABSOLUTE", mth("SUBTRACT", kid, float(k_))), 0.5), re), vals["ring%d" % k_].outputs[0])
         if reveal: mk = mth("MULTIPLY", mk, mth("SUBTRACT", 1.0, notyet))
         col = mix(col, rgb, mk); glow = mk if glow is None else mth("MAXIMUM", glow, mk)
     L(col, b.inputs["Base Color"]); L(col, b.inputs["Emission Color"])
-    L(mth("ADD", 0.25, mth("MULTIPLY", glow, 0.9)), b.inputs["Emission Strength"])   # 輪は少し光る（光は弱め：台本の注文）
+    L(mth("ADD", 0.25, mth("MULTIPLY", glow, 1.4)), b.inputs["Emission Strength"])   # 輪は少し光る（光は弱め：台本の注文）
     return m, vals
 
 
@@ -854,8 +854,9 @@ def build_ch4(M, gm):
     st = tile_plane("strip", PL.STX0, PL.STY1, PL.ST_W, PL.ST_H, sm_)
     _keyval(sv_["now"], [(400.0, 400.0), (600.0, 600.0)])
     _keyval(sv_["frame"], [(-100.0, 0.0), (PL.T_FRAME, 0.0), (PL.T_FRAME + 0.6, 1.0)])
-    for k_, t_ in zip((PL.K_SKY, PL.K_GROUND, PL.K_BLOCK), PL.T_RING4):
-        _keyval(sv_["ring%d" % k_], [(-100.0, 0.0), (t_, 0.0), (t_ + 0.3, 0.8 if k_ == PL.K_SKY else 1.0), (e("15-10") + 1.2, 0.8 if k_ == PL.K_SKY else 1.0), (e("15-10") + 1.6, 0.0)])
+    for j_, (k_, t_) in enumerate(zip((PL.K_SKY, PL.K_GROUND, PL.K_BLOCK), PL.T_RING4)):   # 1 種類ずつ順に（次が光ったら前は消す。全部が重なると、順が分からなかった）
+        t_off = PL.T_RING4[j_ + 1] if j_ < 2 else e("15-10") + 1.2
+        _keyval(sv_["ring%d" % k_], [(-100.0, 0.0), (t_, 0.0), (t_ + 0.3, 0.8 if k_ == PL.K_SKY else 1.0), (t_off, 0.8 if k_ == PL.K_SKY else 1.0), (t_off + 0.3, 0.0)])
         ev(t_, "shimmer", 0.2, "")
     vis(st, PL.T_FRAME - 0.05); ev(PL.T_FRAME, "shimmer", 0.2, "")
     track("strip_mid", empty((PL.STX0 + PL.ST_W * PL.TILE / 2, PL.STY1 - PL.ST_H * PL.TILE / 2, 0)), 0.0)

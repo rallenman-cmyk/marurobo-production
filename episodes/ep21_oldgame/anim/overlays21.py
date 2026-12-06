@@ -103,7 +103,7 @@ def ev_list():
     add(wp("15-01", "はんこ") - 0.1, e("15-01") + 0.4, "tag", dict(text="四角い絵 ＝ はんこ", pos=(640, 96), size=56, bg=TEAL, fg=WHITE))
     add(s("15-02") - 0.1, e("15-02") + 0.4, "flowers", dict(pos=(300, 250)))
     for i_, nm_ in enumerate(("空", "地面", "石のブロック", "雲")):   # はんこの名前：上と下に交互に置いて、となりと重ねない
-        add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=40, bg=WHITE))
+        add(PL.T_STAMP_IN[i_] + 0.05, e("15-04") + 0.3, "tag", dict(text=nm_, obj="st%d" % i_, dy=(-95 if i_ % 2 == 0 else 85), miny=170, size=44, bg=WHITE))
     add(wp("15-04", "1つずつ") - 0.1, e("15-04") + 0.4, "tag", dict(text="はんこは 1 つずつ", pos=(640, 96), size=56, bg=YEL))
     add(PL.T_FF40, PL.T_FF41, "tag", dict(text="▶▶ 早送り", pos=(170, 60), size=44, bg=NAVY, fg=WHITE))
     return E
