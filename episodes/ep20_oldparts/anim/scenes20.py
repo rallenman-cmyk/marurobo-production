@@ -129,7 +129,7 @@ def screen_mat(name, states, glow=1.0, white_at=None):
         tx = tn(path); mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = 'RGBA'
         nt.links.new(col, mx.inputs[6]); nt.links.new(tx.outputs["Color"], mx.inputs[7])
         fi = mx.inputs["Factor"]
-        fi.default_value = 0.0; fi.keyframe_insert("default_value", frame=f(t - 0.12))
+        fi.default_value = 0.0; fi.keyframe_insert("default_value", frame=f(t) - 1)   # v9 のコメント「写真に変わる時一瞬変なの映る」：0.12 秒（3 コマ）まぜると、2 つの絵がまざった灰色の絵が見えた → 1 コマで替える
         fi.default_value = 1.0; fi.keyframe_insert("default_value", frame=f(t))
         col = mx.outputs[2]
     nt.links.new(col, b.inputs["Emission Color"])
@@ -1540,7 +1540,7 @@ def ch7(M, gl, ph):
     fr7 = _empty_fast((WX, my, 0.0), "limit7_root")
     cube(rm7, (0.0, 0.0, 0.13), (0.028, 0.028, 0.26), parent=fr7)   # 3 回目：引きの絵で 390px 1.5px → 太く   # 立てた細い棒（描いた絵：0.2 m の板では、寄ったカットで大きな赤い板に見えた）
     cube(rm7, (0.0, 0.0, 0.002), (0.028, 0.3, 0.004), parent=fr7)  # 床の上の赤い線（箱の奥行きより長く）
-    vis(fr7, PL.T_SHR7[0] - 0.3, s("21-03") + 0.1)                 # 縮みはじめる前から立てておく（そこへ近づく）。組み立てた動画：21-03 の寄りで赤い線が画面を大きく横切った → 21-02 の終わりで消す
+    vis(fr7, PL.T_SHR7[0] - 0.3, s("21-03") - 0.15)   # v9 のコメント「一瞬変な赤い棒3本映るのやめて」：21-03 の 0.1 秒あとに隠していて、次のカット（H21b、21-03 の 0.05 秒前から）の頭に棒が映った → カットの頭より前に隠す
     track("box7", _empty_fast((mx, my, 0.0), "box7_c"), 0.09); track("limit7", fr7, 0.0); track("limit7_top", fr7, 0.3)
     # 21-03〜21-06：粒の模型（大きく見せる所。まるロボから 1.6 m 右の床。首の所を大きくした物）
     ax0, ay0 = mx - 1.9, my - 0.4

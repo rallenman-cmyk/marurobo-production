@@ -149,9 +149,10 @@ def cone_pile(name, loc, r, h, m, t0=None, t1=None, dome=False):
 
 
 # ------------------------------------------------------------------------ つぶの雨（ジオメトリノード。毎コマ計算で決まる：場面の時刻だけで位置が決まる）
-def rain(name, area, z_top, speed, density, size, m, t0, t1, level_ob=None, z_floor=0.0, seed=1):
+def rain(name, area, z_top, speed, density, size, m, t0, t1, level_ob=None, z_floor=0.0, seed=1, out=None, slide=0.0, vs=0.05):
     """area＝(x0, y0, x1, y1)。z_top から speed（m/秒）で落ちる。t0 にふり始め、t1 で止む（止んだあとは残りが落ちきる）。
-    level_ob：その高さ（location.z）より下へ落ちたつぶは消す（積もった面に入る）。無ければ z_floor"""
+    level_ob：その高さ（location.z）より下へ落ちたつぶは消す（積もった面に入る）。無ければ z_floor
+    out＝(dx, dy)：落ちる前に、その向きへ slide（m）だけ vs（m/秒）ですべり出る（v3 のコメント「上から溢れる感じに」：入れ物の上の山から、ふちをこえてこぼれる）"""
     x0, y0, x1, y1 = area
     bpy.ops.mesh.primitive_plane_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, z_top)); ob = bpy.context.object; ob.name = name
     ob.data.transform(mathutils.Matrix.Diagonal((x1 - x0, y1 - y0, 1, 1)))   # 面の形を大きくする（物の大きさで引きのばすと、つぶものびる）
@@ -174,11 +175,12 @@ def rain(name, area, z_top, speed, density, size, m, t0, t1, level_ob=None, z_fl
     tt = M_("ADD", st.outputs["Seconds"], None, vb=CLOCK["T0"])          # 場面の時刻
     rv = N.new("FunctionNodeRandomValue"); rv.data_type = 'FLOAT'
     rv.inputs["Seed"].default_value = seed + 7
-    H = z_top - z_floor; Tp = H / speed
+    H = z_top - z_floor; Ts = (slide / vs) if out else 0.0; Tp = Ts + H / speed
     ph = M_("MULTIPLY", rv.outputs["Value"], None, vb=Tp)               # 出る時刻のずれ（0〜Tp）
     a_ = M_("SUBTRACT", tt, ph); a_ = M_("SUBTRACT", a_, None, vb=t0)   # tt − t0 − ph
     md = M_("FLOORED_MODULO", a_, None, vb=Tp)                          # 最後に出てからの秒
-    fall = M_("MULTIPLY", md, None, vb=speed)
+    fall = M_("MULTIPLY", M_("MAXIMUM", M_("SUBTRACT", md, None, vb=Ts), None, vb=0.0), None, vb=speed)   # すべる間（Ts 秒）は落ちない
+    sl = M_("MINIMUM", M_("MULTIPLY", md, None, vb=vs), None, vb=slide) if out else None
     # 出た時刻 te ＝ tt − md。まだ出ていない（a_ < 0）・止んだあとに出た（te > t1）物は消す
     notyet = M_("LESS_THAN", a_, None, vb=0.0)
     te = M_("SUBTRACT", tt, md); late = M_("GREATER_THAN", te, None, vb=t1)
@@ -192,6 +194,8 @@ def rain(name, area, z_top, speed, density, size, m, t0, t1, level_ob=None, z_fl
         under = M_("LESS_THAN", z, None, vb=z_floor)
     o1 = M_("MAXIMUM", notyet, late); o2 = M_("MAXIMUM", o1, under); dele = M_("GREATER_THAN", o2, None, vb=0.5)
     cx = N.new("ShaderNodeCombineXYZ"); neg = M_("MULTIPLY", fall, None, vb=-1.0); Lk(neg, cx.inputs["Z"])
+    if out:
+        Lk(M_("MULTIPLY", sl, None, vb=out[0]), cx.inputs["X"]); Lk(M_("MULTIPLY", sl, None, vb=out[1]), cx.inputs["Y"])
     sp = N.new("GeometryNodeSetPosition"); Lk(dist.outputs["Points"], sp.inputs["Geometry"]); Lk(cx.outputs[0], sp.inputs["Offset"])
     dl = N.new("GeometryNodeDeleteGeometry"); dl.domain = 'POINT'; Lk(sp.outputs[0], dl.inputs["Geometry"]); Lk(dele, dl.inputs["Selection"])
     cb = N.new("GeometryNodeMeshCube"); cb.inputs["Size"].default_value = (size, size, size)
@@ -658,13 +662,17 @@ def build_ch3(M, gm):
     track("cont", croot, A + 0.01); track("cont_c", croot, A / 2)
     ev(PL.T_CONT, "pop", 0.3, "cont_c")
     # 早送りの間、上からつぶがふって入る（中の面より下は消す）
-    rain("rain_c", (cx - inner / 2, cy - inner / 2, cx + inner / 2, cy + inner / 2), A + 0.05, 0.25, 30, 0.0012, gm, PL.T_FF0, PL.T_SPILL + 0.2, level_ob=lvl, seed=31)
-    # あふれる：入れ物のふちの外へこぼれ落ちる（4 つの面の外側）＋まわりに小さな山
-    for k_, (ax0, ay0, ax1, ay1) in enumerate(((cx - A / 2 - 0.006, cy - A / 2, cx - A / 2 - 0.001, cy + A / 2), (cx + A / 2 + 0.001, cy - A / 2, cx + A / 2 + 0.006, cy + A / 2),
-                                             (cx - A / 2, cy - A / 2 - 0.006, cx + A / 2, cy - A / 2 - 0.001), (cx - A / 2, cy + A / 2 + 0.001, cx + A / 2, cy + A / 2 + 0.006))):
-        rain("spill%d" % k_, (ax0, ay0, ax1, ay1), A + 0.002, 0.25, 40, 0.0012, gm, PL.T_SPILL, PL.T_SPILL1, z_floor=0.002, seed=40 + k_)
+    rain("rain_c", (cx - inner / 2, cy - inner / 2, cx + inner / 2, cy + inner / 2), A + 0.05, 0.25, 30, 0.0012, gm, PL.T_FF0, PL.T_SPILL + 0.6, level_ob=lvl, seed=31)   # 上からふるのは、まるロボがかぶさる前に止む（試しの絵：かぶさった顔からつぶがしたたって見えた）。こぼれるのは上の山から続く
+    # あふれる（v3 のコメント 6:56「溢れ方は上から溢れる感じにして」：前は 4 つの面の外に、つぶが浮いてふっていた）
+    #   ① 入れ物の上に、つぶの山がもり上がる ② 山のすそから、ふちをこえてすべり出て、外の面にそって落ちる ③ 下に山ができ、大きくなる
+    top = cone_pile("spilltop", (cx, cy, A), inner * 0.62, 0.008, gm, PL.T_SPILL - 0.2, PL.T_SPILL + 0.5, dome=True)
     for k_, (dx, dy) in enumerate(((-1, 0), (1, 0), (0, -1), (0, 1))):
-        cone_pile("spillpile%d" % k_, (cx + dx * (A / 2 + 0.008), cy + dy * (A / 2 + 0.008), 0.0), 0.012, 0.007, gm, PL.T_SPILL + 0.2, PL.T_SPILL1)
+        if dx: ar_ = (cx + dx * (A / 2 - 0.004) - 0.0015, cy - A / 2 + 0.002, cx + dx * (A / 2 - 0.004) + 0.0015, cy + A / 2 - 0.002)
+        else: ar_ = (cx - A / 2 + 0.002, cy + dy * (A / 2 - 0.004) - 0.0015, cx + A / 2 - 0.002, cy + dy * (A / 2 - 0.004) + 0.0015)
+        rain("spill%d" % k_, ar_, A + 0.004, 0.22, 220, 0.0016, gm, PL.T_SPILL, PL.T_SPILL1, z_floor=0.002, seed=40 + k_, out=(dx, dy), slide=0.0065, vs=0.06)
+    for k_, (dx, dy) in enumerate(((-1, 0), (1, 0), (0, -1), (0, 1))):
+        cone_pile("spillpile%d" % k_, (cx + dx * (A / 2 + 0.006), cy + dy * (A / 2 + 0.006), 0.0), 0.024, 0.010, gm, PL.T_SPILL + 0.15, PL.T_SPILL + 5.0)   # 13-04 のあいだに大きくなる（試しの絵：13-07 までかけて大きくすると、13-04 ではまだ小さかった）
+    track("spill_top", croot, A + 0.006)
     for i_ in range(5): ev(PL.T_SPILL + 0.05 + 0.9 * i_, "sand_heavy", 0.25, "")
     # ---- 色えんぴつ 4 本
     proot = empty((0.2, -1.95, 0.0)); proot.name = "pencils"; track("pencils", proot, 0.2)
@@ -721,11 +729,12 @@ def build_ch3(M, gm):
     M.at(s("12-07") + 2.5, face=FACE(-1.0, 0.0))
     M.walk(PL.T_FF0 + 0.8, s("12-10") - 0.2, PL.P_C3)
     M.at(s("12-10") + 0.2, face=FACE(PL.CONT[0] - PL.P_C3[0], PL.CONT[1] - PL.P_C3[1])); M.peer(s("12-10") + 0.4, dur=1.8)
-    M.surprise(PL.T_SPILL + 0.1)
-    M.walk(PL.T_SPILL + 1.1, PL.T_PRESS0 + 1.9, PL.P_PRESS)   # 見直し：離れたまま傾くだけで、ふさいで見えなかった → 入れ物のとなりへ寄ってからかぶせる（びっくりのあと。早いと 2.5 秒遅れた）
-    M.at(PL.T_PRESS0 + 2.2, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1]))
-    M.lean(PL.T_PRESS0 + 2.4, PL.T_PRESS1 + 0.6, 42, hold=0.0)
-    M.wobble(PL.T_PRESS0 + 2.9, PL.T_PRESS1 + 0.6, deg=6, period=0.3)
+    # v4：びっくり（2.1 秒）は 13-03 の寄りに映らず（まるロボは画面の外・音も鳴らない）、そのせいで走り出しが 2 秒遅れた → あふれたらすぐ走る
+    M.run(PL.T_SPILL + 0.3, PL.T_SPILL + 2.45, PL.P_PRESS)   # v3 のコメントの見直し：かぶせるのが 13-04 の終わり 1 秒だけだった → 13-04 の頭で入ってきて、1 秒後にはかぶせる。歩くと、びっくりのあとで 2.15 秒遅れた（遅れの記録）→ 急いでふさぎに走る   # 見直し：離れたまま傾くだけで、ふさいで見えなかった → 入れ物のとなりへ寄ってからかぶせる（びっくりのあと。早いと 2.5 秒遅れた）
+    M.at(PL.T_SPILL + 2.55, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1]))
+    M.at(PL.T_SPILL + 4.0, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1])); M.at(PL.T_PRESS1 + 1.2, face=FACE(PL.CONT[0] - PL.P_PRESS[0], PL.CONT[1] - PL.P_PRESS[1]))   # 待ちを 3.2 秒より短く切る（長い待ちには、きょろきょろが自動で入る。かぶさっている最中に入れない）
+    M.lean(PL.T_SPILL + 2.7, PL.T_SPILL + 3.4, 42, hold=PL.T_PRESS1 + 0.6 - (PL.T_SPILL + 3.4))   # 0.7 秒でかぶさり、13-04 の終わりまでかぶさったまま（前は 13-04 の終わりにやっと 42 度）
+    M.wobble(PL.T_SPILL + 3.2, PL.T_PRESS1 + 0.6, deg=6, period=0.3)
     M.backstep(e("13-05") - 0.6, 0.22)                     # しょんぼりで前へ倒れると入れ物に入りこんだ（maru_gap 100 点）→ 先に一歩下がる
     M.gakkuri(s("13-06") + 0.3, e("13-06"))
     M.confused(wp("13-07", "どうした") + 0.2)
@@ -817,7 +826,7 @@ CUTS = [
     ("G13", b_game, s("13-01"), C((78.0, -150.0, 105.0), (78.0, -37.0, 0.0), 30), "G"),
     ("G13a", b_game, s("13-02"), C((117.0, -215.0, 150.0), (117.0, -37.0, 0.0), 30), "G"),
     ("G13b", b_game, s("13-03"), C((0.02, -0.58, 0.085), (0.02, -0.80, 0.012), 60, clip=0.005), "G"),
-    ("G13c", b_game, s("13-04"), C((-0.45, -1.55, 0.4), (0.12, -0.82, 0.12), 35), "G"),   # 入れ物とかぶせるまるロボを、南西の横から
+    ("G13c", b_game, s("13-04"), C((-0.70, -1.30, 0.24), (0.03, -0.80, 0.045), 78), "G"),   # v3 のコメントの見直し：南西の引き（35 mm）では入れ物が小さく、こぼれるのが見えなかった → 西南の少し上（まるロボから 0.9 m 以上）から 70 mm で入れ物に寄り、上の山とふちからこぼれるつぶ、上からのぞきこむまるロボの顔を入れる（試し：西から低く 80 mm は足のあいだの小さな箱、南の横 55 mm は足のうしろにかくれた）
     ("G13d", b_game, s("13-05"), C((117.0, -215.0, 150.0), (117.0, -37.0, 0.0), 30), "G"),
     ("G13e", b_game, s("13-06"), C((-0.85, -0.3, 0.55), (0.17, -0.83, 0.25), 32), "G"),   # 見直し：背中から撮っていた → 顔の向く北西から
     ("G13f", b_game, s("13-07"), C((-0.75, -1.85, 0.55), (0.17, -0.83, 0.25), 32), "G"),
