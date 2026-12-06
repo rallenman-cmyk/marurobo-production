@@ -120,14 +120,9 @@ print("ok screen4")
 
 # ---------------------------------------------------------------- 4章：四角（8 × 8 マス）の絵・四角の画面・押して作る世界
 SKY4, WH4, GR4, BR4 = (126, 200, 240), (248, 248, 248), (79, 168, 74), (168, 114, 74)
-_PUFF = ["........",
-         "...WW...",
-         ".WWWWW..",
-         "WWWWWWW.",
-         "WWWWWWWW",
-         ".WWWWWW.",
-         "..WWWW..",
-         "........"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan21 as _P21
+_PUFF = _P21.PUFF                  # 雲・草むらの形（8 × 8。plan21 に置いて、2D の絵（overlays21）と同じ形を使う）
 
 
 def tile8(k):
@@ -173,3 +168,25 @@ def tiles4():
 REV_T0, REV_T1 = 480.0, 510.0                    # 絵が出る時刻の表の幅（秒。シェーダーと同じ）
 tiles4()
 print("ok tiles4")
+
+
+def tiles5():
+    """5章：インクをつけて押した雲（白・水色）と草むら（緑・こい緑）。形は 4章の雲の四角と同じ（_PUFF）。下の 2 段を影の色に。押す紙（空 4 段・地面 1 段）"""
+    import plan21 as P
+    def ink_tile(c1, c2):
+        im = Image.new("RGB", (8, 8), SKY4); px = im.load()
+        for y in range(8):
+            for x in range(8):
+                if _PUFF[y][x] == "W": px[x, y] = c2 if y >= 5 else c1
+        return im
+    h2 = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+    ink_tile(h2(P.INK_CLOUD[0]), h2(P.INK_CLOUD[1])).resize((64, 64), Image.NEAREST).save(os.path.join(OUT, "tile5_cloud.png"))
+    ink_tile(h2(P.INK_BUSH[0]), h2(P.INK_BUSH[1])).resize((64, 64), Image.NEAREST).save(os.path.join(OUT, "tile5_bush.png"))
+    pic = Image.new("RGB", (P.P5_W * 8, P.P5_H * 8))
+    for r in range(P.P5_H):
+        for c in range(P.P5_W): pic.paste(tile8(P.K_GROUND if r == P.P5_H - 1 else P.K_SKY), (c * 8, r * 8))
+    pic.save(os.path.join(OUT, "tiles_p5.png"))
+
+
+tiles5()
+print("ok tiles5")
